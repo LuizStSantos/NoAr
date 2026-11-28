@@ -91,6 +91,45 @@ The base stream is configured directly in the output settings. Additional HLS va
 **It is recommended to serve the HLS stream with nginx or another web server,
 and not with NoAr itself, which serves it for previewing.**
 
+## Extra outputs
+
+Next to its main output, a channel can send the program to up to eight more
+places at the same time, in **Settings › Output › Extra outputs**: another
+HLS output (with its own adaptive versions), an SRT, RTMP, UDP or custom
+stream, an NDI source or a DeckLink card. For example, HLS for the web, SRT
+with ad breaks to a FAST platform and RTMP to YouTube, or SDI to master
+control and SRT as a backup.
+
+- **Encoding.** An HLS or stream output sends what the main output encodes,
+  at no cost: the same picture, codecs and bit rates. With **Its own**
+  encoding it encodes the program again, at its own size, codecs and bit
+  rates, which takes the CPU of one more encode. The page says how many times
+  the channel encodes the program. NDI and DeckLink take the program
+  uncompressed and cost no encode; a DeckLink card converts it to its mode,
+  whose frame rate must be the channel's. An output on the main encoding
+  must be able to carry the main output's codecs: RTMP needs H.264 and AAC,
+  for example.
+- **Failures.** An extra output never stops the channel. When one fails (its
+  HLS folder cannot be written, a card is missing, its encoder stops), it
+  alone stops, the Player says why, and it opens again after 5 s, then up to
+  every minute. Network streams reconnect by themselves, as the main one does
+  ([When the destination is down](#when-the-destination-is-down)).
+- **Ad breaks.** An SRT, UDP, custom MPEG-TS or HLS output can mark the breaks
+  with SCTE-35, also when the main output cannot carry them (RTMP, NDI, SDI):
+  see [Ad breaks](ad_breaks.md).
+- **HLS.** An extra HLS output writes to its own folder below the channel's
+  public folder, served at `/public/{channel-id}/{folder}/{playlist}.m3u8`
+  (`master.m3u8` with more than one version). The folder `live` belongs to the
+  main output. WebVTT subtitles go to every HLS output when they are on.
+
+Two outputs cannot use the same HLS folder, NDI name or DeckLink card. The
+desktop window has no extra outputs. Saving a change to them restarts the
+playout, as for the main output.
+
+Under the preview, the Player lists each extra output and how it reaches its
+destination, and [`/health`](api.md#health-check) lists their states; a
+stopped extra output does not make the channel unhealthy.
+
 ## Player preview
 
 Whatever the output mode (HLS, RTMP, SRT, UDP), the Player shows NoAr's own

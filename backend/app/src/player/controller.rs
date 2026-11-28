@@ -123,6 +123,9 @@ pub struct ChannelManager {
     pub splice_control: noar_engine::SpliceControl,
     /// How the network output reaches its destination; outlasts restarts.
     pub output_link: noar_engine::OutputLink,
+    /// The extra outputs on air and how each one reaches its destination;
+    /// a saved output keeps its status across restarts.
+    pub extra_links: Arc<StdMutex<Vec<ExtraLink>>>,
     /// Why the playout is off air while it is retried; `None` on air.
     pub playout_failure: Arc<StdMutex<Option<PlayoutFailure>>>,
     /// Uploaded videos being converted to the output format.
@@ -158,6 +161,16 @@ impl Drop for RunningConfigGuard {
             *slot = None;
         }
     }
+}
+
+/// An extra output on air, as the Player and `/health` show it.
+#[derive(Debug, Clone)]
+pub struct ExtraLink {
+    pub id: i32,
+    pub label: String,
+    /// `hls`, `stream`, `ndi` or `sdi`.
+    pub mode: String,
+    pub link: noar_engine::OutputLink,
 }
 
 /// The playout cannot go on air (an output card missing, a destination
@@ -251,6 +264,7 @@ impl ChannelManager {
             graphics_takes: Default::default(),
             splice_control: noar_engine::SpliceControl::default(),
             output_link: noar_engine::OutputLink::default(),
+            extra_links: Arc::new(StdMutex::new(Vec::new())),
             playout_failure: Arc::new(StdMutex::new(None)),
             conversions,
             audio_level: Arc::new(StdMutex::new(None)),

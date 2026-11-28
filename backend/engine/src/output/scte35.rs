@@ -250,6 +250,9 @@ impl SpliceControl {
             config: parent.config,
             fps: parent.fps,
             time_base: parent.time_base,
+            // Program time counts from the playout's start, also for an
+            // output opened again later: its HLS dates follow that clock.
+            origin: parent.origin,
             ..SpliceState::default()
         };
 
@@ -1682,6 +1685,14 @@ mod tests {
             SpliceControl::default().insert_break(30.0),
             Err(SpliceError::Inactive)
         ));
+    }
+
+    #[test]
+    fn a_rendition_dates_its_hls_breaks_from_the_playout_start() {
+        let control = active_control(2.0);
+        std::thread::sleep(Duration::from_millis(20));
+        // A copy made later, for an extra output opened again.
+        assert_eq!(control.rendition().hls_origin(), control.hls_origin());
     }
 
     #[test]

@@ -12,8 +12,11 @@ has commercials of its own.
 
 ## What it needs
 
-- An **SRT or UDP output** (Settings › Output). SCTE-35 travels inside the
-  MPEG-TS next to the video. The HLS output also writes the breaks as
+- An **SRT or UDP output** (Settings › Output), the main one or an
+  [extra output](output.md#extra-outputs) with **Mark the ad breaks** on.
+  SCTE-35 travels inside the MPEG-TS next to the video. Every output that
+  marks them carries the same breaks; when the main output cannot (RTMP, NDI,
+  SDI), the first extra output that marks them announces each break. The HLS output also writes the breaks as
   `#EXT-X-DATERANGE` and `#EXT-X-CUE-OUT` tags; that is experimental and not
   yet checked with an ad platform (see [the study](scte35.md)). RTMP carries
   no SCTE-35; with it the page says so and nothing is marked.

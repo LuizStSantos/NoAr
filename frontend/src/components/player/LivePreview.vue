@@ -247,6 +247,31 @@ const outputLinkLabel = computed(() => {
     }
 })
 
+/** Each extra output on air, and how it reaches its destination. */
+const extraOutputs = computed(() =>
+    !playlistStore.playoutIsRunning || playlistStore.failure
+        ? []
+        : playlistStore.extraOutputs
+              .filter((extra) => extra.state !== 'idle')
+              .map((extra) => {
+                  const destination = extra.destination ?? ''
+                  const status =
+                      extra.state === 'connecting'
+                          ? t('onair.extraConnecting', { destination })
+                          : extra.state === 'listening'
+                            ? t('onair.extraListening', { destination })
+                            : extra.state === 'connected'
+                              ? t('onair.extraConnected', { destination })
+                              : t('onair.extraRetrying', { error: extra.error ?? '' })
+
+                  return {
+                      id: extra.id,
+                      state: extra.state,
+                      text: t('onair.extraOutput', { label: extra.label, status }),
+                  }
+              }),
+)
+
 const xmltvUrl = computed(() => (channel.value ? `/xmltv/${channel.value.id}/guide.xml` : ''))
 </script>
 <template>
@@ -466,6 +491,22 @@ const xmltvUrl = computed(() => (channel.value ? `/xmltv/${channel.value.id}/gui
                     aria-hidden="true"
                 />
                 {{ outputLinkLabel }}
+            </span>
+            <span
+                v-for="extra in extraOutputs"
+                :key="extra.id"
+                class="inline-flex items-center gap-1.5"
+                :class="extra.state === 'retrying' ? 'text-on-air-text' : ''"
+                role="status"
+            >
+                <span
+                    class="dot"
+                    :class="
+                        extra.state === 'connected' ? 'bg-ok' : extra.state === 'retrying' ? 'bg-on-air' : 'bg-subtle'
+                    "
+                    aria-hidden="true"
+                />
+                {{ extra.text }}
             </span>
             <a v-if="xmltvUrl" :href="xmltvUrl" target="_blank" rel="noopener" class="link-accent">
                 {{ t('onair.xmltvLink') }}

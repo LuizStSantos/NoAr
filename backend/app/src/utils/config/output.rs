@@ -166,31 +166,31 @@ pub struct Output {
     pub hls_variants: Vec<String>,
 }
 
-fn default_hls_playlist_name() -> String {
+pub(super) fn default_hls_playlist_name() -> String {
     "stream".to_string()
 }
 
-const fn default_hls_segment_duration() -> u32 {
+pub(super) const fn default_hls_segment_duration() -> u32 {
     6
 }
 
-const fn default_hls_list_size() -> u32 {
+pub(super) const fn default_hls_list_size() -> u32 {
     600
 }
 
-fn default_video_codec() -> String {
+pub(super) fn default_video_codec() -> String {
     "libx264".to_string()
 }
 
-fn default_audio_codec() -> String {
+pub(super) fn default_audio_codec() -> String {
     "aac".to_string()
 }
 
-const fn default_output_audio_sample_rate() -> u32 {
+pub(super) const fn default_output_audio_sample_rate() -> u32 {
     ENGINE_AUDIO_SAMPLE_RATE
 }
 
-const fn default_audio_bitrate() -> u32 {
+pub(super) const fn default_audio_bitrate() -> u32 {
     128
 }
 

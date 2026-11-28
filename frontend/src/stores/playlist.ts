@@ -72,6 +72,7 @@ export const usePlaylist = defineStore('playlist', {
         loudness: null as LiveLoudnessMetrics | null,
         uptime: null as number | null,
         outputLink: null as OutputLinkStatus | null,
+        extraOutputs: [] as ExtraOutputStatus[],
         /** The playout is off air and retried (an output card missing...). */
         failure: null as PlayoutFailure | null,
         elapsedSec: 0,
@@ -196,6 +197,7 @@ export const usePlaylist = defineStore('playlist', {
             this.loudness = item.loudness ?? null
             this.uptime = item.uptime ?? null
             this.outputLink = item.output_link ?? null
+            this.extraOutputs = item.extra_outputs ?? []
             this.failure = item.failure ?? null
             this.shift = item.shift
 
@@ -209,6 +211,7 @@ export const usePlaylist = defineStore('playlist', {
             this.loudness = null
             this.uptime = null
             this.outputLink = null
+            this.extraOutputs = []
             this.failure = null
             this.current = {} as PlaylistItem
             this.currentIndex = 0

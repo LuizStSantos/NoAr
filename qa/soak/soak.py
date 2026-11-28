@@ -350,6 +350,8 @@ def set_up():
     if OUTPUT == 'hls':
         config['output'].update({'mode': 'hls', 'hls_playlist_name': 'stream',
                                  'hls_segment_duration': 2, 'hls_list_size': 6, 'hls_variants': []})
+    # An extra output next to the main one, with an encoding of its own.
+    config['extra_outputs'] = [extra_output(config['output'])]
     config['processing']['add_logo'] = False
     config['playlist'].update({'day_start': '00:00:00', 'length': '24:00:00', 'infinit': True})
     if 'recording' in config:
@@ -410,14 +412,33 @@ def act(action):
     log('Action: ' + action)
 
 
+EXTRA_PLAYLIST = '/public/1/extra/stream.m3u8'
+
+
+def extra_output(main):
+    """An extra HLS output, smaller and with an encoding of its own, that
+    marks the breaks: it must keep going next to the main output."""
+    return {'label': 'Soak extra HLS', 'enabled': True, 'mode': 'hls', 'hls_folder': 'extra',
+            'hls_playlist_name': 'stream', 'hls_segment_duration': 2, 'hls_list_size': 6,
+            'hls_variants': [], 'own_encoding': True, 'width': 320, 'height': 180,
+            'video_codec': main['video_codec'], 'video_options': dict(main['video_options']),
+            'audio_codec': 'aac', 'audio_options': {}, 'audio_bitrate': 64,
+            'audio_sample_rate': 48000, 'scte35': True}
+
+
+def playlist_progress(path):
+    """A media playlist that keeps changing: its segments come and go."""
+    code, body = request(path, timeout=5)
+    if code != 200 or not isinstance(body, str) or '#EXTINF:' not in body:
+        return None
+    return hashlib.sha256(body.encode()).hexdigest()
+
+
 def output_bytes():
     if OUTPUT == 'hls':
         # Segment rotation can keep total bytes constant. Observe the actual
         # media playlist/sequence advancing instead of summing directory size.
-        code, body = request('/public/1/live/stream.m3u8', timeout=5)
-        if code != 200 or not isinstance(body, str) or '#EXTINF:' not in body:
-            return None
-        return hashlib.sha256(body.encode()).hexdigest()
+        return playlist_progress('/public/1/live/stream.m3u8')
     code, body = request('paths/get/output', base=MTX, timeout=5)
     if code != 200 or not isinstance(body, dict):
         return None
@@ -526,6 +547,8 @@ def main():
         cycle, cycle_mono, pending = 0, None, []
         last_bytes, bytes_changed = None, time.monotonic()
         unhealthy_since, stalled_since = None, None
+        extra_last, extra_changed, extra_stalled = None, time.monotonic(), None
+        report['extra_output'] = {'playlist_changes': 0, 'health_states': {}}
         grace_until = time.monotonic() + 60
         picture_grace_until = grace_until
         last_picture_problem = None
@@ -569,6 +592,12 @@ def main():
             code, health = request('/health', timeout=5)
             state = (health or {}).get('channels', [{}])[0].get('state') if isinstance(health, dict) else None
             current = output_bytes()
+            extra_current = playlist_progress(EXTRA_PLAYLIST)
+            extra_health = ((health or {}).get('channels', [{}])[0].get('outputs') or [{}])[0] \
+                if isinstance(health, dict) else {}
+            extra_state = extra_health.get('state', 'missing')
+            states = report['extra_output']['health_states']
+            states[extra_state] = states.get(extra_state, 0) + 1
             status_code, status = request('/api/control/1/media/current', timeout=5)
             source = status.get('media', {}).get('source') if isinstance(status, dict) else None
             if source and source != last_source:
@@ -609,6 +638,21 @@ def main():
                 stalled_since = None
                 log('Output growing again')
 
+            # The extra output keeps going too, through the faults of the
+            # main one; it may only pause where the main output may.
+            if extra_current is not None and extra_current != extra_last:
+                extra_last, extra_changed = extra_current, now
+                report['extra_output']['playlist_changes'] += 1
+            if now - extra_changed > STALL_LIMIT and not in_grace:
+                if extra_stalled is None:
+                    extra_stalled = extra_changed
+                    log(f'Extra output stopped (health {extra_state})')
+            elif extra_stalled is not None:
+                report['incidents'].append({'at': round(extra_stalled - started),
+                                            'what': f'extra output stalled for {now - extra_stalled:.0f} s'})
+                extra_stalled = None
+                log('Extra output going again')
+
             healthy = code == 200 and state in HEALTHY
             if not healthy and not in_grace:
                 if unhealthy_since is None:
@@ -624,6 +668,7 @@ def main():
             time.sleep(POLL)
 
         for since, what, limit in [(stalled_since, 'output stalled', STALL_LIMIT),
+                                   (extra_stalled, 'extra output stalled', STALL_LIMIT),
                                    (unhealthy_since, 'health not ok', UNHEALTHY_LIMIT)]:
             if since is not None and time.monotonic() - since > limit:
                 report['incidents'].append({'at': round(since - started),

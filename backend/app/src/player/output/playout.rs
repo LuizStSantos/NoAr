@@ -331,7 +331,8 @@ pub async fn player(manager: ChannelManager) -> Result<(), ServiceError> {
     .with_lshape_control(manager.lshape_control.clone())
     .with_graphics_control(manager.graphics_control.clone())
     .with_splice_control(manager.splice_control.clone())
-    .with_output_link(manager.output_link.clone());
+    .with_output_link(manager.output_link.clone())
+    .with_extra_outputs(extra_outputs(&manager, &config)?);
     let playout = open_playout(&config, output_config.clone()).await?;
     *manager.playback_control.lock().await = playout.playback_control();
     *manager.preloader.lock().await = playout.preloader();
@@ -388,6 +389,55 @@ pub async fn player(manager: ChannelManager) -> Result<(), ServiceError> {
     let finish_result = playout.finish().await.map_err(engine_error);
     result?;
     finish_result
+}
+
+/// The channel's extra outputs that are on, for the engine, each keeping
+/// the status it had before a restart. One that cannot be described is left
+/// out and said so: it never keeps the channel off air.
+fn extra_outputs(
+    manager: &ChannelManager,
+    config: &PlayoutConfig,
+) -> Result<Vec<noar_engine::ExtraOutput>, ServiceError> {
+    let subtitle = config
+        .processing
+        .hls_subtitle()
+        .map_err(ServiceError::Conflict)?;
+    let mut links = manager
+        .extra_links
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let previous = std::mem::take(&mut *links);
+    let mut outputs = Vec::new();
+
+    for extra in config.extra_outputs.iter().filter(|extra| extra.enabled) {
+        let link = previous
+            .iter()
+            .find(|known| extra.id > 0 && known.id == extra.id)
+            .map(|known| known.link.clone())
+            .unwrap_or_default();
+        match extra.engine(
+            &config.output,
+            &config.channel.public,
+            subtitle.clone(),
+            link.clone(),
+        ) {
+            Ok(output) => outputs.push(output),
+            Err(error) => {
+                error!(channel = config.general.channel_id;
+                    "Extra output \"{}\" is left out: {error}", extra.label.trim()
+                );
+                continue;
+            }
+        }
+        links.push(crate::player::controller::ExtraLink {
+            id: extra.id,
+            label: extra.label.trim().to_string(),
+            mode: extra.mode.to_string(),
+            link,
+        });
+    }
+
+    Ok(outputs)
 }
 
 async fn play_hls(

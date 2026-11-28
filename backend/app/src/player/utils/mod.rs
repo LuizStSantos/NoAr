@@ -229,6 +229,23 @@ pub async fn get_data_map(manager: &ChannelManager) -> Map<String, Value> {
         "output_link".to_string(),
         output_link_map(&manager.output_link.status()),
     );
+    // Each extra output on air, and how it reaches its destination.
+    let extra_outputs: Vec<Value> = manager
+        .extra_links
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .iter()
+        .map(|extra| {
+            let mut status = output_link_map(&extra.link.status());
+            if let Some(status) = status.as_object_mut() {
+                status.insert("id".to_string(), json!(extra.id));
+                status.insert("label".to_string(), json!(extra.label));
+                status.insert("mode".to_string(), json!(extra.mode));
+            }
+            status
+        })
+        .collect();
+    data_map.insert("extra_outputs".to_string(), Value::Array(extra_outputs));
     // The playout is off air and retried: the last clip above is not airing.
     data_map.insert(
         "failure".to_string(),

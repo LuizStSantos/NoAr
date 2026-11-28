@@ -122,6 +122,21 @@ used.
 
 `PUT /api/playout/config/{id}` validates output mode, codecs, HLS subtitle
 settings, and volume before persisting the change.
+
+`extra_outputs` lists the outputs that carry the program next to the main one
+([docs](output.md#extra-outputs)), in their order, at most 8. Each has `id`
+(0 for a new one; a saved one keeps its id), `label` (unique), `enabled`,
+`mode` (`hls`, `stream`, `ndi` or `sdi`) and the fields of `output` that
+apply to it: `stream_url`, `stream_type`, `stream_format`, the HLS settings
+plus `hls_folder` (below the public folder; not `live`), `protocol_options`,
+`muxer_options` and `metadata_options`. With `own_encoding: true`, `width`,
+`height`, `video_codec`, `video_options`, `audio_codec`, `audio_options`,
+`audio_bitrate` and `audio_sample_rate` are its own; otherwise it sends the
+main output's encoding, which must suit it. `scte35: true` marks the ad breaks
+on MPEG-TS and HLS outputs, and is refused on others. Each one is checked as
+`output` would be, with `output.fps`; two outputs cannot share an HLS folder,
+NDI name or DeckLink card. The list replaces the saved one: an output left
+out is deleted.
 Video settings are submitted as `output.video_options`: a string map whose
 allowed keys, values, numeric bounds, defaults, and visibility conditions are
 provided with the selected video codec by `GET /api/playout/codecs/{id}`.
@@ -182,7 +197,7 @@ when one is not:
 {
     "status": "ok",
     "version": "3.0.0",
-    "channels": [{ "id": 1, "state": "on_air", "uptime": 3600, "output_age": 0.2 }]
+    "channels": [{ "id": 1, "state": "on_air", "uptime": 3600, "output_age": 0.2, "outputs": [] }]
 }
 ```
 
@@ -194,6 +209,12 @@ when one is not:
 | `frozen`   | Running, but the output carried nothing for over 10 s.      | no      |
 | `failed`   | Off air after an error, being retried.                      | no      |
 | `down`     | Set to run, not running.                                    | no      |
+
+Each channel also lists `outputs`: its extra outputs, as `{ "id": 3, "state":
+"connected" }`, `state` being `connected`, `connecting`, `listening`,
+`retrying` (stopped, opening again) or `idle` (the channel is not running).
+They do not change `status`: an extra output that stopped opens again by
+itself while the channel stays on air.
 
 `output_age` is the seconds since the output last carried sound (it carries
 silence too, so black or a filler counts as on air); `uptime` the seconds
@@ -236,6 +257,10 @@ SRT, RTMP or UDP output reaches its destination
 `retrying`; `seconds` is the time in that state and `connections` how many
 times the destination was reached since the playout started. The address
 leaves out credentials, the query string and the RTMP stream key.
+
+`extra_outputs` lists each extra output on air the same way, with its `id`,
+`label` and `mode`. An HLS, NDI or DeckLink output is `connected` while it
+runs; `retrying` with `error` says it stopped and opens again soon.
 
 They also carry `failure`: `null` while the playout is on air, or why it is
 off air while NoAr starts it again (an output card missing, an output that

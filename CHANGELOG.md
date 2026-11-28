@@ -11,6 +11,22 @@ one is tagged.
 
 ## [Unreleased]
 
+### Added
+
+- **Extra outputs (multi output).** A channel sends the program to up to
+  eight more places next to its main output, set in Settings › Output › Extra
+  outputs: another HLS output (with its own adaptive versions), an SRT, RTMP,
+  UDP or custom stream, an NDI source or a DeckLink card. An HLS or stream
+  output sends the main output's encoding at no cost, or encodes the program
+  again with its own size, codecs and bit rates; NDI and DeckLink take it
+  uncompressed. An extra output never stops the channel: when one fails, it
+  alone stops and opens again after 5 s, then up to every minute. SRT, UDP,
+  custom MPEG-TS and HLS extra outputs can mark the ad breaks with SCTE-35,
+  also when the main output cannot (RTMP, NDI, SDI). The Player shows how
+  each one reaches its destination; the playout status (`extra_outputs`) and
+  `/health` (`outputs`) list them. In the API, `PlayoutConfig` has
+  `extra_outputs`; database migration 00037 adds them.
+
 ## [3.5.0] - 2026-11-28
 
 ### Added

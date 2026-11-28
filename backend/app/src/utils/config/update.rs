@@ -118,6 +118,8 @@ pub(crate) async fn apply_config_update(
         .map_err(|error| ServiceError::BadRequest(error.to_string()))?;
     validate_loudness(&data.audio)?;
     data.output.validate().map_err(ServiceError::BadRequest)?;
+    crate::utils::config::validate_extra_outputs(&data.output, &data.extra_outputs)
+        .map_err(ServiceError::BadRequest)?;
     data.scte35.validate().map_err(ServiceError::BadRequest)?;
     data.recording
         .validate()
@@ -237,6 +239,12 @@ pub(crate) async fn apply_config_update(
     .await?;
     handles::update_recording_on(&mut transaction, id, &data.recording).await?;
     handles::update_scte35_on(&mut transaction, id, &data.scte35).await?;
+    let extra_outputs: Vec<_> = data
+        .extra_outputs
+        .iter()
+        .map(crate::utils::config::ExtraOutput::to_row)
+        .collect();
+    handles::replace_extra_outputs_on(&mut transaction, id, &extra_outputs).await?;
     handles::update_configuration_with_projection_on(
         &mut transaction,
         config_id,
