@@ -33,6 +33,11 @@ one is tagged.
   and NoAr runs without capabilities. If its user cannot write the database
   folder (rootless Docker, a share that refuses the change of owner), NoAr
   keeps running as root and says so. See docs/docker.md, "User".
+- `docker-compose.yml` pins the updater, Watchtower, to 1.24.2 by tag and
+  digest, instead of whatever `latest` was when it was pulled: updates go
+  through the version tried with NoAr. An existing installation keeps its
+  own `docker-compose.yml`; copy the `image:` line of the `noar-updater`
+  service into it to get the pin.
 - CI tests on the GStreamer the Docker image runs: core, base and libav
   1.26.11 over Debian's 1.26.2, built by `docker/gstreamer/build.sh` and
   cached. The test of an encoder that adds its picture back, skipped on

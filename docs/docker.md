@@ -297,6 +297,12 @@ Settings › Updates then shows **Updater connected**, and offers:
 - **Update on its own**: every day at the given time, when a new version is
   out.
 
+`docker-compose.yml` names one Watchtower version, by tag and digest, that
+was tried with NoAr: it does not change unless the file does, and the
+updater never updates itself. A NoAr release that moves to a newer one says
+so in its notes; copy the new `image:` line of the `noar-updater` service
+into your `docker-compose.yml`, then run `docker compose up -d`.
+
 ### If an update goes wrong
 
 Before a new version changes the database, NoAr copies it next to itself, as

@@ -67,7 +67,8 @@ services:
   #   echo "NOAR_UPDATER_TOKEN=$(openssl rand -hex 24)" >> .env
   #   docker compose up -d
   noar-updater:
-    image: nickfedor/watchtower
+    # A fixed version, tried with NoAr: a new one comes with a NoAr release.
+    image: nickfedor/watchtower:1.24.2@sha256:2d4f5c528311959333d57ff4630e695aa4df297806d3a5ff213ce4964f22d813
     container_name: noar-updater
     restart: unless-stopped
     profiles: [updater]
