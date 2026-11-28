@@ -4,11 +4,14 @@ description: >-
   image's GStreamer core, base and libav 1.26.11 installed over them, so the
   tests run on what goes on air. For jobs in a rust:<version>-trixie container.
 
+# The steps run with `sh -e`, as they did in the jobs before: bash would add
+# pipefail, and `gst-inspect-1.0 ... | grep -q` then fails on the SIGPIPE
+# gst-inspect gets when grep stops reading.
 runs:
   using: composite
   steps:
     - name: Install native media build and runtime dependencies
-      shell: bash
+      shell: sh
       run: |
         set -eu
         apt-get update
@@ -52,7 +55,7 @@ runs:
 
     - name: Build the image's GStreamer
       if: steps.gstreamer-cache.outputs.cache-hit != 'true'
-      shell: bash
+      shell: sh
       run: |
         set -eu
         apt-get install -y --no-install-recommends \
@@ -63,7 +66,7 @@ runs:
         sh docker/gstreamer/build.sh /opt/noar-gst
 
     - name: Install the image's GStreamer over Debian's
-      shell: bash
+      shell: sh
       run: |
         set -eu
         cp -a /opt/noar-gst/usr/. /usr/
@@ -73,7 +76,7 @@ runs:
         gst-inspect-1.0 avdec_h264 | grep -q 'Version.*1.26.11'
 
     - name: Verify required native GStreamer plugins
-      shell: bash
+      shell: sh
       run: |
         set -eu
         for factory in appsrc appsink uridecodebin uridecodebin3 hlsdemux2 videoconvert videoscale videorate \
