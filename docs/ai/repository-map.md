@@ -4,17 +4,17 @@ Machine-generated navigation index; verify behavior against current source code.
 
 ## File counts by top-level directory
 
-- `(root)/`: 19 indexed files
+- `(root)/`: 20 indexed files
 - `.agents/`: 7 indexed files
 - `.cargo/`: 2 indexed files
 - `.claude/`: 51 indexed files
-- `.github/`: 10 indexed files
+- `.github/`: 11 indexed files
 - `.vscode/`: 2 indexed files
 - `assets/`: 1 indexed files
 - `backend/`: 249 indexed files
-- `docker/`: 4 indexed files
+- `docker/`: 6 indexed files
 - `docs/`: 31 indexed files
-- `frontend/`: 179 indexed files
+- `frontend/`: 185 indexed files
 - `migrations/`: 36 indexed files
 - `qa/`: 48 indexed files
 - `site/`: 4 indexed files
@@ -24,15 +24,15 @@ Machine-generated navigation index; verify behavior against current source code.
 
 - Rust: 243
 - Vue: 109
+- TypeScript: 89
 - Markdown: 85
-- TypeScript: 83
 - SQL: 36
-- JSON: 29
+- JSON: 30
 - Python: 27
 - Other: 20
-- YAML: 11
+- YAML: 12
 - TOML: 6
-- Shell: 4
+- Shell: 6
 - HTML: 3
 - Build: 1
 - CSS: 1

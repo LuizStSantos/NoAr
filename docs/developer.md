@@ -159,13 +159,24 @@ cannot move to) is listed in `.cargo/audit.toml` with the reason and what
 removes it. Take an entry out as soon as its crate can be updated; do not add
 one for an advisory that an update fixes.
 
+## Frontend unit tests
+
+`npm run test:unit` runs the interface's unit tests with Vitest
+(`vitest.config.ts`), in Node and without a browser: the logic of
+`frontend/src`, such as reading the channel log, schedule times, video modes
+and the messages of refused requests. They live next to what they test, in
+`__tests__/*.spec.ts` folders, and `npm run build` type-checks them
+(`frontend/tsconfig.vitest.json`). CI runs them with the other frontend
+checks. What the pages do in a browser belongs to the browser tests below.
+
 ## Browser integration tests
 
 The [isolated Playwright harness](../qa/e2e/README.md) checks authenticated
 playlist editing, save/load errors, scheduler CRUD and recurrence, modal
 keyboard focus, and storage persistence across a backend restart. Its runner
 creates and removes its own database and synthetic media; never target an
-on-air instance. These checks do not establish scheduled execution or media
+on-air instance. CI runs it on every push and pull request (the `e2e` job of
+Validate), with a native server and the interface served by Vite. These checks do not establish scheduled execution or media
 output continuity. With `--embedded` it tests the interface a release build
 serves itself, as the Docker image does, with its security headers
 ([Docker](docker.md#interface-security-headers)); Vite, in the default run,

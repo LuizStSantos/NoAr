@@ -90,7 +90,9 @@ const emit = defineEmits<{ save: [] }>();
             (root / '.github/workflows').mkdir(parents=True)
             (root / 'rust-toolchain.toml').write_text(f'[toolchain]\nchannel = "{pinned}"\n')
             (root / 'Dockerfile').write_text(f'ARG NODE_IMAGE=node:24\nARG RUST_IMAGE=rust:{image}-slim-trixie\n')
-            (root / '.github/workflows/validate.yml').write_text(f'jobs:\n  build:\n    container: rust:{ci}-trixie\n')
+            jobs = [ci] if isinstance(ci, str) else ci
+            (root / '.github/workflows/validate.yml').write_text('jobs:\n' + ''.join(
+                f'  job{number}:\n    container: rust:{version}-trixie\n' for number, version in enumerate(jobs)))
             findings, _ = violations(root)
             return [(finding['rule'], finding['path']) for finding in findings]
 
@@ -102,6 +104,11 @@ const emit = defineEmits<{ save: [] }>();
         self.assertEqual(self.toolchain('1.100.0', '1.99.1', '1.99.1'),
                          [('rust-toolchain-mismatch', 'Dockerfile'),
                           ('rust-toolchain-mismatch', '.github/workflows/validate.yml')])
+
+    def test_every_ci_job_uses_the_pinned_rust(self):
+        self.assertEqual(self.toolchain('1.99.1', '1.99.1', ['1.99.1', '1.99.1']), [])
+        self.assertEqual(self.toolchain('1.99.1', '1.99.1', ['1.99.1', '1.100.0']),
+                         [('rust-toolchain-mismatch', '.github/workflows/validate.yml')])
 
     def test_the_repository_pins_one_rust(self):
         findings, _ = violations(Path(__file__).resolve().parents[2])

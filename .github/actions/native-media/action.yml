@@ -1,0 +1,84 @@
+name: Native media dependencies
+description: >-
+  Debian trixie's GStreamer development and runtime packages, with the
+  image's GStreamer core, base and libav 1.26.11 installed over them, so the
+  tests run on what goes on air. For jobs in a rust:<version>-trixie container.
+
+runs:
+  using: composite
+  steps:
+    - name: Install native media build and runtime dependencies
+      shell: bash
+      run: |
+        set -eu
+        apt-get update
+        apt-get install -y --no-install-recommends \
+          cmake \
+          curl \
+          ffmpeg \
+          fonts-dejavu-core \
+          g++ \
+          glib-networking \
+          gstreamer1.0-tools \
+          gstreamer1.0-plugins-base \
+          gstreamer1.0-plugins-good \
+          gstreamer1.0-plugins-bad \
+          gstreamer1.0-plugins-ugly \
+          gstreamer1.0-libav \
+          libgnutls28-dev \
+          libgstreamer1.0-dev \
+          libgstreamer-plugins-base1.0-dev \
+          libgstreamer-plugins-bad1.0-dev \
+          make \
+          python3 \
+          pkg-config
+        ffmpeg -version
+        for library in gstreamer-1.0 gstreamer-app-1.0 gstreamer-audio-1.0 \
+          gstreamer-video-1.0 gstreamer-pbutils-1.0 gstreamer-mpegts-1.0; do
+          pkg-config --atleast-version=1.26 "$library"
+          pkg-config --modversion "$library"
+        done
+
+    # The image runs GStreamer core, base and libav 1.26.11 over Debian's
+    # 1.26.2 (docker/gstreamer/build.sh), and the two behave differently:
+    # 1.26.2 aborts the process on live MPEG-TS stream changes. Test the
+    # one that goes on air. The build is cached by the script's hash.
+    - name: Restore the image's GStreamer build
+      id: gstreamer-cache
+      uses: actions/cache@v4
+      with:
+        path: /opt/noar-gst
+        key: gstreamer-trixie-${{ hashFiles('docker/gstreamer/build.sh') }}
+
+    - name: Build the image's GStreamer
+      if: steps.gstreamer-cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        set -eu
+        apt-get install -y --no-install-recommends \
+          bison flex meson ninja-build xz-utils \
+          libglib2.0-dev \
+          libavcodec-dev libavfilter-dev libavformat-dev libavutil-dev \
+          libogg-dev libopus-dev liborc-0.4-dev libpango1.0-dev libtheora-dev libvorbis-dev
+        sh docker/gstreamer/build.sh /opt/noar-gst
+
+    - name: Install the image's GStreamer over Debian's
+      shell: bash
+      run: |
+        set -eu
+        cp -a /opt/noar-gst/usr/. /usr/
+        ldconfig
+        gst-inspect-1.0 --version | grep -q 'GStreamer 1.26.11'
+        gst-inspect-1.0 uridecodebin3 | grep -q 'Version.*1.26.11'
+        gst-inspect-1.0 avdec_h264 | grep -q 'Version.*1.26.11'
+
+    - name: Verify required native GStreamer plugins
+      shell: bash
+      run: |
+        set -eu
+        for factory in appsrc appsink uridecodebin uridecodebin3 hlsdemux2 videoconvert videoscale videorate \
+            audioconvert audioresample audiorate x264enc avenc_aac h264parse aacparse \
+          mpegtsmux tsdemux srtsrc srtsink rtmp2src rtmp2sink flvmux \
+          qtdemux qtmux matroskamux splitmuxsink; do
+          gst-inspect-1.0 "$factory" >/dev/null
+        done

@@ -99,10 +99,11 @@ def toolchain_violations(root: Path) -> list[dict]:
     for name, pattern in TOOLCHAIN_SOURCES:
         path = root / name
         text = path.read_text() if path.exists() else ''
-        match = pattern.search(text)
-        if not match:
+        # Every match: each CI job that builds Rust names its container.
+        matches = list(pattern.finditer(text))
+        if not matches:
             return [{'rule': 'rust-toolchain-not-pinned', 'path': name, 'line': 1}]
-        found.append((name, match.group(1), text.count('\n', 0, match.start()) + 1))
+        found.extend((name, match.group(1), text.count('\n', 0, match.start()) + 1) for match in matches)
     pinned = found[0][1]
     return [{'rule': 'rust-toolchain-mismatch', 'path': name, 'line': line,
              'detail': f'Rust {version}, rust-toolchain.toml pins {pinned}'}

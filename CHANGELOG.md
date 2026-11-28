@@ -42,6 +42,13 @@ one is tagged.
   1.26.11 over Debian's 1.26.2, built by `docker/gstreamer/build.sh` and
   cached. The test of an encoder that adds its picture back, skipped on
   1.26.2 where that switch aborts the process, now runs in CI.
+- CI runs the browser tests of `qa/e2e` on every push and pull request, and
+  before a release or image is published: a new `e2e` job of Validate starts
+  a disposable server and database, with the interface served by Vite, and
+  keeps the logs and traces of a failed run. It also runs the interface's
+  new unit tests (`npm run test:unit`, Vitest, in Node): the channel log,
+  schedule times, video modes, settings changes and the messages of refused
+  requests.
 
 ### Fixed
 
