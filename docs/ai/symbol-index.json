@@ -951,9 +951,9 @@
       "symbols": []
     },
     ".github/workflows/validate.yml": {
-      "sha256": "aad9286abce996e5a087f0acd1a8521a5d1a6ea88a15ddbc60314e34a0f1b8db",
+      "sha256": "7ba247a80f3a45aeef10e27a244e83d83dd8e2ba09264afd3587291e51bf7b15",
       "language": "YAML",
-      "bytes": 4894,
+      "bytes": 6275,
       "symbols": []
     },
     ".gitignore": {
@@ -999,9 +999,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "f9d70828a21114878b1f29da86f630b440100b1e82f77007ee64d220035f307a",
+      "sha256": "20cd4757266af8eee7814b6a311383070d11480a0cee949bee66817cf2937f30",
       "language": "Markdown",
-      "bytes": 81058,
+      "bytes": 81995,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -1011,7 +1011,7 @@
       "symbols": []
     },
     "Cargo.toml": {
-      "sha256": "fce8a4eabd8731b2d59cfed8b0129322e304af27877233c43ff777ff81c38178",
+      "sha256": "a369425646cf7128c668de779c3e299e44511207cc420f2f0e6692339c837679",
       "language": "TOML",
       "bytes": 1223,
       "symbols": []
@@ -23180,9 +23180,9 @@
       "symbols": []
     },
     "docs/developer.md": {
-      "sha256": "93d3bae699746effda888e7f1a2f8e31a0a7b7405e8b8284352098a5c79da51f",
+      "sha256": "e775e1780076d65f53a06804d3e81361dca29977e391c5d447193f8c08bbd7da",
       "language": "Markdown",
-      "bytes": 10684,
+      "bytes": 10843,
       "symbols": []
     },
     "docs/docker.md": {
@@ -23857,9 +23857,9 @@
       ]
     },
     "frontend/src/components/graphics/GraphicsComposer.vue": {
-      "sha256": "3d4aa71979aa79b6c763ca0559436d22aa13988cce762be5affe716a1e1cd204",
+      "sha256": "ee5a09f9ec0a8937aad666d89ea1c10991bd3917f47401ab4382f525b7a270bc",
       "language": "Vue",
-      "bytes": 47078,
+      "bytes": 47368,
       "symbols": [
         {
           "name": "configStore",
@@ -24099,331 +24099,339 @@
         },
         {
           "name": "duplicateLayer",
-          "line": 314
+          "line": 309
         },
         {
           "name": "layers",
-          "line": 315
+          "line": 310
         },
         {
           "name": "index",
-          "line": 316
+          "line": 311
         },
         {
           "name": "layer",
-          "line": 317
+          "line": 312
         },
         {
           "name": "name",
-          "line": 324
+          "line": 319
         },
         {
           "name": "copy",
-          "line": 325
+          "line": 320
         },
         {
-          "name": "duplicateFromKeyboard",
-          "line": 338
-        },
-        {
-          "name": "target",
+          "name": "noteAfterPaint",
           "line": 339
         },
         {
-          "name": "removeLayer",
-          "line": 356
+          "name": "draftAt",
+          "line": 340
         },
         {
-          "name": "layer",
-          "line": 357
-        },
-        {
-          "name": "moveLayer",
-          "line": 374
-        },
-        {
-          "name": "layers",
-          "line": 375
-        },
-        {
-          "name": "index",
-          "line": 376
+          "name": "duplicateFromKeyboard",
+          "line": 352
         },
         {
           "name": "target",
-          "line": 377
+          "line": 353
         },
         {
-          "name": "reordered",
-          "line": 384
+          "name": "removeLayer",
+          "line": 370
         },
         {
-          "name": "reorderLayer",
-          "line": 390
+          "name": "layer",
+          "line": 371
+        },
+        {
+          "name": "moveLayer",
+          "line": 388
         },
         {
           "name": "layers",
-          "line": 391
+          "line": 389
         },
         {
           "name": "index",
-          "line": 392
+          "line": 390
+        },
+        {
+          "name": "target",
+          "line": 391
         },
         {
           "name": "reordered",
-          "line": 399
+          "line": 398
         },
         {
-          "name": "renameLayer",
+          "name": "reorderLayer",
+          "line": 404
+        },
+        {
+          "name": "layers",
+          "line": 405
+        },
+        {
+          "name": "index",
           "line": 406
         },
         {
+          "name": "reordered",
+          "line": 413
+        },
+        {
+          "name": "renameLayer",
+          "line": 420
+        },
+        {
           "name": "layer",
-          "line": 407
+          "line": 421
         },
         {
           "name": "toggleLayer",
-          "line": 414
+          "line": 428
         },
         {
           "name": "startLayerInteraction",
-          "line": 423
+          "line": 437
         },
         {
           "name": "updateLayerInteraction",
-          "line": 429
+          "line": 443
         },
         {
           "name": "layer",
-          "line": 430
+          "line": 444
         },
         {
           "name": "finishLayerInteraction",
-          "line": 438
+          "line": 452
         },
         {
           "name": "loadEditor",
-          "line": 448
+          "line": 462
         },
         {
           "name": "version",
-          "line": 449
+          "line": 463
         },
         {
           "name": "id",
-          "line": 460
+          "line": 474
         },
         {
           "name": "saveTemplate",
-          "line": 518
-        },
-        {
-          "name": "version",
-          "line": 523
-        },
-        {
-          "name": "channel",
-          "line": 524
-        },
-        {
-          "name": "templateId",
-          "line": 525
-        },
-        {
-          "name": "role",
-          "line": 526
-        },
-        {
-          "name": "previousRole",
-          "line": 527
-        },
-        {
-          "name": "input",
-          "line": 528
-        },
-        {
-          "name": "api",
-          "line": 531
-        },
-        {
-          "name": "current",
           "line": 532
         },
         {
-          "name": "changedAssignment",
+          "name": "version",
           "line": 537
         },
         {
-          "name": "result",
+          "name": "channel",
           "line": 538
         },
         {
-          "name": "uploadFont",
-          "line": 586
+          "name": "templateId",
+          "line": 539
+        },
+        {
+          "name": "role",
+          "line": 540
+        },
+        {
+          "name": "previousRole",
+          "line": 541
         },
         {
           "name": "input",
-          "line": 587
+          "line": 542
+        },
+        {
+          "name": "api",
+          "line": 545
+        },
+        {
+          "name": "current",
+          "line": 546
+        },
+        {
+          "name": "changedAssignment",
+          "line": 551
+        },
+        {
+          "name": "result",
+          "line": 552
+        },
+        {
+          "name": "uploadFont",
+          "line": 600
+        },
+        {
+          "name": "input",
+          "line": 601
         },
         {
           "name": "file",
-          "line": 588
+          "line": 602
         },
         {
           "name": "layer",
-          "line": 589
+          "line": 603
         },
         {
           "name": "operation",
-          "line": 596
+          "line": 610
         },
         {
           "name": "channel",
-          "line": 597
+          "line": 611
         },
         {
           "name": "asset",
-          "line": 606
+          "line": 620
         },
         {
           "name": "uploadImage",
-          "line": 636
+          "line": 650
         },
         {
           "name": "input",
-          "line": 637
+          "line": 651
         },
         {
           "name": "original",
-          "line": 638
+          "line": 652
         },
         {
           "name": "layer",
-          "line": 639
+          "line": 653
         },
         {
           "name": "channel",
-          "line": 640
+          "line": 654
         },
         {
           "name": "operation",
-          "line": 646
+          "line": 660
         },
         {
           "name": "cleanedName",
-          "line": 647
+          "line": 661
         },
         {
           "name": "number",
-          "line": 666
+          "line": 680
         },
         {
           "name": "name",
-          "line": 669
+          "line": 683
         },
         {
           "name": "file",
-          "line": 670
+          "line": 684
         },
         {
           "name": "restoreLogoPlacement",
-          "line": 712
-        },
-        {
-          "name": "layer",
-          "line": 713
-        },
-        {
-          "name": "operation",
-          "line": 719
-        },
-        {
-          "name": "dimensions",
-          "line": 720
-        },
-        {
-          "name": "source",
-          "line": 725
-        },
-        {
-          "name": "image",
           "line": 726
         },
         {
-          "name": "availableWidth",
-          "line": 734
-        },
-        {
-          "name": "availableHeight",
-          "line": 735
-        },
-        {
-          "name": "factor",
-          "line": 736
-        },
-        {
-          "name": "width",
-          "line": 737
-        },
-        {
-          "name": "height",
-          "line": 738
-        },
-        {
-          "name": "setImage",
-          "line": 758
-        },
-        {
-          "name": "dimensions",
-          "line": 763
-        },
-        {
-          "name": "geometry",
-          "line": 764
-        },
-        {
-          "name": "source",
-          "line": 767
-        },
-        {
-          "name": "image",
-          "line": 768
-        },
-        {
-          "name": "factor",
-          "line": 772
-        },
-        {
-          "name": "width",
-          "line": 773
-        },
-        {
-          "name": "height",
-          "line": 774
-        },
-        {
-          "name": "pickImage",
-          "line": 791
-        },
-        {
           "name": "layer",
-          "line": 797
+          "line": 727
         },
         {
           "name": "operation",
-          "line": 803
+          "line": 733
+        },
+        {
+          "name": "dimensions",
+          "line": 734
+        },
+        {
+          "name": "source",
+          "line": 739
+        },
+        {
+          "name": "image",
+          "line": 740
+        },
+        {
+          "name": "availableWidth",
+          "line": 748
+        },
+        {
+          "name": "availableHeight",
+          "line": 749
+        },
+        {
+          "name": "factor",
+          "line": 750
+        },
+        {
+          "name": "width",
+          "line": 751
+        },
+        {
+          "name": "height",
+          "line": 752
+        },
+        {
+          "name": "setImage",
+          "line": 772
+        },
+        {
+          "name": "dimensions",
+          "line": 777
+        },
+        {
+          "name": "geometry",
+          "line": 778
+        },
+        {
+          "name": "source",
+          "line": 781
+        },
+        {
+          "name": "image",
+          "line": 782
+        },
+        {
+          "name": "factor",
+          "line": 786
+        },
+        {
+          "name": "width",
+          "line": 787
+        },
+        {
+          "name": "height",
+          "line": 788
+        },
+        {
+          "name": "pickImage",
+          "line": 805
+        },
+        {
+          "name": "layer",
+          "line": 811
+        },
+        {
+          "name": "operation",
+          "line": 817
         },
         {
           "name": "confirmBeforeUnload",
-          "line": 824
+          "line": 838
         },
         {
           "name": "unregisterNavigationGuard",
-          "line": 831
+          "line": 845
         },
         {
           "name": "unregisterAfterNavigation",
-          "line": 848
+          "line": 862
         }
       ]
     },
@@ -25288,9 +25296,9 @@
       ]
     },
     "frontend/src/components/graphics/composer/ComposerCanvas.vue": {
-      "sha256": "1f1da944370f5c63c2cb9af12050a516460e3c8de106834c87ce2a5ca0907198",
+      "sha256": "4835cfad901983cf443153db19083bfee1eb70fec36eda3211175600c924dee0",
       "language": "Vue",
-      "bytes": 12514,
+      "bytes": 12699,
       "symbols": [
         {
           "name": "props",
@@ -34801,15 +34809,15 @@
       "symbols": []
     },
     "frontend/src/locales/en-US.ts": {
-      "sha256": "41afb87a4d8e9ec3301f05c201a43c80a67c793d6a185091fc6bda68d33360ce",
+      "sha256": "7d8d9b085279d73959e3745d8302d4ae5665025fef05fbc06434b306f2679f57",
       "language": "TypeScript",
-      "bytes": 126221,
+      "bytes": 126317,
       "symbols": []
     },
     "frontend/src/locales/pt-BR.ts": {
-      "sha256": "351211323a2111b5c109d57679d6f96151126c75476630ae1d1d5cd7af237263",
+      "sha256": "71c9c3514874d0125357bd65ba039afa0da2c10d444400ebe0cdc90a12f40995",
       "language": "TypeScript",
-      "bytes": 131372,
+      "bytes": 131474,
       "symbols": []
     },
     "frontend/src/main.ts": {
@@ -37856,13 +37864,13 @@
       "symbols": []
     },
     "package-lock.json": {
-      "sha256": "9a292b7eceb05a954b05549c3224b23065a1d9a1ef651c022737f8306cacda20",
+      "sha256": "e6429b7961aefa94f4150f8431d1a297a23b3745940605ed463b8aacd739bff1",
       "language": "JSON",
       "bytes": 218467,
       "symbols": []
     },
     "package.json": {
-      "sha256": "6f7b1c7b69220fae7fe009bb8699f85cd6d897e7cfcbda7547ecca033a6cb836",
+      "sha256": "0894503800b014220ce1596116ebae65bc6b08ba32a37b24064651f9e0fdd82c",
       "language": "JSON",
       "bytes": 1526,
       "symbols": []
@@ -38045,9 +38053,9 @@
       ]
     },
     "qa/e2e/tests/graphics-duplicate-layer.spec.ts": {
-      "sha256": "6f1ffa4828fce8cc1401f5b3006ff4374332185f51be4240f682d03cbfd81dbf",
+      "sha256": "d9d3b6063be98e6253881dc22848a75c5bc96a4d549f38c22dc32a1a446c73cf",
       "language": "TypeScript",
-      "bytes": 5740,
+      "bytes": 5929,
       "symbols": [
         {
           "name": "layerNames",

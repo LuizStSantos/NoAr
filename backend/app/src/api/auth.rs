@@ -338,6 +338,48 @@ fn mail_body(verification_code: &str) -> String {
     )
 }
 
+/// Check the password signed-in users give to change their own password or
+/// e-mail, so an open session or a stolen token cannot take the account
+/// over. `saved` is the user as stored, with its password hash. A wrong
+/// password counts against the username as a failed sign-in does: it cannot
+/// be guessed here instead of at the sign-in.
+pub async fn verify_current_password(saved: &User, password: &str) -> Result<(), ServiceError> {
+    let username = saved.username.clone();
+
+    if FAILED_LOGINS.lock().await.locked(&username, Utc::now()) {
+        warn!("Change of {username}'s password or e-mail refused: too many failed attempts");
+
+        return Err(ServiceError::ToManyRequests);
+    }
+
+    if password.is_empty() {
+        return Err(ServiceError::BadRequest(
+            "Your current password is needed to change your password or e-mail".to_string(),
+        ));
+    }
+
+    let hash = saved.password.clone();
+    let password = password.to_string();
+    let verified = task::spawn_blocking(move || {
+        let hash = PasswordHash::new(&hash)?;
+        Argon2::default().verify_password(password.as_bytes(), &hash)
+    })
+    .await?;
+
+    if verified.is_err() {
+        warn!("Wrong current password given to change {username}'s password or e-mail");
+        FAILED_LOGINS.lock().await.fail(&username, Utc::now());
+
+        return Err(ServiceError::Forbidden(
+            "The current password is wrong".to_string(),
+        ));
+    }
+
+    FAILED_LOGINS.lock().await.clear(&username);
+
+    Ok(())
+}
+
 /// #### User Handling
 ///
 /// **Login**
@@ -732,6 +774,7 @@ mod tests {
             mail: None,
             username: "admin".into(),
             password: String::new(),
+            current_password: String::new(),
             role_id: Some(1),
             channel_ids: Some(vec![1]),
             token: None,
@@ -760,6 +803,53 @@ mod tests {
         // A right password clears the count.
         failed.clear("operator");
         assert!(!failed.locked("operator", now));
+    }
+
+    #[tokio::test]
+    async fn wrong_current_passwords_lock_the_username_as_failed_sign_ins_do() {
+        use argon2::{Algorithm, Params, Version};
+
+        // Cheap parameters: the check reads them from the hash.
+        let params = Params::new(64, 1, 1, None).unwrap();
+        let hash = Argon2::new(Algorithm::Argon2id, Version::V0x13, params)
+            .hash_password(b"current-password")
+            .unwrap()
+            .to_string();
+        let saved = User {
+            username: "current-password-guesser".into(),
+            password: hash,
+            ..user()
+        };
+
+        assert!(
+            verify_current_password(&saved, "current-password")
+                .await
+                .is_ok()
+        );
+        assert!(matches!(
+            verify_current_password(&saved, "").await,
+            Err(ServiceError::BadRequest(_))
+        ));
+
+        for _ in 0..MAX_FAILED_LOGINS {
+            assert!(matches!(
+                verify_current_password(&saved, "a-guess").await,
+                Err(ServiceError::Forbidden(_))
+            ));
+        }
+
+        // Then not even the right one, nor a sign-in, for fifteen minutes.
+        assert!(matches!(
+            verify_current_password(&saved, "current-password").await,
+            Err(ServiceError::ToManyRequests)
+        ));
+        assert!(
+            FAILED_LOGINS
+                .lock()
+                .await
+                .locked("current-password-guesser", Utc::now())
+        );
+        FAILED_LOGINS.lock().await.clear("current-password-guesser");
     }
 
     #[test]

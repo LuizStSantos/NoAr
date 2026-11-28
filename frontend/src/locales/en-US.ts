@@ -2527,6 +2527,8 @@ export default {
             newPassword: 'New password',
             keepPassword: 'Leave empty to keep it',
             repeatPassword: 'Repeat the password',
+            currentPassword: 'Current password',
+            currentPasswordHint: 'Needed to change your e-mail or password.',
             roles: {
                 '1': 'Global admin',
                 '2': 'Channel admin',
@@ -2559,6 +2561,9 @@ export default {
             errorName: 'Pick a user name.',
             errorPassword: 'Pick a password.',
             errorPasswordShort: 'The password needs at least 8 characters.',
+            errorCurrentPassword: 'Type your current password to change your e-mail or password.',
+            wrongCurrentPassword: 'The current password is wrong.',
+            tooManyAttempts: 'Too many wrong passwords. Try again in 15 minutes.',
             passwordChanged: 'Password changed. Sign in again with the new one.',
             selfHint: 'Your own user cannot be deleted.',
         },

@@ -11,6 +11,15 @@ one is tagged.
 
 ## [Unreleased]
 
+### Security
+
+- Changing your own password or e-mail asks for the password you have now,
+  so a session left open, or a stolen token, cannot take the account over:
+  the e-mail is where sign-in codes go. **API clients** that change their
+  own user send it in `current_password` (`400` without it, `403` when it is
+  wrong). Wrong ones count against the username as failed sign-ins do. A
+  global admin still changes another user's password or e-mail without it.
+
 ### Fixed
 
 - In Chromium, the graphics Composer's preview could go blank until the page

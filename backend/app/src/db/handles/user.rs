@@ -44,6 +44,16 @@ pub async fn select_user(pool: &SqlitePool, id: i32) -> Result<User, ProcessErro
     Ok(result)
 }
 
+/// A user's name, e-mail and password hash, to check the password they
+/// give before they change their own password or e-mail.
+pub async fn select_credentials(pool: &SqlitePool, id: i32) -> Result<User, ProcessError> {
+    const QUERY: &str = "SELECT id, mail, username, password FROM auth_user WHERE id = $1";
+
+    let result = sqlx::query_as(QUERY).bind(id).fetch_one(pool).await?;
+
+    Ok(result)
+}
+
 /// The saved user and their role, read in one query: `None` once the user
 /// is deleted. Requests check their token against it.
 pub async fn select_user_access(

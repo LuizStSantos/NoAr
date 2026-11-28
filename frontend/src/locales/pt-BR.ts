@@ -2539,6 +2539,8 @@ export default {
             newPassword: 'Nova senha',
             keepPassword: 'Deixe vazio para manter',
             repeatPassword: 'Repetir a senha',
+            currentPassword: 'Senha atual',
+            currentPasswordHint: 'Necessária para trocar o e-mail ou a senha.',
             roles: {
                 '1': 'Administrador global',
                 '2': 'Administrador do canal',
@@ -2571,6 +2573,9 @@ export default {
             errorName: 'Escolha um nome de usuário.',
             errorPassword: 'Escolha uma senha.',
             errorPasswordShort: 'A senha precisa de pelo menos 8 caracteres.',
+            errorCurrentPassword: 'Digite sua senha atual para trocar o e-mail ou a senha.',
+            wrongCurrentPassword: 'A senha atual está errada.',
+            tooManyAttempts: 'Muitas senhas erradas. Tente de novo em 15 minutos.',
             passwordChanged: 'Senha alterada. Entre novamente com a nova senha.',
             selfHint: 'Seu próprio usuário não pode ser excluído.',
         },

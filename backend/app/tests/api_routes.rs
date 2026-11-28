@@ -79,6 +79,7 @@ async fn prepare_config() -> (PlayoutConfig, ChannelManager, Pool<Sqlite>) {
         mail: Some("admin@mail.com".to_string()),
         username: "admin".to_string(),
         password: "admin".to_string(),
+        current_password: String::new(),
         role_id: Some(1),
         channel_ids: Some(vec![1]),
         token: None,
@@ -228,6 +229,25 @@ async fn access_token(state: &AppState, id: i32) -> String {
     .unwrap();
 
     noar::api::auth::encode_jwt(claims).await.unwrap()
+}
+
+/// Give a fixture user a password they can sign in with, and return its
+/// hash: changing their own password or e-mail asks for it.
+async fn set_password(pool: &Pool<Sqlite>, id: i32, password: &str) -> String {
+    use argon2::{Argon2, PasswordHasher};
+
+    let hash = Argon2::default()
+        .hash_password(password.as_bytes())
+        .unwrap()
+        .to_string();
+    sqlx::query("UPDATE auth_user SET password = $1 WHERE id = $2")
+        .bind(&hash)
+        .bind(id)
+        .execute(pool)
+        .await
+        .unwrap();
+
+    hash
 }
 
 fn json_request(
