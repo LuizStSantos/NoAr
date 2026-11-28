@@ -10,6 +10,7 @@ use tokio::task;
 
 use crate::{
     api::{
+        auth::verify_current_password,
         routes::{AuthUser, ensure_any_authority},
         state::AppState,
     },
@@ -94,9 +95,13 @@ pub async fn get_users(
 
 /// **Update current User**
 ///
+/// Users changing their own password or e-mail also give the password they
+/// have now, in `current_password`.
+///
 /// ```BASH
 /// curl -X PUT http://127.0.0.1:8787/api/user/1 -H 'Content-Type: application/json' \
-/// -d '{"mail": "<MAIL>", "password": "<PASS>"}' -H 'Authorization: Bearer <TOKEN>'
+/// -d '{"mail": "<MAIL>", "password": "<PASS>", "current_password": "<CURRENT PASS>"}' \
+/// -H 'Authorization: Bearer <TOKEN>'
 /// ```
 pub async fn update_user(
     State(state): State<AppState>,
@@ -132,11 +137,27 @@ pub async fn update_user(
     let two_factor = user.is_global_admin().then_some(data.two_factor);
     let mail = data.mail.clone();
 
+    if !data.password.is_empty() {
+        check_new_password(&data.password)?;
+    }
+
+    // Their own password or e-mail (where sign-in codes go) only with the
+    // password they have now: an open session alone cannot take the account
+    // over. A global admin changes another user's without it.
+    if user.id == id {
+        let saved = handles::select_credentials(&state.pool, id).await?;
+        let new_mail = mail
+            .as_deref()
+            .is_some_and(|mail| mail != saved.mail.as_deref().unwrap_or_default());
+
+        if !data.password.is_empty() || new_mail {
+            verify_current_password(&saved, &data.current_password).await?;
+        }
+    }
+
     let password_hash = if data.password.is_empty() {
         None
     } else {
-        check_new_password(&data.password)?;
-
         let password_hash = task::spawn_blocking(move || {
             Argon2::default()
                 .hash_password(data.password.clone().as_bytes())

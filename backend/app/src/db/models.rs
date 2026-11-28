@@ -224,6 +224,10 @@ pub struct User {
     pub username: String,
     #[serde(skip_serializing, default = "String::new")]
     pub password: String,
+    /// The password a user has now, which they give to change their own
+    /// password or e-mail. Only read from a request, never saved or sent.
+    #[serde(skip_serializing, default)]
+    pub current_password: String,
     pub role_id: Option<i32>,
     pub channel_ids: Option<Vec<i32>>,
     #[serde(default = "default_true")]
@@ -271,6 +275,7 @@ impl FromRow<'_, SqliteRow> for User {
             mail: row.try_get("mail").ok(),
             username: row.try_get("username").unwrap_or_default(),
             password: row.try_get("password").unwrap_or_default(),
+            current_password: String::new(),
             role_id: row.try_get("role_id").ok(),
             channel_ids: Some(
                 row.try_get::<String, &str>("channel_ids")

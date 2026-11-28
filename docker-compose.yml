@@ -19,6 +19,11 @@ services:
     environment:
       # Time zone used for playlists, schedules and the guide.
       TZ: America/Sao_Paulo
+      # NoAr runs as 1000:1000, and the files of ./data become that user's.
+      # Your own user keeps them yours (`id -u`, `id -g`); 0 keeps root
+      # (see docs/docker.md, "User").
+      # NOAR_UID: 1000
+      # NOAR_GID: 1000
       # Lets Settings › Updates install a new version through noar-updater.
       NOAR_UPDATER_URL: http://noar-updater:8080
       NOAR_UPDATER_TOKEN: ${NOAR_UPDATER_TOKEN:-}
@@ -62,7 +67,8 @@ services:
   #   echo "NOAR_UPDATER_TOKEN=$(openssl rand -hex 24)" >> .env
   #   docker compose up -d
   noar-updater:
-    image: nickfedor/watchtower
+    # A fixed version, tried with NoAr: a new one comes with a NoAr release.
+    image: nickfedor/watchtower:1.24.2@sha256:2d4f5c528311959333d57ff4630e695aa4df297806d3a5ff213ce4964f22d813
     container_name: noar-updater
     restart: unless-stopped
     profiles: [updater]

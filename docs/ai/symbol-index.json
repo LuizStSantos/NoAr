@@ -902,6 +902,12 @@
       "bytes": 892,
       "symbols": []
     },
+    ".github/actions/native-media/action.yml": {
+      "sha256": "7530cb9b6bf34ae8c6a74be0e46eb2cedb4091b730fa820d583197e130f9c41b",
+      "language": "YAML",
+      "bytes": 3183,
+      "symbols": []
+    },
     ".github/workflows/ai-toolkit.yml": {
       "sha256": "864170ec93cb7aa93d3b8b9993aa0c6ae862e1a03c713d4ce86910c33cc065db",
       "language": "YAML",
@@ -951,9 +957,9 @@
       "symbols": []
     },
     ".github/workflows/validate.yml": {
-      "sha256": "aad9286abce996e5a087f0acd1a8521a5d1a6ea88a15ddbc60314e34a0f1b8db",
+      "sha256": "601169f110b14f045182cdf54b19e7e6fee36806cd69e22fa943f6aad84f96d6",
       "language": "YAML",
-      "bytes": 4894,
+      "bytes": 5057,
       "symbols": []
     },
     ".gitignore": {
@@ -999,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "f9d70828a21114878b1f29da86f630b440100b1e82f77007ee64d220035f307a",
+      "sha256": "380b269a48ddf1ac60e07cee49d3152142c170ebfe26fb02544d234607c23881",
       "language": "Markdown",
-      "bytes": 81058,
+      "bytes": 84067,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -1011,15 +1017,15 @@
       "symbols": []
     },
     "Cargo.toml": {
-      "sha256": "fce8a4eabd8731b2d59cfed8b0129322e304af27877233c43ff777ff81c38178",
+      "sha256": "a369425646cf7128c668de779c3e299e44511207cc420f2f0e6692339c837679",
       "language": "TOML",
       "bytes": 1223,
       "symbols": []
     },
     "Dockerfile": {
-      "sha256": "2df8597768a0e7f54d65c2f5d09a363dd6ff9896c56fabb67dca8eb2d8dd9df0",
+      "sha256": "fe43a5a93a364920ce5d4c52ab368641da06c5a2a8cce05ea237ebe6c48fff3d",
       "language": "Build",
-      "bytes": 9565,
+      "bytes": 9801,
       "symbols": []
     },
     "LICENSE": {
@@ -1349,9 +1355,9 @@
       ]
     },
     "backend/app/src/api/auth.rs": {
-      "sha256": "abc6ffcea0edaaa4814d0b5acd62d979b33339eb5735b1be1cf112cc79dad275",
+      "sha256": "6a4218014428e27d67603583ef66322cf83ca83633b27f86e3258f5a880f27eb",
       "language": "Rust",
-      "bytes": 27600,
+      "bytes": 30723,
       "symbols": [
         {
           "name": "FailedLogins",
@@ -1462,52 +1468,60 @@
           "line": 316
         },
         {
+          "name": "verify_current_password",
+          "line": 346
+        },
+        {
           "name": "login",
-          "line": 357
+          "line": 399
         },
         {
           "name": "verify",
-          "line": 516
+          "line": 558
         },
         {
           "name": "refresh",
-          "line": 645
+          "line": 687
         },
         {
           "name": "logout",
-          "line": 711
+          "line": 753
         },
         {
           "name": "tests",
-          "line": 726
+          "line": 768
         },
         {
           "name": "user",
-          "line": 729
+          "line": 771
         },
         {
           "name": "ten_failed_sign_ins_lock_a_username_for_fifteen_minutes",
-          "line": 744
+          "line": 787
+        },
+        {
+          "name": "wrong_current_passwords_lock_the_username_as_failed_sign_ins_do",
+          "line": 809
         },
         {
           "name": "verification_expiration_uses_the_exact_five_minute_boundary",
-          "line": 766
+          "line": 856
         },
         {
           "name": "token_lifetimes_match_session_policy",
-          "line": 784
+          "line": 874
         },
         {
           "name": "control_key_matches",
-          "line": 800
+          "line": 890
         },
         {
           "name": "control_key_tests",
-          "line": 814
+          "line": 904
         },
         {
           "name": "the_logo_key_must_be_set_and_match",
-          "line": 818
+          "line": 908
         }
       ]
     },
@@ -2792,33 +2806,33 @@
       ]
     },
     "backend/app/src/api/routes/user.rs": {
-      "sha256": "da48d7cd13b54972a1d9a0948dc035eed73c7be1344f3f650069a6a4ca3acdc6",
+      "sha256": "23629bd267fcefd796394813d31bd06ef0748d9b1a2cb5995b2044a3bff39982",
       "language": "Rust",
-      "bytes": 6601,
+      "bytes": 7434,
       "symbols": [
         {
           "name": "get_user",
-          "line": 31
+          "line": 32
         },
         {
           "name": "get_by_name",
-          "line": 56
+          "line": 57
         },
         {
           "name": "get_users",
-          "line": 79
+          "line": 80
         },
         {
           "name": "update_user",
-          "line": 101
+          "line": 106
         },
         {
           "name": "add_user",
-          "line": 179
+          "line": 200
         },
         {
           "name": "remove_user",
-          "line": 203
+          "line": 224
         }
       ]
     },
@@ -3921,9 +3935,9 @@
       ]
     },
     "backend/app/src/db/handles/user.rs": {
-      "sha256": "f41932fa15363d1ce715c1f9222ee759b86e154de301e54d8022569756c9f985",
+      "sha256": "19c650d9ef8f5af4ad80ddbb7b84e0c2b660d0ec9f0533e7ad41d6d95a5a7445",
       "language": "Rust",
-      "bytes": 14960,
+      "bytes": 15366,
       "symbols": [
         {
           "name": "select_role",
@@ -3938,84 +3952,88 @@
           "line": 36
         },
         {
-          "name": "select_user_access",
+          "name": "select_credentials",
           "line": 49
         },
         {
-          "name": "select_users",
-          "line": 71
+          "name": "select_user_access",
+          "line": 59
         },
         {
-          "name": "insert_user",
+          "name": "select_users",
           "line": 81
         },
         {
+          "name": "insert_user",
+          "line": 91
+        },
+        {
           "name": "select_user_areas",
-          "line": 115
+          "line": 125
         },
         {
           "name": "update_user_areas",
-          "line": 128
+          "line": 138
         },
         {
           "name": "insert_or_update_user",
-          "line": 142
+          "line": 152
         },
         {
           "name": "update_user",
-          "line": 181
+          "line": 191
         },
         {
           "name": "update_user_with_channels",
-          "line": 227
+          "line": 237
         },
         {
           "name": "update_user_role",
-          "line": 256
+          "line": 266
         },
         {
           "name": "delete_user",
-          "line": 270
+          "line": 280
         },
         {
           "name": "count_users",
-          "line": 278
+          "line": 288
         },
         {
           "name": "delete_user_channels",
-          "line": 286
+          "line": 296
         },
         {
           "name": "map_global_admins",
-          "line": 298
+          "line": 308
         },
         {
           "name": "assign_channel_to_global_admins",
-          "line": 309
+          "line": 319
         },
         {
           "name": "insert_user_channel",
-          "line": 327
+          "line": 337
         },
         {
           "name": "tests",
-          "line": 347
+          "line": 357
         },
         {
           "name": "updates_only_two_factor",
-          "line": 351
+          "line": 361
         },
         {
           "name": "lists_users_with_role_and_channels",
-          "line": 374
+          "line": 384
         },
         {
           "name": "updating_user_and_channels_is_atomic",
-          "line": 401
+          "line": 411
         },
         {
           "name": "insert_user_rolls_back_when_channel_assignment_fails",
-          "line": 448
+          "line": 458
         }
       ]
     },
@@ -4071,9 +4089,9 @@
       ]
     },
     "backend/app/src/db/models.rs": {
-      "sha256": "68359f55beaca6c3c943afd92184cf7926e395cc7c58a02eca0fc8ea33e1120c",
+      "sha256": "7eb359c484c1c0f59b8cc2a14db4a00d755423cb66a7b81d6a393224d2448b92",
       "language": "Rust",
-      "bytes": 38132,
+      "bytes": 38399,
       "symbols": [
         {
           "name": "GraphicsDataSource",
@@ -4141,259 +4159,259 @@
         },
         {
           "name": "User",
-          "line": 239
+          "line": 243
         },
         {
           "name": "area_list",
-          "line": 241
+          "line": 245
         },
         {
           "name": "parse_areas",
-          "line": 249
+          "line": 253
         },
         {
           "name": "areas_column",
-          "line": 263
-        },
-        {
-          "name": "FromRow",
           "line": 267
         },
         {
-          "name": "from_row",
-          "line": 268
+          "name": "FromRow",
+          "line": 271
         },
         {
-          "name": "UserMeta",
-          "line": 295
+          "name": "from_row",
+          "line": 272
         },
         {
           "name": "UserMeta",
           "line": 300
         },
         {
+          "name": "UserMeta",
+          "line": 305
+        },
+        {
           "name": "new",
-          "line": 301
+          "line": 306
         },
         {
           "name": "Role",
-          "line": 308
+          "line": 313
         },
         {
           "name": "FromStr",
-          "line": 316
+          "line": 321
         },
         {
           "name": "Err",
-          "line": 317
+          "line": 322
         },
         {
           "name": "from_str",
-          "line": 319
+          "line": 324
         },
         {
           "name": "fmt",
-          "line": 329
+          "line": 334
         },
         {
           "name": "fmt",
-          "line": 330
+          "line": 335
         },
         {
           "name": "sqlx",
-          "line": 340
+          "line": 345
         },
         {
           "name": "decode",
-          "line": 344
+          "line": 349
         },
         {
           "name": "FromRow",
-          "line": 353
+          "line": 358
         },
         {
           "name": "from_row",
-          "line": 354
+          "line": 359
         },
         {
           "name": "Configuration",
-          "line": 369
+          "line": 374
         },
         {
           "name": "Configuration",
-          "line": 466
+          "line": 471
         },
         {
           "name": "from",
-          "line": 467
+          "line": 472
         },
         {
           "name": "Recording",
-          "line": 555
+          "line": 560
         },
         {
           "name": "Scte35",
-          "line": 576
+          "line": 581
         },
         {
           "name": "Output",
-          "line": 587
+          "line": 592
         },
         {
           "name": "Output",
-          "line": 617
+          "line": 622
         },
         {
           "name": "new",
-          "line": 618
+          "line": 623
         },
         {
           "name": "default_vtt_name",
-          "line": 669
+          "line": 674
         },
         {
           "name": "default_vtt_language",
-          "line": 673
-        },
-        {
-          "name": "SetupSettings",
           "line": 678
         },
         {
+          "name": "SetupSettings",
+          "line": 683
+        },
+        {
           "name": "From",
-          "line": 691
+          "line": 696
         },
         {
           "name": "from",
-          "line": 692
+          "line": 697
         },
         {
           "name": "InitialSetup",
-          "line": 709
+          "line": 714
         },
         {
           "name": "SetupRollback",
-          "line": 721
+          "line": 726
         },
         {
           "name": "ScheduleKind",
-          "line": 731
+          "line": 736
         },
         {
           "name": "EntryMode",
-          "line": 742
+          "line": 747
         },
         {
           "name": "AfterMode",
-          "line": 753
+          "line": 758
         },
         {
           "name": "as_str",
-          "line": 764
+          "line": 769
         },
         {
           "name": "FromStr",
-          "line": 771
+          "line": 776
         },
         {
           "name": "Err",
-          "line": 772
+          "line": 777
         },
         {
           "name": "from_str",
-          "line": 774
+          "line": 779
         },
         {
           "name": "ScheduledGraphic",
-          "line": 790
+          "line": 795
         },
         {
           "name": "GraphicsEvent",
-          "line": 803
+          "line": 808
         },
         {
           "name": "FromRow",
-          "line": 823
+          "line": 828
         },
         {
           "name": "from_row",
-          "line": 824
+          "line": 829
         },
         {
           "name": "GraphicsRole",
-          "line": 856
+          "line": 861
         },
         {
           "name": "GraphicsChannelBinding",
-          "line": 867
+          "line": 872
         },
         {
           "name": "FromRow",
-          "line": 874
+          "line": 879
         },
         {
           "name": "from_row",
-          "line": 875
+          "line": 880
         },
         {
           "name": "GraphicsTemplate",
-          "line": 895
+          "line": 900
         },
         {
           "name": "FromRow",
-          "line": 912
+          "line": 917
         },
         {
           "name": "from_row",
-          "line": 913
+          "line": 918
         },
         {
           "name": "ScheduleEvent",
-          "line": 939
+          "line": 944
         },
         {
           "name": "FromRow",
-          "line": 963
+          "line": 968
         },
         {
           "name": "from_row",
-          "line": 964
+          "line": 969
         },
         {
           "name": "ScheduleRun",
-          "line": 1001
+          "line": 1006
         },
         {
           "name": "UnfinishedRun",
-          "line": 1014
+          "line": 1019
         },
         {
           "name": "UpdateSettings",
-          "line": 1027
+          "line": 1032
         },
         {
           "name": "AsRunEntry",
-          "line": 1040
+          "line": 1045
         },
         {
           "name": "NewAsRunEntry",
-          "line": 1065
+          "line": 1070
         },
         {
           "name": "default_logo_transition",
-          "line": 1078
+          "line": 1083
         },
         {
           "name": "default_lshape_scale",
-          "line": 1082
+          "line": 1087
         },
         {
           "name": "default_lshape_corner",
-          "line": 1086
+          "line": 1091
         },
         {
           "name": "default_graphics_scenes",
-          "line": 1090
+          "line": 1095
         }
       ]
     },
@@ -7830,9 +7848,9 @@
       ]
     },
     "backend/app/src/utils/args_parse.rs": {
-      "sha256": "dd25ee5dc5a2201e03f89b7df3097952314a3f98ba781ebbe8a127f31a5984f2",
+      "sha256": "e79e74337fb07208a5f368152f7125c7f0ad6abacf9eeab993661a23a3e7b18a",
       "language": "Rust",
-      "bytes": 19102,
+      "bytes": 19147,
       "symbols": [
         {
           "name": "Args",
@@ -7872,35 +7890,35 @@
         },
         {
           "name": "update_permissions",
-          "line": 510
+          "line": 511
         },
         {
           "name": "tests",
-          "line": 544
+          "line": 545
         },
         {
           "name": "no_arguments_default_to_local_api_listener",
-          "line": 551
+          "line": 552
         },
         {
           "name": "explicit_arguments_do_not_enable_default_listener",
-          "line": 558
+          "line": 559
         },
         {
           "name": "explicit_listener_is_preserved",
-          "line": 568
+          "line": 569
         },
         {
           "name": "processing_bench_interval_defaults_to_one_second_with_console_logging",
-          "line": 577
+          "line": 578
         },
         {
           "name": "processing_bench_interval_defaults_to_ten_seconds_without_console_logging",
-          "line": 588
+          "line": 589
         },
         {
           "name": "explicit_processing_bench_interval_overrides_the_default",
-          "line": 594
+          "line": 595
         }
       ]
     },
@@ -12630,9 +12648,9 @@
       ]
     },
     "backend/app/tests/api/users.rs": {
-      "sha256": "81f2270f2663a4d1ffb3e3dbb97901edc896be00f65047c2ccf59dae72b0b245",
+      "sha256": "fd6a67874f3807705d8a5535577004ccb494bd4674657528c78f5a83a97788a3",
       "language": "Rust",
-      "bytes": 15941,
+      "bytes": 19611,
       "symbols": [
         {
           "name": "self_updates_cannot_grant_privileges_or_modify_another_user",
@@ -12640,27 +12658,31 @@
         },
         {
           "name": "global_admins_change_roles_of_others_and_list_users",
-          "line": 55
+          "line": 57
         },
         {
           "name": "an_operator_uses_only_the_areas_a_global_admin_gave_them",
-          "line": 118
+          "line": 120
         },
         {
           "name": "a_token_from_before_a_change_to_its_user_is_refused",
-          "line": 273
+          "line": 275
         },
         {
           "name": "a_new_password_ends_the_sessions_opened_with_the_old_one",
-          "line": 375
+          "line": 377
         },
         {
           "name": "a_new_password_needs_eight_characters",
-          "line": 431
+          "line": 438
+        },
+        {
+          "name": "a_user_gives_their_current_password_to_change_their_own_password_or_mail",
+          "line": 493
         },
         {
           "name": "a_global_admin_deletes_other_users_but_not_their_own",
-          "line": 483
+          "line": 575
         }
       ]
     },
@@ -12688,9 +12710,9 @@
       ]
     },
     "backend/app/tests/api_routes.rs": {
-      "sha256": "7cf8074304cef1b253564378adfa2b5d9639ce24361895048dd30a8484a32060",
+      "sha256": "7d0bbfc813a1e25ed7252dbfe68d1586905a6dbd529832be27bfc1297b461b1d",
       "language": "Rust",
-      "bytes": 7429,
+      "bytes": 8021,
       "symbols": [
         {
           "name": "activity",
@@ -12746,31 +12768,35 @@
         },
         {
           "name": "SecurityFixture",
-          "line": 106
+          "line": 107
         },
         {
           "name": "Drop",
-          "line": 112
-        },
-        {
-          "name": "drop",
           "line": 113
         },
         {
+          "name": "drop",
+          "line": 114
+        },
+        {
           "name": "security_fixture",
-          "line": 119
+          "line": 120
         },
         {
           "name": "uuid_for_test",
-          "line": 199
+          "line": 200
         },
         {
           "name": "access_token",
-          "line": 211
+          "line": 212
+        },
+        {
+          "name": "set_password",
+          "line": 236
         },
         {
           "name": "json_request",
-          "line": 233
+          "line": 253
         }
       ]
     },
@@ -23120,9 +23146,9 @@
       ]
     },
     "docker-compose.yml": {
-      "sha256": "28b54650fdac77a54800e86a0400f9c72f3d0bf9ef0935d4e326e6266ca25705",
+      "sha256": "3e31c36153b914d4ff48f366b45d20ad158f20c42194d9dfada36a701b3fd86d",
       "language": "YAML",
-      "bytes": 3314,
+      "bytes": 3702,
       "symbols": []
     },
     "docker/gstreamer/build.sh": {
@@ -23135,6 +23161,18 @@
       "sha256": "437c967fd48ec6f14264a8271656f993cbd035249bf9ea7480c3e082ba9fcda5",
       "language": "Shell",
       "bytes": 7525,
+      "symbols": []
+    },
+    "docker/runtime/entrypoint.sh": {
+      "sha256": "2e47898e4025f4cd447d5fe9c113beef1e74504366993e9cc7d2872df1a8bb84",
+      "language": "Shell",
+      "bytes": 3045,
+      "symbols": []
+    },
+    "docker/runtime/noar.sh": {
+      "sha256": "e34d4ab57dd7de2410d40257b2a5d83ec1176809de156ff988911f9cec2db627",
+      "language": "Shell",
+      "bytes": 1211,
       "symbols": []
     },
     "docker/srt/build.sh": {
@@ -23162,9 +23200,9 @@
       "symbols": []
     },
     "docs/api.md": {
-      "sha256": "18613008f290f4d480ec60c2964c8a315d767095cfff4293c26b6c55921fbafb",
+      "sha256": "cc55ce901c80c37bb90d9427e530d4ac5c9aeb55e73ef1288abb253f95707ae2",
       "language": "Markdown",
-      "bytes": 79571,
+      "bytes": 80032,
       "symbols": []
     },
     "docs/closed_captions.md": {
@@ -23180,15 +23218,15 @@
       "symbols": []
     },
     "docs/developer.md": {
-      "sha256": "93d3bae699746effda888e7f1a2f8e31a0a7b7405e8b8284352098a5c79da51f",
+      "sha256": "1e80ac58ed57804bea52627931ab21eaaeae68a48e419fd1de77701c84b2fd18",
       "language": "Markdown",
-      "bytes": 10684,
+      "bytes": 11491,
       "symbols": []
     },
     "docs/docker.md": {
-      "sha256": "97860267093e009184b19215aaaf2b9c39ae938a0a39140a24a38a1448951fe5",
+      "sha256": "d44a84300e6a4ca4f1c962cd3f6209e337519ffa06b88c6c8fab54a20c6a9786",
       "language": "Markdown",
-      "bytes": 18360,
+      "bytes": 20817,
       "symbols": []
     },
     "docs/external_tasks.md": {
@@ -23324,9 +23362,9 @@
       "symbols": []
     },
     "docs/video-cards.md": {
-      "sha256": "14c407b7bf440f413d304799a8eecc00a7a623e555a49ccdba2b39a03ad27f61",
+      "sha256": "1dcf6e43cbcf0588216141799149c05b242beccbe4c2d8632fd07be298000a3f",
       "language": "Markdown",
-      "bytes": 3825,
+      "bytes": 3970,
       "symbols": []
     },
     "docs/xmltv.md": {
@@ -23857,9 +23895,9 @@
       ]
     },
     "frontend/src/components/graphics/GraphicsComposer.vue": {
-      "sha256": "3d4aa71979aa79b6c763ca0559436d22aa13988cce762be5affe716a1e1cd204",
+      "sha256": "ee5a09f9ec0a8937aad666d89ea1c10991bd3917f47401ab4382f525b7a270bc",
       "language": "Vue",
-      "bytes": 47078,
+      "bytes": 47368,
       "symbols": [
         {
           "name": "configStore",
@@ -24099,331 +24137,339 @@
         },
         {
           "name": "duplicateLayer",
-          "line": 314
+          "line": 309
         },
         {
           "name": "layers",
-          "line": 315
+          "line": 310
         },
         {
           "name": "index",
-          "line": 316
+          "line": 311
         },
         {
           "name": "layer",
-          "line": 317
+          "line": 312
         },
         {
           "name": "name",
-          "line": 324
+          "line": 319
         },
         {
           "name": "copy",
-          "line": 325
+          "line": 320
         },
         {
-          "name": "duplicateFromKeyboard",
-          "line": 338
-        },
-        {
-          "name": "target",
+          "name": "noteAfterPaint",
           "line": 339
         },
         {
-          "name": "removeLayer",
-          "line": 356
+          "name": "draftAt",
+          "line": 340
         },
         {
-          "name": "layer",
-          "line": 357
-        },
-        {
-          "name": "moveLayer",
-          "line": 374
-        },
-        {
-          "name": "layers",
-          "line": 375
-        },
-        {
-          "name": "index",
-          "line": 376
+          "name": "duplicateFromKeyboard",
+          "line": 352
         },
         {
           "name": "target",
-          "line": 377
+          "line": 353
         },
         {
-          "name": "reordered",
-          "line": 384
+          "name": "removeLayer",
+          "line": 370
         },
         {
-          "name": "reorderLayer",
-          "line": 390
+          "name": "layer",
+          "line": 371
+        },
+        {
+          "name": "moveLayer",
+          "line": 388
         },
         {
           "name": "layers",
-          "line": 391
+          "line": 389
         },
         {
           "name": "index",
-          "line": 392
+          "line": 390
+        },
+        {
+          "name": "target",
+          "line": 391
         },
         {
           "name": "reordered",
-          "line": 399
+          "line": 398
         },
         {
-          "name": "renameLayer",
+          "name": "reorderLayer",
+          "line": 404
+        },
+        {
+          "name": "layers",
+          "line": 405
+        },
+        {
+          "name": "index",
           "line": 406
         },
         {
+          "name": "reordered",
+          "line": 413
+        },
+        {
+          "name": "renameLayer",
+          "line": 420
+        },
+        {
           "name": "layer",
-          "line": 407
+          "line": 421
         },
         {
           "name": "toggleLayer",
-          "line": 414
+          "line": 428
         },
         {
           "name": "startLayerInteraction",
-          "line": 423
+          "line": 437
         },
         {
           "name": "updateLayerInteraction",
-          "line": 429
+          "line": 443
         },
         {
           "name": "layer",
-          "line": 430
+          "line": 444
         },
         {
           "name": "finishLayerInteraction",
-          "line": 438
+          "line": 452
         },
         {
           "name": "loadEditor",
-          "line": 448
+          "line": 462
         },
         {
           "name": "version",
-          "line": 449
+          "line": 463
         },
         {
           "name": "id",
-          "line": 460
+          "line": 474
         },
         {
           "name": "saveTemplate",
-          "line": 518
-        },
-        {
-          "name": "version",
-          "line": 523
-        },
-        {
-          "name": "channel",
-          "line": 524
-        },
-        {
-          "name": "templateId",
-          "line": 525
-        },
-        {
-          "name": "role",
-          "line": 526
-        },
-        {
-          "name": "previousRole",
-          "line": 527
-        },
-        {
-          "name": "input",
-          "line": 528
-        },
-        {
-          "name": "api",
-          "line": 531
-        },
-        {
-          "name": "current",
           "line": 532
         },
         {
-          "name": "changedAssignment",
+          "name": "version",
           "line": 537
         },
         {
-          "name": "result",
+          "name": "channel",
           "line": 538
         },
         {
-          "name": "uploadFont",
-          "line": 586
+          "name": "templateId",
+          "line": 539
+        },
+        {
+          "name": "role",
+          "line": 540
+        },
+        {
+          "name": "previousRole",
+          "line": 541
         },
         {
           "name": "input",
-          "line": 587
+          "line": 542
+        },
+        {
+          "name": "api",
+          "line": 545
+        },
+        {
+          "name": "current",
+          "line": 546
+        },
+        {
+          "name": "changedAssignment",
+          "line": 551
+        },
+        {
+          "name": "result",
+          "line": 552
+        },
+        {
+          "name": "uploadFont",
+          "line": 600
+        },
+        {
+          "name": "input",
+          "line": 601
         },
         {
           "name": "file",
-          "line": 588
+          "line": 602
         },
         {
           "name": "layer",
-          "line": 589
+          "line": 603
         },
         {
           "name": "operation",
-          "line": 596
+          "line": 610
         },
         {
           "name": "channel",
-          "line": 597
+          "line": 611
         },
         {
           "name": "asset",
-          "line": 606
+          "line": 620
         },
         {
           "name": "uploadImage",
-          "line": 636
+          "line": 650
         },
         {
           "name": "input",
-          "line": 637
+          "line": 651
         },
         {
           "name": "original",
-          "line": 638
+          "line": 652
         },
         {
           "name": "layer",
-          "line": 639
+          "line": 653
         },
         {
           "name": "channel",
-          "line": 640
+          "line": 654
         },
         {
           "name": "operation",
-          "line": 646
+          "line": 660
         },
         {
           "name": "cleanedName",
-          "line": 647
+          "line": 661
         },
         {
           "name": "number",
-          "line": 666
+          "line": 680
         },
         {
           "name": "name",
-          "line": 669
+          "line": 683
         },
         {
           "name": "file",
-          "line": 670
+          "line": 684
         },
         {
           "name": "restoreLogoPlacement",
-          "line": 712
-        },
-        {
-          "name": "layer",
-          "line": 713
-        },
-        {
-          "name": "operation",
-          "line": 719
-        },
-        {
-          "name": "dimensions",
-          "line": 720
-        },
-        {
-          "name": "source",
-          "line": 725
-        },
-        {
-          "name": "image",
           "line": 726
         },
         {
-          "name": "availableWidth",
-          "line": 734
-        },
-        {
-          "name": "availableHeight",
-          "line": 735
-        },
-        {
-          "name": "factor",
-          "line": 736
-        },
-        {
-          "name": "width",
-          "line": 737
-        },
-        {
-          "name": "height",
-          "line": 738
-        },
-        {
-          "name": "setImage",
-          "line": 758
-        },
-        {
-          "name": "dimensions",
-          "line": 763
-        },
-        {
-          "name": "geometry",
-          "line": 764
-        },
-        {
-          "name": "source",
-          "line": 767
-        },
-        {
-          "name": "image",
-          "line": 768
-        },
-        {
-          "name": "factor",
-          "line": 772
-        },
-        {
-          "name": "width",
-          "line": 773
-        },
-        {
-          "name": "height",
-          "line": 774
-        },
-        {
-          "name": "pickImage",
-          "line": 791
-        },
-        {
           "name": "layer",
-          "line": 797
+          "line": 727
         },
         {
           "name": "operation",
-          "line": 803
+          "line": 733
+        },
+        {
+          "name": "dimensions",
+          "line": 734
+        },
+        {
+          "name": "source",
+          "line": 739
+        },
+        {
+          "name": "image",
+          "line": 740
+        },
+        {
+          "name": "availableWidth",
+          "line": 748
+        },
+        {
+          "name": "availableHeight",
+          "line": 749
+        },
+        {
+          "name": "factor",
+          "line": 750
+        },
+        {
+          "name": "width",
+          "line": 751
+        },
+        {
+          "name": "height",
+          "line": 752
+        },
+        {
+          "name": "setImage",
+          "line": 772
+        },
+        {
+          "name": "dimensions",
+          "line": 777
+        },
+        {
+          "name": "geometry",
+          "line": 778
+        },
+        {
+          "name": "source",
+          "line": 781
+        },
+        {
+          "name": "image",
+          "line": 782
+        },
+        {
+          "name": "factor",
+          "line": 786
+        },
+        {
+          "name": "width",
+          "line": 787
+        },
+        {
+          "name": "height",
+          "line": 788
+        },
+        {
+          "name": "pickImage",
+          "line": 805
+        },
+        {
+          "name": "layer",
+          "line": 811
+        },
+        {
+          "name": "operation",
+          "line": 817
         },
         {
           "name": "confirmBeforeUnload",
-          "line": 824
+          "line": 838
         },
         {
           "name": "unregisterNavigationGuard",
-          "line": 831
+          "line": 845
         },
         {
           "name": "unregisterAfterNavigation",
-          "line": 848
+          "line": 862
         }
       ]
     },
@@ -25288,9 +25334,9 @@
       ]
     },
     "frontend/src/components/graphics/composer/ComposerCanvas.vue": {
-      "sha256": "1f1da944370f5c63c2cb9af12050a516460e3c8de106834c87ce2a5ca0907198",
+      "sha256": "4835cfad901983cf443153db19083bfee1eb70fec36eda3211175600c924dee0",
       "language": "Vue",
-      "bytes": 12514,
+      "bytes": 12699,
       "symbols": [
         {
           "name": "props",
@@ -30638,9 +30684,9 @@
       ]
     },
     "frontend/src/components/settings/SettingsUsers.vue": {
-      "sha256": "6b237751467a4879a0950d56d50b8d95e0351636344916707399fac38c13d5d3",
+      "sha256": "5deebc064a15e89ca4af80fbb8f0ba6e5175d4b9020bf8b4e41adb4136642391",
       "language": "Vue",
-      "bytes": 12208,
+      "bytes": 13910,
       "symbols": [
         {
           "name": "router",
@@ -30692,47 +30738,59 @@
         },
         {
           "name": "loadUsers",
-          "line": 47
+          "line": 48
         },
         {
           "name": "channelNames",
-          "line": 58
+          "line": 59
         },
         {
           "name": "names",
-          "line": 63
+          "line": 64
         },
         {
           "name": "toggleEdit",
-          "line": 70
+          "line": 71
+        },
+        {
+          "name": "needsCurrent",
+          "line": 84
+        },
+        {
+          "name": "draft",
+          "line": 85
         },
         {
           "name": "error",
-          "line": 79
+          "line": 94
         },
         {
           "name": "draft",
-          "line": 80
+          "line": 95
+        },
+        {
+          "name": "saveError",
+          "line": 126
         },
         {
           "name": "saveUser",
-          "line": 106
+          "line": 138
         },
         {
           "name": "draft",
-          "line": 107
+          "line": 139
         },
         {
           "name": "body",
-          "line": 115
+          "line": 147
         },
         {
           "name": "deleteUser",
-          "line": 172
+          "line": 206
         },
         {
           "name": "user",
-          "line": 173
+          "line": 207
         }
       ]
     },
@@ -30822,61 +30880,61 @@
       ]
     },
     "frontend/src/components/settings/UserEditor.vue": {
-      "sha256": "20630973a57109f14b4df4ad08e1cb68d9a158e0d10fe7af8ef486856875cbcf",
+      "sha256": "85b2bfcc23b1a800c7f96c2ed1b27f02dce7aa60cf423b9a6b8f6a9ddc3dcb76",
       "language": "Vue",
-      "bytes": 6590,
+      "bytes": 7324,
       "symbols": [
         {
           "name": "props",
-          "line": 21
+          "line": 23
         },
         {
           "name": "draft",
-          "line": 28
+          "line": 30
         },
         {
           "name": "emit",
-          "line": 29
+          "line": 31
         },
         {
           "name": "configStore",
-          "line": 32
-        },
-        {
-          "name": "ROLES",
           "line": 34
         },
         {
-          "name": "allChannels",
+          "name": "ROLES",
           "line": 36
         },
         {
-          "name": "showAreas",
+          "name": "allChannels",
           "line": 38
         },
         {
-          "name": "usesArea",
+          "name": "showAreas",
           "line": 40
         },
         {
+          "name": "usesArea",
+          "line": 42
+        },
+        {
           "name": "toggleArea",
-          "line": 44
-        },
-        {
-          "name": "current",
-          "line": 45
-        },
-        {
-          "name": "next",
           "line": 46
         },
         {
+          "name": "current",
+          "line": 47
+        },
+        {
+          "name": "next",
+          "line": 48
+        },
+        {
           "name": "toggleChannel",
-          "line": 52
+          "line": 54
         },
         {
           "name": "ids",
-          "line": 53
+          "line": 55
         }
       ]
     },
@@ -32911,6 +32969,46 @@
         }
       ]
     },
+    "frontend/src/composables/__tests__/authFetch.spec.ts": {
+      "sha256": "c072e610a7c99438cc029d48386baf9fa31028caf0fd0e9ba4402e88810e5560",
+      "language": "TypeScript",
+      "bytes": 1457,
+      "symbols": [
+        {
+          "name": "error",
+          "line": 5
+        }
+      ]
+    },
+    "frontend/src/composables/__tests__/diff.spec.ts": {
+      "sha256": "29005b6cf419ea573c2c4e9d71f5645bcdda1d52f7df51f89e1459448594bdb8",
+      "language": "TypeScript",
+      "bytes": 1169,
+      "symbols": []
+    },
+    "frontend/src/composables/__tests__/logLines.spec.ts": {
+      "sha256": "66d58bb26fba7de41099af8891e85c051b0082b5a664f9dc80ade0c11bad9731",
+      "language": "TypeScript",
+      "bytes": 3953,
+      "symbols": [
+        {
+          "name": "entry",
+          "line": 6
+        }
+      ]
+    },
+    "frontend/src/composables/__tests__/schedule.spec.ts": {
+      "sha256": "e1ea3aad64446727daa2b5f2ffe23321aff8d6025cdd937ddc977f457d9282fb",
+      "language": "TypeScript",
+      "bytes": 2672,
+      "symbols": []
+    },
+    "frontend/src/composables/__tests__/videoModes.spec.ts": {
+      "sha256": "76181859fcaf3f99b3b11f39b8487a448d5ed4164668f0ba969c17eba3684d7b",
+      "language": "TypeScript",
+      "bytes": 2106,
+      "symbols": []
+    },
     "frontend/src/composables/authFetch.ts": {
       "sha256": "67702d647da0ad4eaf9bd32c4d829d512b8854e2b3fe503afd92e565a26bf14e",
       "language": "TypeScript",
@@ -34801,15 +34899,15 @@
       "symbols": []
     },
     "frontend/src/locales/en-US.ts": {
-      "sha256": "41afb87a4d8e9ec3301f05c201a43c80a67c793d6a185091fc6bda68d33360ce",
+      "sha256": "822c90410edaf7830f53a848c2151af5c9300991c816fef8b0bafbcff1fe41c4",
       "language": "TypeScript",
-      "bytes": 126221,
+      "bytes": 126694,
       "symbols": []
     },
     "frontend/src/locales/pt-BR.ts": {
-      "sha256": "351211323a2111b5c109d57679d6f96151126c75476630ae1d1d5cd7af237263",
+      "sha256": "59a89066dcb47c49b1e458e6d0d2f2a1bff84318491e2e131fbf423da9e25173",
       "language": "TypeScript",
-      "bytes": 131372,
+      "bytes": 131841,
       "symbols": []
     },
     "frontend/src/main.ts": {
@@ -37639,6 +37737,12 @@
       "bytes": 415,
       "symbols": []
     },
+    "frontend/tsconfig.vitest.json": {
+      "sha256": "3dbfdbc774290213710756b6b5dc252465a85928c2219264f03600a62012e2bd",
+      "language": "JSON",
+      "bytes": 253,
+      "symbols": []
+    },
     "migrations/00001_create_tables.sql": {
       "sha256": "3a90406fdd1a81b3bec9ddb45342ef5ce688855badf8e1e2efe3924962f8d0bd",
       "language": "SQL",
@@ -37856,21 +37960,21 @@
       "symbols": []
     },
     "package-lock.json": {
-      "sha256": "9a292b7eceb05a954b05549c3224b23065a1d9a1ef651c022737f8306cacda20",
+      "sha256": "e6429b7961aefa94f4150f8431d1a297a23b3745940605ed463b8aacd739bff1",
       "language": "JSON",
       "bytes": 218467,
       "symbols": []
     },
     "package.json": {
-      "sha256": "6f7b1c7b69220fae7fe009bb8699f85cd6d897e7cfcbda7547ecca033a6cb836",
+      "sha256": "0894503800b014220ce1596116ebae65bc6b08ba32a37b24064651f9e0fdd82c",
       "language": "JSON",
       "bytes": 1526,
       "symbols": []
     },
     "qa/architecture/check.py": {
-      "sha256": "69c8118ba4472d779f7e603dba3649159b9756ea6b89d3227549014e68bf24e0",
+      "sha256": "5aa61f8531e88f5e64dd63c1fbb456364cdde681e0d04d5458cd0c02d8db6571",
       "language": "Python",
-      "bytes": 7039,
+      "bytes": 7145,
       "symbols": [
         {
           "name": "production_code",
@@ -37890,18 +37994,18 @@
         },
         {
           "name": "violations",
-          "line": 112
+          "line": 113
         },
         {
           "name": "main",
-          "line": 136
+          "line": 137
         }
       ]
     },
     "qa/architecture/test_check.py": {
-      "sha256": "0ce006de899370bab0d129ca34b82b42ce5bac0cbfcfcd9f325a7e2afa91636f",
+      "sha256": "2cecbf157cf5cdda1a84a74a4d85ca3b2173e845c51bad0d9f5947b344f80346",
       "language": "Python",
-      "bytes": 5282,
+      "bytes": 5734,
       "symbols": [
         {
           "name": "ArchitectureTests",
@@ -37953,11 +38057,15 @@
         },
         {
           "name": "test_local_builds_ci_and_the_image_use_one_rust",
-          "line": 97
+          "line": 99
+        },
+        {
+          "name": "test_every_ci_job_uses_the_pinned_rust",
+          "line": 108
         },
         {
           "name": "test_the_repository_pins_one_rust",
-          "line": 106
+          "line": 113
         }
       ]
     },
@@ -37968,9 +38076,9 @@
       "symbols": []
     },
     "qa/e2e/README.md": {
-      "sha256": "0fd622410d08a1142842cee3c75b90c1d1da117e19ab9ab37cd845ace6d88bfb",
+      "sha256": "7a954a32ec540328e2a498895beee2445cfc017730b278c420f0f15910b5488e",
       "language": "Markdown",
-      "bytes": 6371,
+      "bytes": 6862,
       "symbols": []
     },
     "qa/e2e/global-setup.ts": {
@@ -38045,9 +38153,9 @@
       ]
     },
     "qa/e2e/tests/graphics-duplicate-layer.spec.ts": {
-      "sha256": "6f1ffa4828fce8cc1401f5b3006ff4374332185f51be4240f682d03cbfd81dbf",
+      "sha256": "d9d3b6063be98e6253881dc22848a75c5bc96a4d549f38c22dc32a1a446c73cf",
       "language": "TypeScript",
-      "bytes": 5740,
+      "bytes": 5929,
       "symbols": [
         {
           "name": "layerNames",
@@ -38125,9 +38233,9 @@
       "symbols": []
     },
     "qa/e2e/tests/operator-pages.spec.ts": {
-      "sha256": "bffc5806308f1bcf3697775542b1b112114b225c04049372a902ce2b97cc2378",
+      "sha256": "4c2896add722521ad34d07037c267c3e82f03104dd29cae81460bc7926833c22",
       "language": "TypeScript",
-      "bytes": 7089,
+      "bytes": 7645,
       "symbols": [
         {
           "name": "adminHeaders",
@@ -38480,9 +38588,9 @@
       ]
     },
     "qa/soak/soak.py": {
-      "sha256": "568135671547cf17707542e7519eb1b5b749f2ec0c159aa9cff2c9b69ce9df65",
+      "sha256": "c2a4c9fc75fe6394fd40c89d50945c69727793accbc90a7237ede5ac5a68a41c",
       "language": "Python",
-      "bytes": 34459,
+      "bytes": 35372,
       "symbols": [
         {
           "name": "NativeProcesses",
@@ -38566,43 +38674,47 @@
         },
         {
           "name": "schedule_cycle",
-          "line": 370
+          "line": 374
         },
         {
           "name": "act",
-          "line": 384
+          "line": 388
         },
         {
           "name": "output_bytes",
-          "line": 409
+          "line": 413
         },
         {
           "name": "picture_url",
-          "line": 423
+          "line": 427
         },
         {
           "name": "picture_grace",
-          "line": 429
+          "line": 433
+        },
+        {
+          "name": "noar_user",
+          "line": 440
         },
         {
           "name": "running",
-          "line": 436
+          "line": 450
         },
         {
           "name": "prepare_work",
-          "line": 443
+          "line": 457
         },
         {
           "name": "interrupted",
-          "line": 455
+          "line": 469
         },
         {
           "name": "close_observer",
-          "line": 459
+          "line": 473
         },
         {
           "name": "main",
-          "line": 466
+          "line": 480
         }
       ]
     },
@@ -38745,9 +38857,9 @@
       ]
     },
     "qa/soak/test_soak.py": {
-      "sha256": "631c70f4886f80bb263c03826dcccdd76a897f33b70a0c8d0359ec6035f76753",
+      "sha256": "daa940e0fc26827ec56ba602c7714f27262114489c1d1cb48adbf9978017c706",
       "language": "Python",
-      "bytes": 16358,
+      "bytes": 17277,
       "symbols": [
         {
           "name": "load_soak",
@@ -38810,52 +38922,56 @@
           "line": 120
         },
         {
-          "name": "test_cleanup_targets_only_owned_process_groups_and_reaps_children",
+          "name": "test_the_user_of_noar_is_read_from_its_process_not_from_the_entrypoint",
           "line": 129
         },
         {
-          "name": "test_docker_playlist_and_fixture_commands_keep_container_paths",
-          "line": 145
+          "name": "test_cleanup_targets_only_owned_process_groups_and_reaps_children",
+          "line": 142
         },
         {
-          "name": "test_early_setup_or_observer_failure_still_cleans_owned_processes_and_fails_duration",
+          "name": "test_docker_playlist_and_fixture_commands_keep_container_paths",
           "line": 158
         },
         {
+          "name": "test_early_setup_or_observer_failure_still_cleans_owned_processes_and_fails_duration",
+          "line": 171
+        },
+        {
           "name": "FakeGraphicsApi",
-          "line": 180
+          "line": 193
         },
         {
           "name": "__init__",
-          "line": 181
+          "line": 194
         },
         {
           "name": "__call__",
-          "line": 185
+          "line": 198
         },
         {
           "name": "GraphicsCycleTests",
-          "line": 222
+          "line": 235
         },
         {
           "name": "test_real_model_contract_cycles_all_roles_and_records_every_api_response",
-          "line": 223
+          "line": 236
         },
         {
           "name": "test_http_failure_is_receipted_and_cannot_count_as_completed_work",
-          "line": 246
+          "line": 259
         },
         {
           "name": "test_control_state_mismatch_fails_even_when_http_succeeds",
-          "line": 255
+          "line": 268
         },
         {
           "name": "answer",
-          "line": 257
+          "line": 270
         },
         {
           "name": "test_authored_overlay_regions_cannot_cover_the_moving_video_roi",
-          "line": 267
+          "line": 280
         }
       ]
     },
@@ -39066,15 +39182,21 @@
       "symbols": []
     },
     "tsconfig.json": {
-      "sha256": "f7316a7d29d0e6951f43d38d2566addfdf4abb2e99a5131145e60e2cb5963fb1",
+      "sha256": "c7b642751f32f2f9c1b8506538ab7c3298bb236677aed7245e6cf8c5ea78ac5b",
       "language": "JSON",
-      "bytes": 259,
+      "bytes": 320,
       "symbols": []
     },
     "vite.config.ts": {
       "sha256": "4ab9502d081596a1387b7fdce1a12a084fc0299d176d5b47a8a9ee9a14d04b06",
       "language": "TypeScript",
       "bytes": 1415,
+      "symbols": []
+    },
+    "vitest.config.ts": {
+      "sha256": "a30ae207e8be09af7b89d1f826f80d329cc1454fe53e0b0fd27806d0bccb03d0",
+      "language": "TypeScript",
+      "bytes": 510,
       "symbols": []
     }
   }

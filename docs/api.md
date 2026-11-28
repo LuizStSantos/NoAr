@@ -560,6 +560,14 @@ keep signing in. An empty or missing `password` in a `PUT` keeps the saved
 one. A global admin cannot delete their own user (`403`), so there is always
 one left to manage the others.
 
+Users changing their own `password` or `mail` also send the password they
+have now in `current_password`; a global admin changes another user's
+without it. Without it the `PUT` answers `400`, with a wrong one `403`, and
+nothing is saved. A `mail` equal to the saved one is no change. Wrong
+current passwords count against the username as failed sign-ins do: after
+10, both the sign-in and this change answer `429` until 15 minutes have
+passed since the first.
+
 ### Pages an operator may use
 
 `areas` limits what an operator (`role_id` 3) may use, page by page: a list

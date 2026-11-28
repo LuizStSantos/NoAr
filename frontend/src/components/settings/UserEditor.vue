@@ -11,6 +11,8 @@ export interface UserDraft {
     mail: string
     password: string
     confirm: string
+    /** The password users have now, to change their own password or e-mail. */
+    current: string
     role_id: number
     channel_ids: number[]
     two_factor: boolean
@@ -80,6 +82,19 @@ function toggleChannel(id: number) {
                 {{ t('settings.users.repeatPassword') }}
                 <input v-model="draft.confirm" type="password" class="field-input" autocomplete="new-password" />
             </label>
+            <div v-if="self" class="flex flex-col gap-1.5">
+                <label class="field-label">
+                    {{ t('settings.users.currentPassword') }}
+                    <input
+                        v-model="draft.current"
+                        type="password"
+                        class="field-input"
+                        autocomplete="current-password"
+                        aria-describedby="current-password-hint"
+                    />
+                </label>
+                <span id="current-password-hint" class="field-hint">{{ t('settings.users.currentPasswordHint') }}</span>
+            </div>
             <label class="field-label md:col-span-2">
                 {{ t('settings.users.role') }}
                 <select v-model.number="draft.role_id" class="field-input" :disabled="self">

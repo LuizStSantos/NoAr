@@ -304,9 +304,13 @@ def set_up():
         # The image's health check asks port 8787; the soak listens elsewhere.
         noar_args = ['-v', f'{WORK / "data"}:/data', '-e', 'TZ=UTC',
                      '-e', f'NOAR_HEALTHCHECK_URL={BASE}/health']
+        # NoAr runs as this user, so the harness can still write its
+        # fixtures into the data folder; as root, as the image's own user.
+        if os.getuid():
+            noar_args += ['-e', f'NOAR_UID={os.getuid()}', '-e', f'NOAR_GID={os.getgid()}']
         if BINARY:
-            noar_args += ['-v', f'{Path(BINARY).resolve()}:/usr/local/bin/noar:ro']
-        container('noar', *noar_args, ['--listen', '127.0.0.1:18787'], entrypoint='noar' if BINARY else None)
+            noar_args += ['-v', f'{Path(BINARY).resolve()}:/usr/local/libexec/noar:ro']
+        container('noar', *noar_args, ['--listen', '127.0.0.1:18787'])
 
     for _ in range(120):
         if not running('noar') or not running('mediamtx'):
@@ -433,6 +437,16 @@ def picture_grace(action, now, previous):
     return max(previous, now + seconds) if seconds else previous
 
 
+def noar_user():
+    """The user id of the NoAr process in its container, None if not found."""
+    top = docker('top', PREFIX + 'noar', '-eo', 'pid,uid,args', check=False)
+    for line in top.stdout.splitlines()[1:]:
+        fields = line.split(None, 2)
+        if len(fields) == 3 and fields[2].startswith('/usr/local/libexec/noar'):
+            return int(fields[1])
+    return None
+
+
 def running(name):
     if MODE == 'native':
         return native.running(name)
@@ -492,6 +506,11 @@ def main():
         if GRAPHICS:
             video_roi = PictureMonitor(picture_url(), WORK, name='video-roi', video_filter=VIDEO_ROI_FILTER)
         password, lives = set_up()
+        if MODE == 'docker':
+            # The image runs NoAr as its own user, never as root.
+            report['noar_uid'] = noar_user()
+            if not report['noar_uid']:
+                report['incidents'].append({'at': None, 'what': f'NoAr runs as user {report["noar_uid"]}, not its own'})
         if GRAPHICS:
             graphics = GraphicsCycler(request, WORK, WORK / 'data' / 'media')
             graphics.setup()

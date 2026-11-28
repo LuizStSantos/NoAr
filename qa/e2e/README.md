@@ -1,6 +1,16 @@
 # NoAr isolated browser tests
 
-This is an **optional, isolated** Playwright harness. It does not modify NoAr's root `package.json`, Docker configuration, production data or GitHub workflows. It deliberately refuses to run without staging opt-in. The default smoke suite is read-only; authenticated writes require the disposable runner below.
+This is an **isolated** Playwright harness. It does not modify NoAr's root `package.json`, Docker configuration or production data. It deliberately refuses to run without staging opt-in. The default smoke suite is read-only; authenticated writes require the disposable runner below.
+
+## In CI
+
+The `e2e` job of the **Validate** workflow runs the disposable runner below on
+every push and pull request, and before a release or image is published:
+`python3 qa/e2e/run_staging.py --native --binary target/debug/noar`, with
+Debian trixie's GStreamer and the image's 1.26.11 over it, Node 24 and
+Playwright's own Chromium. A failed run keeps the server and Vite logs and the
+failed tests' traces as the `e2e-<run>` artifact for 14 days. The `--embedded`
+run, which needs a release build, is not part of it.
 
 ## Prerequisites
 

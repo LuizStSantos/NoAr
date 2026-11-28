@@ -126,6 +126,19 @@ class NativeAdapterTests(unittest.TestCase):
         self.assertEqual(script, f"timeout 30 gst-launch-1.0 -q {soak.PUBLISHERS['udp-audio']}; "
                                  f"exec gst-launch-1.0 -q {soak.PUBLISHERS['udp-av']}")
 
+    def test_the_user_of_noar_is_read_from_its_process_not_from_the_entrypoint(self):
+        soak = load_soak()
+        top = ('PID                 UID                 CMD\n'
+               '4100                0                   tini -- noar-entrypoint --listen 127.0.0.1:18787\n'
+               '4180                1001                /usr/local/libexec/noar --listen 127.0.0.1:18787\n')
+        with patch.object(soak, 'docker', return_value=MagicMock(stdout=top)) as docker:
+            self.assertEqual(soak.noar_user(), 1001)
+        self.assertEqual(docker.call_args.args, ('top', soak.PREFIX + 'noar', '-eo', 'pid,uid,args'))
+        with patch.object(soak, 'docker', return_value=MagicMock(stdout=top.replace('1001 ', '0    '))):
+            self.assertEqual(soak.noar_user(), 0)
+        with patch.object(soak, 'docker', return_value=MagicMock(stdout='')):
+            self.assertIsNone(soak.noar_user())
+
     def test_cleanup_targets_only_owned_process_groups_and_reaps_children(self):
         with tempfile.TemporaryDirectory(prefix='noar-soak-unit-') as directory:
             owner = self.soak.NativeProcesses(Path(directory))

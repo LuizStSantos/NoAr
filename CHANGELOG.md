@@ -11,12 +11,62 @@ one is tagged.
 
 ## [Unreleased]
 
+## [3.5.0] - 2026-11-28
+
+### Added
+
+- `NOAR_UID` and `NOAR_GID` set the user and group the Docker image runs
+  NoAr as, `1000` by default; `NOAR_UID: 0` keeps root (see below, and
+  docs/docker.md, "User").
+
+### Security
+
+- Changing your own password or e-mail asks for the password you have now,
+  so a session left open, or a stolen token, cannot take the account over:
+  the e-mail is where sign-in codes go. **API clients** that change their
+  own user send it in `current_password` (`400` without it, `403` when it is
+  wrong). Wrong ones count against the username as failed sign-ins do. A
+  global admin still changes another user's password or e-mail without it.
+
 ### Changed
 
+- **The Docker image runs NoAr as the user `noar` (`1000:1000`), not as
+  root.** The container starts as root only to set the time zone and to give
+  that user the files under `/data`; on the first start after the update,
+  the files of `./data` on the server become `1000:1000`. Set `NOAR_UID` and
+  `NOAR_GID` to run it as your own user instead, or `NOAR_UID: 0` to keep
+  root. Volumes mounted inside `/data` are left as they are: the log says
+  which of them NoAr cannot write. Devices given to the container are used
+  with their own groups, `docker exec noar noar ...` runs as the same user,
+  and NoAr runs without capabilities. If its user cannot write the database
+  folder (rootless Docker, a share that refuses the change of owner), NoAr
+  keeps running as root and says so. See docs/docker.md, "User".
+- `docker-compose.yml` pins the updater, Watchtower, to 1.24.2 by tag and
+  digest, instead of whatever `latest` was when it was pulled: updates go
+  through the version tried with NoAr. An existing installation keeps its
+  own `docker-compose.yml`; copy the `image:` line of the `noar-updater`
+  service into it to get the pin.
 - CI tests on the GStreamer the Docker image runs: core, base and libav
   1.26.11 over Debian's 1.26.2, built by `docker/gstreamer/build.sh` and
   cached. The test of an encoder that adds its picture back, skipped on
   1.26.2 where that switch aborts the process, now runs in CI.
+- CI runs the browser tests of `qa/e2e` on every push and pull request, and
+  before a release or image is published: a new `e2e` job of Validate starts
+  a disposable server and database, with the interface served by Vite, and
+  keeps the logs and traces of a failed run. It also runs the interface's
+  new unit tests (`npm run test:unit`, Vitest, in Node): the channel log,
+  schedule times, video modes, settings changes and the messages of refused
+  requests.
+
+### Fixed
+
+- In Chromium, the graphics Composer's preview could go blank until the page
+  was reloaded, when a notice appeared above the editor as a layer was added
+  to the preview: the preview's size containers lost their layout when they
+  changed size in the same frame. The notice now comes once the new layer is
+  drawn, and the editor's middle column is no longer a query container (the
+  preview keeps its 16:9 size by aspect ratio, at the same size as before).
+  Duplicating a layer shows its notice again, with Undo, as a deletion does.
 
 ## [3.4.0] - 2026-11-28
 
@@ -1518,7 +1568,8 @@ adds and changes.
   on air no longer airs in its old form.
 - The playout keeps running when a scheduled live starts or stops.
 
-[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.4.0...HEAD
+[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.5.0...HEAD
+[3.5.0]: https://github.com/LuizStSantos/NoAr/compare/v3.4.0...v3.5.0
 [3.4.0]: https://github.com/LuizStSantos/NoAr/compare/v3.3.3...v3.4.0
 [3.3.3]: https://github.com/LuizStSantos/NoAr/compare/v3.3.2...v3.3.3
 [3.3.2]: https://github.com/LuizStSantos/NoAr/compare/v3.3.1...v3.3.2

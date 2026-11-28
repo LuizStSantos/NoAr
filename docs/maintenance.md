@@ -124,9 +124,10 @@ It is a scoped source tripwire; Rust/Vue builds and runtime tests verify more.
 For Rust changes, run fmt, the branch's no-default/all-target Clippy command and
 `cargo test --no-default-features` with GStreamer 1.26. Compile/test the affected
 feature gates too, especially desktop output. Vue changes require type checking,
-ESLint, changed-file Prettier and a production build. Operator workflows require
-real browser actions against disposable SQLite; media changes require actual
-output, logs and health evidence. See [developer setup](developer.md), the
+ESLint, changed-file Prettier, a production build and `npm run test:unit`, with
+unit tests next to new logic. Operator workflows require real browser actions
+against disposable SQLite, which CI also runs (Validate's `e2e` job); media
+changes require actual output, logs and health evidence. See [developer setup](developer.md), the
 [isolated browser harness](../qa/e2e/README.md).
 
 The organization follows [Rust module visibility](https://doc.rust-lang.org/book/ch07-02-defining-modules-to-control-scope-and-privacy.html),

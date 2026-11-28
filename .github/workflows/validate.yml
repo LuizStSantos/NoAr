@@ -30,38 +30,10 @@ jobs:
       CARGO_BUILD_JOBS: 2
 
     steps:
-      - name: Install native media build and runtime dependencies
-        run: |
-          set -eu
-          apt-get update
-          apt-get install -y --no-install-recommends \
-            cmake \
-            curl \
-            ffmpeg \
-            fonts-dejavu-core \
-            g++ \
-            glib-networking \
-            gstreamer1.0-tools \
-            gstreamer1.0-plugins-base \
-            gstreamer1.0-plugins-good \
-            gstreamer1.0-plugins-bad \
-            gstreamer1.0-plugins-ugly \
-            gstreamer1.0-libav \
-            libgnutls28-dev \
-            libgstreamer1.0-dev \
-            libgstreamer-plugins-base1.0-dev \
-            libgstreamer-plugins-bad1.0-dev \
-            make \
-            python3 \
-            pkg-config
-          ffmpeg -version
-          for library in gstreamer-1.0 gstreamer-app-1.0 gstreamer-audio-1.0 \
-            gstreamer-video-1.0 gstreamer-pbutils-1.0 gstreamer-mpegts-1.0; do
-            pkg-config --atleast-version=1.26 "$library"
-            pkg-config --modversion "$library"
-          done
-
       - uses: actions/checkout@v6
+      # Debian's GStreamer packages with the image's 1.26.11 over them.
+      - uses: ./.github/actions/native-media
+
       - name: Verify architecture boundaries
         run: |
           python3 qa/architecture/check.py
@@ -75,47 +47,6 @@ jobs:
             -I/usr/local/include -L/usr/local/lib \
             -Wl,-rpath,/usr/local/lib -lsrt-gnutls -o /tmp/test-srt-lifecycle
           timeout 30 /tmp/test-srt-lifecycle
-
-      # The image runs GStreamer core, base and libav 1.26.11 over Debian's
-      # 1.26.2 (docker/gstreamer/build.sh), and the two behave differently:
-      # 1.26.2 aborts the process on live MPEG-TS stream changes. Test the
-      # one that goes on air. The build is cached by the script's hash.
-      - name: Restore the image's GStreamer build
-        id: gstreamer-cache
-        uses: actions/cache@v4
-        with:
-          path: /opt/noar-gst
-          key: gstreamer-trixie-${{ hashFiles('docker/gstreamer/build.sh') }}
-
-      - name: Build the image's GStreamer
-        if: steps.gstreamer-cache.outputs.cache-hit != 'true'
-        run: |
-          set -eu
-          apt-get install -y --no-install-recommends \
-            bison flex meson ninja-build xz-utils \
-            libglib2.0-dev \
-            libavcodec-dev libavfilter-dev libavformat-dev libavutil-dev \
-            libogg-dev libopus-dev liborc-0.4-dev libpango1.0-dev libtheora-dev libvorbis-dev
-          sh docker/gstreamer/build.sh /opt/noar-gst
-
-      - name: Install the image's GStreamer over Debian's
-        run: |
-          set -eu
-          cp -a /opt/noar-gst/usr/. /usr/
-          ldconfig
-          gst-inspect-1.0 --version | grep -q 'GStreamer 1.26.11'
-          gst-inspect-1.0 uridecodebin3 | grep -q 'Version.*1.26.11'
-          gst-inspect-1.0 avdec_h264 | grep -q 'Version.*1.26.11'
-
-      - name: Verify required native GStreamer plugins
-        run: |
-          set -eu
-          for factory in appsrc appsink uridecodebin uridecodebin3 hlsdemux2 videoconvert videoscale videorate \
-              audioconvert audioresample audiorate x264enc avenc_aac h264parse aacparse \
-            mpegtsmux tsdemux srtsrc srtsink rtmp2src rtmp2sink flvmux \
-            qtdemux qtmux matroskamux splitmuxsink; do
-            gst-inspect-1.0 "$factory" >/dev/null
-          done
 
       - uses: actions/setup-node@v6
         with:
@@ -141,6 +72,7 @@ jobs:
           npm ci
           npm run build
           npx eslint --config frontend/eslint.config.ts frontend/src
+          npm run test:unit
 
       - name: Rust tests and lint
         run: |
@@ -169,3 +101,53 @@ jobs:
           check "cargo clippy" cargo clippy --no-default-features --all-targets -- --deny warnings
           check "cargo fmt" cargo fmt --all -- --check
           check "cargo build" cargo build --no-default-features --features embed_frontend
+
+  # The browser tests of qa/e2e (README there) against a disposable server
+  # and database, with the interface served by Vite: sign-in, users,
+  # playlists, the scheduler, graphics, storage and settings, then a restart
+  # of the server that must keep what the browser saved. No playout starts.
+  e2e:
+    runs-on: ubuntu-24.04
+    container: rust:1.99.1-trixie
+    timeout-minutes: 45
+
+    env:
+      CARGO_INCREMENTAL: 0
+
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/native-media
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            qa/e2e/package-lock.json
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build the server
+        run: cargo build --locked --no-default-features --package noar
+
+      - name: Install the interface, the browser tests and Chromium
+        run: |
+          npm ci --no-audit --no-fund
+          cd qa/e2e
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Browser tests on a disposable server
+        run: python3 qa/e2e/run_staging.py --native --binary target/debug/noar
+
+      - name: Keep the logs and the failed tests' traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            work/e2e-*/*.log
+            qa/e2e/playwright-report
+            qa/e2e/test-results
+          retention-days: 14

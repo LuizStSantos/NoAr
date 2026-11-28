@@ -4,9 +4,11 @@ use super::*;
 #[serial]
 async fn self_updates_cannot_grant_privileges_or_modify_another_user() {
     let fixture = security_fixture().await;
+    let hash = set_password(&fixture.state.pool, 1, "current-password").await;
     let token = access_token(&fixture.state, 1).await;
     let response = fixture.app.clone().oneshot(json_request("PUT", "/api/user/1", Some(&token), json!({
-        "username":"administrator", "mail":"updated@example.org", "role_id":1, "channel_ids":[1,2], "two_factor":false
+        "username":"administrator", "mail":"updated@example.org", "role_id":1, "channel_ids":[1,2], "two_factor":false,
+        "current_password": "current-password"
     }))).await.unwrap();
 
     assert_eq!(response.status(), StatusCode::OK);
@@ -18,7 +20,7 @@ async fn self_updates_cannot_grant_privileges_or_modify_another_user() {
     assert_eq!(user.role_id, Some(3));
     assert_eq!(user.channel_ids, Some(vec![1]));
     assert!(user.two_factor);
-    assert_eq!(user.password, "unchanged");
+    assert_eq!(user.password, hash);
     let response = fixture
         .app
         .clone()
@@ -402,16 +404,21 @@ async fn a_new_password_ends_the_sessions_opened_with_the_old_one() {
                 .status()
         }
     };
+    set_password(pool, 1, "current-password").await;
     let operator = access_token(&fixture.state, 1).await;
     let admin = access_token(&fixture.state, 2).await;
 
     // A change that sets no password keeps the sessions.
-    let mail = json!({"username": "regular", "mail": "new@example.org"});
+    let mail = json!({
+        "username": "regular", "mail": "new@example.org", "current_password": "current-password"
+    });
     assert_eq!(update(operator.clone(), mail).await, StatusCode::OK);
     assert_eq!(sessions(1).await, 2);
 
     // The operator's own new password ends both, and nobody else's.
-    let own = json!({"username": "regular", "password": "a-new-password"});
+    let own = json!({
+        "username": "regular", "password": "a-new-password", "current_password": "current-password"
+    });
     assert_eq!(update(operator, own).await, StatusCode::OK);
     assert_eq!(sessions(1).await, 0);
     assert_eq!(sessions(2).await, 1);
@@ -464,7 +471,10 @@ async fn a_new_password_needs_eight_characters() {
         StatusCode::OK
     );
 
-    let short = json!({"username": "regular", "password": "short"});
+    let hash = set_password(&fixture.state.pool, 1, "current-password").await;
+    let short = json!({
+        "username": "regular", "password": "short", "current_password": "current-password"
+    });
     assert_eq!(
         status("PUT", "/api/user/1", operator, short).await,
         StatusCode::BAD_REQUEST
@@ -474,7 +484,89 @@ async fn a_new_password_needs_eight_characters() {
             .await
             .unwrap()
             .password,
-        "unchanged"
+        hash
+    );
+}
+
+#[tokio::test]
+#[serial]
+async fn a_user_gives_their_current_password_to_change_their_own_password_or_mail() {
+    let fixture = security_fixture().await;
+    let pool = &fixture.state.pool;
+    let hash = set_password(pool, 1, "current-password").await;
+    let operator = access_token(&fixture.state, 1).await;
+    let admin = access_token(&fixture.state, 2).await;
+    let update = |token: String, body: serde_json::Value| {
+        let app = fixture.app.clone();
+        async move {
+            app.oneshot(json_request("PUT", "/api/user/1", Some(&token), body))
+                .await
+                .unwrap()
+                .status()
+        }
+    };
+    let saved = || async { handles::select_login(pool, "regular").await.unwrap() };
+
+    // Without the current password, or with a wrong one, nothing changes.
+    for body in [
+        json!({"username": "regular", "password": "a-new-password"}),
+        json!({"username": "regular", "mail": "taken@example.org"}),
+    ] {
+        assert_eq!(
+            update(operator.clone(), body.clone()).await,
+            StatusCode::BAD_REQUEST
+        );
+        let mut wrong = body;
+        wrong["current_password"] = json!("a-guess");
+        assert_eq!(update(operator.clone(), wrong).await, StatusCode::FORBIDDEN);
+    }
+    let user = saved().await;
+    assert_eq!(user.password, hash);
+    assert_eq!(user.mail.as_deref(), Some("user@example.org"));
+
+    // The interface sends the e-mail with every save: the same one is no
+    // change and needs no password.
+    let same = json!({"username": "regular", "mail": "user@example.org"});
+    assert_eq!(update(operator.clone(), same).await, StatusCode::OK);
+
+    // With the current password, both change.
+    let both = json!({
+        "username": "regular", "mail": "new@example.org", "password": "a-new-password",
+        "current_password": "current-password"
+    });
+    assert_eq!(update(operator, both).await, StatusCode::OK);
+    let user = saved().await;
+    assert_ne!(user.password, hash);
+    assert_eq!(user.mail.as_deref(), Some("new@example.org"));
+
+    // A global admin changes another user's password and e-mail without it.
+    let reset = json!({
+        "username": "regular", "mail": "reset@example.org", "password": "set-by-the-admin"
+    });
+    assert_eq!(update(admin.clone(), reset).await, StatusCode::OK);
+    assert_eq!(saved().await.mail.as_deref(), Some("reset@example.org"));
+
+    // Their own, though, only with theirs.
+    set_password(pool, 2, "admin-password").await;
+    let own = |current: &str| {
+        let app = fixture.app.clone();
+        let admin = admin.clone();
+        let body = json!({
+            "username": "administrator", "mail": "admin@example.net", "current_password": current
+        });
+        async move {
+            app.oneshot(json_request("PUT", "/api/user/2", Some(&admin), body))
+                .await
+                .unwrap()
+                .status()
+        }
+    };
+    assert_eq!(own("").await, StatusCode::BAD_REQUEST);
+    assert_eq!(own("admin-guess").await, StatusCode::FORBIDDEN);
+    assert_eq!(own("admin-password").await, StatusCode::OK);
+    assert_eq!(
+        handles::select_user(pool, 2).await.unwrap().mail.as_deref(),
+        Some("admin@example.net")
     );
 }
 

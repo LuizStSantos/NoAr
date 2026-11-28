@@ -37,6 +37,7 @@ function draftOf(user?: User): Draft {
         mail: user?.mail ?? '',
         password: '',
         confirm: '',
+        current: '',
         role_id: user?.role_id ?? 3,
         channel_ids: (user?.channel_ids ?? [configStore.channels[configStore.i]?.id ?? 1]).filter((id) => id > 0),
         two_factor: user?.two_factor ?? false,
@@ -76,6 +77,20 @@ function toggleEdit(user?: User) {
     editing.value = draftOf(user)
 }
 
+/**
+ * Users change their own password or e-mail only with the password they have
+ * now; a global admin changes another user's without it.
+ */
+const needsCurrent = computed(() => {
+    const draft = editing.value
+
+    return (
+        !!draft &&
+        draft.id === me.value &&
+        (!!draft.password || draft.mail.trim() !== (configStore.configUser.mail ?? ''))
+    )
+})
+
 const error = computed(() => {
     const draft = editing.value
 
@@ -100,8 +115,25 @@ const error = computed(() => {
         return t('user.mismatch')
     }
 
+    if (needsCurrent.value && !draft.current) {
+        return t('settings.users.errorCurrentPassword')
+    }
+
     return ''
 })
+
+/** What the server said, in the interface's language where it is known. */
+function saveError(e: any, draft: Draft): string {
+    if (draft.id === me.value && e?.status === 403) {
+        return t('settings.users.wrongCurrentPassword')
+    }
+
+    if (e?.status === 429) {
+        return t('settings.users.tooManyAttempts')
+    }
+
+    return e?.data ?? (draft.id ? t('user.updateFailed') : t('user.addFailed'))
+}
 
 async function saveUser() {
     const draft = editing.value
@@ -119,6 +151,7 @@ async function saveUser() {
         role_id: draft.role_id,
         channel_ids: draft.channel_ids,
         two_factor: draft.two_factor,
+        ...(needsCurrent.value ? { current_password: draft.current } : {}),
         // Only a global admin sets the pages; administrators use every page.
         ...(isGlobal.value ? { areas: draft.role_id === 3 ? draft.areas : null } : {}),
     }
@@ -159,11 +192,12 @@ async function saveUser() {
         } else {
             draft.password = ''
             draft.confirm = ''
+            draft.current = ''
         }
 
         await configStore.getUserConfig()
     } catch (e: any) {
-        indexStore.msgAlert('error', e?.data ?? (draft.id ? t('user.updateFailed') : t('user.addFailed')), 4)
+        indexStore.msgAlert('error', saveError(e, draft), 4)
     } finally {
         saving.value = false
     }
@@ -223,6 +257,21 @@ async function deleteUser(confirm: boolean) {
                     {{ t('settings.users.repeatPassword') }}
                     <input v-model="editing.confirm" type="password" class="field-input" autocomplete="new-password" />
                 </label>
+                <div class="flex flex-col gap-1.5">
+                    <label class="field-label">
+                        {{ t('settings.users.currentPassword') }}
+                        <input
+                            v-model="editing.current"
+                            type="password"
+                            class="field-input"
+                            autocomplete="current-password"
+                            aria-describedby="current-password-hint"
+                        />
+                    </label>
+                    <span id="current-password-hint" class="field-hint">{{
+                        t('settings.users.currentPasswordHint')
+                    }}</span>
+                </div>
             </div>
             <p v-if="error" class="m-0 text-sm text-error" role="alert">{{ error }}</p>
             <button class="btn-main self-start" :disabled="saving || !!error" @click="saveUser">
