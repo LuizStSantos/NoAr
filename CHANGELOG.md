@@ -11,6 +11,12 @@ one is tagged.
 
 ## [Unreleased]
 
+### Added
+
+- `NOAR_UID` and `NOAR_GID` set the user and group the Docker image runs
+  NoAr as, `1000` by default; `NOAR_UID: 0` keeps root (see below, and
+  docs/docker.md, "User").
+
 ### Security
 
 - Changing your own password or e-mail asks for the password you have now,
