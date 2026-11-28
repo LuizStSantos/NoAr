@@ -73,6 +73,8 @@ services:
 Install Blackmagic Desktop Video on the server first (it provides the kernel
 module, `/dev/blackmagic` and `libDeckLinkAPI.so`), check the card with
 Blackmagic's `BlackmagicFirmwareUpdater status`, then `docker compose up -d`.
+NoAr does not run as root in the container; it gets the group of each device
+given to it, so no other change is needed ([User](docker.md#user)).
 Set the Duo 2/Quad 2 connector profile (half or full duplex) with Blackmagic
 Desktop Video Setup.
 

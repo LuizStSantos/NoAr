@@ -20,6 +20,24 @@ one is tagged.
   wrong). Wrong ones count against the username as failed sign-ins do. A
   global admin still changes another user's password or e-mail without it.
 
+### Changed
+
+- **The Docker image runs NoAr as the user `noar` (`1000:1000`), not as
+  root.** The container starts as root only to set the time zone and to give
+  that user the files under `/data`; on the first start after the update,
+  the files of `./data` on the server become `1000:1000`. Set `NOAR_UID` and
+  `NOAR_GID` to run it as your own user instead, or `NOAR_UID: 0` to keep
+  root. Volumes mounted inside `/data` are left as they are: the log says
+  which of them NoAr cannot write. Devices given to the container are used
+  with their own groups, `docker exec noar noar ...` runs as the same user,
+  and NoAr runs without capabilities. If its user cannot write the database
+  folder (rootless Docker, a share that refuses the change of owner), NoAr
+  keeps running as root and says so. See docs/docker.md, "User".
+- CI tests on the GStreamer the Docker image runs: core, base and libav
+  1.26.11 over Debian's 1.26.2, built by `docker/gstreamer/build.sh` and
+  cached. The test of an encoder that adds its picture back, skipped on
+  1.26.2 where that switch aborts the process, now runs in CI.
+
 ### Fixed
 
 - In Chromium, the graphics Composer's preview could go blank until the page
@@ -29,13 +47,6 @@ one is tagged.
   drawn, and the editor's middle column is no longer a query container (the
   preview keeps its 16:9 size by aspect ratio, at the same size as before).
   Duplicating a layer shows its notice again, with Undo, as a deletion does.
-
-### Changed
-
-- CI tests on the GStreamer the Docker image runs: core, base and libav
-  1.26.11 over Debian's 1.26.2, built by `docker/gstreamer/build.sh` and
-  cached. The test of an encoder that adds its picture back, skipped on
-  1.26.2 where that switch aborts the process, now runs in CI.
 
 ## [3.4.0] - 2026-11-28
 

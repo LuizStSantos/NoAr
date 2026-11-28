@@ -176,22 +176,18 @@ RUN ldconfig && \
     done && \
     rm -f /tmp/noar-gstreamer-registry.bin
 
-COPY --from=backend /usr/local/bin/noar /usr/local/bin/noar
+COPY --from=backend /usr/local/bin/noar /usr/local/libexec/noar
 
-# NoAr reads the system time zone from /etc/localtime, not from TZ: point it
-# at TZ on every start, so the TZ of the compose file sets the time zone.
-COPY <<'SCRIPT' /usr/local/bin/noar-entrypoint
-#!/bin/sh
-set -e
-
-if [ -n "$TZ" ] && [ -f "/usr/share/zoneinfo/$TZ" ]; then
-    ln -sf "/usr/share/zoneinfo/$TZ" /etc/localtime
-    echo "$TZ" > /etc/timezone
-fi
-
-exec noar "$@"
-SCRIPT
-RUN chmod 755 /usr/local/bin/noar-entrypoint
+# NoAr runs as the user noar, 1000:1000 unless NOAR_UID and NOAR_GID say
+# otherwise. The entrypoint starts as root to set the time zone and give
+# NoAr the files under /data; `noar` then drops root, with the groups of the
+# devices given to the container, also when run with `docker exec`.
+# NOAR_UID=0 keeps root. See docs/docker.md, "User".
+RUN groupadd --gid 1000 noar && \
+    useradd --uid 1000 --gid noar --home-dir /home/noar --create-home \
+        --shell /usr/sbin/nologin noar
+COPY --chmod=755 docker/runtime/entrypoint.sh /usr/local/bin/noar-entrypoint
+COPY --chmod=755 docker/runtime/noar.sh /usr/local/bin/noar
 
 # Default overlay logo and WebVTT placeholder copied into new storages.
 COPY assets/dummy.vtt assets/logo.png /usr/share/noar/
@@ -207,7 +203,8 @@ ENV DB=/data/db/noar.db \
     NOAR_HEALTHCHECK_URL=http://127.0.0.1:8787/health \
     TZ=UTC
 
-RUN mkdir -p /data/db /data/media /data/playlists /data/public /data/logs
+RUN mkdir -p /data/db /data/media /data/playlists /data/public /data/logs && \
+    chown -R noar:noar /data
 VOLUME ["/data"]
 WORKDIR /data
 

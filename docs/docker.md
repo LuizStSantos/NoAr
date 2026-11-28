@@ -71,6 +71,48 @@ server, mount it inside the storage, for example:
       - /srv/videos:/data/media/1/videos:ro
 ```
 
+## User
+
+NoAr does not run as root in the container. It runs as the user `noar`,
+`1000:1000` unless `NOAR_UID` and `NOAR_GID` give another user and group:
+
+```yaml
+    environment:
+      NOAR_UID: 1001
+      NOAR_GID: 1001
+```
+
+The container starts as root only to get ready, then starts NoAr as that
+user:
+
+- **Its files.** Everything under `/data` that is not the user's yet
+  becomes theirs: on the first start after an update from an image that ran
+  NoAr as root, and for any file added as root since. On the server, the
+  files of `./data` then belong to `1000:1000`, so set `NOAR_UID` and
+  `NOAR_GID` to your own user (`id -u`, `id -g`) to keep them yours. The
+  database folder (`DB`) is included when it is outside `/data`.
+- **Volumes mounted inside `/data`**, such as the server's media
+  ([Data](#data)), are left as they are. NoAr plays what it can read there;
+  uploads, moves and deletions in them need the folder to be writable by
+  NoAr's user. The log says at start which mounted folders it cannot write:
+  give them to that user, or set `NOAR_UID` and `NOAR_GID` to their owner.
+  A volume mounted `:ro` is not reported.
+- **Devices** given to the container (render nodes for VA-API, sound cards,
+  video capture, DeckLink cards) are used with their own groups: NoAr gets
+  the group of each one, whatever its number on the server. NVIDIA devices
+  need nothing more.
+
+`docker exec noar noar ...` (such as `--user-set` or `-g`) runs as the same
+user, so the files it writes stay NoAr's. NoAr runs without capabilities and
+cannot gain any (`no_new_privs`).
+
+`NOAR_UID: 0` keeps NoAr running as root, as older images did. NoAr also
+keeps root by itself, and says so in the log, when its user cannot write the
+database folder even after the change of owner: rootless Docker, or a share
+that refuses it. Starting the container with `user:` runs everything,
+NoAr included, as that user, without the preparation: the time zone of `TZ`
+and the change of owner are skipped.
+
 ## Ports
 
 | Port | Use |
@@ -163,6 +205,7 @@ The image sets these variables:
 | `NOAR_SETUP_LOGS` | `/data/logs` | Log path suggested on the setup page |
 | `NOAR_HEALTHCHECK_URL` | `http://127.0.0.1:8787/health` | Address the container health check asks (below) |
 | `TZ` | `UTC` (`America/Sao_Paulo` in the compose file) | Time zone |
+| `NOAR_UID`, `NOAR_GID` | `1000` | User and group NoAr runs as; `NOAR_UID` `0` keeps root ([User](#user)) |
 
 After the setup, each channel uses the paths saved for it; change them in
 the channel settings. Do not set `STORAGE`, `PLAYLISTS`, `PUBLIC` or `LOGS`:
