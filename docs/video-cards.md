@@ -40,8 +40,8 @@ and 2160p23.98–60.
 
 ## Input (lives)
 
-*Storage* or *Scheduler › Live*: choose the **Video card** tab and press
-**Find video cards**, or type the address:
+In *Storage* or the *Scheduler*, open **New live**, choose the **Video card**
+tab and press **Find video cards**, or type the address:
 
 - `decklink://<device>?mode=auto&connection=sdi` — DeckLink input. `mode`
   may name a mode (`1080i5994`) or detect it (`auto`); `connection` is

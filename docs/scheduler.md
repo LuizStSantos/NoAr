@@ -148,10 +148,12 @@ All routes need a login with access to the channel.
 | `POST` | `/api/schedule/{id}/stop` | Stop the event on air and return to the programme |
 | `POST` | `/api/schedule/{id}/extend` | Extend the live on air, this airing only: `{"minutes": 30}` from its current end, or `{"until": "13:30"}`. It goes on without a break; the programme comes back at the new end as the event says. Returns the event on air, with `ends_at` |
 | `GET` | `/api/schedule/{id}/status` | Event on air, waiting events and the next 24 hours |
+| `GET` | `/api/schedule/{id}/grade?date=YYYY-MM-DD` | The day's programme as the guide shows it, with programme names from the `.nfo` sheets and times moved by the scheduled events; today without `date` |
 | `GET` | `/api/schedule/{id}/lives` | Lives in the storage |
 | `POST` | `/api/schedule/{id}/lives` | Create or update a live: `{"name", "url", "guide": {"title", "plot", "genre", "rating"}}` |
 | `PUT` | `/api/schedule/{id}/lives` | Change the address of a live, keeping its guide data: `{"path", "url"}` |
 | `POST` | `/api/schedule/{id}/lives/test` | Check a source: `{"url"}` |
+| `GET` | `/api/schedule/{id}/lives/ndi` | NDI sources on the network, to use as `ndi://<name>`; discovery takes about 2 s, and an empty list can also mean mDNS does not reach the server |
 | `GET` | `/api/schedule/{id}/graphics` | All scheduled graphics |
 | `POST` | `/api/schedule/{id}/graphics` | Add scheduled graphics |
 | `PUT` | `/api/schedule/{id}/graphics/{event}` | Change scheduled graphics |

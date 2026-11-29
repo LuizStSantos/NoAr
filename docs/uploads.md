@@ -59,3 +59,6 @@ list is also at `GET /api/file/{id}/conversions` ([API](api.md#files)).
 
 Changing the output size or frame rate later does not convert the videos
 again; those uploaded afterwards follow the new settings.
+
+Videos that arrive through [S3 storage](s3_storage.md) are not converted:
+the conversion applies to uploads made in Storage only.

@@ -45,7 +45,7 @@ ends with the file.
 
 | Where | What happens |
 | --- | --- |
-| Player › Build the playlist | A video added from the library (with **+**, by dragging it or a whole folder, or **Add program**) comes in with the trim as its in and out. The library shows its trimmed length with a scissors icon. |
+| Playlist | A video added from the library (with **+**, by dragging it or a whole folder, or **Add program**) comes in with the trim as its in and out. The library shows its trimmed length with a scissors icon. |
 | Scheduler | Scheduled clips play the trimmed part, and the event's length counts only that part. |
 | [Playlist generation](playlist_gen.md) | Generated days use the trimmed part and count its length when filling the day. |
 | [Folder mode](folder_mode.md) | Each video plays its trimmed part. |
@@ -56,7 +56,7 @@ only sets where a video starts and ends when it goes into a playlist. A
 playlist clip can always have its own in and out, which win over the trim.
 Fillers play whole.
 
-## In the Player's clip editor
+## In the Playlist's clip editor
 
 The clip editor of the playlist has the same bar: drag the handles, use the
 arrows, or type the in and out points. Below it:

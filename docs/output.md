@@ -2,6 +2,9 @@
 ================
 
 NoAr sends the channel out in one of these modes, set in **Settings › Output**:
+HLS, a stream (RTMP, SRT or UDP), [NDI](ndi.md) or a
+[DeckLink card](video-cards.md) (SDI/HDMI). Next to it, up to eight
+[extra outputs](#extra-outputs) send the program to more places at once.
 
 ## Stream
 

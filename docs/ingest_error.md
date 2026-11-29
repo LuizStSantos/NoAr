@@ -1,36 +1,53 @@
-**Live ingest on an unstable network**
+**Live sources on an unstable network**
 ================
 
-In unstable networks, live ingest can disconnect or time out.
+NoAr does not receive encoders itself: it reads each live from an ingest
+server such as MediaMTX ([External live sources](live_ingest.md)). On an
+unstable network, two links can fail: the encoder's link to the ingest
+server, and the ingest server's link to NoAr. Either way, NoAr sees the live
+signal drop.
 
-Here is an example in combination with SRS:
+## What NoAr does
 
-When a live stream is sent, it is forwarded to NoAr, which then switches the TV program to the live stream.
+- **The channel stays on air.** The output never stops for a live source:
+  while the signal is gone, the channel's filler (or black) airs.
+- **It tries again.** NoAr keeps calling the source for the event's retry
+  time (`retry_seconds`, two minutes by default). When the source answers
+  within that time, the live comes back on air; after it, the programme
+  continues as the event says (on the clock or where it stopped).
+- **Half a signal counts as lost.** A live that keeps sending one track but
+  stops sending the other for 6 s is opened again: sound alone does not keep
+  a live with a picture on air.
+- **The report says so.** In the [Report](report.md), a live that lost its
+  signal ends with the reason `signal_lost`, and the log shows each retry.
 
-Problems can occur if the internet connection for the live stream is not stable. In such cases, timeouts can occur and SRS can close the publisher connection. The RTMP listener in NoAr recovers and accept the next connection, but the live ingest itself is interrupted until a publisher reconnects. The default SRS timeout is 5000ms, or 5 seconds.
+See [Scheduler](scheduler.md) for how lives are set up and timed.
 
-The timeout can be changed in SRS in the respective vhosts with:
+## Making the live sturdier
 
-```NGINX
-publish {
-    normal_timeout 30000;
-}
-```
+- **On the encoder**, prefer SRT on lossy links and raise its latency: SRT
+  sends lost packets again within that time. Check the unit your encoder
+  uses for `latency` (some take milliseconds, others microseconds).
+- **On the ingest server**, let a publisher stay silent a little longer
+  before it is dropped. In MediaMTX, `readTimeout` (10 s by default) is how
+  long it waits for data from a publisher.
+- **For NoAr**, a longer `retry_seconds` on the live event waits longer for
+  the signal before giving the air back to the programme.
 
-Here the new timeout would be 30 seconds.
+## Testing it
 
-The error behavior can be simulated under Linux using the tool **tc**. Then carry out the following steps:
+The Linux tool `tc` can simulate a bad network on the link you want to test,
+for example on the machine that runs the encoder or the ingest server:
 
-- Start SRS
-- start NoAr with an RTMP live ingest listener
-- after a few seconds start a livestream to NoAr
-- shortly afterwards start **tc**: `tc qdisc add dev eth0 root netem loss 70%`
-- wait until the timeout time is exceeded
-- NoAr should leave live ingest and continue playout or accept a new publisher connection
-- undo **tc** rule: `tc qdisc delete dev eth0 root`
+1. Start the ingest server, the encoder and NoAr, with a live event on air.
+2. Lose most packets: `tc qdisc add dev eth0 root netem loss 70%`
+3. Watch the Player: after a few seconds the filler airs and the log shows
+   NoAr trying again.
+4. Remove the rule: `tc qdisc delete dev eth0 root`. Within the retry time,
+   the live comes back on air.
 
-`eth0` must be replaced with the physical network interface.
+Replace `eth0` with the network interface of that machine.
 
-Reference:
-- [simulate-delayed-and-dropped-packets-on-linux](https://stackoverflow.com/questions/614795/simulate-delayed-and-dropped-packets-on-linux)
-- [publish-normal-timeout](https://ossrs.io/lts/en-us/docs/v4/doc/special-control/#publish-normal-timeout)
+References:
+- [Simulate delayed and dropped packets on Linux](https://stackoverflow.com/questions/614795/simulate-delayed-and-dropped-packets-on-linux)
+- [MediaMTX configuration](https://github.com/bluenviron/mediamtx#configuration)

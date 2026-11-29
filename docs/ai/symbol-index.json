@@ -24230,21 +24230,21 @@
       "symbols": []
     },
     "docs/README.md": {
-      "sha256": "ccc0f5aa2f7680f1a10eac437fab55f9527b24cf123062d0e695ad35c96d2e8b",
+      "sha256": "bf52f6075d7ab0dc3ad691f4b33c58ad7684eccdc586f8970a1ee36941e07026",
       "language": "Markdown",
-      "bytes": 3519,
+      "bytes": 4302,
       "symbols": []
     },
     "docs/ad_breaks.md": {
-      "sha256": "cc3f88726feda2114a08495aa708ea017c975a7d0dabe493ecca4e0d529d5a18",
+      "sha256": "a26d3ee72eb058e80d956b4e9cd4af2a1846d8543e92af1c6c440bd50a84adfc",
       "language": "Markdown",
-      "bytes": 9582,
+      "bytes": 9584,
       "symbols": []
     },
     "docs/api.md": {
-      "sha256": "b9a46618a97bec5caead67c04091a30602f5b089eefc143b0c314729e4f8023e",
+      "sha256": "e0b19fb734467e6b8cdf0922e67b9c274529a4a230cb315e79a8685a83377f73",
       "language": "Markdown",
-      "bytes": 83497,
+      "bytes": 84138,
       "symbols": []
     },
     "docs/closed_captions.md": {
@@ -24254,9 +24254,9 @@
       "symbols": []
     },
     "docs/commercials.md": {
-      "sha256": "dd2e089e6318d137bc12322de546f4e8123dd65a007999eb2d5afd2306fbbeb2",
+      "sha256": "d0b96b2abafea06a1f5220a1586afb2d3bf791814be6a578cacd30d20f79d91d",
       "language": "Markdown",
-      "bytes": 3006,
+      "bytes": 3010,
       "symbols": []
     },
     "docs/developer.md": {
@@ -24290,21 +24290,21 @@
       "symbols": []
     },
     "docs/graphics-maintenance.md": {
-      "sha256": "400efc572d480d9ef68f52b325cb12400b7e40b8fd20e88b06a6adfa55ef82f1",
+      "sha256": "0bec123daeeba446352d32976b6fc9530996ece1c06b893ff680be84ea2da6f4",
       "language": "Markdown",
-      "bytes": 15485,
+      "bytes": 15565,
       "symbols": []
     },
     "docs/images/readme-captures.json": {
-      "sha256": "b0a1e6e8878998dfbb69e5d8615e3d69cc8e28ab13b95150915ba35cbb55edc4",
+      "sha256": "fba788685bf650fb37f6622f5ebdddebf327b488822bec597d0b2da10c8ee558",
       "language": "JSON",
-      "bytes": 7985,
+      "bytes": 7989,
       "symbols": []
     },
     "docs/ingest_error.md": {
-      "sha256": "6acb3b504b4e6679af359c20f2dd405dfee418ef92d3facbd65f4303fb02295d",
+      "sha256": "af4a66a447db8eed7223d843c3f21f99c3aa57ce496b30c7c1839866de072944",
       "language": "Markdown",
-      "bytes": 1583,
+      "bytes": 2589,
       "symbols": []
     },
     "docs/live_ingest.md": {
@@ -24314,21 +24314,21 @@
       "symbols": []
     },
     "docs/logo.md": {
-      "sha256": "9e994f214e0edec643e21138546c8e97e0ad32c2e46001b3275be251050d17ae",
+      "sha256": "c8c6aa2768805f54f82aaf435dc6857e0e05facb4bed0a4616d4226f20fd7a37",
       "language": "Markdown",
-      "bytes": 12293,
+      "bytes": 12295,
       "symbols": []
     },
     "docs/maintenance.md": {
-      "sha256": "dbdf84bd1c9beda2c7ca4795e6a5e4e94b8037f5217f2171bc664d9e8d3f4128",
+      "sha256": "60dd4aa9128ab72fcee6124d0216ce420fe96a5786d55c8a25f40cb8349514ae",
       "language": "Markdown",
-      "bytes": 10057,
+      "bytes": 10643,
       "symbols": []
     },
     "docs/ndi.md": {
-      "sha256": "3b57acf84830076bf79689f40d7693e4dc080dd7c6352ace781730ae048c116f",
+      "sha256": "9743afb1c4e33677221cf95ce430393960404562672df585062b12a9e0aa5992",
       "language": "Markdown",
-      "bytes": 5272,
+      "bytes": 5295,
       "symbols": []
     },
     "docs/notifications.md": {
@@ -24338,15 +24338,15 @@
       "symbols": []
     },
     "docs/output.md": {
-      "sha256": "123c6667d9a824fedfee5df3aa68cfda38781e9d83fc7d0735806606c96dbaf8",
+      "sha256": "a6e7c35868983370b0c0ef5bb226b313383c309b2358735d478d06b60aa26870",
       "language": "Markdown",
-      "bytes": 10546,
+      "bytes": 10740,
       "symbols": []
     },
     "docs/playlist_gen.md": {
-      "sha256": "b719546e427903d7fd69f29545e365ae48549cc3baf3e800ef2d2fa045910b63",
+      "sha256": "259e46078caaf9064319ef8139eeea432b83a3a63aaf4ea2a715d9a1298e2237",
       "language": "Markdown",
-      "bytes": 2210,
+      "bytes": 2212,
       "symbols": []
     },
     "docs/programs.md": {
@@ -24380,9 +24380,9 @@
       "symbols": []
     },
     "docs/scheduler.md": {
-      "sha256": "9507d0694e9c9f55a29652aa2eb1954957008b9c735ababcf76ab3ffd0e5a79e",
+      "sha256": "d5a80e1696fc2b32ad633a4becc12bd7aec3a66432219a2baeb3c90ebfb24fb2",
       "language": "Markdown",
-      "bytes": 12080,
+      "bytes": 12475,
       "symbols": []
     },
     "docs/scte35.md": {
@@ -24391,28 +24391,34 @@
       "bytes": 18271,
       "symbols": []
     },
-    "docs/storage.md": {
-      "sha256": "b83320e8b76e607b16a71efc3ee917b245706430f949ec11001c5eca2e42700d",
+    "docs/settings.md": {
+      "sha256": "763a14ad938079d4a483a9282dce7c70ed36d21b8c53f17846b9ade15a9204d7",
       "language": "Markdown",
-      "bytes": 1371,
+      "bytes": 3383,
+      "symbols": []
+    },
+    "docs/storage.md": {
+      "sha256": "0036c9b5ced86347f55b953f02a2455f0dbbcfb098a98abaa9a01ced93d2ee7e",
+      "language": "Markdown",
+      "bytes": 1908,
       "symbols": []
     },
     "docs/trim.md": {
-      "sha256": "08d61dbd828bf53da78e017c89aeef4cbb125b952a0b134318c4572c3e86d2b4",
+      "sha256": "0f0b07d90376b7923bf393e130d87c0e4198c7d742bd4e2803fc7907e003521a",
       "language": "Markdown",
-      "bytes": 3668,
+      "bytes": 3649,
       "symbols": []
     },
     "docs/uploads.md": {
-      "sha256": "bf5be8727bc721557830aa6da05cced0764be8ddcab6ac057c75706227930e74",
+      "sha256": "da78b0479c3b96b30e2035f11f12a3902c957e04013d3a88a1509dbd94cd9c8d",
       "language": "Markdown",
-      "bytes": 3451,
+      "bytes": 3582,
       "symbols": []
     },
     "docs/video-cards.md": {
-      "sha256": "1dcf6e43cbcf0588216141799149c05b242beccbe4c2d8632fd07be298000a3f",
+      "sha256": "0a70fbb274f9ffe96a8fc2c763bf27ed9ede468abb4080e6743a8d18433c064f",
       "language": "Markdown",
-      "bytes": 3970,
+      "bytes": 3987,
       "symbols": []
     },
     "docs/xmltv.md": {

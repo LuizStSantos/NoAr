@@ -26,7 +26,7 @@ Scheduled events made only of commercials never show in the guide; their
 
 When a programme file has a commercial break edited into it, take the logo
 off for that stretch with two graphics cues: in **Storage**, open the video's
-**Trim, graphics and breaks in this video** (or the same button in the Player's
+**Trim, graphics and breaks in this video** (or the same button in the Playlist's
 clip editor), choose the **Graphics** tab, and add **Template off** with the
 logo template where the break starts and **Template on** where it ends. The
 times are seconds of the video itself, so they hold whatever part of the video
@@ -51,7 +51,7 @@ servers can replace it: see
 
 In **Storage**, open the folder and choose **Mark as a commercials
 folder** (offered on folders without a program sheet). The folder gets a
-"commercial" tag in the folder tree and in the Player library, and the switch on
+"commercial" tag in the folder tree and in the Playlist library, and the switch on
 its card removes the mark.
 
 The mark is the hidden file `.comercial` inside the folder, so it stays when the
