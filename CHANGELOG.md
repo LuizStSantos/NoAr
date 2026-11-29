@@ -11,6 +11,8 @@ one is tagged.
 
 ## [Unreleased]
 
+## [3.8.0] - 2026-11-29
+
 ### Changed
 
 - **Settings are reorganized**, so each setting sits where it is looked for:
@@ -1619,7 +1621,8 @@ adds and changes.
   on air no longer airs in its old form.
 - The playout keeps running when a scheduled live starts or stops.
 
-[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.7.0...HEAD
+[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.8.0...HEAD
+[3.8.0]: https://github.com/LuizStSantos/NoAr/compare/v3.7.0...v3.8.0
 [3.7.0]: https://github.com/LuizStSantos/NoAr/compare/v3.6.0...v3.7.0
 [3.6.0]: https://github.com/LuizStSantos/NoAr/compare/v3.5.0...v3.6.0
 [3.5.0]: https://github.com/LuizStSantos/NoAr/compare/v3.4.0...v3.5.0
