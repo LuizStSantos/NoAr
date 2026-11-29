@@ -182,7 +182,7 @@ option.
 ## Graphics inside a video
 
 Open the video's marks in Storage (**Trim, graphics and breaks in this
-video**, a row action, or the same button in the Player's clip editor) and use
+video**, a row action, or the same button in the Playlist's clip editor) and use
 the **Graphics** tab. Each line is a cue: at a time of the video, a template
 goes on air (for a time, or until taken off) or goes off. **Template on at
 …** and **Template off at …** add a cue at the play position; type the time,

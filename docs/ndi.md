@@ -107,7 +107,8 @@ SCTE-35 is not carried over NDI.
 
 ## NDI input (lives)
 
-1. *Storage* or *Scheduler › Live*: choose the **NDI** tab of the signal.
+1. In *Storage* or the *Scheduler*, open **New live** and choose the **NDI**
+   tab of the signal.
 2. Press **Find NDI sources** and pick one, or type the address as
    `ndi://` followed by the name receivers list, for example
    `ndi://STUDIO (Camera 1)`. Spaces are allowed in NDI addresses.

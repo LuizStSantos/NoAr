@@ -24,3 +24,17 @@ Folder rows have no download action.
 The file picker accepts `.vtt` alongside configured media extensions, images and
 `.nfo` sheets. Upload a subtitle beside the video with the same base name; see
 [Closed captions](closed_captions.md) for its format and output settings.
+
+## Which files Storage shows
+
+Storage lists the files whose extension is among the accepted video types
+or the other files listed, both set in **Settings › Media**. **All files**
+shows every file. Hidden files and folders (names starting with a dot) are
+never listed.
+
+## Keeping the storage in S3
+
+The storage can also be kept the same as a folder of an S3 bucket, both ways:
+what reaches the bucket appears here after the next sync, and what is
+uploaded, renamed or deleted here reaches the bucket. See
+[S3 storage](s3_storage.md).

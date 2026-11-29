@@ -7,9 +7,11 @@ import { useI18n } from 'vue-i18n'
 import { useHead } from '@unhead/vue'
 import { useRouter } from 'vue-router'
 
+import LogSettings from '@/components/settings/LogSettings.vue'
 import { authFetchRaw } from '@/composables/authFetch'
 import { copyText } from '@/composables/browser'
 import { foldRepeats, showsLevel, parseLog, type LogLevel, type LogLine, type LogRow } from '@/composables/logLines'
+import { useAuth } from '@/stores/auth'
 import { useConfig } from '@/stores/config'
 import { useIndex } from '@/stores/index'
 
@@ -18,6 +20,7 @@ dayjs.extend(timezone)
 
 const { t } = useI18n()
 const router = useRouter()
+const authStore = useAuth()
 const configStore = useConfig()
 const indexStore = useIndex()
 
@@ -527,6 +530,8 @@ watch([level, search, fold], () => {
                 </button>
             </div>
         </section>
+
+        <LogSettings v-if="authStore.role !== 'user'" />
     </div>
 </template>
 <style>

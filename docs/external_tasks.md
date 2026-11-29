@@ -2,7 +2,8 @@
 ================
 
 An external task runs a script or binary when a clip starts (not when it is
-skipped). Turn it on and set the program's path in **Settings › Advanced**.
+skipped). Turn it on and set the program's path in **Settings › External
+control › External task**.
 
 NoAr passes the current playout data as a JSON object in the first
 command-line argument. It includes the current media, playout mode, elapsed

@@ -40,9 +40,11 @@ Paths are relative to the repository root.
 | Domain | Frontend owner | Application/data owner | Engine or supporting owner |
 | --- | --- | --- | --- |
 | Sessions and permissions | `stores/auth.ts`, `composables/authFetch.ts`, router guards | `api/auth.rs`, middleware, user/refresh-token handles | JWT/session policy remains at the application boundary |
-| Channel configuration | `stores/config.ts`, `stores/settings.ts`, `composables/settingsPage.ts` | `api/routes/playout_config.rs`, `utils/config.rs`, configuration/output handles | `utils/config.rs` in the engine is a stable output-configuration facade |
+| Channel configuration | `stores/config.ts`, `stores/settings.ts` (which page edits which keys and channel fields), `composables/settingsPage.ts` | `api/routes/playout_config.rs`, `utils/config.rs`, configuration/output handles | `utils/config.rs` in the engine is a stable output-configuration facade |
 | Output/recording policy | `components/settings/SettingsOutput.vue`, `composables/videoDevices.ts` | `utils/config/{output,recording,update}.rs` | `utils/config/{codecs,hls,metadata,recording}.rs` |
+| Extra outputs | `components/settings/ExtraOutputs.vue`, `composables/extraOutputs.ts` | `utils/config/extra_output.rs`, `db/handles/extra_output.rs`, `player/output/playout.rs` (links and status) | `output/encoded/extra.rs` opens, retries and feeds each one; `utils/config/extra.rs` describes them |
 | Storage and uploads | `views/MediaView.vue`, `composables/storageFileActions.ts` | `file/{mod,local,upload}.rs`, file-access tickets and file routes | Conversion/probe services use the engine |
+| S3 storage | `components/settings/SettingsS3.vue` | `file/s3/` (settings, two-way `sync.rs`, per-channel `service.rs`), `db/handles/storage_s3.rs`, `api/routes/storage_s3.rs` | No engine part: the playout reads the local copy only |
 | Storage images | `composables/storageImages.ts`, `StorageImageGrid.vue`, `ImageViewer.vue` | Existing scoped file-access routes | Preview URL lifetime and stored-file downloads remain separate actions |
 | Programme sheets and clip marks | Storage sheet/program/mark editors and existing composables | `utils/xmltv/sheet.rs`, `utils/logo_marks.rs`, filesystem sidecars | Saved trim/ad/graphics marks are consumed by playout |
 | Playlist editing | `components/player/PlaylistPanel.vue`, `composables/playlistRows.ts`, `playlistDayActions.ts` | Playlist routes and file persistence | `player/input/playlist.rs` consumes authored playlists |

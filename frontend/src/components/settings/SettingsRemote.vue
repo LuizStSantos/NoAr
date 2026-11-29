@@ -4,19 +4,20 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
 import GraphicsApi from '@/components/graphics/GraphicsApi.vue'
+import ExternalTask from '@/components/settings/ExternalTask.vue'
 import LiveRemote from '@/components/settings/LiveRemote.vue'
 import Scte35Remote from '@/components/settings/Scte35Remote.vue'
 
 /**
- * Every way to control NoAr from outside without a login, one tab per
- * area: the live on air, the graphics and the SCTE-35 breaks, each with its
- * key, its commands and a tutorial.
+ * Every way to control NoAr from outside, one tab per area: the live on
+ * air, the graphics and the SCTE-35 breaks, each with its key, its commands
+ * and a tutorial, and a program of the user's run on every clip change.
  */
 const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
 
-const AREAS = ['live', 'graphics', 'scte35'] as const
+const AREAS = ['live', 'graphics', 'scte35', 'task'] as const
 type Area = (typeof AREAS)[number]
 
 /** The area in the address (`#graphics`), so links can open the right one. */
@@ -61,6 +62,7 @@ function open(name: Area) {
             <LiveRemote :open="route.hash === '#live-api'" />
         </div>
         <GraphicsApi v-else-if="area === 'graphics'" embedded />
-        <Scte35Remote v-else />
+        <Scte35Remote v-else-if="area === 'scte35'" />
+        <ExternalTask v-else />
     </div>
 </template>

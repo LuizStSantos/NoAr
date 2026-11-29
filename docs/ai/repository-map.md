@@ -13,19 +13,19 @@ Machine-generated navigation index; verify behavior against current source code.
 - `assets/`: 1 indexed files
 - `backend/`: 259 indexed files
 - `docker/`: 6 indexed files
-- `docs/`: 32 indexed files
-- `frontend/`: 190 indexed files
+- `docs/`: 33 indexed files
+- `frontend/`: 194 indexed files
 - `migrations/`: 38 indexed files
-- `qa/`: 50 indexed files
+- `qa/`: 51 indexed files
 - `site/`: 4 indexed files
 - `tests_assets/`: 15 indexed files
 
 ## Languages and formats
 
 - Rust: 253
-- Vue: 111
-- TypeScript: 94
-- Markdown: 86
+- Vue: 114
+- TypeScript: 96
+- Markdown: 87
 - SQL: 38
 - JSON: 30
 - Python: 27

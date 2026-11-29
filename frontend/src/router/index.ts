@@ -203,10 +203,22 @@ const router = createRouter({
                     meta: { showHeader: true, roles: ADMINS },
                 },
                 {
+                    path: 'programming',
+                    name: 'settings-programming',
+                    component: () => import('@/components/settings/SettingsProgramming.vue'),
+                    meta: { showHeader: true, roles: ADMINS },
+                },
+                {
+                    path: 'media',
+                    name: 'settings-media',
+                    component: () => import('@/components/settings/SettingsMedia.vue'),
+                    meta: { showHeader: true, roles: ADMINS },
+                },
+                {
+                    // Split into Programming and Media; old links land on the first.
                     path: 'playlist',
                     name: 'settings-playlist',
-                    component: () => import('@/components/settings/SettingsPlaylist.vue'),
-                    meta: { showHeader: true, roles: ADMINS },
+                    redirect: (to) => ({ path: '/configure/programming', query: to.query }),
                 },
                 {
                     // Moved to its own tab; old links still land there.
@@ -251,10 +263,16 @@ const router = createRouter({
                     meta: { showHeader: true, roles: ADMINS },
                 },
                 {
+                    // Its settings moved to Programming, Audio, Log and External control.
                     path: 'advanced',
                     name: 'settings-advanced',
-                    component: () => import('@/components/settings/SettingsAdvanced.vue'),
-                    meta: { showHeader: true, roles: ADMINS },
+                    redirect: (to) => ({ path: '/configure/programming', query: to.query }),
+                },
+                {
+                    path: 'channels',
+                    name: 'settings-channels',
+                    component: () => import('@/components/settings/SettingsChannels.vue'),
+                    meta: { showHeader: true, roles: ['global_admin'] },
                 },
                 {
                     path: 'users',

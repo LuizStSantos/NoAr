@@ -25,7 +25,8 @@ The module boundaries follow three established practices:
 
 The official source documents were consulted for this refactor. Dependency
 versions at review: Rust 1.99.1, Axum 0.8.9, Tokio 1.53.2, SQLx 0.9.0,
-Vue 3.5.43, Pinia 4.0.3 and TypeScript 6.0.3; runtime GStreamer 1.26.2.
+Vue 3.5.43, Pinia 4.0.3 and TypeScript 6.0.3; runtime GStreamer 1.26.2 (the
+image now builds GStreamer core and base 1.26.11; see [Docker](docker.md)).
 
 ```mermaid
 flowchart TD
