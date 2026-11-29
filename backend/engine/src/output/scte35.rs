@@ -568,10 +568,9 @@ impl SpliceControl {
     pub(crate) fn messages_due(&self, now: i64, key_frame: bool) -> Vec<Vec<u8>> {
         self.sync_plan();
         let mut state = self.lock();
-        let mut messages = Vec::new();
 
         if !state.active || state.error.is_some() {
-            return messages;
+            return Vec::new();
         }
 
         // The muxer writes video PES in the order it was given the packets.
@@ -579,14 +578,38 @@ impl SpliceControl {
             state.mux_delay = pts_diff(now, muxed);
         }
 
-        let preroll = (state.config.preroll_seconds * PTS_CLOCK as f64).round() as i64;
-        let pts_of_start: Vec<(i64, i64)> = state
+        // Copies keep quiet: the channel's control reports each break.
+        state.advance(now, key_frame, self.1.is_none())
+    }
+
+    /// No output muxes this plan; its copies mark the breaks. Output frame
+    /// `frame` went to the encoders, a key frame if `key_frame`: the plan
+    /// moves on with it, so its breaks go on air and end whatever happens
+    /// to the outputs, also while one of them stops.
+    pub(crate) fn frame_encoded(&self, frame: i64, key_frame: bool) {
+        let mut state = self.lock();
+
+        if state.active {
+            let now = state.pts(frame);
+            state.advance(now, key_frame, true);
+        }
+    }
+}
+
+impl SpliceState {
+    /// Moves the breaks on to `now`, a 90 kHz timestamp of the transport
+    /// stream, and returns the messages due before it. `report` logs the
+    /// breaks that go on air and end.
+    fn advance(&mut self, now: i64, key_frame: bool, report: bool) -> Vec<Vec<u8>> {
+        let mut messages = Vec::new();
+        let preroll = (self.config.preroll_seconds * PTS_CLOCK as f64).round() as i64;
+        let pts_of_start: Vec<(i64, i64)> = self
             .breaks
             .iter()
-            .map(|b| (state.pts(b.start), state.pts(b.end)))
+            .map(|b| (self.pts(b.start), self.pts(b.end)))
             .collect();
 
-        for (b, (start, end)) in state.breaks.iter_mut().zip(pts_of_start) {
+        for (b, (start, end)) in self.breaks.iter_mut().zip(pts_of_start) {
             let to_start = pts_diff(start, now);
             let to_end = pts_diff(end, now);
 
@@ -635,41 +658,37 @@ impl SpliceControl {
 
             if !b.on_air && to_start <= 0 {
                 b.on_air = true;
-                log::info!(
-                    "SCTE-35: break {} on air for {:.1} s",
-                    b.event_id,
-                    duration as f64 / PTS_CLOCK as f64
-                );
+                if report {
+                    log::info!(
+                        "SCTE-35: break {} on air for {:.1} s",
+                        b.event_id,
+                        duration as f64 / PTS_CLOCK as f64
+                    );
+                }
             }
         }
 
-        let ended: Vec<Break> = {
-            let (ended, kept): (Vec<Break>, Vec<Break>) = std::mem::take(&mut state.breaks)
-                .into_iter()
-                .partition(|b| {
-                    let start = state.pts(b.start);
-                    let end = state.pts(b.end);
+        let (ended, kept): (Vec<Break>, Vec<Break>) =
+            std::mem::take(&mut self.breaks).into_iter().partition(|b| {
+                let start = self.pts(b.start);
+                let end = self.pts(b.end);
 
-                    // A cancel goes out before the splice point or not at all.
-                    (b.cancelled && (b.cancel_sent || b.out_sent == 0 || pts_diff(start, now) <= 0))
-                        || (!b.cancelled && pts_diff(now, end) > 0)
-                });
-            state.breaks = kept;
-            ended
-        };
+                // A cancel goes out before the splice point or not at all.
+                (b.cancelled && (b.cancel_sent || b.out_sent == 0 || pts_diff(start, now) <= 0))
+                    || (!b.cancelled && pts_diff(now, end) > 0)
+            });
+        self.breaks = kept;
 
         for b in ended {
-            if !b.cancelled {
+            if report && !b.cancelled {
                 log::info!("SCTE-35: break {} ended", b.event_id);
             }
-            state.remember(&b);
+            self.remember(&b);
         }
 
         messages
     }
-}
 
-impl SpliceState {
     fn frames(&self, seconds: f64) -> Option<i64> {
         (seconds.is_finite() && seconds > 0.0 && self.fps > 0).then(|| {
             let micros = i128::from((seconds * 1_000_000.0).round() as i64);

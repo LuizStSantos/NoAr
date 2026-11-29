@@ -118,7 +118,12 @@ pub(crate) async fn apply_config_update(
         .map_err(|error| ServiceError::BadRequest(error.to_string()))?;
     validate_loudness(&data.audio)?;
     data.output.validate().map_err(ServiceError::BadRequest)?;
-    crate::utils::config::validate_extra_outputs(&data.output, &data.extra_outputs)
+    // A client that does not know the extra outputs keeps the saved ones;
+    // they are checked against the new main output all the same.
+    let extra_outputs = data
+        .extra_outputs
+        .get_or_insert_with(|| config.extra_outputs.clone().unwrap_or_default());
+    crate::utils::config::validate_extra_outputs(&data.output, extra_outputs)
         .map_err(ServiceError::BadRequest)?;
     data.scte35.validate().map_err(ServiceError::BadRequest)?;
     data.recording
@@ -242,6 +247,7 @@ pub(crate) async fn apply_config_update(
     let extra_outputs: Vec<_> = data
         .extra_outputs
         .iter()
+        .flatten()
         .map(crate::utils::config::ExtraOutput::to_row)
         .collect();
     handles::replace_extra_outputs_on(&mut transaction, id, &extra_outputs).await?;

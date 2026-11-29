@@ -135,7 +135,8 @@ export type Playlist = { day_start: string, length: string, infinit: boolean, };
  */
 export type PlayoutConfig = { general: General, mail: Mail, notification: Notification, logging: Logging, processing: Processing, audio: Audio, playlist: Playlist, storage: Storage, task: Task, recording: Recording, scte35: Scte35, output: Output, 
 /**
- * Outputs that carry the program next to the main one.
+ * Outputs that carry the program next to the main one. Always there
+ * when read; a change that leaves it out keeps the saved ones.
  */
 extra_outputs: Array<ExtraOutput>, };
 

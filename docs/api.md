@@ -136,7 +136,8 @@ main output's encoding, which must suit it. `scte35: true` marks the ad breaks
 on MPEG-TS and HLS outputs, and is refused on others. Each one is checked as
 `output` would be, with `output.fps`; two outputs cannot share an HLS folder,
 NDI name or DeckLink card. The list replaces the saved one: an output left
-out is deleted.
+out is deleted. A request without `extra_outputs` keeps the saved ones, which
+are checked against the new `output` all the same.
 Video settings are submitted as `output.video_options`: a string map whose
 allowed keys, values, numeric bounds, defaults, and visibility conditions are
 provided with the selected video codec by `GET /api/playout/codecs/{id}`.

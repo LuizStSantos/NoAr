@@ -453,10 +453,23 @@ async fn extra_outputs_are_saved_in_order_keep_their_ids_and_are_checked() {
     );
     assert_eq!(outputs[1]["id"].as_i64(), Some(backup_id));
     assert_eq!(
-        manager.config.read().await.extra_outputs.len(),
-        2,
+        manager
+            .config
+            .read()
+            .await
+            .extra_outputs
+            .as_ref()
+            .map(Vec::len),
+        Some(2),
         "the channel runs with what was saved"
     );
+
+    // A client that does not know them leaves them as they are.
+    let mut config = get().await;
+    config.as_object_mut().unwrap().remove("extra_outputs");
+    let (status, body) = put(config).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    assert_eq!(get().await["extra_outputs"], json!(outputs));
 }
 
 #[tokio::test]

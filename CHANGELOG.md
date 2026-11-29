@@ -25,7 +25,8 @@ one is tagged.
   also when the main output cannot (RTMP, NDI, SDI). The Player shows how
   each one reaches its destination; the playout status (`extra_outputs`) and
   `/health` (`outputs`) list them. In the API, `PlayoutConfig` has
-  `extra_outputs`; database migration 00037 adds them.
+  `extra_outputs` (a change that leaves it out keeps the saved ones);
+  database migration 00037 adds them.
 
 ## [3.5.0] - 2026-11-28
 

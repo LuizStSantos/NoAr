@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "d8b19711adbdfa06ede7d20dd0bd3f6cb06724eff9a531571912388ad6aae332",
+      "sha256": "8ab8e5622d1736d85fa63669b0d41b6b7a5aa02f15c42ad74cadb227227bc217",
       "language": "Markdown",
-      "bytes": 85317,
+      "bytes": 85370,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -6509,9 +6509,9 @@
       ]
     },
     "backend/app/src/player/output/playout.rs": {
-      "sha256": "b47d5d48651c71e45d40bbe760772ee8e16cdd1d48d096a6bff57a7d797b74d5",
+      "sha256": "6ec77e8494201f3f02fae19ae40f9b78abae21a2bf7b637461ffbcad421ee622",
       "language": "Rust",
-      "bytes": 53004,
+      "bytes": 53242,
       "symbols": [
         {
           "name": "channel_logo",
@@ -6579,167 +6579,167 @@
         },
         {
           "name": "play_hls",
-          "line": 443
+          "line": 453
         },
         {
           "name": "hls_watchdog",
-          "line": 475
+          "line": 485
         },
         {
           "name": "play_loop",
-          "line": 519
+          "line": 529
         },
         {
           "name": "playlist_breaks",
-          "line": 763
+          "line": 773
         },
         {
           "name": "next_source",
-          "line": 830
+          "line": 840
         },
         {
           "name": "preload_later",
-          "line": 841
+          "line": 851
         },
         {
           "name": "hls_playout_rate",
-          "line": 850
+          "line": 860
         },
         {
           "name": "hls_rate_correction",
-          "line": 878
+          "line": 888
         },
         {
           "name": "open_playout",
-          "line": 901
-        },
-        {
-          "name": "open_desktop_playout",
-          "line": 959
+          "line": 911
         },
         {
           "name": "open_desktop_playout",
           "line": 969
         },
         {
-          "name": "engine_output_config",
+          "name": "open_desktop_playout",
           "line": 979
         },
         {
+          "name": "engine_output_config",
+          "line": 989
+        },
+        {
           "name": "recording_config",
-          "line": 1061
+          "line": 1071
         },
         {
           "name": "disable_incompatible_recording",
-          "line": 1144
+          "line": 1154
         },
         {
           "name": "desktop_control_callback",
-          "line": 1155
+          "line": 1165
         },
         {
           "name": "validate_supported_config",
-          "line": 1181
+          "line": 1191
         },
         {
           "name": "subtitle_media_path",
-          "line": 1193
+          "line": 1203
         },
         {
           "name": "output_url",
-          "line": 1211
+          "line": 1221
         },
         {
           "name": "hls_playlist_path",
-          "line": 1222
+          "line": 1232
         },
         {
           "name": "play_plain",
-          "line": 1238
+          "line": 1248
         },
         {
           "name": "play_plain_from",
-          "line": 1249
+          "line": 1259
         },
         {
           "name": "playout_duration",
-          "line": 1278
+          "line": 1288
         },
         {
           "name": "engine_error",
-          "line": 1283
+          "line": 1293
         },
         {
           "name": "request_shutdown",
-          "line": 1287
+          "line": 1297
         },
         {
           "name": "tests",
-          "line": 1292
-        },
-        {
-          "name": "switch_timer_names_each_step_in_order",
           "line": 1302
         },
         {
+          "name": "switch_timer_names_each_step_in_order",
+          "line": 1312
+        },
+        {
           "name": "recording_test_config",
-          "line": 1316
+          "line": 1326
         },
         {
           "name": "startup_graphics_wait_for_authored_edits_and_do_not_resurrect_deleted_models",
-          "line": 1336
+          "line": 1346
         },
         {
           "name": "full_placeholder_keeps_explicit_duration",
-          "line": 1398
+          "line": 1408
         },
         {
           "name": "shorter_placeholder_slot_is_trimmed",
-          "line": 1410
+          "line": 1420
         },
         {
           "name": "regular_clip_keeps_loop_duration",
-          "line": 1422
+          "line": 1432
         },
         {
           "name": "hls_rate_correction_slows_down_when_playout_is_early",
-          "line": 1433
-        },
-        {
-          "name": "hls_rate_correction_speeds_up_when_playout_is_late",
-          "line": 1438
-        },
-        {
-          "name": "hls_rate_correction_ignores_tiny_delta",
           "line": 1443
         },
         {
-          "name": "hls_rate_correction_is_clamped",
+          "name": "hls_rate_correction_speeds_up_when_playout_is_late",
           "line": 1448
         },
         {
+          "name": "hls_rate_correction_ignores_tiny_delta",
+          "line": 1453
+        },
+        {
+          "name": "hls_rate_correction_is_clamped",
+          "line": 1458
+        },
+        {
           "name": "hls_rate_correction_ignores_delta_larger_than_clip",
-          "line": 1454
+          "line": 1464
         },
         {
           "name": "desktop_stop_requests_process_shutdown",
-          "line": 1460
+          "line": 1470
         },
         {
           "name": "desktop_override_disables_stream_copy_recording",
-          "line": 1469
+          "line": 1479
         },
         {
           "name": "desktop_override_disables_hls_variant_recording",
-          "line": 1476
+          "line": 1486
         },
         {
           "name": "desktop_override_keeps_dedicated_recording_encode",
-          "line": 1483
+          "line": 1493
         },
         {
           "name": "inactive_copy_source_disables_recording",
-          "line": 1491
+          "line": 1501
         }
       ]
     },
@@ -7302,9 +7302,9 @@
       ]
     },
     "backend/app/src/player/utils/mod.rs": {
-      "sha256": "4792b5d3927d66c5d0c4a066cbffab7d0db988548d3037075868c2bb09270d58",
+      "sha256": "319093d90b279731cac7f478040771827279ec12cd1b626113406ed112331080",
       "language": "Rust",
-      "bytes": 40214,
+      "bytes": 41685,
       "symbols": [
         {
           "name": "import",
@@ -7484,107 +7484,111 @@
         },
         {
           "name": "get_date_range",
-          "line": 845
+          "line": 856
         },
         {
           "name": "custom_format",
-          "line": 878
+          "line": 889
         },
         {
           "name": "tests",
-          "line": 951
+          "line": 962
         },
         {
           "name": "an_entry_keeps_marks_of_its_own",
-          "line": 954
+          "line": 965
         },
         {
           "name": "a_clip_after_midnight_of_a_playlist_still_on_air_counts_from_its_begin",
-          "line": 986
-        },
-        {
-          "name": "a_clip_or_event_that_runs_over_midnight_counts_on",
           "line": 997
         },
         {
+          "name": "a_clip_or_event_that_runs_over_midnight_counts_on",
+          "line": 1008
+        },
+        {
           "name": "the_time_into_a_clip_of_the_same_day_is_unchanged",
-          "line": 1003
+          "line": 1014
         },
         {
           "name": "get_date_yesterday_before_the_playlist_start",
-          "line": 1010
+          "line": 1021
         },
         {
           "name": "get_date_tomorrow_near_midnight",
-          "line": 1020
+          "line": 1031
         },
         {
           "name": "delta_tracks_a_clip_across_midnight",
-          "line": 1030
+          "line": 1041
+        },
+        {
+          "name": "segments_of_the_extra_hls_outputs_are_not_media_to_play",
+          "line": 1054
         },
         {
           "name": "images_receive_a_default_playout_duration",
-          "line": 1043
+          "line": 1087
         },
         {
           "name": "live_sources_receive_a_bounded_default_without_probing",
-          "line": 1051
-        },
-        {
-          "name": "live_sources_ignore_playlist_seek_and_keep_explicit_out",
-          "line": 1060
-        },
-        {
-          "name": "rist_sources_are_treated_as_remote_urls",
-          "line": 1076
-        },
-        {
-          "name": "add_probe_checks_external_audio_when_main_probe_is_cached",
-          "line": 1081
-        },
-        {
-          "name": "legacy_advertisement_category_is_serialized_as_ad",
           "line": 1095
         },
         {
+          "name": "live_sources_ignore_playlist_seek_and_keep_explicit_out",
+          "line": 1104
+        },
+        {
+          "name": "rist_sources_are_treated_as_remote_urls",
+          "line": 1120
+        },
+        {
+          "name": "add_probe_checks_external_audio_when_main_probe_is_cached",
+          "line": 1125
+        },
+        {
+          "name": "legacy_advertisement_category_is_serialized_as_ad",
+          "line": 1139
+        },
+        {
           "name": "non_advertisement_legacy_category_is_not_an_ad",
-          "line": 1113
+          "line": 1157
         },
         {
           "name": "custom_format_keeps_escaped_braces_without_args",
-          "line": 1131
+          "line": 1175
         },
         {
           "name": "custom_format_replaces_automatic_placeholders",
-          "line": 1136
+          "line": 1180
         },
         {
           "name": "custom_format_replaces_indexed_placeholders",
-          "line": 1141
+          "line": 1185
         },
         {
           "name": "custom_format_keeps_out_of_range_placeholders",
-          "line": 1150
+          "line": 1194
         },
         {
           "name": "playlist_file_path_builds_year_month_and_date",
-          "line": 1156
+          "line": 1200
         },
         {
           "name": "playlist_file_path_rejects_anything_but_a_date",
-          "line": 1164
+          "line": 1208
         },
         {
           "name": "a_last_modified_header_that_is_not_a_date_is_no_date",
-          "line": 1182
+          "line": 1226
         },
         {
           "name": "custom_format_keeps_invalid_or_unclosed_placeholders",
-          "line": 1195
+          "line": 1239
         },
         {
           "name": "a_video_plays_its_saved_trim_unless_the_clip_sets_its_own",
-          "line": 1202
+          "line": 1246
         }
       ]
     },
@@ -8191,9 +8195,9 @@
       ]
     },
     "backend/app/src/utils/config.rs": {
-      "sha256": "23d11f8fcedc1e889688322a3a0c2be823d4271c4109693a723d6f7876a63c44",
+      "sha256": "7972c14da6cecc0db147d111f293924dfe4b8e4764f74527e375ecc38b105125",
       "language": "Rust",
-      "bytes": 44179,
+      "bytes": 44325,
       "symbols": [
         {
           "name": "extra_output",
@@ -8257,378 +8261,378 @@
         },
         {
           "name": "Channel",
-          "line": 132
+          "line": 134
         },
         {
           "name": "Channel",
-          "line": 142
+          "line": 144
         },
         {
           "name": "new",
-          "line": 143
+          "line": 145
         },
         {
           "name": "General",
-          "line": 157
+          "line": 159
         },
         {
           "name": "General",
-          "line": 179
+          "line": 181
         },
         {
           "name": "new",
-          "line": 180
+          "line": 182
         },
         {
           "name": "Mail",
-          "line": 195
+          "line": 197
         },
         {
           "name": "Mail",
-          "line": 220
+          "line": 222
         },
         {
           "name": "new",
-          "line": 221
+          "line": 223
         },
         {
           "name": "Default",
-          "line": 237
+          "line": 239
         },
         {
           "name": "default",
-          "line": 238
+          "line": 240
         },
         {
           "name": "NotificationLevel",
-          "line": 257
+          "line": 259
         },
         {
           "name": "fmt",
-          "line": 265
+          "line": 267
         },
         {
           "name": "fmt",
-          "line": 266
+          "line": 268
         },
         {
           "name": "NotificationLevel",
-          "line": 276
+          "line": 278
         },
         {
           "name": "new",
-          "line": 277
+          "line": 279
         },
         {
           "name": "accepts",
-          "line": 293
+          "line": 295
         },
         {
           "name": "Notification",
-          "line": 305
+          "line": 307
         },
         {
           "name": "Notification",
-          "line": 319
+          "line": 321
         },
         {
           "name": "new",
-          "line": 320
+          "line": 322
         },
         {
           "name": "Default",
-          "line": 332
+          "line": 334
         },
         {
           "name": "default",
-          "line": 333
+          "line": 335
         },
         {
           "name": "notification_level_tests",
-          "line": 346
+          "line": 348
         },
         {
           "name": "fatal_notifications_only_accept_fatal_records",
-          "line": 352
+          "line": 354
         },
         {
           "name": "error_notifications_include_fatal_and_regular_errors",
-          "line": 358
+          "line": 360
         },
         {
           "name": "info_notifications_exclude_debug_and_trace_records",
-          "line": 365
+          "line": 367
         },
         {
           "name": "unknown_notification_level_falls_back_to_fatal",
-          "line": 372
+          "line": 374
         },
         {
           "name": "the_media_log_level_is_read_under_its_old_name_too",
-          "line": 377
+          "line": 379
         },
         {
           "name": "Logging",
-          "line": 407
+          "line": 409
         },
         {
           "name": "LoggingFields",
-          "line": 423
+          "line": 425
         },
         {
           "name": "From",
-          "line": 436
+          "line": 438
         },
         {
           "name": "from",
-          "line": 437
+          "line": 439
         },
         {
           "name": "Logging",
-          "line": 454
+          "line": 456
         },
         {
           "name": "new",
-          "line": 455
+          "line": 457
         },
         {
           "name": "Processing",
-          "line": 474
+          "line": 476
         },
         {
           "name": "SceneLogo",
-          "line": 541
+          "line": 543
         },
         {
           "name": "SceneLShape",
-          "line": 556
+          "line": 558
         },
         {
           "name": "GraphicsScene",
-          "line": 566
+          "line": 568
         },
         {
           "name": "GraphicsScene",
-          "line": 591
+          "line": 593
         },
         {
           "name": "slug",
-          "line": 594
+          "line": 596
         },
         {
           "name": "GraphicsScene",
-          "line": 599
-        },
-        {
-          "name": "check",
           "line": 601
         },
         {
+          "name": "check",
+          "line": 603
+        },
+        {
           "name": "slug",
-          "line": 640
+          "line": 642
         },
         {
           "name": "default_lshape_scale",
-          "line": 654
+          "line": 656
         },
         {
           "name": "default_lshape_corner",
-          "line": 658
+          "line": 660
         },
         {
           "name": "LogoTransition",
-          "line": 666
+          "line": 668
         },
         {
           "name": "LogoTransition",
-          "line": 672
+          "line": 674
         },
         {
           "name": "new",
-          "line": 673
+          "line": 675
         },
         {
           "name": "engine",
-          "line": 680
+          "line": 682
         },
         {
           "name": "fmt",
-          "line": 688
+          "line": 690
         },
         {
           "name": "fmt",
-          "line": 689
+          "line": 691
         },
         {
           "name": "default_vtt_name",
-          "line": 697
+          "line": 699
         },
         {
           "name": "default_vtt_language",
-          "line": 701
+          "line": 703
         },
         {
           "name": "Processing",
-          "line": 705
+          "line": 707
         },
         {
           "name": "new",
-          "line": 706
+          "line": 708
         },
         {
           "name": "check_graphics_scenes",
-          "line": 735
+          "line": 737
         },
         {
           "name": "lshape_config",
-          "line": 761
+          "line": 763
         },
         {
           "name": "logo_transitions",
-          "line": 794
+          "line": 796
         },
         {
           "name": "hls_subtitle",
-          "line": 813
+          "line": 815
         },
         {
           "name": "Audio",
-          "line": 830
+          "line": 832
         },
         {
           "name": "Audio",
-          "line": 860
+          "line": 862
         },
         {
           "name": "new",
-          "line": 861
+          "line": 863
         },
         {
           "name": "Playlist",
-          "line": 896
+          "line": 898
         },
         {
           "name": "Playlist",
-          "line": 908
+          "line": 910
         },
         {
           "name": "new",
-          "line": 909
+          "line": 911
         },
         {
           "name": "Storage",
-          "line": 922
+          "line": 924
         },
         {
           "name": "Storage",
-          "line": 943
+          "line": 945
         },
         {
           "name": "new",
-          "line": 944
+          "line": 946
         },
         {
           "name": "Task",
-          "line": 964
+          "line": 966
         },
         {
           "name": "Task",
-          "line": 969
+          "line": 971
         },
         {
           "name": "new",
-          "line": 970
+          "line": 972
         },
         {
           "name": "Scte35",
-          "line": 983
+          "line": 985
         },
         {
           "name": "Default",
-          "line": 998
+          "line": 1000
         },
         {
           "name": "default",
-          "line": 999
+          "line": 1001
         },
         {
           "name": "Scte35",
-          "line": 1011
+          "line": 1013
         },
         {
           "name": "new",
-          "line": 1012
+          "line": 1014
         },
         {
           "name": "engine_config",
-          "line": 1023
+          "line": 1025
         },
         {
           "name": "validate",
-          "line": 1030
+          "line": 1032
         },
         {
           "name": "signals",
-          "line": 1052
+          "line": 1054
         },
         {
           "name": "string_to_log_level",
-          "line": 1057
+          "line": 1059
         },
         {
           "name": "PlayoutConfig",
-          "line": 1067
+          "line": 1069
         },
         {
           "name": "new",
-          "line": 1068
+          "line": 1070
         },
         {
           "name": "dump",
-          "line": 1165
+          "line": 1167
         },
         {
           "name": "import",
-          "line": 1174
+          "line": 1176
         },
         {
           "name": "get_config",
-          "line": 1192
+          "line": 1194
         },
         {
           "name": "external_live_source_tests",
-          "line": 1292
+          "line": 1294
         },
         {
           "name": "configuration_api_has_no_input_server_settings",
-          "line": 1296
+          "line": 1298
         },
         {
           "name": "legacy_input_server_payload_cannot_restore_listener_settings",
-          "line": 1303
+          "line": 1305
         },
         {
           "name": "graphics_scene_tests",
-          "line": 1320
+          "line": 1322
         },
         {
           "name": "scene",
-          "line": 1323
+          "line": 1325
         },
         {
           "name": "a_scene_is_called_by_its_name_in_lower_case_with_dashes",
-          "line": 1331
+          "line": 1333
         },
         {
           "name": "scenes_need_unique_names_and_valid_values",
-          "line": 1338
+          "line": 1340
         }
       ]
     },
     "backend/app/src/utils/config/extra_output.rs": {
-      "sha256": "26a66e6e8a77dd2ef6b2ea816392a41ab048eca06e581134f6dec113706e7e11",
+      "sha256": "b1c5425f4eaf85cf3b5a137ba673f2beec90987d8469ebe54158039b8a1f1588",
       "language": "Rust",
-      "bytes": 23267,
+      "bytes": 23703,
       "symbols": [
         {
           "name": "ExtraOutput",
@@ -8683,52 +8687,56 @@
           "line": 273
         },
         {
-          "name": "engine",
+          "name": "hls_directory",
           "line": 308
         },
         {
+          "name": "engine",
+          "line": 316
+        },
+        {
           "name": "validate_hls_folder",
-          "line": 376
+          "line": 386
         },
         {
           "name": "card",
-          "line": 400
-        },
-        {
-          "name": "validate_extra_outputs",
           "line": 410
         },
         {
+          "name": "validate_extra_outputs",
+          "line": 420
+        },
+        {
           "name": "tests",
-          "line": 461
+          "line": 471
         },
         {
           "name": "main",
-          "line": 464
+          "line": 474
         },
         {
           "name": "extra",
-          "line": 491
+          "line": 501
         },
         {
           "name": "an_extra_output_is_saved_and_read_back_unchanged",
-          "line": 528
+          "line": 538
         },
         {
           "name": "scte35_goes_only_where_mpeg_ts_or_hls_goes",
-          "line": 544
+          "line": 554
         },
         {
           "name": "an_extra_output_is_checked_with_the_main_encoding_unless_it_has_its_own",
-          "line": 563
+          "line": 573
         },
         {
           "name": "extra_outputs_do_not_share_names_folders_ndi_sources_or_cards",
-          "line": 578
+          "line": 588
         },
         {
           "name": "the_desktop_window_has_no_extra_outputs",
-          "line": 617
+          "line": 627
         }
       ]
     },
@@ -9015,9 +9023,9 @@
       ]
     },
     "backend/app/src/utils/config/update.rs": {
-      "sha256": "84ee0a16af5aeafe50f67e08a793faf4d08d11a30158f941e8ab1570fe17d43b",
+      "sha256": "0f04ac1439936d068bbd9a8efb7b633e17a5298656262e556a9b171e6662dcd5",
       "language": "Rust",
-      "bytes": 28820,
+      "bytes": 29108,
       "symbols": [
         {
           "name": "MailQueues",
@@ -9029,63 +9037,63 @@
         },
         {
           "name": "requires_playout_restart",
-          "line": 306
+          "line": 312
         },
         {
           "name": "validate_loudness",
-          "line": 362
+          "line": 368
         },
         {
           "name": "tests",
-          "line": 435
+          "line": 441
         },
         {
           "name": "changing_the_external_output_requires_playout_restart",
-          "line": 440
+          "line": 446
         },
         {
           "name": "later_volume_save_still_requires_restart_for_unapplied_output_change",
-          "line": 448
+          "line": 454
         },
         {
           "name": "notification_and_volume_changes_do_not_require_restart",
-          "line": 460
+          "line": 466
         },
         {
           "name": "guide_logo_and_logo_key_do_not_require_restart",
-          "line": 471
+          "line": 477
         },
         {
           "name": "channel_logo_changes_apply_without_restart",
-          "line": 481
+          "line": 487
         },
         {
           "name": "logo_transitions_apply_without_restart",
-          "line": 498
+          "line": 504
         },
         {
           "name": "logo_transition_length_must_be_a_sensible_number",
-          "line": 509
+          "line": 515
         },
         {
           "name": "the_lshape_is_off_without_a_graphic_and_checks_its_settings",
-          "line": 531
+          "line": 537
         },
         {
           "name": "loudness_parameter_changes_do_not_require_restart",
-          "line": 559
+          "line": 565
         },
         {
           "name": "scope_changes_require_restart_but_dynamics_parameters_do_not",
-          "line": 569
+          "line": 575
         },
         {
           "name": "dynamics_validation_rejects_invalid_scope_and_detector_parameters",
-          "line": 593
+          "line": 599
         },
         {
           "name": "output_change_requires_restart",
-          "line": 677
+          "line": 683
         }
       ]
     },
@@ -12518,9 +12526,9 @@
       ]
     },
     "backend/app/tests/api/configuration.rs": {
-      "sha256": "03bc1e2c4a29d928fb28100c7295b3da87eff23ff5cf80a33df53e53263d1051",
+      "sha256": "749442b89e481f1eaffd8b2a28a8907df7482fce1879de7ac74a2f12cc9c3f03",
       "language": "Rust",
-      "bytes": 19140,
+      "bytes": 19558,
       "symbols": [
         {
           "name": "configuration_and_output_routes_cover_crud_and_permissions",
@@ -12532,7 +12540,7 @@
         },
         {
           "name": "test_alerts_need_a_server_and_an_admin",
-          "line": 464
+          "line": 477
         }
       ]
     },
@@ -19725,9 +19733,9 @@
       ]
     },
     "backend/engine/src/output/encoded.rs": {
-      "sha256": "4e6d5084079f20920af051ffce655070d91ace9b7da7eb9a691ca2c4616936b5",
+      "sha256": "f09f4f07be5175b3a69c1c3d9caf6da976db28fe4a779d7d55eaa762136d09e5",
       "language": "Rust",
-      "bytes": 72154,
+      "bytes": 78817,
       "symbols": [
         {
           "name": "extra",
@@ -19747,430 +19755,446 @@
         },
         {
           "name": "Destination",
-          "line": 96
+          "line": 98
         },
         {
           "name": "new",
-          "line": 97
+          "line": 99
         },
         {
           "name": "failure",
-          "line": 143
+          "line": 146
         },
         {
           "name": "disable",
-          "line": 150
+          "line": 153
         },
         {
           "name": "push",
-          "line": 159
+          "line": 162
         },
         {
           "name": "poll",
-          "line": 200
+          "line": 215
         },
         {
           "name": "finish",
-          "line": 245
+          "line": 260
         },
         {
           "name": "stream",
-          "line": 277
+          "line": 292
         },
         {
           "name": "hls",
-          "line": 351
+          "line": 366
         },
         {
           "name": "recording",
-          "line": 451
+          "line": 466
         },
         {
           "name": "Drop",
-          "line": 484
+          "line": 499
         },
         {
           "name": "drop",
-          "line": 485
-        },
-        {
-          "name": "Encoder",
-          "line": 490
-        },
-        {
-          "name": "Encoder",
           "line": 500
         },
         {
+          "name": "Encoder",
+          "line": 505
+        },
+        {
+          "name": "Encoder",
+          "line": 515
+        },
+        {
           "name": "new",
-          "line": 501
+          "line": 516
         },
         {
           "name": "attach",
-          "line": 664
+          "line": 679
+        },
+        {
+          "name": "join",
+          "line": 688
         },
         {
           "name": "detach",
-          "line": 672
+          "line": 695
         },
         {
           "name": "force_key_unit",
-          "line": 680
+          "line": 704
         },
         {
           "name": "add_cue",
-          "line": 691
+          "line": 715
         },
         {
           "name": "poll",
-          "line": 706
+          "line": 730
         },
         {
           "name": "finish",
-          "line": 734
+          "line": 758
         },
         {
           "name": "Drop",
-          "line": 781
+          "line": 805
         },
         {
           "name": "drop",
-          "line": 782
-        },
-        {
-          "name": "Backlog",
-          "line": 797
-        },
-        {
-          "name": "backlog",
           "line": 806
         },
         {
+          "name": "Backlog",
+          "line": 821
+        },
+        {
+          "name": "backlog",
+          "line": 830
+        },
+        {
           "name": "feed",
-          "line": 820
+          "line": 844
         },
         {
           "name": "EncodedOutput",
-          "line": 837
+          "line": 861
         },
         {
           "name": "EncodedOutput",
-          "line": 866
+          "line": 890
         },
         {
           "name": "open_recording",
-          "line": 868
+          "line": 892
         },
         {
           "name": "open",
-          "line": 894
+          "line": 918
         },
         {
           "name": "open_with_hls_health",
-          "line": 898
+          "line": 922
         },
         {
           "name": "audio_frame_size",
-          "line": 1160
+          "line": 1187
         },
         {
           "name": "set_playout_rate",
-          "line": 1164
+          "line": 1191
         },
         {
           "name": "poll",
-          "line": 1168
+          "line": 1195
         },
         {
           "name": "encode_video",
-          "line": 1193
+          "line": 1220
         },
         {
           "name": "warn_behind",
-          "line": 1258
+          "line": 1292
         },
         {
           "name": "held_video_frame",
-          "line": 1271
+          "line": 1305
         },
         {
           "name": "encode_audio",
-          "line": 1275
+          "line": 1309
         },
         {
           "name": "encode_processed_audio",
-          "line": 1278
+          "line": 1312
         },
         {
           "name": "audio",
-          "line": 1282
+          "line": 1316
         },
         {
           "name": "write_vtt_subtitles",
-          "line": 1344
+          "line": 1378
         },
         {
           "name": "clear_vtt_subtitles",
-          "line": 1364
+          "line": 1398
         },
         {
           "name": "advance_vtt_subtitles",
-          "line": 1368
+          "line": 1402
         },
         {
           "name": "finish",
-          "line": 1388
+          "line": 1422
         },
         {
           "name": "clock_time",
-          "line": 1421
+          "line": 1455
         },
         {
           "name": "packed_video_buffer",
-          "line": 1430
-        },
-        {
-          "name": "configure_rendition",
           "line": 1464
         },
         {
+          "name": "configure_rendition",
+          "line": 1498
+        },
+        {
           "name": "apply_metadata",
-          "line": 1477
+          "line": 1511
         },
         {
           "name": "tests",
-          "line": 1505
+          "line": 1539
         },
         {
           "name": "a_preview_encoder_behind_drops_frames_and_a_program_encoder_stops",
-          "line": 1509
+          "line": 1543
         },
         {
           "name": "a_stalled_preview_encoder_drops_frames_and_a_stalled_program_encoder_fails",
-          "line": 1538
+          "line": 1572
         },
         {
           "name": "directory",
-          "line": 1565
-        },
-        {
-          "name": "video",
-          "line": 1576
-        },
-        {
-          "name": "encode_seconds",
-          "line": 1594
-        },
-        {
-          "name": "encode_ticks",
           "line": 1599
         },
         {
+          "name": "video",
+          "line": 1610
+        },
+        {
+          "name": "encode_seconds",
+          "line": 1628
+        },
+        {
+          "name": "encode_ticks",
+          "line": 1633
+        },
+        {
           "name": "probe",
-          "line": 1620
+          "line": 1654
         },
         {
           "name": "scte35_messages",
-          "line": 1635
+          "line": 1669
         },
         {
           "name": "extra",
-          "line": 1646
+          "line": 1680
         },
         {
           "name": "file_stream",
-          "line": 1656
+          "line": 1690
         },
         {
           "name": "small_hls",
-          "line": 1666
+          "line": 1700
         },
         {
           "name": "extra_outputs_carry_the_program_and_mark_breaks_the_main_output_cannot",
-          "line": 1685
+          "line": 1719
+        },
+        {
+          "name": "the_main_encoder_has_key_frames_where_each_shared_hls_output_cuts",
+          "line": 1786
+        },
+        {
+          "name": "breaks_go_on_while_the_first_extra_output_that_marks_them_is_down",
+          "line": 1825
+        },
+        {
+          "name": "an_extra_output_joining_the_main_encoder_starts_at_a_key_frame",
+          "line": 1859
         },
         {
           "name": "a_failing_extra_output_stops_alone_and_opens_again",
-          "line": 1747
+          "line": 1900
         },
         {
           "name": "i420_transfer_honors_native_plane_alignment",
-          "line": 1778
+          "line": 1931
         },
         {
           "name": "output_audio_is_resampled_to_the_selected_rate_on_the_same_timeline",
-          "line": 1809
+          "line": 1962
         },
         {
           "name": "native_file_output_keeps_audio_and_video_on_the_same_timeline",
-          "line": 1832
+          "line": 1985
         },
         {
           "name": "native_hls_finalizes_playable_segments_and_vtt",
-          "line": 1864
+          "line": 2017
         },
         {
           "name": "standalone_recording_uses_its_encode_dimensions",
-          "line": 1923
+          "line": 2076
         }
       ]
     },
     "backend/engine/src/output/encoded/extra.rs": {
-      "sha256": "648853c063f5a5efa2a0342bcff23be0f8d191d148d48c151682bbd76a440e9f",
+      "sha256": "2c6767fd9c8045e279a7245d1a83f2c658d24dcec45f28f5bad75f60f607e290",
       "language": "Rust",
-      "bytes": 19292,
+      "bytes": 19183,
       "symbols": [
         {
-          "name": "SpliceRole",
-          "line": 39
-        },
-        {
           "name": "Extra",
-          "line": 47
+          "line": 37
         },
         {
           "name": "Running",
-          "line": 57
+          "line": 50
         },
         {
           "name": "plan",
-          "line": 71
+          "line": 62
         },
         {
           "name": "any_carries_scte35",
-          "line": 102
+          "line": 83
         },
         {
           "name": "hls_keyframe_interval",
-          "line": 112
+          "line": 93
         },
         {
           "name": "shared_hls_keyframes",
-          "line": 122
+          "line": 103
         },
         {
           "name": "Extra",
-          "line": 136
+          "line": 118
         },
         {
           "name": "shares_main_encode",
-          "line": 138
+          "line": 120
         },
         {
           "name": "name",
-          "line": 142
+          "line": 124
         },
         {
           "name": "destination",
-          "line": 147
+          "line": 129
         },
         {
           "name": "reports_its_link",
-          "line": 157
+          "line": 139
         },
         {
           "name": "start",
-          "line": 162
+          "line": 144
         },
         {
           "name": "failed",
-          "line": 181
+          "line": 163
         },
         {
           "name": "encoding",
-          "line": 192
+          "line": 174
         },
         {
           "name": "splice_control",
-          "line": 204
+          "line": 186
         },
         {
           "name": "open",
-          "line": 211
+          "line": 190
+        },
+        {
+          "name": "open_into",
+          "line": 205
         },
         {
           "name": "stop",
-          "line": 329
+          "line": 327
         },
         {
           "name": "poll",
-          "line": 338
+          "line": 336
         },
         {
           "name": "push_video",
-          "line": 350
+          "line": 348
         },
         {
           "name": "push_audio",
-          "line": 365
+          "line": 363
         },
         {
           "name": "warn_behind",
-          "line": 379
+          "line": 377
         },
         {
           "name": "force_key_unit",
-          "line": 394
+          "line": 393
         },
         {
           "name": "add_cue",
-          "line": 404
+          "line": 403
         },
         {
           "name": "finish",
-          "line": 414
+          "line": 413
         },
         {
           "name": "RawSink",
+          "line": 437
+        },
+        {
+          "name": "push_video",
           "line": 438
         },
         {
-          "name": "push_video",
+          "name": "push_audio",
           "line": 439
         },
         {
-          "name": "push_audio",
-          "line": 440
+          "name": "RawSink",
+          "line": 442
         },
         {
-          "name": "RawSink",
+          "name": "push_video",
           "line": 443
         },
         {
-          "name": "push_video",
-          "line": 444
-        },
-        {
           "name": "push_audio",
-          "line": 448
+          "line": 447
         },
         {
           "name": "RawSink",
-          "line": 453
+          "line": 452
         },
         {
           "name": "push_video",
-          "line": 454
+          "line": 453
         },
         {
           "name": "push_audio",
-          "line": 458
+          "line": 457
         },
         {
           "name": "Running",
-          "line": 463
+          "line": 462
         },
         {
           "name": "attach",
-          "line": 464
+          "line": 463
         },
         {
           "name": "push",
-          "line": 490
+          "line": 489
         },
         {
           "name": "check",
-          "line": 521
+          "line": 520
         }
       ]
     },
@@ -21254,9 +21278,9 @@
       ]
     },
     "backend/engine/src/output/scte35.rs": {
-      "sha256": "97470194be88aad9abe22e38bdbb1cc4858667e3fad10cdfb63d02690c9d8f99",
+      "sha256": "07c0c9af140a83a00b1434dd4002affbc056b6ec98e5d1494ab14958bec34979",
       "language": "Rust",
-      "bytes": 58407,
+      "bytes": 59285,
       "symbols": [
         {
           "name": "Scte35Config",
@@ -21419,212 +21443,220 @@
           "line": 568
         },
         {
+          "name": "frame_encoded",
+          "line": 589
+        },
+        {
           "name": "SpliceState",
-          "line": 672
+          "line": 599
+        },
+        {
+          "name": "advance",
+          "line": 603
         },
         {
           "name": "frames",
-          "line": 673
+          "line": 692
         },
         {
           "name": "frames_or_zero",
-          "line": 681
+          "line": 700
         },
         {
           "name": "preroll_frames",
-          "line": 686
+          "line": 705
         },
         {
           "name": "pts",
-          "line": 691
+          "line": 710
         },
         {
           "name": "wall_time",
-          "line": 699
+          "line": 718
         },
         {
           "name": "schedule",
-          "line": 711
+          "line": 730
         },
         {
           "name": "retire_cancelled",
-          "line": 751
+          "line": 770
         },
         {
           "name": "remember",
-          "line": 762
+          "line": 781
         },
         {
           "name": "info",
-          "line": 776
+          "line": 795
         },
         {
           "name": "info_by_id",
-          "line": 799
+          "line": 818
         },
         {
           "name": "pts_diff",
-          "line": 808
+          "line": 827
         },
         {
           "name": "SpliceInsert",
-          "line": 820
+          "line": 839
         },
         {
           "name": "splice_insert",
-          "line": 831
+          "line": 850
         },
         {
           "name": "splice_insert_cancel",
-          "line": 859
+          "line": 878
         },
         {
           "name": "time_field",
-          "line": 869
+          "line": 888
         },
         {
           "name": "splice_info_section",
-          "line": 881
+          "line": 900
         },
         {
           "name": "crc32_mpeg2",
-          "line": 916
+          "line": 935
         },
         {
           "name": "TsInjector",
-          "line": 937
+          "line": 956
         },
         {
           "name": "TsInjector",
-          "line": 950
+          "line": 969
         },
         {
           "name": "new",
-          "line": 951
+          "line": 970
         },
         {
           "name": "process",
-          "line": 965
+          "line": 984
         },
         {
           "name": "fail",
-          "line": 1007
+          "line": 1026
         },
         {
           "name": "packet",
-          "line": 1012
+          "line": 1031
         },
         {
           "name": "section_packet",
-          "line": 1047
+          "line": 1066
         },
         {
           "name": "rewrite_pmt",
-          "line": 1060
+          "line": 1079
         },
         {
           "name": "payload_start",
-          "line": 1085
+          "line": 1104
         },
         {
           "name": "psi_section",
-          "line": 1099
+          "line": 1118
         },
         {
           "name": "pat_first_pmt_pid",
-          "line": 1116
-        },
-        {
-          "name": "add_scte35_to_pmt",
           "line": 1135
         },
         {
-          "name": "pes_pts",
-          "line": 1242
+          "name": "add_scte35_to_pmt",
+          "line": 1154
         },
         {
-          "name": "tests",
+          "name": "pes_pts",
           "line": 1261
         },
         {
+          "name": "tests",
+          "line": 1280
+        },
+        {
           "name": "Parsed",
-          "line": 1266
+          "line": 1285
         },
         {
           "name": "parse",
-          "line": 1275
+          "line": 1294
         },
         {
           "name": "crc_matches_the_mpeg2_check_value",
-          "line": 1333
+          "line": 1352
         },
         {
           "name": "a_break_out_carries_its_time_duration_and_auto_return",
-          "line": 1338
+          "line": 1357
         },
         {
           "name": "a_return_and_a_cancel_read_back",
-          "line": 1360
+          "line": 1379
         },
         {
           "name": "timestamps_compare_across_the_33_bit_wrap",
-          "line": 1376
+          "line": 1395
         },
         {
           "name": "psi_packet",
-          "line": 1382
+          "line": 1401
         },
         {
           "name": "with_crc",
-          "line": 1393
+          "line": 1412
         },
         {
           "name": "pat_and_pmt",
-          "line": 1403
+          "line": 1422
         },
         {
           "name": "video_packet",
-          "line": 1415
+          "line": 1434
         },
         {
           "name": "sections_on",
-          "line": 1433
+          "line": 1452
         },
         {
           "name": "the_pmt_lists_the_scte35_stream_with_its_descriptors",
-          "line": 1444
+          "line": 1463
         },
         {
           "name": "native_pmt_adaptation_stuffing_is_reclaimed_and_cached_correctly",
-          "line": 1464
+          "line": 1483
         },
         {
           "name": "active_control",
-          "line": 1492
+          "line": 1511
         },
         {
           "name": "a_break_is_announced_ahead_repeated_and_returned_from",
-          "line": 1506
+          "line": 1525
         },
         {
           "name": "breaks_marked_in_a_clip_splice_at_their_frames_and_go_when_it_is_cut",
-          "line": 1585
+          "line": 1604
         },
         {
           "name": "a_break_after_a_cut_clip_is_called_off",
-          "line": 1619
+          "line": 1638
         },
         {
           "name": "a_manual_break_starts_after_the_preroll_and_cannot_overlap",
-          "line": 1662
+          "line": 1681
         },
         {
           "name": "a_rendition_dates_its_hls_breaks_from_the_playout_start",
-          "line": 1691
+          "line": 1710
         },
         {
           "name": "a_lagging_rendition_emits_its_own_copies_after_the_primary_retires_a_break",
-          "line": 1699
+          "line": 1718
         }
       ]
     },
@@ -23614,15 +23646,15 @@
       "symbols": []
     },
     "docs/ad_breaks.md": {
-      "sha256": "eaa77eb4aa208390e068e3676dcc5a99e81e40aa0207cbbe34c2e5df9f2432d6",
+      "sha256": "cc3f88726feda2114a08495aa708ea017c975a7d0dabe493ecca4e0d529d5a18",
       "language": "Markdown",
-      "bytes": 9552,
+      "bytes": 9582,
       "symbols": []
     },
     "docs/api.md": {
-      "sha256": "d319396e333c8ebe50d309631590ed165e66889728041f638aa46e3e8fe2218f",
+      "sha256": "cffd10464b0441d691dee7040f60a311114797944546ffe14d928690e284b7c5",
       "language": "Markdown",
-      "bytes": 81610,
+      "bytes": 81723,
       "symbols": []
     },
     "docs/closed_captions.md": {
@@ -23716,9 +23748,9 @@
       "symbols": []
     },
     "docs/output.md": {
-      "sha256": "4f72b1282986136a5056b3c1d8b73d2e6d7d3303bace590f9f704e44aff4da81",
+      "sha256": "123c6667d9a824fedfee5df3aa68cfda38781e9d83fc7d0735806606c96dbaf8",
       "language": "Markdown",
-      "bytes": 10321,
+      "bytes": 10546,
       "symbols": []
     },
     "docs/playlist_gen.md": {
@@ -36139,9 +36171,9 @@
       ]
     },
     "frontend/src/types/playout_config.d.ts": {
-      "sha256": "e6517cec0ccf8988b94446637b1f0c3217397ac57d2ecc878801be2259c34170",
+      "sha256": "3c1a55f7e7ed03a676466a76012fd89ed035696c54260743d16c3acc5ea24d6b",
       "language": "TypeScript",
-      "bytes": 9119,
+      "bytes": 9196,
       "symbols": [
         {
           "name": "Audio",
@@ -36197,43 +36229,43 @@
         },
         {
           "name": "ProcessMode",
-          "line": 142
+          "line": 143
         },
         {
           "name": "Processing",
-          "line": 144
+          "line": 145
         },
         {
           "name": "Recording",
-          "line": 194
+          "line": 195
         },
         {
           "name": "RecordingSource",
-          "line": 196
+          "line": 197
         },
         {
           "name": "SceneLShape",
-          "line": 201
+          "line": 202
         },
         {
           "name": "SceneLogo",
-          "line": 206
+          "line": 207
         },
         {
           "name": "Scte35",
-          "line": 212
+          "line": 213
         },
         {
           "name": "Storage",
-          "line": 232
+          "line": 233
         },
         {
           "name": "StreamType",
-          "line": 239
+          "line": 240
         },
         {
           "name": "Task",
-          "line": 241
+          "line": 242
         }
       ]
     },

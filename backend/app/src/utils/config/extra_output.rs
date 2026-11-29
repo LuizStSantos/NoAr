@@ -2,7 +2,7 @@
 
 use std::{
     collections::{BTreeMap, HashSet},
-    path::Path,
+    path::{Path, PathBuf},
 };
 
 use serde::{Deserialize, Serialize};
@@ -303,6 +303,14 @@ impl ExtraOutput {
         self.as_output(main).validate().map_err(fail)
     }
 
+    /// The folder an HLS output writes in, under the channel's `public`
+    /// folder. Its segments are not media to play.
+    pub fn hls_directory(&self, public: &Path) -> Option<PathBuf> {
+        let folder = self.hls_folder.trim();
+
+        (self.mode == OutputMode::HLS && !folder.is_empty()).then(|| public.join(folder))
+    }
+
     /// The engine's description of it. `status` is where it reports how it
     /// reaches its destination.
     pub fn engine(
@@ -326,7 +334,9 @@ impl ExtraOutput {
                 metadata_options: output.metadata_options.clone(),
             },
             OutputMode::HLS => {
-                let folder = public.join(self.hls_folder.trim());
+                let folder = self
+                    .hls_directory(public)
+                    .ok_or_else(|| "an HLS folder is required".to_string())?;
                 std::fs::create_dir_all(&folder)
                     .map_err(|error| format!("creating {}: {error}", folder.display()))?;
                 noar_engine::ExtraTarget::Hls {

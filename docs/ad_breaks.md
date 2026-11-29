@@ -16,7 +16,8 @@ has commercials of its own.
   [extra output](output.md#extra-outputs) with **Mark the ad breaks** on.
   SCTE-35 travels inside the MPEG-TS next to the video. Every output that
   marks them carries the same breaks; when the main output cannot (RTMP, NDI,
-  SDI), the first extra output that marks them announces each break. The HLS output also writes the breaks as
+  SDI), the breaks go on air and end on time also while an extra output that
+  marks them is down. The HLS output also writes the breaks as
   `#EXT-X-DATERANGE` and `#EXT-X-CUE-OUT` tags; that is experimental and not
   yet checked with an ad platform (see [the study](scte35.md)). RTMP carries
   no SCTE-35; with it the page says so and nothing is marked.

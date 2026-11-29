@@ -112,15 +112,18 @@ control and SRT as a backup.
 - **Failures.** An extra output never stops the channel. When one fails (its
   HLS folder cannot be written, a card is missing, its encoder stops), it
   alone stops, the Player says why, and it opens again after 5 s, then up to
-  every minute. Network streams reconnect by themselves, as the main one does
-  ([When the destination is down](#when-the-destination-is-down)).
+  every minute. An output on the main encoding starts again at a key frame,
+  asked for at once. Network streams reconnect by themselves, as the main one
+  does ([When the destination is down](#when-the-destination-is-down)).
 - **Ad breaks.** An SRT, UDP, custom MPEG-TS or HLS output can mark the breaks
   with SCTE-35, also when the main output cannot carry them (RTMP, NDI, SDI):
   see [Ad breaks](ad_breaks.md).
 - **HLS.** An extra HLS output writes to its own folder below the channel's
   public folder, served at `/public/{channel-id}/{folder}/{playlist}.m3u8`
   (`master.m3u8` with more than one version). The folder `live` belongs to the
-  main output. WebVTT subtitles go to every HLS output when they are on.
+  main output. WebVTT subtitles go to every HLS output when they are on. HLS
+  outputs on the main encoding cut their segments at its key frames: one
+  every two seconds, or every second when a segment length is odd.
 
 Two outputs cannot use the same HLS folder, NDI name or DeckLink card. The
 desktop window has no extra outputs. Saving a change to them restarts the

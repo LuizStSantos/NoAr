@@ -123,9 +123,11 @@ pub struct PlayoutConfig {
     pub scte35: Scte35,
     #[serde(alias = "out")]
     pub output: Output,
-    /// Outputs that carry the program next to the main one.
+    /// Outputs that carry the program next to the main one. Always there
+    /// when read; a change that leaves it out keeps the saved ones.
     #[serde(default)]
-    pub extra_outputs: Vec<ExtraOutput>,
+    #[ts(as = "Vec<ExtraOutput>")]
+    pub extra_outputs: Option<Vec<ExtraOutput>>,
 }
 
 #[derive(Debug, Default, Clone, Deserialize, Serialize, TS)]
@@ -1158,7 +1160,7 @@ impl PlayoutConfig {
             recording,
             scte35,
             output,
-            extra_outputs,
+            extra_outputs: Some(extra_outputs),
         })
     }
 

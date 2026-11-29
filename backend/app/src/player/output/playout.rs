@@ -332,7 +332,7 @@ pub async fn player(manager: ChannelManager) -> Result<(), ServiceError> {
     .with_graphics_control(manager.graphics_control.clone())
     .with_splice_control(manager.splice_control.clone())
     .with_output_link(manager.output_link.clone())
-    .with_extra_outputs(extra_outputs(&manager, &config)?);
+    .with_extra_outputs(extra_outputs(&manager, &config));
     let playout = open_playout(&config, output_config.clone()).await?;
     *manager.playback_control.lock().await = playout.playback_control();
     *manager.preloader.lock().await = playout.preloader();
@@ -397,11 +397,7 @@ pub async fn player(manager: ChannelManager) -> Result<(), ServiceError> {
 fn extra_outputs(
     manager: &ChannelManager,
     config: &PlayoutConfig,
-) -> Result<Vec<noar_engine::ExtraOutput>, ServiceError> {
-    let subtitle = config
-        .processing
-        .hls_subtitle()
-        .map_err(ServiceError::Conflict)?;
+) -> Vec<noar_engine::ExtraOutput> {
     let mut links = manager
         .extra_links
         .lock()
@@ -409,18 +405,32 @@ fn extra_outputs(
     let previous = std::mem::take(&mut *links);
     let mut outputs = Vec::new();
 
-    for extra in config.extra_outputs.iter().filter(|extra| extra.enabled) {
+    for extra in config
+        .extra_outputs
+        .iter()
+        .flatten()
+        .filter(|extra| extra.enabled)
+    {
         let link = previous
             .iter()
             .find(|known| extra.id > 0 && known.id == extra.id)
             .map(|known| known.link.clone())
             .unwrap_or_default();
-        match extra.engine(
-            &config.output,
-            &config.channel.public,
-            subtitle.clone(),
-            link.clone(),
-        ) {
+        // Subtitles go with HLS only; settings that cannot make them leave
+        // out that output alone.
+        let subtitle = if extra.mode == OutputMode::HLS {
+            config.processing.hls_subtitle()
+        } else {
+            Ok(None)
+        };
+        match subtitle.and_then(|subtitle| {
+            extra.engine(
+                &config.output,
+                &config.channel.public,
+                subtitle,
+                link.clone(),
+            )
+        }) {
             Ok(output) => outputs.push(output),
             Err(error) => {
                 error!(channel = config.general.channel_id;
@@ -437,7 +447,7 @@ fn extra_outputs(
         });
     }
 
-    Ok(outputs)
+    outputs
 }
 
 async fn play_hls(

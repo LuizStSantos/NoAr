@@ -34,19 +34,12 @@ const LAST_RETRY: Duration = Duration::from_secs(60);
 /// How often an extra output that drops frames is reported again.
 const BEHIND_WARNING: Duration = Duration::from_secs(30);
 
-/// Which SCTE-35 control an extra output marks the breaks with.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) enum SpliceRole {
-    /// The channel's own: no output before it carries SCTE-35, so it is the
-    /// one that announces each break and reports it.
-    Main,
-    /// A copy that follows the channel's plan and measures its own muxer.
-    Copy,
-}
-
 pub(super) struct Extra {
     spec: ExtraOutput,
-    splice: Option<SpliceRole>,
+    /// It marks the breaks, with a copy of the channel's SCTE-35 control
+    /// that follows its plan and measures its own muxer. The channel's
+    /// control itself never depends on an output that can stop.
+    scte35: bool,
     running: Option<Running>,
     retry_at: Option<Instant>,
     pause: Duration,
@@ -65,30 +58,18 @@ struct Running {
     failure: Option<String>,
 }
 
-/// The extra outputs of `config`, each with the SCTE-35 control it uses:
-/// the channel's own for the first that carries SCTE-35 when the main
-/// output does not, a copy for the others.
-pub(super) fn plan(config: &OutputConfig, main_carries_scte35: bool) -> Vec<Extra> {
-    let mut main_taken = main_carries_scte35;
-
+/// The extra outputs of `config`, not yet open.
+pub(super) fn plan(config: &OutputConfig) -> Vec<Extra> {
     config
         .extra_outputs
         .iter()
         .cloned()
         .map(|spec| {
-            let carries = config.scte35.is_some() && spec.scte35 && spec.target.carries_scte35();
-            let splice = carries.then(|| {
-                if main_taken {
-                    SpliceRole::Copy
-                } else {
-                    main_taken = true;
-                    SpliceRole::Main
-                }
-            });
+            let scte35 = config.scte35.is_some() && spec.scte35 && spec.target.carries_scte35();
 
             Extra {
                 spec,
-                splice,
+                scte35,
                 running: None,
                 retry_at: None,
                 pause: FIRST_RETRY,
@@ -117,13 +98,13 @@ pub(super) fn hls_keyframe_interval(fps: u32, segment_seconds: u32) -> u32 {
     })
 }
 
-/// The key frame interval of the main encoder when an extra HLS output
-/// cuts its segments from it.
+/// The key frame interval of the main encoder when extra HLS outputs cut
+/// their segments from it: the shortest fits every segment length.
 pub(super) fn shared_hls_keyframes(config: &OutputConfig) -> Option<u32> {
     config
         .extra_outputs
         .iter()
-        .find_map(|spec| match &spec.target {
+        .filter_map(|spec| match &spec.target {
             ExtraTarget::Hls {
                 segment_seconds, ..
             } if spec.encoding.is_none() => {
@@ -131,6 +112,7 @@ pub(super) fn shared_hls_keyframes(config: &OutputConfig) -> Option<u32> {
             }
             _ => None,
         })
+        .min()
 }
 
 impl Extra {
@@ -202,14 +184,30 @@ impl Extra {
     }
 
     fn splice_control(&self, config: &OutputConfig) -> Option<SpliceControl> {
-        self.splice.map(|role| match role {
-            SpliceRole::Main => config.splice_control.clone(),
-            SpliceRole::Copy => config.splice_control.rendition(),
-        })
+        self.scte35.then(|| config.splice_control.rendition())
     }
 
     fn open(&self, config: &OutputConfig, primary: Option<&Encoder>) -> Result<Running> {
         let mut running = Running::default();
+
+        match self.open_into(&mut running, config, primary) {
+            Ok(()) => Ok(running),
+            Err(error) => {
+                // What it already put on the main output's encoder comes off.
+                if let Some(primary) = primary {
+                    primary.detach(&running.shared);
+                }
+                Err(error)
+            }
+        }
+    }
+
+    fn open_into(
+        &self,
+        running: &mut Running,
+        config: &OutputConfig,
+        primary: Option<&Encoder>,
+    ) -> Result<()> {
         let shared = self.spec.encoding.is_none();
 
         match &self.spec.target {
@@ -322,7 +320,7 @@ impl Extra {
             }
         }
 
-        Ok(running)
+        Ok(())
     }
 
     /// Stops it, and takes its destinations off the main output's encoder.
@@ -390,7 +388,8 @@ impl Extra {
         }
     }
 
-    /// Asks its own encoders for a key frame at `running_time`.
+    /// Asks its own encoders for a key frame at `running_time`; those on the
+    /// main output's encoder get it from there.
     pub(super) fn force_key_unit(&self, running_time: gst::ClockTime) {
         if let Some(running) = &self.running {
             for encoder in &running.encoders {
@@ -473,7 +472,7 @@ impl Running {
         if on_main_encoder {
             primary
                 .context("the main output has no encoded stream to share")?
-                .attach(destination.clone());
+                .join(destination.clone());
             self.shared.push(destination);
         } else {
             let encoder = Encoder::new(encoding, program.width, program.height, true, keyframes)?;
