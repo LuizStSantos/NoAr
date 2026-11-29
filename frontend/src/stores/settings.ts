@@ -65,7 +65,7 @@ const PROCESSING_GRAPHICS_KEYS = [
 export const SETTINGS_SECTIONS: SettingsSection[] = [
     { name: 'general', group: 'channel', roles: ALL, keys: [] },
     { name: 'logging', group: 'channel', roles: ALL, keys: [], area: 'log' },
-    { name: 'output', group: 'channel', roles: ADMINS, keys: ['output'], restarts: true },
+    { name: 'output', group: 'channel', roles: ADMINS, keys: ['output', 'extra_outputs'], restarts: true },
     {
         name: 'playlist',
         group: 'channel',

@@ -2,6 +2,49 @@
 
 export type Audio = { volume: number, loudness_scope: "all" | "live" | "off", compressor_ratio: number, compressor_attack_ms: number, compressor_hold_ms: number, compressor_release_ms: number, compressor_strong_release_ms: number, compressor_knee_db: number, pause_hold_ms: number, pause_return_delay_ms: number, loudness_output_max_correction_db: number, loudness_output_gain_up_db_per_second: number, loudness_output_gain_down_db_per_second: number, compressor_threshold_dbfs: number, pause_threshold_dbfs: number, loudness_enable: boolean, loudness_target_lufs: number, loudness_dead_band_lu: number, loudness_max_gain_db: number, loudness_max_attenuation_db: number, loudness_gain_up_db_per_second: number, loudness_gain_down_db_per_second: number, loudness_silence_gate_lufs: number, loudness_true_peak_ceiling_dbtp: number, };
 
+/**
+ * An output that carries the program next to the main one: another HLS,
+ * SRT, RTMP, UDP, NDI or DeckLink destination. It sends the main output's
+ * encoded stream unless `own_encoding` is on, and when it fails, it alone
+ * stops and is opened again.
+ */
+export type ExtraOutput = { 
+/**
+ * 0 for an output that is not saved yet.
+ */
+id: number, 
+/**
+ * Names it on the page, in the Player and in the log.
+ */
+label: string, enabled: boolean, 
+/**
+ * `hls`, `stream`, `ndi` or `sdi`.
+ */
+mode: OutputMode, 
+/**
+ * The address of a stream, the NDI source name or the DeckLink card
+ * (`decklink://N?mode=…`).
+ */
+stream_url: string, stream_type: StreamType, stream_format: string, 
+/**
+ * The folder of an HLS output, below the channel's public folder.
+ */
+hls_folder: string, hls_playlist_name: string, hls_segment_duration: number, hls_list_size: number, 
+/**
+ * More HLS renditions, as for the main output.
+ */
+hls_variants: Array<string>, 
+/**
+ * Encodes the program again with the settings below, instead of
+ * sending the main output's encoded stream.
+ */
+own_encoding: boolean, width: number, height: number, video_codec: string, video_options: { [key in string]: string }, audio_codec: string, audio_options: { [key in string]: string }, audio_bitrate: number, audio_sample_rate: number, protocol_options: { [key in string]: string }, muxer_options: { [key in string]: string }, metadata_options: { [key in string]: string }, 
+/**
+ * Marks the ad breaks with SCTE-35 (MPEG-TS over SRT, UDP or a custom
+ * address, and HLS), when Settings › Ad breaks marks them.
+ */
+scte35: boolean, };
+
 export type General = { stop_threshold: number, };
 
 /**
@@ -90,7 +133,12 @@ export type Playlist = { day_start: string, length: string, infinit: boolean, };
  *
  * This we init ones, when NoAr is starting and use them globally in the hole program.
  */
-export type PlayoutConfig = { general: General, mail: Mail, notification: Notification, logging: Logging, processing: Processing, audio: Audio, playlist: Playlist, storage: Storage, task: Task, recording: Recording, scte35: Scte35, output: Output, };
+export type PlayoutConfig = { general: General, mail: Mail, notification: Notification, logging: Logging, processing: Processing, audio: Audio, playlist: Playlist, storage: Storage, task: Task, recording: Recording, scte35: Scte35, output: Output, 
+/**
+ * Outputs that carry the program next to the main one. Always there
+ * when read; a change that leaves it out keeps the saved ones.
+ */
+extra_outputs: Array<ExtraOutput>, };
 
 export type ProcessMode = "folder" | "playlist";
 

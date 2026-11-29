@@ -619,6 +619,37 @@ pub struct Output {
     pub audio_sample_rate: Option<i64>,
 }
 
+/// A saved extra output (`config_output_extra`).
+#[derive(Clone, Default, Debug, Deserialize, Serialize, sqlx::FromRow)]
+pub struct ExtraOutput {
+    pub id: i32,
+    pub position: i64,
+    pub enabled: bool,
+    pub label: String,
+    pub mode: String,
+    pub stream_url: String,
+    pub stream_type: String,
+    pub stream_format: String,
+    pub hls_folder: String,
+    pub hls_playlist_name: String,
+    pub hls_segment_duration: i64,
+    pub hls_list_size: i64,
+    pub hls_variants: String,
+    pub own_encoding: bool,
+    pub width: i64,
+    pub height: i64,
+    pub video_codec: String,
+    pub video_options: String,
+    pub audio_codec: String,
+    pub audio_options: String,
+    pub audio_bitrate: i64,
+    pub audio_sample_rate: i64,
+    pub protocol_options: String,
+    pub muxer_options: String,
+    pub metadata_options: String,
+    pub scte35: bool,
+}
+
 impl Output {
     pub fn new(channel_id: i32, mode: OutputMode) -> Self {
         let stream_url = match mode {

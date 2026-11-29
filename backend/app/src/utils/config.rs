@@ -19,6 +19,7 @@ use sqlx::{Pool, Sqlite};
 use tokio::{fs, io::AsyncReadExt};
 use ts_rs::TS;
 
+mod extra_output;
 mod output;
 mod recording;
 pub(crate) mod update;
@@ -30,6 +31,7 @@ use crate::{
     utils::{errors::ServiceError, time_to_sec},
 };
 
+pub use extra_output::{ExtraOutput, MAX_EXTRA_OUTPUTS, validate_extra_outputs};
 pub use output::{Output, OutputMode, StreamType};
 pub use recording::{Recording, RecordingSource};
 
@@ -121,6 +123,11 @@ pub struct PlayoutConfig {
     pub scte35: Scte35,
     #[serde(alias = "out")]
     pub output: Output,
+    /// Outputs that carry the program next to the main one. Always there
+    /// when read; a change that leaves it out keeps the saved ones.
+    #[serde(default)]
+    #[ts(as = "Vec<ExtraOutput>")]
+    pub extra_outputs: Option<Vec<ExtraOutput>>,
 }
 
 #[derive(Debug, Default, Clone, Deserialize, Serialize, TS)]
@@ -1071,6 +1078,11 @@ impl PlayoutConfig {
         let recording_config = handles::select_recording(pool, channel_id).await?;
         let scte35 = Scte35::new(&handles::select_scte35(pool, channel_id).await?);
         let outputs = handles::select_outputs(pool, channel_id).await?;
+        let extra_outputs = handles::select_extra_outputs(pool, channel_id)
+            .await?
+            .into_iter()
+            .map(ExtraOutput::from_row)
+            .collect();
 
         if let Some(id) = output_id {
             config.output_id = id;
@@ -1148,6 +1160,7 @@ impl PlayoutConfig {
             recording,
             scte35,
             output,
+            extra_outputs: Some(extra_outputs),
         })
     }
 

@@ -229,6 +229,23 @@ pub async fn get_data_map(manager: &ChannelManager) -> Map<String, Value> {
         "output_link".to_string(),
         output_link_map(&manager.output_link.status()),
     );
+    // Each extra output on air, and how it reaches its destination.
+    let extra_outputs: Vec<Value> = manager
+        .extra_links
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .iter()
+        .map(|extra| {
+            let mut status = output_link_map(&extra.link.status());
+            if let Some(status) = status.as_object_mut() {
+                status.insert("id".to_string(), json!(extra.id));
+                status.insert("label".to_string(), json!(extra.label));
+                status.insert("mode".to_string(), json!(extra.mode));
+            }
+            status
+        })
+        .collect();
+    data_map.insert("extra_outputs".to_string(), Value::Array(extra_outputs));
     // The playout is off air and retried: the last clip above is not airing.
     data_map.insert(
         "failure".to_string(),
@@ -821,6 +838,17 @@ pub fn include_file_extension(config: &PlayoutConfig, file_path: &Path) -> bool 
         }
     }
 
+    // Nor are the segments of the extra HLS outputs, switched off or not.
+    if config
+        .extra_outputs
+        .iter()
+        .flatten()
+        .filter_map(|extra| extra.hls_directory(&config.channel.public))
+        .any(|folder| file_path.starts_with(folder))
+    {
+        include = false;
+    }
+
     include
 }
 
@@ -1020,6 +1048,39 @@ mod tests {
 
             assert!((delta - 2.0).abs() < 0.1, "delta is {delta}");
         });
+    }
+
+    #[test]
+    fn segments_of_the_extra_hls_outputs_are_not_media_to_play() {
+        let mut config = PlayoutConfig::default();
+        config.storage.extensions = vec!["mp4".to_string(), "ts".to_string()];
+        config.channel.public = PathBuf::from("/srv/public/1");
+        config.extra_outputs = Some(vec![
+            serde_json::from_value(json!({ "label": "Web", "mode": "hls", "hls_folder": "web" }))
+                .unwrap(),
+            serde_json::from_value(
+                json!({ "label": "Old", "mode": "hls", "hls_folder": "old", "enabled": false }),
+            )
+            .unwrap(),
+        ]);
+
+        assert!(super::include_file_extension(
+            &config,
+            Path::new("/srv/media/news.ts")
+        ));
+        assert!(super::include_file_extension(
+            &config,
+            Path::new("/srv/public/1/webcast.ts")
+        ));
+        for segment in [
+            "/srv/public/1/web/stream0.ts",
+            "/srv/public/1/old/stream7.ts",
+        ] {
+            assert!(
+                !super::include_file_extension(&config, Path::new(segment)),
+                "{segment}"
+            );
+        }
     }
 
     #[tokio::test]

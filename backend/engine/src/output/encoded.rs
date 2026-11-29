@@ -3,6 +3,8 @@
 //! Encoded samples are shared with preview and copy recording. Each muxer owns
 //! a pipeline, so an optional recording or viewer cannot interrupt the air.
 
+mod extra;
+
 use crate::frame::{AudioFrame, PixelFormat, VideoFrame};
 use std::{
     collections::{BTreeMap, VecDeque},
@@ -82,17 +84,19 @@ struct Destination {
     video_parser: gst::Element,
     audio_parser: gst::Element,
     optional: bool,
-    label: &'static str,
+    label: String,
     disabled: Mutex<Option<String>>,
     hls: Option<Arc<Mutex<HlsPlaylist>>>,
     hls_split: Option<(gst::Element, SpliceControl)>,
     splice_input: Option<SpliceControl>,
     recording: Mutex<Option<RecordingMonitor>>,
     eos: AtomicBool,
+    /// Joined an encoder that already ran: it starts at its next key frame.
+    key_frame_wait: AtomicBool,
 }
 
 impl Destination {
-    fn new(optional: bool, label: &'static str, cfg: &OutputConfig) -> Result<Self> {
+    fn new(optional: bool, label: impl Into<String>, cfg: &OutputConfig) -> Result<Self> {
         let pipeline = gst::Pipeline::new();
         let video = AppSrc::builder()
             .format(gst::Format::Time)
@@ -127,14 +131,23 @@ impl Destination {
             video_parser,
             audio_parser,
             optional,
-            label,
+            label: label.into(),
             disabled: Mutex::new(None),
             hls: None,
             hls_split: None,
             splice_input: None,
             recording: Mutex::new(None),
             eos: AtomicBool::new(false),
+            key_frame_wait: AtomicBool::new(false),
         })
+    }
+
+    /// Why it stopped, once it has.
+    fn failure(&self) -> Option<String> {
+        self.disabled
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .clone()
     }
 
     fn disable(&self, reason: String) {
@@ -154,6 +167,18 @@ impl Destination {
             .is_some()
         {
             return Ok(());
+        }
+        if self.key_frame_wait.load(Ordering::Acquire) {
+            // A muxer that starts between two key frames could not decode
+            // its first pictures; sound waits with them.
+            let key_frame = video
+                && sample
+                    .buffer()
+                    .is_some_and(|buffer| !buffer.flags().contains(gst::BufferFlags::DELTA_UNIT));
+            if !key_frame {
+                return Ok(());
+            }
+            self.key_frame_wait.store(false, Ordering::Release);
         }
         let source = if video { &self.video } else { &self.audio };
         if video
@@ -261,15 +286,18 @@ impl Destination {
         result
     }
 
+    /// `splice`: the control whose breaks it marks, and whether it follows
+    /// the video packets it muxes itself (rather than the frames the output
+    /// is given).
     fn stream(
         path: &str,
         cfg: &OutputConfig,
         muxer: &str,
         optional: bool,
-        label: &'static str,
-        splice: bool,
+        label: impl Into<String>,
+        splice: Option<(SpliceControl, bool)>,
     ) -> Result<Arc<Self>> {
-        let destination = Self::new(optional, label, cfg)?;
+        let mut destination = Self::new(optional, label, cfg)?;
         let mux = make(muxer_factory(muxer)?)?;
         configure_muxer(&mux, muxer, &cfg.muxer_options)?;
         apply_metadata(&mux, muxer, &cfg.metadata_options)?;
@@ -300,9 +328,12 @@ impl Destination {
             }
             Box::new(fs::File::create(path).with_context(|| format!("creating output {path}"))?)
         };
-        let mut injector = splice.then(|| {
+        let mut injector = splice.map(|(control, follower)| {
+            if follower {
+                destination.splice_input = Some(control.clone());
+            }
             TsInjector::new(
-                cfg.splice_control.clone(),
+                control,
                 cfg.scte35
                     .as_ref()
                     .map_or(crate::DEFAULT_SCTE35_PID, |c| c.pid),
@@ -331,6 +362,7 @@ impl Destination {
         Ok(Arc::new(destination))
     }
 
+    #[allow(clippy::too_many_arguments)]
     fn hls(
         path: &str,
         cfg: &OutputConfig,
@@ -339,8 +371,10 @@ impl Destination {
         subtitle: Option<HlsSubtitle>,
         health: Option<HlsHealth>,
         splice: Option<(SpliceControl, bool)>,
+        optional: bool,
+        label: impl Into<String>,
     ) -> Result<Arc<Self>> {
-        let mut destination = Self::new(false, "HLS output", cfg)?;
+        let mut destination = Self::new(optional, label, cfg)?;
         let playlist = Arc::new(Mutex::new(HlsPlaylist::new(
             path,
             segment_seconds,
@@ -649,6 +683,50 @@ impl Encoder {
             .push(destination);
     }
 
+    /// Attaches `destination` to the encoder while it runs: it starts at a
+    /// key frame, asked for now rather than at the end of the group.
+    fn join(&self, destination: Arc<Destination>) {
+        destination.key_frame_wait.store(true, Ordering::Release);
+        self.attach(destination);
+        self.force_key_unit(gst::ClockTime::NONE);
+    }
+
+    /// Stops feeding `destinations`, which stop when the last copy goes.
+    fn detach(&self, destinations: &[Arc<Destination>]) {
+        self.destinations
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .retain(|attached| !destinations.iter().any(|d| Arc::ptr_eq(d, attached)));
+    }
+
+    /// Asks the encoder for a key frame at `running_time`, or at once, with
+    /// its headers.
+    fn force_key_unit(&self, running_time: impl Into<Option<gst::ClockTime>>) {
+        let event = gstreamer_video::UpstreamForceKeyUnitEvent::builder()
+            .running_time(running_time)
+            .all_headers(true)
+            .build();
+        if let Some(pad) = self.video_encoder.static_pad("src") {
+            pad.send_event(event);
+        }
+    }
+
+    /// Adds a subtitle cue to the HLS playlists it feeds.
+    fn add_cue(&self, cue: &vtt::VttCue) {
+        for destination in self
+            .destinations
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .iter()
+        {
+            if let Some(hls) = destination.hls.as_ref() {
+                hls.lock()
+                    .unwrap_or_else(PoisonError::into_inner)
+                    .add_cue(cue);
+            }
+        }
+    }
+
     fn poll(&mut self) -> Result<()> {
         if self.disabled {
             return Ok(());
@@ -797,9 +875,16 @@ pub(super) struct EncodedOutput {
     last_video: Option<VideoFrame>,
     last_audio_end: Option<i64>,
     pending_vtt: VecDeque<vtt::VttCue>,
+    /// Some output marks the ad breaks with SCTE-35.
     splice: bool,
+    /// The main output is one of them, and measures its muxer from the
+    /// frames given to the output.
+    main_splice: bool,
     ndi: Option<super::ndi::NdiSink>,
     decklink: Option<super::video_card::DeckLinkSink>,
+    extras: Vec<extra::Extra>,
+    /// The first encoder is the main one, which extra outputs may share.
+    primary: bool,
 }
 
 impl EncodedOutput {
@@ -811,6 +896,7 @@ impl EncodedOutput {
         let mut config = cfg.clone();
         config.recording = None;
         config.preview_url = None;
+        config.extra_outputs.clear();
         config.muxer_options.clear();
         config.metadata_options.clear();
         config.protocol_options.clear();
@@ -858,16 +944,26 @@ impl EncodedOutput {
         let hls_keyframes = match &format {
             EncodedFormat::Hls {
                 segment_seconds, ..
-            } => Some(
-                cfg.fps
-                    .saturating_mul(if segment_seconds % 2 == 0 { 2 } else { 1 }),
-            ),
+            } => Some(extra::hls_keyframe_interval(cfg.fps, *segment_seconds)),
             _ => None,
         };
-        let encoder = Encoder::new(&primary_config, cfg.width, cfg.height, false, hls_keyframes)?;
-        let splice = cfg.scte35.is_some()
+        // Extra HLS outputs on the main encoder cut their segments there too.
+        let main_keyframes = [hls_keyframes, extra::shared_hls_keyframes(cfg)]
+            .into_iter()
+            .flatten()
+            .min();
+        let encoder = Encoder::new(
+            &primary_config,
+            cfg.width,
+            cfg.height,
+            false,
+            main_keyframes,
+        )?;
+        let main_splice = cfg.scte35.is_some()
             && (matches!(&format, EncodedFormat::Hls { .. })
                 || matches!(&format, EncodedFormat::Stream { muxer } if muxer == "mpegts"));
+        // The breaks are planned once for every output that marks them.
+        let splice = main_splice || extra::any_carries_scte35(cfg);
         if splice {
             cfg.splice_control.open_output(
                 cfg.scte35.context("SCTE settings missing")?,
@@ -878,8 +974,10 @@ impl EncodedOutput {
                 ),
             );
         } else {
-            cfg.splice_control
-                .unavailable("SCTE-35 requires MPEG-TS over SRT/UDP or native HLS".to_owned());
+            cfg.splice_control.unavailable(
+                "SCTE-35 requires MPEG-TS over SRT/UDP or HLS, on the main or an extra output"
+                    .to_owned(),
+            );
         }
         let mut variants = Vec::new();
         let mut ndi = None;
@@ -907,7 +1005,9 @@ impl EncodedOutput {
                     list_size,
                     subtitle.clone(),
                     health.clone(),
-                    splice.then(|| (cfg.splice_control.clone(), false)),
+                    main_splice.then(|| (cfg.splice_control.clone(), false)),
+                    false,
+                    "HLS output",
                 )?);
                 let mut manifest = Vec::new();
                 if let Some(primary) = renditions.first() {
@@ -932,7 +1032,9 @@ impl EncodedOutput {
                         list_size,
                         subtitle.clone(),
                         health.clone(),
-                        splice.then(|| (cfg.splice_control.rendition(), true)),
+                        main_splice.then(|| (cfg.splice_control.rendition(), true)),
+                        false,
+                        "HLS output",
                     )?);
                     manifest.push((
                         rendition.name,
@@ -953,7 +1055,7 @@ impl EncodedOutput {
                     &muxer,
                     false,
                     "Program output",
-                    splice,
+                    main_splice.then(|| (cfg.splice_control.clone(), false)),
                 )?);
             }
             EncodedFormat::Ndi { name } => {
@@ -980,7 +1082,7 @@ impl EncodedOutput {
                     muxer,
                     false,
                     "Program output",
-                    splice,
+                    main_splice.then(|| (cfg.splice_control.clone(), false)),
                 )?);
             }
         }
@@ -990,7 +1092,7 @@ impl EncodedOutput {
             preview_cfg.muxer_options.clear();
             preview_cfg.metadata_options.clear();
             preview_cfg.output_link = crate::OutputLink::default();
-            match Destination::stream(url, &preview_cfg, "mpegts", true, "Player preview", false) {
+            match Destination::stream(url, &preview_cfg, "mpegts", true, "Player preview", None) {
                 Ok(destination) => encoder.attach(destination),
                 Err(error) => log::warn!("Player preview is unavailable: {error:#}"),
             }
@@ -1033,15 +1135,27 @@ impl EncodedOutput {
                 Err(error) => log::warn!("Recording unavailable: {error:#}"),
             }
         }
+        let mut extras = extra::plan(cfg);
+        for extra in &mut extras {
+            extra.start(cfg, encoders.first());
+        }
+        // Extra outputs that send the main encoded stream keep the main
+        // encoder, first in the list, also while one of them waits to open
+        // again.
+        let primary = extras.iter().any(extra::Extra::shares_main_encode);
         if ndi.is_some() || decklink.is_some() {
             // NDI and SDI carry the program themselves; an encoder nobody reads from
             // (no preview, no recording copying it) would only cost CPU.
+            let mut index = 0;
             encoders.retain(|encoder| {
-                !encoder
-                    .destinations
-                    .lock()
-                    .unwrap_or_else(PoisonError::into_inner)
-                    .is_empty()
+                let keep = (index == 0 && primary)
+                    || !encoder
+                        .destinations
+                        .lock()
+                        .unwrap_or_else(PoisonError::into_inner)
+                        .is_empty();
+                index += 1;
+                keep
             });
         }
 
@@ -1062,8 +1176,11 @@ impl EncodedOutput {
             last_audio_end: None,
             pending_vtt: VecDeque::new(),
             splice,
+            main_splice,
             ndi,
             decklink,
+            extras,
+            primary,
         })
     }
 
@@ -1093,6 +1210,10 @@ impl EncodedOutput {
                 }
             }
         }
+        let primary = self.encoders.first().filter(|_| self.primary);
+        for extra in &mut self.extras {
+            extra.poll(&self.config, primary);
+        }
         Ok(())
     }
 
@@ -1118,19 +1239,26 @@ impl EncodedOutput {
             1_000_000_000 / u64::from(self.config.fps),
         ));
         if self.splice {
-            self.config
-                .splice_control
-                .video_packet_muxed(pts.saturating_mul(90_000) / i64::from(self.config.fps));
-            if self.config.splice_control.frame_needs_key_frame(pts) {
+            if self.main_splice {
+                self.config
+                    .splice_control
+                    .video_packet_muxed(pts.saturating_mul(90_000) / i64::from(self.config.fps));
+            }
+            let key_frame = self.config.splice_control.frame_needs_key_frame(pts);
+            if key_frame {
+                let running_time = clock_time(pts, self.config.video_time_base);
                 for encoder in &self.encoders {
-                    let event = gstreamer_video::UpstreamForceKeyUnitEvent::builder()
-                        .running_time(clock_time(pts, self.config.video_time_base))
-                        .all_headers(true)
-                        .build();
-                    if let Some(pad) = encoder.video_encoder.static_pad("src") {
-                        pad.send_event(event);
-                    }
+                    encoder.force_key_unit(running_time);
                 }
+                for extra in &self.extras {
+                    extra.force_key_unit(running_time);
+                }
+            }
+            if !self.main_splice {
+                // Only extra outputs mark the breaks, each with its own copy
+                // of the plan; the channel's plan follows the frames, so its
+                // breaks go on air and end also while those outputs stop.
+                self.config.splice_control.frame_encoded(pts, key_frame);
             }
         }
         let mut dropped = false;
@@ -1145,6 +1273,9 @@ impl EncodedOutput {
         }
         if dropped {
             self.warn_behind("video");
+        }
+        for extra in &mut self.extras {
+            extra.push_video(&buffer);
         }
         if let Some(decklink) = &self.decklink {
             decklink.push_video(buffer.clone())?;
@@ -1231,6 +1362,9 @@ impl EncodedOutput {
         if dropped {
             self.warn_behind("audio");
         }
+        for extra in &mut self.extras {
+            extra.push_audio(&buffer);
+        }
         if let Some(decklink) = &self.decklink {
             decklink.push_audio(buffer.clone())?;
         }
@@ -1276,18 +1410,10 @@ impl EncodedOutput {
                 .pop_front()
                 .context("subtitle cue missing")?;
             for encoder in &self.encoders {
-                for destination in encoder
-                    .destinations
-                    .lock()
-                    .unwrap_or_else(PoisonError::into_inner)
-                    .iter()
-                {
-                    if let Some(hls) = destination.hls.as_ref() {
-                        hls.lock()
-                            .unwrap_or_else(PoisonError::into_inner)
-                            .add_cue(&cue);
-                    }
-                }
+                encoder.add_cue(&cue);
+            }
+            for extra in &self.extras {
+                extra.add_cue(&cue);
             }
         }
         Ok(())
@@ -1304,15 +1430,21 @@ impl EncodedOutput {
         {
             log::warn!("DeckLink output finalization: {error:#}");
         }
+        let mut result = Ok(());
         for encoder in &mut self.encoders {
             if encoder.optional {
                 if let Err(error) = encoder.finish() {
                     log::warn!("Recording finalization: {error:#}");
                 }
-            } else {
-                encoder.finish()?;
+            } else if let Err(error) = encoder.finish() {
+                result = Err(error);
+                break;
             }
         }
+        for extra in &mut self.extras {
+            extra.finish();
+        }
+        result?;
         if self.splice {
             self.config.splice_control.close_output();
         }
@@ -1494,7 +1626,17 @@ mod tests {
     }
 
     fn encode_seconds(output: &mut EncodedOutput, width: u32, height: u32, seconds: i64) {
-        for tick in 0..seconds * 25 {
+        encode_ticks(output, width, height, 0..seconds * 25);
+    }
+
+    /// Frames (and their sound) `ticks`, at 25 frames per second.
+    fn encode_ticks(
+        output: &mut EncodedOutput,
+        width: u32,
+        height: u32,
+        ticks: std::ops::Range<i64>,
+    ) {
+        for tick in ticks {
             output.encode_video(&video(width, height, tick)).unwrap();
             let mut audio = AudioFrame::stereo(1920);
             audio.set_rate(48_000);
@@ -1521,6 +1663,268 @@ mod tests {
             String::from_utf8_lossy(&result.stderr)
         );
         String::from_utf8(result.stdout).unwrap()
+    }
+
+    /// The splice messages ffprobe finds in a transport stream.
+    fn scte35_messages(path: &Path) -> usize {
+        let result = Command::new("ffprobe")
+            .args(["-v", "error", "-select_streams", "d", "-show_packets"])
+            .arg(path)
+            .output()
+            .unwrap();
+        String::from_utf8_lossy(&result.stdout)
+            .matches("[PACKET]")
+            .count()
+    }
+
+    fn extra(label: &str, target: crate::ExtraTarget) -> crate::ExtraOutput {
+        crate::ExtraOutput {
+            label: label.to_owned(),
+            target,
+            encoding: None,
+            scte35: false,
+            status: crate::OutputLink::default(),
+        }
+    }
+
+    fn file_stream(path: &Path) -> crate::ExtraTarget {
+        crate::ExtraTarget::Stream {
+            url: path.to_string_lossy().into_owned(),
+            muxer: "mpegts".to_owned(),
+            protocol_options: BTreeMap::new(),
+            muxer_options: BTreeMap::new(),
+            metadata_options: BTreeMap::new(),
+        }
+    }
+
+    fn small_hls(path: &Path) -> crate::ExtraTarget {
+        crate::ExtraTarget::Hls {
+            path: path.to_string_lossy().into_owned(),
+            variants: vec![HlsVariant {
+                name: "index".to_owned(),
+                width: 32,
+                height: 24,
+                video_bitrate: 200_000,
+                audio_bitrate: 64_000,
+            }],
+            subtitle: None,
+            segment_seconds: 1,
+            list_size: 5,
+            muxer_options: BTreeMap::new(),
+            metadata_options: BTreeMap::new(),
+        }
+    }
+
+    #[test]
+    fn extra_outputs_carry_the_program_and_mark_breaks_the_main_output_cannot() {
+        let directory = directory("extra");
+        let mut copy = extra("Copy", file_stream(&directory.join("copy.ts")));
+        copy.scte35 = true;
+        let mut second = extra("Second", file_stream(&directory.join("second.ts")));
+        second.scte35 = true;
+        let mut hls = extra("Web", small_hls(&directory.join("web/index.m3u8")));
+        hls.encoding = Some(crate::ExtraEncoding {
+            width: 32,
+            height: 24,
+            video_codec: "libx264".to_owned(),
+            video_options: crate::video_option_defaults("libx264"),
+            audio_codec: "aac".to_owned(),
+            audio_options: BTreeMap::new(),
+            audio_bitrate: 64_000,
+            output_sample_rate: None,
+        });
+        let hls_status = hls.status.clone();
+        // FLV cannot carry SCTE-35: each extra MPEG-TS output marks the
+        // breaks with its own copy of the channel's plan.
+        let cfg = OutputConfig::new(64, 48, 25, 48_000)
+            .with_scte35(Some(crate::Scte35Config {
+                pid: 500,
+                preroll_seconds: 2.0,
+            }))
+            .with_extra_outputs(vec![copy, second, hls]);
+        let main = directory.join("main.flv");
+        let mut output =
+            EncodedOutput::open(main.to_str().unwrap(), &cfg, EncodedFormat::Auto).unwrap();
+        assert_eq!(hls_status.status().state, crate::LinkState::Connected);
+
+        encode_seconds(&mut output, 64, 48, 1);
+        // Announced 2, 1 and 0 s ahead, on air from 3 s to 5 s.
+        cfg.splice_control.insert_break(2.0).unwrap();
+        encode_ticks(&mut output, 64, 48, 25..175);
+        output.finish().unwrap();
+
+        let main = probe(&main);
+        assert!(main.contains("codec_name=h264") && main.contains("codec_name=aac"));
+        assert!(!main.contains("scte_35"), "{main}");
+        for name in ["copy.ts", "second.ts"] {
+            let path = directory.join(name);
+            let streams = probe(&path);
+            assert!(streams.contains("codec_name=h264"), "{name}: {streams}");
+            assert!(streams.contains("codec_name=scte_35"), "{name}: {streams}");
+            // Out and back in, each sent three times.
+            assert_eq!(scte35_messages(&path), 6, "{name}");
+        }
+        let playlist = fs::read_to_string(directory.join("web/index.m3u8")).unwrap();
+        let segment = playlist
+            .lines()
+            .find(|line| line.ends_with(".ts"))
+            .expect("the extra HLS output wrote a segment");
+        let streams = probe(&directory.join("web").join(segment));
+        assert!(
+            streams.contains("width=32") && streams.contains("height=24"),
+            "{streams}"
+        );
+        assert_eq!(hls_status.status().state, crate::LinkState::Idle);
+        // The channel reports the break, as when the main output marks it.
+        let status = cfg.splice_control.status();
+        assert!(status.breaks.is_empty(), "{status:?}");
+        assert_eq!(status.recent[0].state, crate::BreakState::Ended);
+        assert_eq!(status.recent[0].out_key_frame, Some(true));
+    }
+
+    #[test]
+    fn the_main_encoder_has_key_frames_where_each_shared_hls_output_cuts() {
+        let hls = |seconds: u32, own: bool| {
+            let mut target = small_hls(Path::new("web/index.m3u8"));
+            if let crate::ExtraTarget::Hls {
+                segment_seconds, ..
+            } = &mut target
+            {
+                *segment_seconds = seconds;
+            }
+            let mut output = extra("Web", target);
+            if own {
+                output.encoding = Some(crate::ExtraEncoding {
+                    width: 32,
+                    height: 24,
+                    video_codec: "libx264".to_owned(),
+                    video_options: BTreeMap::new(),
+                    audio_codec: "aac".to_owned(),
+                    audio_options: BTreeMap::new(),
+                    audio_bitrate: 64_000,
+                    output_sample_rate: None,
+                });
+            }
+            output
+        };
+        let keyframes = |extras| {
+            extra::shared_hls_keyframes(
+                &OutputConfig::new(64, 48, 25, 48_000).with_extra_outputs(extras),
+            )
+        };
+
+        assert_eq!(keyframes(vec![]), None);
+        assert_eq!(keyframes(vec![hls(6, false)]), Some(50));
+        // 5 s segments need a key frame every second, 6 s ones fit it too.
+        assert_eq!(keyframes(vec![hls(6, false), hls(5, false)]), Some(25));
+        // An output with its own encoding cuts its own stream.
+        assert_eq!(keyframes(vec![hls(6, false), hls(5, true)]), Some(50));
+    }
+
+    #[test]
+    fn breaks_go_on_while_the_first_extra_output_that_marks_them_is_down() {
+        let directory = directory("extra-scte35-down");
+        // A file where the first output's folder should be: it never opens.
+        let blocked = directory.join("blocked");
+        fs::write(&blocked, b"not a folder").unwrap();
+        let mut down = extra("Down", file_stream(&blocked.join("down.ts")));
+        down.scte35 = true;
+        let down_status = down.status.clone();
+        let mut up = extra("Up", file_stream(&directory.join("up.ts")));
+        up.scte35 = true;
+        let cfg = OutputConfig::new(64, 48, 25, 48_000)
+            .with_scte35(Some(crate::Scte35Config {
+                pid: 500,
+                preroll_seconds: 2.0,
+            }))
+            .with_extra_outputs(vec![down, up]);
+        let main = directory.join("main.flv");
+        let mut output =
+            EncodedOutput::open(main.to_str().unwrap(), &cfg, EncodedFormat::Auto).unwrap();
+
+        encode_seconds(&mut output, 64, 48, 1);
+        cfg.splice_control.insert_break(2.0).unwrap();
+        encode_ticks(&mut output, 64, 48, 25..175);
+        assert_eq!(down_status.status().state, crate::LinkState::Retrying);
+        // The channel's plan did not wait for it: the break went by.
+        let status = cfg.splice_control.status();
+        assert!(status.breaks.is_empty(), "{status:?}");
+        assert_eq!(status.recent[0].state, crate::BreakState::Ended);
+        output.finish().unwrap();
+
+        assert_eq!(scte35_messages(&directory.join("up.ts")), 6);
+    }
+
+    #[test]
+    fn an_extra_output_joining_the_main_encoder_starts_at_a_key_frame() {
+        let directory = directory("extra-join");
+        let blocked = directory.join("blocked");
+        fs::write(&blocked, b"not a folder").unwrap();
+        let copy = extra("Copy", file_stream(&blocked.join("copy.ts")));
+        let status = copy.status.clone();
+        let cfg = OutputConfig::new(64, 48, 25, 48_000).with_extra_outputs(vec![copy]);
+        let main = directory.join("main.ts");
+        let mut output =
+            EncodedOutput::open(main.to_str().unwrap(), &cfg, EncodedFormat::Auto).unwrap();
+        assert_eq!(status.status().state, crate::LinkState::Retrying);
+
+        // It opens again between two of the main encoder's key frames.
+        encode_ticks(&mut output, 64, 48, 0..37);
+        fs::remove_file(&blocked).unwrap();
+        std::thread::sleep(Duration::from_millis(400));
+        encode_ticks(&mut output, 64, 48, 37..100);
+        assert_eq!(status.status().state, crate::LinkState::Connected);
+        output.finish().unwrap();
+
+        let result = Command::new("ffprobe")
+            .args([
+                "-v",
+                "error",
+                "-select_streams",
+                "v",
+                "-show_entries",
+                "packet=flags",
+                "-of",
+                "csv=p=0",
+            ])
+            .arg(blocked.join("copy.ts"))
+            .output()
+            .unwrap();
+        let flags = String::from_utf8_lossy(&result.stdout);
+        let first = flags.lines().next().expect("the extra output got video");
+        assert!(first.starts_with('K'), "first video packet: {first:?}");
+        assert!(flags.lines().count() > 25, "{flags}");
+    }
+
+    #[test]
+    fn a_failing_extra_output_stops_alone_and_opens_again() {
+        let directory = directory("extra-retry");
+        // A file where the playlist's folder should be.
+        let blocked = directory.join("web");
+        fs::write(&blocked, b"not a folder").unwrap();
+        let hls = extra("Web", small_hls(&blocked.join("index.m3u8")));
+        let status = hls.status.clone();
+        let cfg = OutputConfig::new(64, 48, 25, 48_000).with_extra_outputs(vec![hls]);
+        let main = directory.join("main.ts");
+        let mut output =
+            EncodedOutput::open(main.to_str().unwrap(), &cfg, EncodedFormat::Auto).unwrap();
+        let failed = status.status();
+        assert_eq!(failed.state, crate::LinkState::Retrying);
+        assert!(failed.error.is_some());
+
+        encode_seconds(&mut output, 64, 48, 1);
+        fs::remove_file(&blocked).unwrap();
+        std::thread::sleep(Duration::from_millis(400));
+        encode_ticks(&mut output, 64, 48, 25..100);
+        assert_eq!(status.status().state, crate::LinkState::Connected);
+        output.finish().unwrap();
+
+        assert!(probe(&main).contains("codec_name=h264"));
+        let playlist = fs::read_to_string(blocked.join("index.m3u8")).unwrap();
+        assert!(
+            playlist.lines().any(|line| line.ends_with(".ts")),
+            "{playlist}"
+        );
     }
 
     #[test]

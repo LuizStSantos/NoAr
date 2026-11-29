@@ -30,6 +30,29 @@ pub struct ChannelHealth {
     pub uptime: Option<i64>,
     /// Seconds since the output last carried anything.
     pub output_age: Option<f64>,
+    /// The extra outputs and how each reaches its destination. One that
+    /// stopped is opened again by itself and does not make the channel
+    /// unhealthy.
+    pub outputs: Vec<OutputHealth>,
+}
+
+#[derive(Debug, Serialize)]
+pub struct OutputHealth {
+    /// The extra output's id in the channel settings.
+    pub id: i32,
+    /// `connected`, `connecting`, `listening`, `retrying` (stopped, opened
+    /// again soon) or `idle` (the channel is not running).
+    pub state: &'static str,
+}
+
+fn link_state(state: noar_engine::LinkState) -> &'static str {
+    match state {
+        noar_engine::LinkState::Idle => "idle",
+        noar_engine::LinkState::Connecting => "connecting",
+        noar_engine::LinkState::Listening => "listening",
+        noar_engine::LinkState::Connected => "connected",
+        noar_engine::LinkState::Retrying => "retrying",
+    }
 }
 
 impl ChannelHealth {
@@ -76,6 +99,16 @@ async fn channel_health(manager: &ChannelManager) -> ChannelHealth {
         ),
         uptime,
         output_age: output_age.map(|age| (age.as_secs_f64() * 10.0).round() / 10.0),
+        outputs: manager
+            .extra_links
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .iter()
+            .map(|extra| OutputHealth {
+                id: extra.id,
+                state: link_state(extra.link.status().state),
+            })
+            .collect(),
     }
 }
 
@@ -149,11 +182,20 @@ mod tests {
             state,
             uptime: None,
             output_age: None,
+            outputs: Vec::new(),
         };
 
         for state in ["on_air", "starting", "stopped"] {
             assert!(health(state).healthy());
         }
+        // An extra output that stopped is opened again by itself: the channel
+        // is still on air.
+        let mut with_extra = health("on_air");
+        with_extra.outputs.push(OutputHealth {
+            id: 3,
+            state: link_state(noar_engine::LinkState::Retrying),
+        });
+        assert!(with_extra.healthy());
         for state in ["frozen", "failed", "down"] {
             assert!(!health(state).healthy());
         }

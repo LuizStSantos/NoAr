@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useClipboard } from '@vueuse/core'
 
+import ExtraOutputs from '@/components/settings/ExtraOutputs.vue'
 import KeyValueEditor from '@/components/settings/KeyValueEditor.vue'
 import RadioCards from '@/components/settings/RadioCards.vue'
 import SaveBar from '@/components/settings/SaveBar.vue'
@@ -43,8 +44,9 @@ function modeOf(name: string | undefined): 'desktop' | 'hls' | 'stream' | 'ndi' 
 /** Why NDI cannot be used on this server; null when it can. */
 const ndiUnavailable = computed(() => configStore.outputCodecs.ndi_unavailable)
 
+// The cards are looked up for an SDI output, main or extra.
 const { videoDevices, devicesError, loadingDevices } = useVideoDevices(
-    () => output.value?.mode,
+    () => (configStore.playout.extra_outputs?.some((extra) => extra.mode === 'sdi') ? 'sdi' : output.value?.mode),
     () => configStore.getVideoDevices(),
 )
 
@@ -685,6 +687,8 @@ const showAdvanced = ref(false)
                 />
             </div>
         </SectionCard>
+
+        <ExtraOutputs :sdi-outputs="sdiOutputs" :sdi-modes="videoDevices?.modes ?? []" :resolutions="RESOLUTIONS" />
 
         <SaveBar
             :changes="changes"

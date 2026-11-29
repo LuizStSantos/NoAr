@@ -337,6 +337,143 @@ async fn configuration_and_output_routes_cover_crud_and_permissions() {
 
 #[tokio::test]
 #[serial]
+async fn extra_outputs_are_saved_in_order_keep_their_ids_and_are_checked() {
+    let (_, manager, pool) = prepare_config().await;
+    let controller = Arc::new(RwLock::new(ChannelController::new()));
+    controller.write().await.add(manager.clone());
+    let app_state = AppState {
+        auth_state: Arc::new(SseAuthState::default()),
+        broadcaster: Broadcaster::create(manager.system.clone()),
+        controller,
+        file_access: Arc::new(FileAccessState::default()),
+        mail_queues: Arc::new(Mutex::new(vec![])),
+        pool: pool.clone(),
+        shutdown: CancellationToken::new(),
+        system: manager.system.clone(),
+    };
+    let _ = init_globales(&pool).await;
+    let app = path::routes(&app_state)
+        .with_state(app_state.clone())
+        .layer(GrantsLayer::with_extractor(extract));
+    let token = access_token(&app_state, 1).await;
+    let get = || {
+        let app = app.clone();
+        let token = token.clone();
+        async move {
+            let response = app
+                .oneshot(json_request(
+                    "GET",
+                    "/api/playout/config/1",
+                    Some(&token),
+                    json!({}),
+                ))
+                .await
+                .unwrap();
+            assert_eq!(response.status(), StatusCode::OK);
+            let body = to_bytes(response.into_body(), usize::MAX).await.unwrap();
+            serde_json::from_slice::<serde_json::Value>(&body).unwrap()
+        }
+    };
+    let put = |config: serde_json::Value| {
+        let app = app.clone();
+        let token = token.clone();
+        async move {
+            let response = app
+                .oneshot(json_request(
+                    "PUT",
+                    "/api/playout/config/1",
+                    Some(&token),
+                    config,
+                ))
+                .await
+                .unwrap();
+            let status = response.status();
+            let body = to_bytes(response.into_body(), usize::MAX).await.unwrap();
+            (status, String::from_utf8_lossy(&body).into_owned())
+        }
+    };
+
+    let mut config = get().await;
+    assert_eq!(config["extra_outputs"], json!([]));
+    config["extra_outputs"] = json!([
+        { "label": "Web", "mode": "hls", "hls_folder": "web", "scte35": true },
+        {
+            "label": "Backup", "mode": "stream", "stream_type": "srt",
+            "stream_url": "srt://192.0.2.10:9000", "scte35": true
+        }
+    ]);
+    let (status, body) = put(config).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+
+    let mut config = get().await;
+    let saved = config["extra_outputs"].as_array().unwrap().clone();
+    assert_eq!(saved.len(), 2);
+    assert_eq!(saved[0]["label"], "Web");
+    assert_eq!(saved[0]["hls_folder"], "web");
+    assert_eq!(saved[1]["label"], "Backup");
+    assert_eq!(saved[1]["stream_type"], "srt");
+    assert_eq!(saved[1]["own_encoding"], false);
+    let backup_id = saved[1]["id"].as_i64().unwrap();
+    assert!(backup_id > 0);
+
+    // RTMP carries no SCTE-35: refused, nothing saved.
+    let mut refused = config.clone();
+    refused["extra_outputs"]
+        .as_array_mut()
+        .unwrap()
+        .push(json!({
+            "label": "YouTube", "mode": "stream", "stream_type": "rtmp",
+            "stream_url": "rtmp://a.rtmp.youtube.com/live2/key", "scte35": true
+        }));
+    let (status, body) = put(refused).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert!(body.contains("SCTE-35"), "{body}");
+    assert_eq!(get().await["extra_outputs"].as_array().unwrap().len(), 2);
+
+    // The first goes, the second is renamed and keeps its id, a new one
+    // comes first.
+    let mut backup = saved[1].clone();
+    backup["label"] = json!("Backup SRT");
+    config["extra_outputs"] = json!([
+        {
+            "label": "YouTube", "mode": "stream", "stream_type": "rtmp",
+            "stream_url": "rtmp://a.rtmp.youtube.com/live2/key"
+        },
+        backup
+    ]);
+    let (status, body) = put(config).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    let outputs = get().await["extra_outputs"].as_array().unwrap().clone();
+    assert_eq!(
+        outputs
+            .iter()
+            .map(|output| output["label"].clone())
+            .collect::<Vec<_>>(),
+        [json!("YouTube"), json!("Backup SRT")]
+    );
+    assert_eq!(outputs[1]["id"].as_i64(), Some(backup_id));
+    assert_eq!(
+        manager
+            .config
+            .read()
+            .await
+            .extra_outputs
+            .as_ref()
+            .map(Vec::len),
+        Some(2),
+        "the channel runs with what was saved"
+    );
+
+    // A client that does not know them leaves them as they are.
+    let mut config = get().await;
+    config.as_object_mut().unwrap().remove("extra_outputs");
+    let (status, body) = put(config).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    assert_eq!(get().await["extra_outputs"], json!(outputs));
+}
+
+#[tokio::test]
+#[serial]
 async fn test_alerts_need_a_server_and_an_admin() {
     let fixture = security_fixture().await;
     let admin = access_token(&fixture.state, 2).await;

@@ -9,6 +9,7 @@ use std::{
 };
 
 mod codecs;
+mod extra;
 mod hls;
 mod metadata;
 mod recording;
@@ -18,6 +19,7 @@ pub use codecs::{
     VideoOptionVisibility, VideoOptions, audio_codec_uses_bitrate, validate_audio_options,
     validate_video_options, video_codec_uses_bitrate, video_option_defaults, video_option_specs,
 };
+pub use extra::{ExtraEncoding, ExtraOutput, ExtraTarget};
 pub use hls::{HlsSubtitle, HlsVariant};
 pub use metadata::validate_output_metadata;
 pub use recording::{RecordingConfig, RecordingEncodeConfig};
@@ -104,6 +106,8 @@ pub struct OutputConfig {
     pub splice_control: crate::SpliceControl,
     /// How a network output reaches its destination; outlasts a restart.
     pub output_link: crate::OutputLink,
+    /// Destinations that carry the program next to the main output.
+    pub extra_outputs: Vec<ExtraOutput>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -382,6 +386,7 @@ impl OutputConfig {
             scte35: None,
             splice_control: crate::SpliceControl::default(),
             output_link: crate::OutputLink::default(),
+            extra_outputs: Vec::new(),
         }
     }
 
@@ -541,6 +546,11 @@ impl OutputConfig {
 
     pub fn with_output_link(mut self, output_link: crate::OutputLink) -> Self {
         self.output_link = output_link;
+        self
+    }
+
+    pub fn with_extra_outputs(mut self, extra_outputs: Vec<ExtraOutput>) -> Self {
+        self.extra_outputs = extra_outputs;
         self
     }
 

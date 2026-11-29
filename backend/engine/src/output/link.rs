@@ -106,6 +106,19 @@ impl OutputLink {
         });
     }
 
+    /// An output that is not a network connection (HLS, NDI, a card) is
+    /// open and sending to `destination`.
+    pub(crate) fn running(&self, destination: String) {
+        self.update(|status| status.destination = Some(destination));
+        self.set(LinkState::Connected, None);
+    }
+
+    /// An output stopped and is opened again soon; `error` says why.
+    pub(crate) fn failed(&self, destination: String, error: String) {
+        self.update(|status| status.destination = Some(destination));
+        self.set(LinkState::Retrying, Some(error));
+    }
+
     /// The output is not a network one, or the playout stopped.
     pub(crate) fn idle(&self) {
         self.update(|status| {
@@ -1338,7 +1351,7 @@ fn is_listener(url: &str) -> bool {
 
 /// The address without credentials or query string, for logs and the
 /// interface.
-fn public_address(url: &str) -> String {
+pub(crate) fn public_address(url: &str) -> String {
     let base = url.split_once('?').map_or(url, |(base, _)| base);
 
     match base.split_once("://") {

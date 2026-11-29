@@ -392,6 +392,8 @@ declare global {
         title?: string
         /** How a network output (SRT, RTMP, UDP) reaches its destination. */
         output_link?: OutputLinkStatus
+        /** The extra outputs on air, and how each reaches its destination. */
+        extra_outputs?: ExtraOutputStatus[]
         /** The playout is off air and retried; the media above is not airing. */
         failure?: PlayoutFailure | null
     }
@@ -404,6 +406,13 @@ declare global {
         /** Seconds to the next attempt. */
         retry_in: number
         attempts: number
+    }
+
+    interface ExtraOutputStatus extends OutputLinkStatus {
+        id: number
+        label: string
+        /** `hls`, `stream`, `ndi` or `sdi`. */
+        mode: string
     }
 
     interface OutputLinkStatus {
