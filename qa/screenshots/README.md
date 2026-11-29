@@ -50,8 +50,23 @@ python3 qa/screenshots/build_demo.py \
 The seeder uses the real API for programme sheets, assembled programmes,
 playlists, Composer templates, a CSV source and model-based graphics scheduling.
 It creates the `admin` demo account, sets the channel timezone, authors logo,
-clock, presenter, market and sponsor-window examples, then starts HLS and a
-manual presenter take. Extra demo templates are explicitly seeded; fresh NoAr
+clock, presenter, market and sponsor-window examples, adds two extra outputs
+(an SRT backup to a receiver that does not exist, which keeps connecting, and
+a 360p HLS version with its own encoding), then starts HLS and a manual
+presenter take.
+
+For the S3 storage screen, start a local S3 emulator first and make its
+bucket, then add `--s3-endpoint` to the seeder. For example with
+[moto](https://docs.getmoto.org/) (any access key works):
+
+```sh
+python3 -m venv "$DEMO_ROOT/moto" && "$DEMO_ROOT/moto/bin/pip" install "moto[server]"
+"$DEMO_ROOT/moto/bin/moto_server" -H 127.0.0.1 -p 5055 &
+"$DEMO_ROOT/moto/bin/python" -c "import boto3; boto3.client('s3', endpoint_url='http://127.0.0.1:5055', aws_access_key_id='example', aws_secret_access_key='example-secret', region_name='us-east-1').create_bucket(Bucket='example-tv')"
+```
+
+and seed with `--s3-endpoint http://127.0.0.1:5055`. The storage is then kept in
+the `example-tv` bucket; without the option, the S3 screen is skipped. Extra demo templates are explicitly seeded; fresh NoAr
 installations still start with only the removable Logo example.
 `demo-manifest.json` stays inside the owned directory and contains template IDs
 and the expected storage path, without the password or session tokens.
@@ -85,10 +100,10 @@ HTTP(S). The capture helper checks the demo channel/storage scope, fixes both
 browser color preference and NoAr's saved theme, and asserts `ffp-dark` before
 every picture. It also checks document width and real video advancement.
 
-The complete set has **15 screens**: login, Player, Scheduler, Storage, Playlist,
+The complete set has **17 screens**: login, Player, Scheduler, Storage, Playlist,
 adding a programme folder, assembled-program editor, video marks, Templates,
-Composer, Graphics On air, Data sources, Report, Output settings and External
-control. Viewport
+Composer, Graphics On air, Data sources, Report, Output settings, extra
+outputs, S3 storage and External control. Viewport
 and every PNG have exactly **1440×1000 pixels**, at device scale 1. Templates
 uses the same viewport capture as the other screens; scroll or filter groups
 in the application to inspect the remaining cards. The helper asserts both

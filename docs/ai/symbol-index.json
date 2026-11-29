@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "811dce95335e124d7057571cf0c83caa647dcf6fb2076204ef1e18acb1bc86ab",
+      "sha256": "d8f08eb4587777e1a41f76e91b65f3d6a38f0e6dbf0c2508f3fb62ba6c594447",
       "language": "Markdown",
-      "bytes": 86228,
+      "bytes": 86323,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -1017,7 +1017,7 @@
       "symbols": []
     },
     "Cargo.toml": {
-      "sha256": "10ebec247d6952331d54005071ebdac54e4a390d3af9c067c4cf32655683b404",
+      "sha256": "3fdf320050221b349a0fbc3065273562b01139e8db0aca15dfeaf6adf803b509",
       "language": "TOML",
       "bytes": 1223,
       "symbols": []
@@ -1035,9 +1035,9 @@
       "symbols": []
     },
     "README.md": {
-      "sha256": "c48b23b94c0682a32fbc9ca38127bf539d7b4ea11349978987def02b72531686",
+      "sha256": "6b8d0f2c7e6e3ac8bdf06b37f4e460f37aa06a0a56faf3c553a7bc6e15d8f7d4",
       "language": "Markdown",
-      "bytes": 17294,
+      "bytes": 13732,
       "symbols": []
     },
     "assets/dummy.vtt": {
@@ -24296,9 +24296,9 @@
       "symbols": []
     },
     "docs/images/readme-captures.json": {
-      "sha256": "cca9526371a5ac7edf3279fc2ff8b0a22e4a43cf682d94ad6ac9888fac1ca8ef",
+      "sha256": "b0a1e6e8878998dfbb69e5d8615e3d69cc8e28ab13b95150915ba35cbb55edc4",
       "language": "JSON",
-      "bytes": 7149,
+      "bytes": 7985,
       "symbols": []
     },
     "docs/ingest_error.md": {
@@ -39351,13 +39351,13 @@
       "symbols": []
     },
     "package-lock.json": {
-      "sha256": "191b64ce8c54715d773bcdfbc7e72a6fb6a34c2c6dc15590aa2a68caf471968c",
+      "sha256": "8f3eb4e445743613242168f508b27ac0797bf8e030c0ac79810510d040651d7c",
       "language": "JSON",
       "bytes": 227847,
       "symbols": []
     },
     "package.json": {
-      "sha256": "33420bb6ee515217cf164dd2b381d04edd389b92d49f7d1b82fd12de850d9176",
+      "sha256": "edcc687a266d8699630deeea47cf2e399bf8350b361fab016f59910642a5b5ea",
       "language": "JSON",
       "bytes": 1581,
       "symbols": []
@@ -39788,78 +39788,78 @@
       "symbols": []
     },
     "qa/screenshots/README.md": {
-      "sha256": "310ce958efbac9640e8cf4d5fe0a56fb12947535ae1c4b9674ec7b71e9a265c8",
+      "sha256": "854da4d4197c0ccdc38dfdb24ea4e45b7ff8eebc5201a8b764194a89a43a0180",
       "language": "Markdown",
-      "bytes": 5468,
+      "bytes": 6376,
       "symbols": []
     },
     "qa/screenshots/build_demo.py": {
-      "sha256": "e709010156d2e3057cb0a61fedaae96b9e8fb0f9e3627206e199b9234e88dfd8",
+      "sha256": "b04b4fe88be6a6ba72f359732254354a59316510576ab7776dffdf4803542503",
       "language": "Python",
-      "bytes": 20313,
+      "bytes": 21904,
       "symbols": [
         {
           "name": "Api",
-          "line": 49
+          "line": 51
         },
         {
           "name": "__init__",
-          "line": 50
+          "line": 52
         },
         {
           "name": "call",
-          "line": 54
+          "line": 56
         },
         {
           "name": "run",
-          "line": 72
+          "line": 74
         },
         {
           "name": "card",
-          "line": 76
+          "line": 78
         },
         {
           "name": "video",
-          "line": 94
+          "line": 96
         },
         {
           "name": "build_media",
-          "line": 112
+          "line": 114
         },
         {
           "name": "sheets",
-          "line": 156
+          "line": 158
         },
         {
           "name": "save",
-          "line": 157
+          "line": 159
         },
         {
           "name": "playlist",
-          "line": 184
+          "line": 186
         },
         {
           "name": "graphics",
-          "line": 218
+          "line": 220
         },
         {
           "name": "layer",
-          "line": 232
+          "line": 234
         },
         {
           "name": "model",
-          "line": 241
+          "line": 243
         },
         {
           "name": "main",
-          "line": 280
+          "line": 282
         }
       ]
     },
     "qa/screenshots/capture.cjs": {
-      "sha256": "771ad4c310ea4ff618746798e8202c643dd29886be33d6ca46eaf5c8e4221b8e",
+      "sha256": "8c5e129d05c12377c681785805866974f0e33b124a7998c6066ebf09494898f3",
       "language": "Other",
-      "bytes": 14019,
+      "bytes": 15187,
       "symbols": []
     },
     "qa/screenshots/social-preview.cjs": {

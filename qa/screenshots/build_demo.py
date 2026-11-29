@@ -6,7 +6,9 @@ Explicit disposable-staging opt-in is required. It completes setup (user
 ``admin``, password from ``--password-file`` or ``--password``), makes
 title-card videos with FFmpeg, writes their guide sheets and artwork, a
 commercials folder, a live, an assembled program, marks, today's playlist, a
-few scheduled events and the channel logo, then starts the playout.
+few scheduled events, two extra outputs and the channel logo, then starts
+the playout. With ``--s3-endpoint`` (a local S3 emulator such as moto or
+MinIO, with the bucket already made), it also keeps the storage in S3.
 """
 
 from __future__ import annotations
@@ -283,7 +285,11 @@ def main() -> None:
     parser.add_argument("--storage", type=Path, required=True, help="channel 1 storage folder")
     parser.add_argument("--password", default="Example-2026")
     parser.add_argument("--password-file", type=Path, help="private file containing the disposable password")
+    parser.add_argument("--s3-endpoint", help="loopback S3 emulator whose bucket the storage is kept in")
+    parser.add_argument("--s3-bucket", default="example-tv")
     args = parser.parse_args()
+    if args.s3_endpoint and urllib.parse.urlparse(args.s3_endpoint).hostname not in {"127.0.0.1", "localhost", "::1"}:
+        raise SystemExit("The S3 endpoint must be a loopback emulator")
     target = urllib.parse.urlparse(args.url)
     if (os.environ.get("NOAR_E2E_STAGING") != "1"
             or os.environ.get("NOAR_E2E_DISPOSABLE") != "1"
@@ -342,6 +348,17 @@ def main() -> None:
     config["processing"]["mode"] = "playlist"
     config["playlist"].update(day_start="00:00:00", length="24:00:00", infinit=False)
     config["recording"]["enable"] = False
+    # Next to the main HLS output: a backup that marks the ad breaks and a
+    # smaller web version encoded on its own. The backup's receiver does not
+    # exist, so it keeps connecting.
+    config["extra_outputs"] = [
+        {"label": "Backup SRT", "mode": "stream", "stream_type": "srt",
+         "stream_url": "srt://127.0.0.1:9710?mode=caller", "scte35": True},
+        {"label": "Web 360p", "mode": "hls", "hls_folder": "web", "hls_segment_duration": 2,
+         "hls_list_size": 12, "own_encoding": True, "width": 640, "height": 360,
+         "video_codec": "libx264", "video_options": dict(config["output"]["video_options"]),
+         "audio_codec": "aac", "audio_bitrate": 96},
+    ]
     api.call("PUT", "/api/playout/config/1", config)
     models = graphics(api)
     # A trim, two breaks edited into the programme and graphics cues: the
@@ -385,6 +402,13 @@ def main() -> None:
         "template": {"template_id": models["lshape"], "name": "Sponsor window", "values": {}, "records": {}},
     })
 
+    if args.s3_endpoint:
+        api.call("PUT", "/api/storage/s3/1", {
+            "enabled": True, "endpoint": args.s3_endpoint, "region": "us-east-1",
+            "bucket": args.s3_bucket, "prefix": "example-tv", "access_key_id": "example",
+            "secret_access_key": "example-secret", "path_style": True, "interval_minutes": 5,
+        })
+
     api.call("POST", "/api/control/1/process", {"command": "start"})
     api.call("POST", "/api/graphics/1/take", {
         "template_id": models["presenter"], "fields": {"name": "Rita Souza", "role": "Host · Example TV"},
@@ -392,6 +416,7 @@ def main() -> None:
     })
     (storage.parent / "demo-manifest.json").write_text(json.dumps({
         "channel": "Example TV", "storage": str(storage), "templates": models, "date": today,
+        "s3": bool(args.s3_endpoint),
     }, indent=2) + "\n")
     print("Demo channel ready: Example TV, user admin")
 
