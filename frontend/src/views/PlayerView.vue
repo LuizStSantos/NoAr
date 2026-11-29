@@ -220,7 +220,10 @@ async function openPreview(source: string) {
                 <h2 class="m-0 text-[15px] font-semibold">{{ t('onair.folderModeTitle') }}</h2>
                 <p class="m-0 text-muted">{{ t('onair.folderModeText') }}</p>
                 <RouterLink
-                    :to="{ path: '/configure/playlist', query: { channel: configStore.channels[configStore.i]?.id } }"
+                    :to="{
+                        path: '/configure/programming',
+                        query: { channel: configStore.channels[configStore.i]?.id },
+                    }"
                     class="link-accent self-start"
                 >
                     {{ t('onair.folderModeLink') }}

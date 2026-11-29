@@ -11,6 +11,23 @@ one is tagged.
 
 ## [Unreleased]
 
+### Changed
+
+- **Settings are reorganized**, so each setting sits where it is looked for:
+  - **Programming** (new) gathers what the channel plays, the programme day,
+    the filler and its shuffle, and the sync with the clock.
+  - **Media** (new) gathers the accepted video types, the other files listed
+    in Storage and the conversion of uploaded videos.
+  - **Channels** (new, under System, for global admins) lists, creates and
+    deletes channels and holds their folders.
+  - The silence warning moved to **Audio**, what the log shows to the **Log**
+    page (for admins), and the external task to a tab of **External
+    control**.
+  - **Advanced** and **Playlist and storage** are gone; their old addresses
+    open Programming.
+
+  The API and the saved settings do not change.
+
 ## [3.7.0] - 2026-11-29
 
 ### Added

@@ -76,7 +76,7 @@ curl -X POST http://127.0.0.1:8787/api/setup \
 
 The JWT `secret` is neither exposed nor accepted by the API.
 Directory paths are accepted only by this first-time setup endpoint. Change
-them later in Settings › General, or with `noar -i` on the server.
+them later in Settings › Channels, or with `noar -i` on the server.
 
 ## Roles
 

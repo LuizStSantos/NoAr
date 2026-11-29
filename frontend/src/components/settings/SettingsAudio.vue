@@ -305,6 +305,18 @@ async function applyVolume() {
             </div>
         </SectionCard>
 
+        <SectionCard :title="t('settings.audio.silence')" :description="t('settings.audio.silenceHint')">
+            <template #aside>
+                <input
+                    v-model="configStore.playout.logging.detect_silence"
+                    type="checkbox"
+                    role="switch"
+                    class="toggle toggle-accent"
+                    :aria-label="t('settings.audio.silence')"
+                />
+            </template>
+        </SectionCard>
+
         <SaveBar
             :changes="changes"
             :also-saves="alsoSaves"

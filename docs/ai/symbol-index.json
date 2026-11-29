@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "d8f08eb4587777e1a41f76e91b65f3d6a38f0e6dbf0c2508f3fb62ba6c594447",
+      "sha256": "bd1a97af9dd83d4d169bb4d1ad35691e86f043eaa7fd11fc9948c3e057d6d171",
       "language": "Markdown",
-      "bytes": 86323,
+      "bytes": 87112,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -24242,9 +24242,9 @@
       "symbols": []
     },
     "docs/api.md": {
-      "sha256": "db40c4beaf36c8636fddfd61b198b66afaaf97a4c30df4adc2a2e25eba7c6ef3",
+      "sha256": "b9a46618a97bec5caead67c04091a30602f5b089eefc143b0c314729e4f8023e",
       "language": "Markdown",
-      "bytes": 83496,
+      "bytes": 83497,
       "symbols": []
     },
     "docs/closed_captions.md": {
@@ -24272,15 +24272,15 @@
       "symbols": []
     },
     "docs/external_tasks.md": {
-      "sha256": "437949125b3fe9c21be05fdf714c06b00610727c49c2131174fd4263491e018f",
+      "sha256": "5b09beedacc624bea862bdca014f3e110366eb608015ff85bf82be002bd9012c",
       "language": "Markdown",
-      "bytes": 1150,
+      "bytes": 1176,
       "symbols": []
     },
     "docs/folder_mode.md": {
-      "sha256": "36f7ad09e1722b7f8408cd33ec3b18f15632fadd59d3c4d1e0848b0827a0fc7e",
+      "sha256": "f6d1ee9872bab93dfc202bdca26a481004a5bae425ccbfbe8340c41447e2f107",
       "language": "Markdown",
-      "bytes": 550,
+      "bytes": 570,
       "symbols": []
     },
     "docs/graphics-data-sources.md": {
@@ -24404,9 +24404,9 @@
       "symbols": []
     },
     "docs/uploads.md": {
-      "sha256": "b6a3e34c80864e9e93d68663105bd2f18320cdf85e32b1ceda213d800b355823",
+      "sha256": "bf5be8727bc721557830aa6da05cced0764be8ddcab6ac057c75706227930e74",
       "language": "Markdown",
-      "bytes": 3466,
+      "bytes": 3451,
       "symbols": []
     },
     "docs/video-cards.md": {
@@ -30089,6 +30089,12 @@
         }
       ]
     },
+    "frontend/src/components/settings/ExternalTask.vue": {
+      "sha256": "229050422c457828a44a9f07116c7f2d551468638103e3048a259f7d2276a7fd",
+      "language": "Vue",
+      "bytes": 1679,
+      "symbols": []
+    },
     "frontend/src/components/settings/ExtraOutputs.vue": {
       "sha256": "d60bd6b345e1dc3182e3ed4b5dbbe740699e4c374e291c5b395f4415fd607fac",
       "language": "Vue",
@@ -30343,6 +30349,37 @@
         {
           "name": "copy",
           "line": 91
+        }
+      ]
+    },
+    "frontend/src/components/settings/LogSettings.vue": {
+      "sha256": "830ec84ef2f5bde10da3d1a76adb318b77efa8c3b6fb09694c6c8b90db1f2d66",
+      "language": "Vue",
+      "bytes": 3465,
+      "symbols": [
+        {
+          "name": "LOG_LEVELS",
+          "line": 13
+        },
+        {
+          "name": "logging",
+          "line": 15
+        },
+        {
+          "name": "ignoreLines",
+          "line": 16
+        },
+        {
+          "name": "updateLine",
+          "line": 18
+        },
+        {
+          "name": "addLine",
+          "line": 22
+        },
+        {
+          "name": "removeLine",
+          "line": 26
         }
       ]
     },
@@ -30877,37 +30914,6 @@
         }
       ]
     },
-    "frontend/src/components/settings/SettingsAdvanced.vue": {
-      "sha256": "0eed418cd8aaf3dc7f25949f864b76a8b270d9a6258b3e88f998d4688b8ec37e",
-      "language": "Vue",
-      "bytes": 5229,
-      "symbols": [
-        {
-          "name": "LOG_LEVELS",
-          "line": 14
-        },
-        {
-          "name": "logging",
-          "line": 16
-        },
-        {
-          "name": "ignoreLines",
-          "line": 17
-        },
-        {
-          "name": "updateLine",
-          "line": 19
-        },
-        {
-          "name": "addLine",
-          "line": 23
-        },
-        {
-          "name": "removeLine",
-          "line": 27
-        }
-      ]
-    },
     "frontend/src/components/settings/SettingsAlerts.vue": {
       "sha256": "47ee5e6653504db9ee9febe2a1cddafd306a4b483d6c780452aa21ad2e67ace7",
       "language": "Vue",
@@ -30964,9 +30970,9 @@
       ]
     },
     "frontend/src/components/settings/SettingsAudio.vue": {
-      "sha256": "ccc21e20f05fe5979d7461b13d884871b85b2434556980d85456cdd12a0bba9b",
+      "sha256": "6dd74ec036a5495c06d8d2c0088b4850d0496dafb027c71409fc47bea581a235",
       "language": "Vue",
-      "bytes": 13506,
+      "bytes": 13986,
       "symbols": [
         {
           "name": "indexStore",
@@ -31097,46 +31103,34 @@
         }
       ]
     },
-    "frontend/src/components/settings/SettingsGeneral.vue": {
-      "sha256": "760de6dae8e4ec50dfffac8a8f938ce4e69275dc3e8a9f25a8127041b7bf7432",
+    "frontend/src/components/settings/SettingsChannels.vue": {
+      "sha256": "69d2f9bb655b81ca0167fd3c4adf4b8c3380cc3b8d610cb3bbb562ef99b32762",
       "language": "Vue",
-      "bytes": 14015,
+      "bytes": 8920,
       "symbols": [
         {
           "name": "route",
-          "line": 19
-        },
-        {
-          "name": "router",
-          "line": 20
-        },
-        {
-          "name": "authStore",
           "line": 21
         },
         {
-          "name": "configStore",
+          "name": "router",
           "line": 22
         },
         {
-          "name": "indexStore",
+          "name": "authStore",
           "line": 23
         },
         {
-          "name": "mediaStore",
+          "name": "indexStore",
           "line": 24
         },
         {
-          "name": "playlistStore",
+          "name": "mediaStore",
           "line": 25
         },
         {
-          "name": "settings",
+          "name": "playlistStore",
           "line": 26
-        },
-        {
-          "name": "saving",
-          "line": 28
         },
         {
           "name": "showNew",
@@ -31155,100 +31149,110 @@
           "line": 33
         },
         {
-          "name": "canEdit",
-          "line": 34
-        },
-        {
-          "name": "isGlobal",
+          "name": "withoutId",
           "line": 35
         },
         {
-          "name": "changes",
-          "line": 36
-        },
-        {
-          "name": "extensions",
-          "line": 38
-        },
-        {
-          "name": "value",
-          "line": 40
-        },
-        {
-          "name": "zoneCache",
-          "line": 58
-        },
-        {
-          "name": "zones",
-          "line": 60
-        },
-        {
-          "name": "now",
-          "line": 62
-        },
-        {
-          "name": "offset",
-          "line": 65
-        },
-        {
-          "name": "save",
-          "line": 85
-        },
-        {
-          "name": "channel",
-          "line": 86
-        },
-        {
-          "name": "oldTimezone",
-          "line": 95
-        },
-        {
-          "name": "saved",
-          "line": 105
-        },
-        {
-          "name": "withoutId",
-          "line": 128
-        },
-        {
           "name": "addChannel",
-          "line": 132
+          "line": 39
         },
         {
           "name": "base",
-          "line": 135
+          "line": 42
         },
         {
           "name": "id",
-          "line": 142
+          "line": 49
         },
         {
           "name": "channel",
-          "line": 143
+          "line": 50
         },
         {
           "name": "created",
-          "line": 160
+          "line": 67
         },
         {
           "name": "deleteChannel",
-          "line": 174
+          "line": 81
         },
         {
           "name": "id",
-          "line": 177
+          "line": 84
         },
         {
           "name": "first",
-          "line": 187
+          "line": 94
         },
         {
           "name": "channelStatus",
-          "line": 196
+          "line": 103
+        }
+      ]
+    },
+    "frontend/src/components/settings/SettingsGeneral.vue": {
+      "sha256": "6d56ce4f669e14375887af5b50302a3c2b0f766c26ef8ee0cdfa2534c1bad77a",
+      "language": "Vue",
+      "bytes": 3315,
+      "symbols": [
+        {
+          "name": "authStore",
+          "line": 11
         },
         {
-          "name": "running",
-          "line": 197
+          "name": "draft",
+          "line": 14
+        },
+        {
+          "name": "canEdit",
+          "line": 15
+        },
+        {
+          "name": "zoneCache",
+          "line": 17
+        },
+        {
+          "name": "zones",
+          "line": 19
+        },
+        {
+          "name": "now",
+          "line": 21
+        },
+        {
+          "name": "offset",
+          "line": 24
+        }
+      ]
+    },
+    "frontend/src/components/settings/SettingsMedia.vue": {
+      "sha256": "71d800c6bbdf2d178b109d89c9ed25ff04024569ea6334ba81ebab786748537d",
+      "language": "Vue",
+      "bytes": 5849,
+      "symbols": [
+        {
+          "name": "newExtension",
+          "line": 17
+        },
+        {
+          "name": "addExtension",
+          "line": 19
+        },
+        {
+          "name": "values",
+          "line": 20
+        },
+        {
+          "name": "removeExtension",
+          "line": 34
+        },
+        {
+          "name": "otherFiles",
+          "line": 39
+        },
+        {
+          "name": "value",
+          "line": 41
         }
       ]
     },
@@ -31451,21 +31455,17 @@
         }
       ]
     },
-    "frontend/src/components/settings/SettingsPlaylist.vue": {
-      "sha256": "9a3ab560fe356cb012bc5b124aa7fda15b4cf163240841016bcc1904341079ee",
+    "frontend/src/components/settings/SettingsProgramming.vue": {
+      "sha256": "060b0febd838c24716e075411226f541d4cbe51da9f405727e78c112cde7d3df",
       "language": "Vue",
-      "bytes": 8794,
+      "bytes": 6637,
       "symbols": [
         {
           "name": "TIME",
-          "line": 19
+          "line": 20
         },
         {
           "name": "picking",
-          "line": 21
-        },
-        {
-          "name": "newExtension",
           "line": 22
         },
         {
@@ -31474,43 +31474,31 @@
         },
         {
           "name": "dayStartValid",
-          "line": 33
+          "line": 37
         },
         {
           "name": "lengthValid",
-          "line": 34
+          "line": 38
         },
         {
           "name": "seconds",
-          "line": 36
+          "line": 40
         },
         {
           "name": "dayExample",
-          "line": 43
+          "line": 47
         },
         {
           "name": "start",
-          "line": 48
-        },
-        {
-          "name": "end",
           "line": 52
         },
         {
-          "name": "addExtension",
-          "line": 61
-        },
-        {
-          "name": "values",
-          "line": 62
-        },
-        {
-          "name": "removeExtension",
-          "line": 76
+          "name": "end",
+          "line": 56
         },
         {
           "name": "pickFiller",
-          "line": 80
+          "line": 65
         }
       ]
     },
@@ -31598,33 +31586,33 @@
       ]
     },
     "frontend/src/components/settings/SettingsRemote.vue": {
-      "sha256": "a06f85860cc67bda433ecc4a8943d67e65345630d19bfa8c690966f88727fa9a",
+      "sha256": "bf9c1be6446485b0c3e349f6d8ecdf67e1e7a05936b0cd969e3040e641439a82",
       "language": "Vue",
-      "bytes": 2485,
+      "bytes": 2652,
       "symbols": [
         {
           "name": "route",
-          "line": 16
-        },
-        {
-          "name": "router",
           "line": 17
         },
         {
+          "name": "router",
+          "line": 18
+        },
+        {
           "name": "AREAS",
-          "line": 19
+          "line": 20
         },
         {
           "name": "area",
-          "line": 23
-        },
-        {
-          "name": "hash",
           "line": 24
         },
         {
+          "name": "hash",
+          "line": 25
+        },
+        {
           "name": "open",
-          "line": 28
+          "line": 29
         }
       ]
     },
@@ -35912,41 +35900,41 @@
       ]
     },
     "frontend/src/composables/settingsPage.ts": {
-      "sha256": "14249ef123f28b3e82e3fff92824685c841499ef40cd26f1f8d4fe31cf4c7897",
+      "sha256": "c0f5e52cbd3a9644db0e768fe9bb9d4a1fcef1bca153ec4c031edbd94c3bf4c4",
       "language": "TypeScript",
-      "bytes": 1959,
+      "bytes": 2355,
       "symbols": [
         {
           "name": "usePlayoutPage",
-          "line": 10
+          "line": 15
         },
         {
           "name": "ready",
-          "line": 18
+          "line": 23
         },
         {
           "name": "changes",
-          "line": 19
+          "line": 24
         },
         {
           "name": "alsoSaves",
-          "line": 20
+          "line": 25
         },
         {
           "name": "restarts",
-          "line": 26
-        },
-        {
-          "name": "saveLabel",
-          "line": 27
-        },
-        {
-          "name": "save",
           "line": 29
         },
         {
+          "name": "saveLabel",
+          "line": 30
+        },
+        {
+          "name": "save",
+          "line": 32
+        },
+        {
           "name": "discard",
-          "line": 38
+          "line": 47
         }
       ]
     },
@@ -36251,15 +36239,15 @@
       "symbols": []
     },
     "frontend/src/locales/en-US.ts": {
-      "sha256": "fba0c184a1d3b73c26942117066149f73c1ab6267d1c60be57c582a577852035",
+      "sha256": "e059a0ac8b0c265ebfb75e27119c3a6eb2c43e4288e9f7ff11369896b5dfc35e",
       "language": "TypeScript",
-      "bytes": 132848,
+      "bytes": 133789,
       "symbols": []
     },
     "frontend/src/locales/pt-BR.ts": {
-      "sha256": "7e354f2f2ed8456874d94a3fd2c2a9f72d1cd8ce1e1c23013eafb4019714d444",
+      "sha256": "9e96cfa7dd60d2450902c85e8e16aab38c724ddf78a918152e14969881a78c05",
       "language": "TypeScript",
-      "bytes": 138465,
+      "bytes": 139478,
       "symbols": []
     },
     "frontend/src/main.ts": {
@@ -36274,15 +36262,21 @@
       ]
     },
     "frontend/src/router/index.ts": {
-      "sha256": "ef75220816b510e034eed8e34dad60d232d6874e5181173b1fd1117deb638da1",
+      "sha256": "af9525a12648325175fff00743dc343593412cc75f435ee22e5e9bf2030b0c52",
       "language": "TypeScript",
-      "bytes": 13711,
+      "bytes": 14604,
       "symbols": [
         {
           "name": "router",
           "line": 13
         }
       ]
+    },
+    "frontend/src/stores/__tests__/settingsSections.spec.ts": {
+      "sha256": "4479a34a89f4f82d510273ec8f6ef5a4e0867159ae0f3857b18fdaef28498680",
+      "language": "TypeScript",
+      "bytes": 2263,
+      "symbols": []
     },
     "frontend/src/stores/auth.ts": {
       "sha256": "b926a96e9ac13d530cbb54aeec41be16bc9bdb48cd562e27ee3cc721f4040054",
@@ -36466,65 +36460,81 @@
       ]
     },
     "frontend/src/stores/settings.ts": {
-      "sha256": "1ce005ac9bf594a61ce1b3284a33096f935783afd699031efebddcb9e93cd2e9",
+      "sha256": "dde7f001a9f56269e8cebd96779cd44a4fc04b6ca766648b737612693c2f9130",
       "language": "TypeScript",
-      "bytes": 7815,
+      "bytes": 10623,
       "symbols": [
         {
           "name": "SettingsSectionName",
-          "line": 10
+          "line": 11
         },
         {
           "name": "SettingsSection",
-          "line": 28
+          "line": 30
         },
         {
           "name": "getPath",
-          "line": 93
+          "line": 119
         },
         {
           "name": "setPath",
-          "line": 99
+          "line": 125
+        },
+        {
+          "name": "ChannelField",
+          "line": 147
         },
         {
           "name": "countChannelChanges",
-          "line": 122
+          "line": 150
         },
         {
           "name": "useSettings",
-          "line": 127
+          "line": 159
         },
         {
           "name": "saving",
-          "line": 132
+          "line": 164
         },
         {
           "name": "restartPending",
-          "line": 134
+          "line": 166
         },
         {
           "name": "visibleSections",
-          "line": 136
+          "line": 168
+        },
+        {
+          "name": "channelChanges",
+          "line": 175
+        },
+        {
+          "name": "configChanges",
+          "line": 185
         },
         {
           "name": "sectionChanges",
-          "line": 142
+          "line": 198
         },
         {
           "name": "changedSections",
-          "line": 163
+          "line": 202
         },
         {
           "name": "discardSection",
-          "line": 167
+          "line": 206
         },
         {
           "name": "savePlayout",
-          "line": 186
+          "line": 226
+        },
+        {
+          "name": "saveChannel",
+          "line": 255
         },
         {
           "name": "restartPlayout",
-          "line": 214
+          "line": 289
         }
       ]
     },
@@ -37456,257 +37466,261 @@
       ]
     },
     "frontend/src/views/LoggingView.vue": {
-      "sha256": "990fd6839b78381b45afec6dd6bcd53d7d220475371d3d35e4706d3404356ed3",
+      "sha256": "d017a178458889c9b8e3e211c18d99da8a1011f2c65e24ff33a5b18f7749cef5",
       "language": "Vue",
-      "bytes": 21331,
+      "bytes": 21521,
       "symbols": [
         {
           "name": "router",
-          "line": 20
-        },
-        {
-          "name": "configStore",
-          "line": 21
-        },
-        {
-          "name": "indexStore",
           "line": 22
         },
         {
+          "name": "authStore",
+          "line": 23
+        },
+        {
+          "name": "configStore",
+          "line": 24
+        },
+        {
+          "name": "indexStore",
+          "line": 25
+        },
+        {
           "name": "LIVE_SECONDS",
-          "line": 27
-        },
-        {
-          "name": "PAGE",
-          "line": 29
-        },
-        {
-          "name": "LEVELS",
           "line": 30
         },
         {
-          "name": "channel",
+          "name": "PAGE",
           "line": 32
         },
         {
-          "name": "today",
+          "name": "LEVELS",
           "line": 33
         },
         {
-          "name": "day",
+          "name": "channel",
           "line": 35
         },
         {
-          "name": "lines",
+          "name": "today",
           "line": 36
         },
         {
-          "name": "next",
-          "line": 37
-        },
-        {
-          "name": "loading",
+          "name": "day",
           "line": 38
         },
         {
-          "name": "level",
+          "name": "lines",
           "line": 39
         },
         {
-          "name": "search",
+          "name": "next",
           "line": 40
         },
         {
-          "name": "fold",
+          "name": "loading",
           "line": 41
         },
         {
-          "name": "live",
+          "name": "level",
           "line": 42
         },
         {
-          "name": "openRuns",
+          "name": "search",
           "line": 43
         },
         {
-          "name": "shown",
+          "name": "fold",
           "line": 44
         },
         {
-          "name": "now",
+          "name": "live",
           "line": 45
         },
         {
-          "name": "scroller",
+          "name": "openRuns",
           "line": 46
         },
         {
-          "name": "timer",
+          "name": "shown",
           "line": 47
         },
         {
-          "name": "isToday",
+          "name": "now",
+          "line": 48
+        },
+        {
+          "name": "scroller",
           "line": 49
         },
         {
-          "name": "liveActive",
+          "name": "timer",
           "line": 50
         },
         {
-          "name": "readSetting",
+          "name": "isToday",
           "line": 52
         },
         {
+          "name": "liveActive",
+          "line": 53
+        },
+        {
+          "name": "readSetting",
+          "line": 55
+        },
+        {
           "name": "writeSetting",
-          "line": 60
+          "line": 63
         },
         {
           "name": "counts",
-          "line": 68
+          "line": 71
         },
         {
           "name": "visible",
-          "line": 73
+          "line": 76
         },
         {
           "name": "needle",
-          "line": 74
+          "line": 77
         },
         {
           "name": "rows",
-          "line": 81
-        },
-        {
-          "name": "hiddenRows",
           "line": 84
         },
         {
-          "name": "drawnRows",
-          "line": 85
+          "name": "hiddenRows",
+          "line": 87
         },
         {
-          "name": "lastLineAt",
+          "name": "drawnRows",
           "line": 88
         },
         {
+          "name": "lastLineAt",
+          "line": 91
+        },
+        {
           "name": "stamp",
-          "line": 89
+          "line": 92
         },
         {
           "name": "lastLineAge",
-          "line": 94
+          "line": 97
         },
         {
           "name": "seconds",
-          "line": 99
+          "line": 102
         },
         {
           "name": "logUrl",
-          "line": 104
+          "line": 107
         },
         {
           "name": "date",
-          "line": 105
+          "line": 108
         },
         {
           "name": "query",
-          "line": 106
+          "line": 109
         },
         {
           "name": "atBottom",
-          "line": 115
+          "line": 118
         },
         {
           "name": "element",
-          "line": 116
+          "line": 119
         },
         {
           "name": "toEnd",
-          "line": 121
+          "line": 124
         },
         {
           "name": "load",
-          "line": 129
+          "line": 132
         },
         {
           "name": "response",
-          "line": 139
+          "line": 142
         },
         {
           "name": "poll",
-          "line": 157
+          "line": 160
         },
         {
           "name": "response",
-          "line": 165
+          "line": 168
         },
         {
           "name": "text",
-          "line": 171
+          "line": 174
         },
         {
           "name": "offset",
-          "line": 172
+          "line": 175
         },
         {
           "name": "follow",
-          "line": 181
+          "line": 184
         },
         {
           "name": "lastId",
-          "line": 182
+          "line": 185
         },
         {
           "name": "shiftDay",
-          "line": 197
+          "line": 200
         },
         {
           "name": "target",
-          "line": 198
+          "line": 201
         },
         {
           "name": "download",
-          "line": 205
+          "line": 208
         },
         {
           "name": "response",
-          "line": 206
+          "line": 209
         },
         {
           "name": "url",
-          "line": 213
+          "line": 216
         },
         {
           "name": "link",
-          "line": 214
+          "line": 217
         },
         {
           "name": "copyLine",
-          "line": 224
+          "line": 227
         },
         {
           "name": "storageFolder",
-          "line": 234
+          "line": 237
         },
         {
           "name": "root",
-          "line": 235
+          "line": 238
         },
         {
           "name": "relative",
-          "line": 243
+          "line": 246
         },
         {
           "name": "openRun",
-          "line": 252
+          "line": 255
         },
         {
           "name": "rowClass",
-          "line": 256
+          "line": 259
         },
         {
           "name": "badgeClass",
-          "line": 264
+          "line": 267
         }
       ]
     },
@@ -38333,9 +38347,9 @@
       ]
     },
     "frontend/src/views/PlayerView.vue": {
-      "sha256": "c3082e71b5a88827cfc6d3bdd672e3d13de43f8a80288e3a2d26e2bbb8fe63d4",
+      "sha256": "a7ac23689c013225a44375e37a441a613ef9449ad8827c17a047c1ce1fd374e9",
       "language": "Vue",
-      "bytes": 9668,
+      "bytes": 9740,
       "symbols": [
         {
           "name": "props",
@@ -39666,9 +39680,9 @@
       ]
     },
     "qa/e2e/tests/operator.spec.ts": {
-      "sha256": "e7702a0623eb2a0c5232425075b4cf24625d325f8c648f39a6026f0cfe2f0701",
+      "sha256": "e91c6dbc9b798d85179348253e35fcd63477a1b31b2ecbb673be80ea1322355c",
       "language": "TypeScript",
-      "bytes": 69498,
+      "bytes": 69719,
       "symbols": [
         {
           "name": "api",
@@ -39742,6 +39756,29 @@
         }
       ]
     },
+    "qa/e2e/tests/settings-pages.spec.ts": {
+      "sha256": "0a2fee7967a5277eb12a340bc2412399d0b9c28f90930714c37441294514b5ae",
+      "language": "TypeScript",
+      "bytes": 5068,
+      "symbols": [
+        {
+          "name": "headers",
+          "line": 6
+        },
+        {
+          "name": "config",
+          "line": 10
+        },
+        {
+          "name": "channel",
+          "line": 17
+        },
+        {
+          "name": "save",
+          "line": 24
+        }
+      ]
+    },
     "qa/e2e/tests/storage.spec.ts": {
       "sha256": "0e895095b69e8cdad6432bf24d4d687ed6e91902529cf9404499e62ad28e2282",
       "language": "TypeScript",
@@ -39776,9 +39813,9 @@
       "symbols": []
     },
     "qa/layout/check-layout.cjs": {
-      "sha256": "1915cdecea1becc3ce5a5e6223bab12309cf5b9052b816fc2548d5d42c84f748",
+      "sha256": "7876c86c84e0f2b56646cd8e2e9c8a0811a3b977ad3bb7c043519582eb5a2624",
       "language": "Other",
-      "bytes": 8646,
+      "bytes": 8719,
       "symbols": []
     },
     "qa/layout/package.json": {

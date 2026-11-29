@@ -1,8 +1,8 @@
 **Converting uploaded videos**
 ================
 
-With **Settings › Playlist and storage › Convert uploaded videos to the
-output format** on, every video uploaded in Storage is converted once, when
+With **Settings › Media › Convert uploaded videos to the output format**
+on, every video uploaded in Storage is converted once, when
 its upload ends, to what the channel sends:
 
 - the output's picture size and frame rate (for example 1280×720 at 25

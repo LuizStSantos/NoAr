@@ -1219,11 +1219,13 @@ test('On air lists temporary graphics in its own tab next to the templates', asy
     }
 })
 
-test('Settings › External control gathers the live, graphics and SCTE-35 keys in tabs', async ({ page }) => {
+test('Settings › External control gathers the live, graphics and SCTE-35 keys and the external task in tabs', async ({
+    page,
+}) => {
     await page.goto('/configure/remote?channel=1')
     await expect(page.getByRole('heading', { name: 'External control', exact: true })).toBeVisible()
     const tabs = page.getByRole('tablist', { name: 'Areas', exact: true })
-    await expect(tabs.getByRole('tab')).toHaveCount(3)
+    await expect(tabs.getByRole('tab')).toHaveCount(4)
     await expect(tabs.getByRole('tab', { name: /^Live/ })).toHaveAttribute('aria-selected', 'true')
     await expect(page.getByRole('tabpanel')).toContainText('Live by API')
     await tabs.getByRole('tab', { name: /^Graphics/ }).click()
@@ -1231,6 +1233,9 @@ test('Settings › External control gathers the live, graphics and SCTE-35 keys 
     await expect(page.getByRole('tabpanel')).toContainText('Graphics key')
     await tabs.getByRole('tab', { name: /^SCTE-35/ }).click()
     await expect(page.getByRole('tabpanel')).toContainText('SCTE-35')
+    await tabs.getByRole('tab', { name: /^External task/ }).click()
+    await expect(page).toHaveURL(/#task$/)
+    await expect(page.getByRole('tabpanel')).toContainText('on every clip change')
     await page.goto('/graphics/api?channel=1')
     await expect(page).toHaveURL(/\/configure\/remote\?channel=1#graphics$/)
     await page.goto('/schedule#live-api')
