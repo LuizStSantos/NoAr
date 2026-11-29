@@ -619,6 +619,20 @@ pub struct Output {
     pub audio_sample_rate: Option<i64>,
 }
 
+/// A channel's S3 storage settings (`storage_s3`).
+#[derive(Clone, Default, Debug, sqlx::FromRow)]
+pub struct StorageS3 {
+    pub enabled: bool,
+    pub endpoint: String,
+    pub region: String,
+    pub bucket: String,
+    pub prefix: String,
+    pub access_key_id: String,
+    pub secret_access_key: String,
+    pub path_style: bool,
+    pub interval_minutes: i64,
+}
+
 /// A saved extra output (`config_output_extra`).
 #[derive(Clone, Default, Debug, Deserialize, Serialize, sqlx::FromRow)]
 pub struct ExtraOutput {

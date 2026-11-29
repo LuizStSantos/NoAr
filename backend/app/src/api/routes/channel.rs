@@ -122,7 +122,9 @@ pub async fn patch_channel(
     let new_config = get_config(&state.pool, id).await?;
 
     manager.update_config(new_config).await;
-    manager.update_channel(&data).await;
+    manager.clone().update_channel(&data).await;
+    // Its storage folder may have moved.
+    state.storage_sync.restart(&manager).await;
 
     Ok("Update Success")
 }
@@ -170,6 +172,7 @@ pub async fn remove_channel(
 ) -> Result<Json<&'static str>, ServiceError> {
     ensure_any_authority(&details, &[&Role::GlobalAdmin])?;
 
+    state.storage_sync.stop(id).await;
     delete_channel(&state.pool, id, state.controller, state.mail_queues).await?;
 
     Ok(Json("Delete Channel Success"))

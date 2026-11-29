@@ -129,6 +129,12 @@ pub fn routes(state: &AppState) -> Router<AppState> {
                 )
                 .route("/file/{id}/import", put(import_playlist))
                 .route("/file/{id}/access-token", post(create_file_access_token))
+                .route(
+                    "/storage/s3/{id}",
+                    get(get_storage_s3).put(update_storage_s3),
+                )
+                .route("/storage/s3/{id}/test", post(test_storage_s3))
+                .route("/storage/s3/{id}/run", post(run_storage_s3))
                 .route("/log/{id}", get(get_log))
                 .route("/playlist/{id}", get(get_playlist))
                 .route("/playlist/{id}", post(save_playlist))

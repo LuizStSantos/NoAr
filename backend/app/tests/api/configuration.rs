@@ -14,6 +14,10 @@ async fn configuration_and_output_routes_cover_crud_and_permissions() {
         mail_queues: Arc::new(Mutex::new(vec![])),
         pool: pool.clone(),
         shutdown: CancellationToken::new(),
+        storage_sync: noar::file::s3::service::StorageSync::new(
+            pool.clone(),
+            CancellationToken::new(),
+        ),
         system: manager.system.clone(),
     };
     let _ = init_globales(&pool).await;
@@ -349,6 +353,10 @@ async fn extra_outputs_are_saved_in_order_keep_their_ids_and_are_checked() {
         mail_queues: Arc::new(Mutex::new(vec![])),
         pool: pool.clone(),
         shutdown: CancellationToken::new(),
+        storage_sync: noar::file::s3::service::StorageSync::new(
+            pool.clone(),
+            CancellationToken::new(),
+        ),
         system: manager.system.clone(),
     };
     let _ = init_globales(&pool).await;

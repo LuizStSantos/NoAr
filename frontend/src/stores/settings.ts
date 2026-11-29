@@ -15,6 +15,7 @@ export type SettingsSectionName =
     | 'logo'
     | 'audio'
     | 'recording'
+    | 's3'
     | 'breaks'
     | 'alerts'
     | 'remote'
@@ -77,6 +78,8 @@ export const SETTINGS_SECTIONS: SettingsSection[] = [
     { name: 'logo', group: 'channel', roles: ADMINS, keys: PROCESSING_GRAPHICS_KEYS, elsewhere: '/graphics' },
     { name: 'audio', group: 'channel', roles: ADMINS, keys: ['audio'] },
     { name: 'recording', group: 'channel', roles: ADMINS, keys: ['recording'] },
+    // Saved on its own page, with its own secret key: not in the channel configuration.
+    { name: 's3', group: 'channel', roles: ADMINS, keys: [] },
     { name: 'breaks', group: 'channel', roles: ADMINS, keys: ['scte35'], restarts: true },
     { name: 'alerts', group: 'channel', roles: ADMINS, keys: ['mail', 'notification'] },
     { name: 'remote', group: 'channel', roles: ADMINS, keys: [] },

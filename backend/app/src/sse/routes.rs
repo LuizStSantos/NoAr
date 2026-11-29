@@ -255,6 +255,10 @@ mod tests {
             controller: Arc::new(RwLock::new(ChannelController::new())),
             file_access: Arc::new(FileAccessState::default()),
             mail_queues: Arc::new(Mutex::new(Vec::new())),
+            storage_sync: crate::file::s3::service::StorageSync::new(
+                pool.clone(),
+                CancellationToken::new(),
+            ),
             pool,
             shutdown: CancellationToken::new(),
             system,

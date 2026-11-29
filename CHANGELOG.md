@@ -11,6 +11,19 @@ one is tagged.
 
 ## [Unreleased]
 
+### Added
+
+- **S3 storage.** A channel keeps its storage folder the same as a folder of
+  an S3 bucket, both ways, with any service that speaks the S3 API (AWS S3,
+  MinIO, Cloudflare R2, Wasabi, Backblaze B2...), set in Settings › S3
+  storage. What reaches the bucket appears in Storage, and what is uploaded,
+  renamed or deleted in Storage reaches the bucket. The playout still plays
+  the local copy. A run never copies half a file, leaves files still being
+  written for the next one, never deletes the clip on air and holds back
+  deletions that would remove most files until they are confirmed. The
+  secret key is never sent back. New API: `/api/storage/s3/{id}` with `test`
+  and `run`; database migration 00038 adds the settings and the sync state.
+
 ## [3.6.0] - 2026-11-29
 
 ### Added
