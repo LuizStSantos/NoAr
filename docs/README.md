@@ -22,6 +22,8 @@ Portuguese and English; menus are named here in English.
   daily playlists.
 - **[Videos from a URL](remote_source.md)**: playlist entries that point to a
   remote file or stream.
+- **[S3 storage](s3_storage.md)**: keep a channel's storage the same as a
+  folder of an S3 bucket (AWS S3, MinIO, R2...), both ways.
 - **[Storage and downloads](storage.md)**: upload media, artwork and subtitle
   sidecars, and download files stored on the server.
 - **[Trimming videos](trim.md)**: cut the slate, bars or black off a video

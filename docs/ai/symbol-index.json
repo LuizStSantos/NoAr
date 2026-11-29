@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "8ab8e5622d1736d85fa63669b0d41b6b7a5aa02f15c42ad74cadb227227bc217",
+      "sha256": "d8f08eb4587777e1a41f76e91b65f3d6a38f0e6dbf0c2508f3fb62ba6c594447",
       "language": "Markdown",
-      "bytes": 85370,
+      "bytes": 86323,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -1017,7 +1017,7 @@
       "symbols": []
     },
     "Cargo.toml": {
-      "sha256": "ccffd5fe146b001bff628bf0dbc48a5eabc9305a2d50855a105e33b693bbaa82",
+      "sha256": "3fdf320050221b349a0fbc3065273562b01139e8db0aca15dfeaf6adf803b509",
       "language": "TOML",
       "bytes": 1223,
       "symbols": []
@@ -1035,9 +1035,9 @@
       "symbols": []
     },
     "README.md": {
-      "sha256": "c48b23b94c0682a32fbc9ca38127bf539d7b4ea11349978987def02b72531686",
+      "sha256": "6b8d0f2c7e6e3ac8bdf06b37f4e460f37aa06a0a56faf3c553a7bc6e15d8f7d4",
       "language": "Markdown",
-      "bytes": 17294,
+      "bytes": 13732,
       "symbols": []
     },
     "assets/dummy.vtt": {
@@ -1053,9 +1053,9 @@
       "symbols": []
     },
     "backend/app/Cargo.toml": {
-      "sha256": "29779fff53b8cec806ad4cfdfc50e3d480a71bca962fdb7c06a657b675ef1702",
+      "sha256": "708030dfc676a53efbbb35b9ce45d0ea022648274e3a0b1fc21ec6571f0b9a14",
       "language": "TOML",
-      "bytes": 3400,
+      "bytes": 3534,
       "symbols": []
     },
     "backend/app/bindings/playout_config.d.ts": {
@@ -1312,9 +1312,9 @@
       ]
     },
     "backend/app/src/api/activity.rs": {
-      "sha256": "9c301f3c08820903d82807b2fb1898f3998f8682b8c150360ac0ca2984b649fc",
+      "sha256": "40019f6c716def99da8939ef415826ab7d6e3402099dfffdec49d5dd99f06d91",
       "language": "Rust",
-      "bytes": 17052,
+      "bytes": 17244,
       "symbols": [
         {
           "name": "action_of",
@@ -1322,35 +1322,35 @@
         },
         {
           "name": "activity_layer",
-          "line": 162
+          "line": 165
         },
         {
           "name": "reads_body",
-          "line": 295
+          "line": 298
         },
         {
           "name": "channel_of",
-          "line": 309
+          "line": 312
         },
         {
           "name": "target_of",
-          "line": 322
+          "line": 325
         },
         {
           "name": "shorten",
-          "line": 359
+          "line": 362
         },
         {
           "name": "tests",
-          "line": 367
+          "line": 370
         },
         {
           "name": "changes_are_named_and_reads_are_not_recorded",
-          "line": 373
+          "line": 376
         },
         {
           "name": "the_channel_and_what_was_changed_come_from_the_path_and_body",
-          "line": 408
+          "line": 411
         }
       ]
     },
@@ -1628,9 +1628,9 @@
       ]
     },
     "backend/app/src/api/path.rs": {
-      "sha256": "aae1e119ed778d53ca05c8f09df43891c7772083f08859321efd6ababce7eb7b",
+      "sha256": "bec7cc2615bc99c62b31a84472c6e64705e4436d1c196afcd1e804345cb1fc3d",
       "language": "Rust",
-      "bytes": 11239,
+      "bytes": 11525,
       "symbols": [
         {
           "name": "auth_routes",
@@ -1658,9 +1658,9 @@
       ]
     },
     "backend/app/src/api/routes/channel.rs": {
-      "sha256": "cee12c61a979dcfc72e497d8dcdeba6957667de1d9f24104492f9687a05c4c44",
+      "sha256": "3309819066517d8ebff082745641cef31135c259d0d5a8fd6ce61e416acca716",
       "language": "Rust",
-      "bytes": 4740,
+      "bytes": 4877,
       "symbols": [
         {
           "name": "get_channel",
@@ -1676,11 +1676,11 @@
         },
         {
           "name": "add_channel",
-          "line": 137
+          "line": 139
         },
         {
           "name": "remove_channel",
-          "line": 165
+          "line": 167
         }
       ]
     },
@@ -1716,9 +1716,9 @@
       ]
     },
     "backend/app/src/api/routes/file.rs": {
-      "sha256": "5ea1119016e035d36cd70ad8d73e0e54618456c26d66659ef792d24e3bef71b0",
+      "sha256": "a1e0800ce89816e48ed5729d5d357b05bb3792a7a2355ff76c957000f89247cc",
       "language": "Rust",
-      "bytes": 22682,
+      "bytes": 22704,
       "symbols": [
         {
           "name": "FileQuery",
@@ -1754,91 +1754,91 @@
         },
         {
           "name": "get_conversions",
-          "line": 244
+          "line": 245
         },
         {
           "name": "create_file_access_token",
-          "line": 265
+          "line": 266
         },
         {
           "name": "get_file",
-          "line": 317
+          "line": 318
         },
         {
           "name": "is_active_content",
-          "line": 383
+          "line": 384
         },
         {
           "name": "import_playlist",
-          "line": 399
+          "line": 400
         },
         {
           "name": "SheetRequest",
-          "line": 449
+          "line": 450
         },
         {
           "name": "SheetSaveRequest",
-          "line": 455
+          "line": 456
         },
         {
           "name": "ArtworkRequest",
-          "line": 462
+          "line": 463
         },
         {
           "name": "PhotoRequest",
-          "line": 468
+          "line": 469
         },
         {
           "name": "storage_target",
-          "line": 476
+          "line": 477
         },
         {
           "name": "get_sheet",
-          "line": 508
+          "line": 509
         },
         {
           "name": "update_sheet",
-          "line": 530
+          "line": 531
         },
         {
           "name": "LogoMarksRequest",
-          "line": 543
+          "line": 544
         },
         {
           "name": "LogoMarksSaveRequest",
-          "line": 549
+          "line": 550
         },
         {
           "name": "get_logo_marks",
-          "line": 561
+          "line": 562
         },
         {
           "name": "update_logo_marks",
-          "line": 590
+          "line": 591
         },
         {
           "name": "CommercialRequest",
-          "line": 614
+          "line": 615
         },
         {
           "name": "mark_commercial",
-          "line": 629
+          "line": 630
         },
         {
           "name": "upload_artwork",
-          "line": 652
+          "line": 653
         },
         {
           "name": "upload_photo",
-          "line": 678
+          "line": 679
         },
         {
           "name": "image_field",
-          "line": 695
+          "line": 696
         },
         {
           "name": "delete_artwork",
-          "line": 718
+          "line": 719
         }
       ]
     },
@@ -2173,9 +2173,9 @@
       ]
     },
     "backend/app/src/api/routes/mod.rs": {
-      "sha256": "d155fb6bf157c5db7d03899a71bb5e7b2c5fb5e04bd96d61ef957d64c9d9b144",
+      "sha256": "e4be1941613f90792b7878bb654368324c71a16f602b593062934811420e9a8d",
       "language": "Rust",
-      "bytes": 12935,
+      "bytes": 12974,
       "symbols": [
         {
           "name": "activity",
@@ -2246,100 +2246,104 @@
           "line": 44
         },
         {
-          "name": "system",
+          "name": "storage_s3",
           "line": 45
         },
         {
-          "name": "user",
+          "name": "system",
           "line": 46
         },
         {
-          "name": "xmltv",
+          "name": "user",
           "line": 47
         },
         {
+          "name": "xmltv",
+          "line": 48
+        },
+        {
           "name": "MailQueues",
-          "line": 77
+          "line": 79
         },
         {
           "name": "stream_file",
-          "line": 83
+          "line": 85
         },
         {
           "name": "RangeSelection",
-          "line": 140
+          "line": 142
         },
         {
           "name": "parse_range",
-          "line": 148
+          "line": 150
         },
         {
           "name": "ensure_any_authority",
-          "line": 202
+          "line": 204
         },
         {
           "name": "AuthUser",
-          "line": 216
+          "line": 218
         },
         {
           "name": "AuthUser",
-          "line": 222
+          "line": 224
         },
         {
           "name": "is_global_admin",
-          "line": 223
+          "line": 225
         },
         {
           "name": "ensure_channel_or_admin",
-          "line": 227
+          "line": 229
         },
         {
           "name": "ensure_self_or_admin",
-          "line": 235
+          "line": 237
         },
         {
           "name": "FromRequestParts",
-          "line": 244
+          "line": 246
         },
         {
           "name": "Rejection",
-          "line": 248
-        },
-        {
-          "name": "from_request_parts",
           "line": 250
         },
         {
+          "name": "from_request_parts",
+          "line": 252
+        },
+        {
           "name": "DateObj",
-          "line": 288
+          "line": 290
         },
         {
           "name": "PathsObj",
-          "line": 294
+          "line": 296
         },
         {
           "name": "FileObj",
-          "line": 306
+          "line": 308
         },
         {
           "name": "LogReq",
-          "line": 312
+          "line": 314
         },
         {
           "name": "ImportObj",
-          "line": 325
+          "line": 327
         },
         {
           "name": "tests",
-          "line": 333
+          "line": 335
         },
         {
           "name": "parses_closed_open_and_suffix_ranges_and_ignores_unsupported_headers",
-          "line": 339
+          "line": 341
         },
         {
           "name": "streams_exact_range_bytes_headers_and_empty_responses",
-          "line": 362
+          "line": 364
         }
       ]
     },
@@ -2758,6 +2762,57 @@
         }
       ]
     },
+    "backend/app/src/api/routes/storage_s3.rs": {
+      "sha256": "50397ea2d695866d68e4a2242b5065fea3f61b96c16a4d80d7f76d9391ffc3cb",
+      "language": "Rust",
+      "bytes": 7933,
+      "symbols": [
+        {
+          "name": "S3Storage",
+          "line": 32
+        },
+        {
+          "name": "RunRequest",
+          "line": 38
+        },
+        {
+          "name": "TestResult",
+          "line": 45
+        },
+        {
+          "name": "channel_manager",
+          "line": 52
+        },
+        {
+          "name": "with_saved_secret",
+          "line": 68
+        },
+        {
+          "name": "current",
+          "line": 84
+        },
+        {
+          "name": "ensure_own_folder",
+          "line": 98
+        },
+        {
+          "name": "get_storage_s3",
+          "line": 125
+        },
+        {
+          "name": "update_storage_s3",
+          "line": 148
+        },
+        {
+          "name": "test_storage_s3",
+          "line": 177
+        },
+        {
+          "name": "run_storage_s3",
+          "line": 232
+        }
+      ]
+    },
     "backend/app/src/api/routes/system.rs": {
       "sha256": "a628012a2d3d2f7af7cdebae83ddbd4ed743c53d34cfdc90f25e71dfab2b1afb",
       "language": "Rust",
@@ -2888,13 +2943,13 @@
       ]
     },
     "backend/app/src/api/state.rs": {
-      "sha256": "299246e747a63829c5a60e95eee69346f1ee6e46b5a8deb7bc3a9a6fd1ebdca5",
+      "sha256": "f90f53006d5210f36b16c8443f20f57e6445da8aa0b102b5d839aacead238271",
       "language": "Rust",
-      "bytes": 691,
+      "bytes": 807,
       "symbols": [
         {
           "name": "AppState",
-          "line": 15
+          "line": 16
         }
       ]
     },
@@ -3567,9 +3622,9 @@
       ]
     },
     "backend/app/src/db/handles/mod.rs": {
-      "sha256": "a832a876a08aea4b7bfb35d07c78cb86726259420c3569c00a8a7b4124929bee",
+      "sha256": "6a1fdce5e7b13a21158c756e70c3cbb3ca83ad434d63d6cedbb41da626b3040b",
       "language": "Rust",
-      "bytes": 703,
+      "bytes": 746,
       "symbols": [
         {
           "name": "activity",
@@ -3636,12 +3691,16 @@
           "line": 16
         },
         {
-          "name": "update",
+          "name": "storage_s3",
           "line": 17
         },
         {
-          "name": "user",
+          "name": "update",
           "line": 18
+        },
+        {
+          "name": "user",
+          "line": 19
         }
       ]
     },
@@ -3946,6 +4005,33 @@
         }
       ]
     },
+    "backend/app/src/db/handles/storage_s3.rs": {
+      "sha256": "517829fd63c12b6ac9789a1ca129d599db0059d32f85137806c01d7f02b2806d",
+      "language": "Rust",
+      "bytes": 4612,
+      "symbols": [
+        {
+          "name": "select_storage_s3",
+          "line": 13
+        },
+        {
+          "name": "select_storage_s3_channels",
+          "line": 27
+        },
+        {
+          "name": "update_storage_s3",
+          "line": 36
+        },
+        {
+          "name": "select_storage_s3_state",
+          "line": 69
+        },
+        {
+          "name": "update_storage_s3_state",
+          "line": 100
+        }
+      ]
+    },
     "backend/app/src/db/handles/update.rs": {
       "sha256": "350406bb4857d3100c6dd5490477eb7868ee9a426358a74755d53fadc30ce954",
       "language": "Rust",
@@ -4116,9 +4202,9 @@
       ]
     },
     "backend/app/src/db/models.rs": {
-      "sha256": "5bfe9688b686e2f93812265810a25b8f3d02f20acd19c0544649ce2a2b053d51",
+      "sha256": "0f0193a1e3eebabf93b5904fd2a336e87fbf0ed929652dfca9c3962325b3f3da",
       "language": "Rust",
-      "bytes": 39271,
+      "bytes": 39641,
       "symbols": [
         {
           "name": "GraphicsDataSource",
@@ -4285,164 +4371,168 @@
           "line": 592
         },
         {
-          "name": "ExtraOutput",
+          "name": "StorageS3",
           "line": 624
         },
         {
+          "name": "ExtraOutput",
+          "line": 638
+        },
+        {
           "name": "Output",
-          "line": 653
+          "line": 667
         },
         {
           "name": "new",
-          "line": 654
+          "line": 668
         },
         {
           "name": "default_vtt_name",
-          "line": 705
+          "line": 719
         },
         {
           "name": "default_vtt_language",
-          "line": 709
+          "line": 723
         },
         {
           "name": "SetupSettings",
-          "line": 714
-        },
-        {
-          "name": "From",
-          "line": 727
-        },
-        {
-          "name": "from",
           "line": 728
         },
         {
+          "name": "From",
+          "line": 741
+        },
+        {
+          "name": "from",
+          "line": 742
+        },
+        {
           "name": "InitialSetup",
-          "line": 745
+          "line": 759
         },
         {
           "name": "SetupRollback",
-          "line": 757
+          "line": 771
         },
         {
           "name": "ScheduleKind",
-          "line": 767
+          "line": 781
         },
         {
           "name": "EntryMode",
-          "line": 778
+          "line": 792
         },
         {
           "name": "AfterMode",
-          "line": 789
+          "line": 803
         },
         {
           "name": "as_str",
-          "line": 800
+          "line": 814
         },
         {
           "name": "FromStr",
-          "line": 807
+          "line": 821
         },
         {
           "name": "Err",
-          "line": 808
+          "line": 822
         },
         {
           "name": "from_str",
-          "line": 810
+          "line": 824
         },
         {
           "name": "ScheduledGraphic",
-          "line": 826
+          "line": 840
         },
         {
           "name": "GraphicsEvent",
-          "line": 839
+          "line": 853
         },
         {
           "name": "FromRow",
-          "line": 859
+          "line": 873
         },
         {
           "name": "from_row",
-          "line": 860
+          "line": 874
         },
         {
           "name": "GraphicsRole",
-          "line": 892
+          "line": 906
         },
         {
           "name": "GraphicsChannelBinding",
-          "line": 903
+          "line": 917
         },
         {
           "name": "FromRow",
-          "line": 910
+          "line": 924
         },
         {
           "name": "from_row",
-          "line": 911
+          "line": 925
         },
         {
           "name": "GraphicsTemplate",
-          "line": 931
+          "line": 945
         },
         {
           "name": "FromRow",
-          "line": 948
+          "line": 962
         },
         {
           "name": "from_row",
-          "line": 949
+          "line": 963
         },
         {
           "name": "ScheduleEvent",
-          "line": 975
+          "line": 989
         },
         {
           "name": "FromRow",
-          "line": 999
+          "line": 1013
         },
         {
           "name": "from_row",
-          "line": 1000
+          "line": 1014
         },
         {
           "name": "ScheduleRun",
-          "line": 1037
+          "line": 1051
         },
         {
           "name": "UnfinishedRun",
-          "line": 1050
+          "line": 1064
         },
         {
           "name": "UpdateSettings",
-          "line": 1063
+          "line": 1077
         },
         {
           "name": "AsRunEntry",
-          "line": 1076
+          "line": 1090
         },
         {
           "name": "NewAsRunEntry",
-          "line": 1101
+          "line": 1115
         },
         {
           "name": "default_logo_transition",
-          "line": 1114
+          "line": 1128
         },
         {
           "name": "default_lshape_scale",
-          "line": 1118
+          "line": 1132
         },
         {
           "name": "default_lshape_corner",
-          "line": 1122
+          "line": 1136
         },
         {
           "name": "default_graphics_scenes",
-          "line": 1126
+          "line": 1140
         }
       ]
     },
@@ -4542,77 +4632,534 @@
       ]
     },
     "backend/app/src/file/mod.rs": {
-      "sha256": "8a0fa88a1d1ccf5141e8d3a27695826d1ef9cdb03b91b36e45831372d76be413",
+      "sha256": "53c801b8c451b9eef7a623f6a5545afcafbe12ac1f402cf0d97cd6f2dcf5e8fb",
       "language": "Rust",
-      "bytes": 8888,
+      "bytes": 8900,
       "symbols": [
         {
           "name": "local",
           "line": 7
         },
         {
-          "name": "upload",
+          "name": "s3",
           "line": 8
         },
         {
-          "name": "watcher",
+          "name": "upload",
           "line": 9
         },
         {
-          "name": "PathObject",
-          "line": 17
+          "name": "watcher",
+          "line": 10
         },
         {
           "name": "PathObject",
-          "line": 48
+          "line": 18
         },
         {
-          "name": "new",
+          "name": "PathObject",
           "line": 49
         },
         {
+          "name": "new",
+          "line": 50
+        },
+        {
           "name": "MoveObject",
-          "line": 69
+          "line": 70
         },
         {
           "name": "VideoFile",
-          "line": 75
+          "line": 76
         },
         {
           "name": "default_asset_path",
-          "line": 106
+          "line": 107
         },
         {
           "name": "default_true",
-          "line": 119
+          "line": 120
         },
         {
           "name": "init_storage",
-          "line": 123
+          "line": 124
         },
         {
           "name": "norm_abs_path",
-          "line": 140
+          "line": 141
         },
         {
           "name": "ensure_path_within_root",
-          "line": 186
+          "line": 187
         },
         {
           "name": "tests",
-          "line": 205
+          "line": 206
         },
         {
           "name": "normalized_paths_preserve_virtual_roots_and_use_component_boundaries",
-          "line": 209
+          "line": 210
         },
         {
           "name": "normalized_paths_reject_parent_traversal",
-          "line": 231
+          "line": 232
         },
         {
           "name": "containment_checks_symlinks_for_existing_files_and_new_targets",
-          "line": 250
+          "line": 251
+        }
+      ]
+    },
+    "backend/app/src/file/s3/mod.rs": {
+      "sha256": "844901715581e957b110ba29c20c5f0a794deb3e6a3f54bda65a5954ca569af7",
+      "language": "Rust",
+      "bytes": 13947,
+      "symbols": [
+        {
+          "name": "service",
+          "line": 10
+        },
+        {
+          "name": "sync",
+          "line": 11
+        },
+        {
+          "name": "S3Settings",
+          "line": 32
+        },
+        {
+          "name": "error_chain",
+          "line": 64
+        },
+        {
+          "name": "default_region",
+          "line": 79
+        },
+        {
+          "name": "default_true",
+          "line": 83
+        },
+        {
+          "name": "default_interval",
+          "line": 87
+        },
+        {
+          "name": "Default",
+          "line": 91
+        },
+        {
+          "name": "default",
+          "line": 92
+        },
+        {
+          "name": "S3Settings",
+          "line": 108
+        },
+        {
+          "name": "normalized",
+          "line": 110
+        },
+        {
+          "name": "validate",
+          "line": 122
+        },
+        {
+          "name": "endpoint_url",
+          "line": 167
+        },
+        {
+          "name": "prefix_key",
+          "line": 188
+        },
+        {
+          "name": "target",
+          "line": 201
+        },
+        {
+          "name": "store",
+          "line": 210
+        },
+        {
+          "name": "S3Settings",
+          "line": 255
+        },
+        {
+          "name": "from_row",
+          "line": 257
+        },
+        {
+          "name": "to_row",
+          "line": 273
+        },
+        {
+          "name": "tests",
+          "line": 289
+        },
+        {
+          "name": "settings",
+          "line": 292
+        },
+        {
+          "name": "settings_are_checked_before_they_are_saved",
+          "line": 305
+        },
+        {
+          "name": "typed_settings_are_trimmed",
+          "line": 395
+        },
+        {
+          "name": "a_connection_is_made_for_path_and_host_style_addresses",
+          "line": 410
+        }
+      ]
+    },
+    "backend/app/src/file/s3/service.rs": {
+      "sha256": "188d2f0d877a0510bbbc70abbb1149f75d394c824d6045cfa50eff15abf8d64e",
+      "language": "Rust",
+      "bytes": 13134,
+      "symbols": [
+        {
+          "name": "SyncStatus",
+          "line": 37
+        },
+        {
+          "name": "ChannelSync",
+          "line": 55
+        },
+        {
+          "name": "StorageSync",
+          "line": 65
+        },
+        {
+          "name": "unix_millis",
+          "line": 71
+        },
+        {
+          "name": "lock",
+          "line": 76
+        },
+        {
+          "name": "saved_settings",
+          "line": 81
+        },
+        {
+          "name": "StorageSync",
+          "line": 94
+        },
+        {
+          "name": "new",
+          "line": 95
+        },
+        {
+          "name": "start_all",
+          "line": 104
+        },
+        {
+          "name": "restart",
+          "line": 122
+        },
+        {
+          "name": "stop",
+          "line": 169
+        },
+        {
+          "name": "run_now",
+          "line": 182
+        },
+        {
+          "name": "changed",
+          "line": 197
+        },
+        {
+          "name": "status",
+          "line": 208
+        },
+        {
+          "name": "Worker",
+          "line": 216
+        },
+        {
+          "name": "Worker",
+          "line": 227
+        },
+        {
+          "name": "run",
+          "line": 228
+        },
+        {
+          "name": "run_once",
+          "line": 254
+        },
+        {
+          "name": "sync",
+          "line": 305
+        },
+        {
+          "name": "on_air",
+          "line": 349
+        }
+      ]
+    },
+    "backend/app/src/file/s3/sync.rs": {
+      "sha256": "d14407262d7a83b48e3eadef1b1bac093f25dc8ead07b4945f09d271b3c2a6d4",
+      "language": "Rust",
+      "bytes": 35983,
+      "symbols": [
+        {
+          "name": "Synced",
+          "line": 35
+        },
+        {
+          "name": "SyncState",
+          "line": 45
+        },
+        {
+          "name": "SyncReport",
+          "line": 50
+        },
+        {
+          "name": "SyncOptions",
+          "line": 79
+        },
+        {
+          "name": "Default",
+          "line": 91
+        },
+        {
+          "name": "default",
+          "line": 92
+        },
+        {
+          "name": "SyncError",
+          "line": 114
+        },
+        {
+          "name": "std",
+          "line": 120
+        },
+        {
+          "name": "fmt",
+          "line": 121
+        },
+        {
+          "name": "std",
+          "line": 130
+        },
+        {
+          "name": "From",
+          "line": 132
+        },
+        {
+          "name": "from",
+          "line": 133
+        },
+        {
+          "name": "From",
+          "line": 138
+        },
+        {
+          "name": "from",
+          "line": 139
+        },
+        {
+          "name": "LocalFile",
+          "line": 145
+        },
+        {
+          "name": "RemoteFile",
+          "line": 153
+        },
+        {
+          "name": "Action",
+          "line": 163
+        },
+        {
+          "name": "object_key",
+          "line": 175
+        },
+        {
+          "name": "is_transient",
+          "line": 186
+        },
+        {
+          "name": "is_folder_marker",
+          "line": 195
+        },
+        {
+          "name": "unix_millis",
+          "line": 203
+        },
+        {
+          "name": "normalize_e_tag",
+          "line": 209
+        },
+        {
+          "name": "scan_local",
+          "line": 219
+        },
+        {
+          "name": "scan_remote",
+          "line": 280
+        },
+        {
+          "name": "decide",
+          "line": 329
+        },
+        {
+          "name": "sync_once",
+          "line": 383
+        },
+        {
+          "name": "SyncReport",
+          "line": 501
+        },
+        {
+          "name": "fail",
+          "line": 502
+        },
+        {
+          "name": "synced",
+          "line": 510
+        },
+        {
+          "name": "local_path",
+          "line": 519
+        },
+        {
+          "name": "TransferError",
+          "line": 525
+        },
+        {
+          "name": "From",
+          "line": 530
+        },
+        {
+          "name": "from",
+          "line": 531
+        },
+        {
+          "name": "delete_local",
+          "line": 536
+        },
+        {
+          "name": "delete_remote",
+          "line": 543
+        },
+        {
+          "name": "upload",
+          "line": 556
+        },
+        {
+          "name": "download",
+          "line": 628
+        },
+        {
+          "name": "tests",
+          "line": 693
+        },
+        {
+          "name": "Folder",
+          "line": 700
+        },
+        {
+          "name": "Folder",
+          "line": 702
+        },
+        {
+          "name": "new",
+          "line": 703
+        },
+        {
+          "name": "write",
+          "line": 709
+        },
+        {
+          "name": "read",
+          "line": 723
+        },
+        {
+          "name": "Drop",
+          "line": 728
+        },
+        {
+          "name": "drop",
+          "line": 729
+        },
+        {
+          "name": "Bucket",
+          "line": 734
+        },
+        {
+          "name": "Bucket",
+          "line": 739
+        },
+        {
+          "name": "new",
+          "line": 740
+        },
+        {
+          "name": "put",
+          "line": 747
+        },
+        {
+          "name": "read",
+          "line": 757
+        },
+        {
+          "name": "keys",
+          "line": 762
+        },
+        {
+          "name": "run",
+          "line": 774
+        },
+        {
+          "name": "the_first_run_brings_both_sides_together_and_the_next_copies_nothing",
+          "line": 794
+        },
+        {
+          "name": "the_side_that_changed_a_file_wins",
+          "line": 829
+        },
+        {
+          "name": "a_deletion_on_one_side_reaches_the_other",
+          "line": 846
+        },
+        {
+          "name": "a_change_beats_a_deletion_on_the_other_side",
+          "line": 873
+        },
+        {
+          "name": "changed_on_both_sides_the_newer_copy_wins",
+          "line": 892
+        },
+        {
+          "name": "an_emptied_bucket_does_not_empty_the_storage_unless_allowed",
+          "line": 908
+        },
+        {
+          "name": "the_clip_on_air_is_not_deleted",
+          "line": 938
+        },
+        {
+          "name": "hidden_unfinished_and_fresh_files_stay_out",
+          "line": 963
+        },
+        {
+          "name": "a_file_just_copied_down_goes_when_the_bucket_deletes_it",
+          "line": 982
+        },
+        {
+          "name": "an_empty_folder_object_becomes_a_folder",
+          "line": 1002
+        },
+        {
+          "name": "large_files_go_up_in_parts",
+          "line": 1016
+        },
+        {
+          "name": "keys_stay_inside_the_prefix",
+          "line": 1036
         }
       ]
     },
@@ -5524,33 +6071,33 @@
       ]
     },
     "backend/app/src/main.rs": {
-      "sha256": "08d06509676e7c5ed0e907377eeaee35d45e697a84da7350580a7d287537684e",
+      "sha256": "405d3329a6ebe53de10f6028db787756416112a596d6355eb35c10b3793c3541",
       "language": "Rust",
-      "bytes": 12004,
+      "bytes": 12254,
       "symbols": [
         {
           "name": "env_parse_or",
-          "line": 55
+          "line": 56
         },
         {
           "name": "main",
-          "line": 68
+          "line": 69
         },
         {
           "name": "log_panics",
-          "line": 99
+          "line": 100
         },
         {
           "name": "run_async_main",
-          "line": 123
+          "line": 124
         },
         {
           "name": "async_main",
-          "line": 135
+          "line": 136
         },
         {
           "name": "shutdown_signal",
-          "line": 322
+          "line": 326
         }
       ]
     },
@@ -7817,9 +8364,9 @@
       ]
     },
     "backend/app/src/sse/routes.rs": {
-      "sha256": "155f4f1093b80cd811b64c4c0d06bd87ed373c7e9fe3180c404e54090f829bcc",
+      "sha256": "86ffb88b21ca4828781d1662001d588a19ecd8acb5ce1fc3a83a5e595733cb4d",
       "language": "Rust",
-      "bytes": 8579,
+      "bytes": 8736,
       "symbols": [
         {
           "name": "User",
@@ -12499,9 +13046,9 @@
       ]
     },
     "backend/app/tests/api/auth.rs": {
-      "sha256": "9e4b81c8efde7c89b97d11a5fc4514fe0ef9ed232f702abb1fee4a2a0eeaf6bd",
+      "sha256": "476963c4e7351e5074bfa13a36c906abdff4737396ae29a6e53195548340103b",
       "language": "Rust",
-      "bytes": 11817,
+      "bytes": 11957,
       "symbols": [
         {
           "name": "test_login",
@@ -12509,26 +13056,26 @@
         },
         {
           "name": "verification_rejects_wrong_expired_and_replayed_codes",
-          "line": 203
+          "line": 207
         },
         {
           "name": "five_wrong_codes_drop_the_emailed_code",
-          "line": 278
+          "line": 282
         },
         {
           "name": "verification_uses_current_rights_and_rejects_deleted_users",
-          "line": 320
+          "line": 324
         },
         {
           "name": "store_verification",
-          "line": 372
+          "line": 376
         }
       ]
     },
     "backend/app/tests/api/configuration.rs": {
-      "sha256": "749442b89e481f1eaffd8b2a28a8907df7482fce1879de7ac74a2f12cc9c3f03",
+      "sha256": "5d6a6c203ca8081139ea66e106f86612970e1d4d96c807a29b88bf46bc23e91f",
       "language": "Rust",
-      "bytes": 19558,
+      "bytes": 19838,
       "symbols": [
         {
           "name": "configuration_and_output_routes_cover_crud_and_permissions",
@@ -12536,11 +13083,11 @@
         },
         {
           "name": "extra_outputs_are_saved_in_order_keep_their_ids_and_are_checked",
-          "line": 340
+          "line": 344
         },
         {
           "name": "test_alerts_need_a_server_and_an_admin",
-          "line": 477
+          "line": 485
         }
       ]
     },
@@ -12809,6 +13356,45 @@
         }
       ]
     },
+    "backend/app/tests/api/storage_s3.rs": {
+      "sha256": "8ad65acdc93b09674ecd7a7bf9608f80d60e906cceb5dccdb6365544c0952ad5",
+      "language": "Rust",
+      "bytes": 7203,
+      "symbols": [
+        {
+          "name": "send",
+          "line": 3
+        },
+        {
+          "name": "settings",
+          "line": 24
+        },
+        {
+          "name": "saved_secret",
+          "line": 39
+        },
+        {
+          "name": "s3_settings_are_saved_without_ever_showing_the_secret",
+          "line": 49
+        },
+        {
+          "name": "s3_settings_that_cannot_work_are_refused",
+          "line": 88
+        },
+        {
+          "name": "only_admins_reach_the_s3_settings",
+          "line": 118
+        },
+        {
+          "name": "an_s3_sync_runs_on_demand_and_reports_why_it_failed",
+          "line": 140
+        },
+        {
+          "name": "an_s3_test_says_when_the_bucket_cannot_be_reached",
+          "line": 188
+        }
+      ]
+    },
     "backend/app/tests/api/users.rs": {
       "sha256": "fd6a67874f3807705d8a5535577004ccb494bd4674657528c78f5a83a97788a3",
       "language": "Rust",
@@ -12872,9 +13458,9 @@
       ]
     },
     "backend/app/tests/api_routes.rs": {
-      "sha256": "7d0bbfc813a1e25ed7252dbfe68d1586905a6dbd529832be27bfc1297b461b1d",
+      "sha256": "0127799e1ba19be3d3d9bdb12e5cb93edd934ab9acc998fcfe9a6a616e8daf80",
       "language": "Rust",
-      "bytes": 8021,
+      "bytes": 8164,
       "symbols": [
         {
           "name": "activity",
@@ -12917,48 +13503,52 @@
           "line": 36
         },
         {
-          "name": "users",
+          "name": "storage_s3",
           "line": 38
         },
         {
-          "name": "xmltv",
+          "name": "users",
           "line": 40
         },
         {
+          "name": "xmltv",
+          "line": 42
+        },
+        {
           "name": "prepare_config",
-          "line": 59
+          "line": 61
         },
         {
           "name": "SecurityFixture",
-          "line": 107
+          "line": 109
         },
         {
           "name": "Drop",
-          "line": 113
+          "line": 115
         },
         {
           "name": "drop",
-          "line": 114
+          "line": 116
         },
         {
           "name": "security_fixture",
-          "line": 120
+          "line": 122
         },
         {
           "name": "uuid_for_test",
-          "line": 200
+          "line": 203
         },
         {
           "name": "access_token",
-          "line": 212
+          "line": 215
         },
         {
           "name": "set_password",
-          "line": 236
+          "line": 239
         },
         {
           "name": "json_request",
-          "line": 253
+          "line": 256
         }
       ]
     },
@@ -23640,9 +24230,9 @@
       "symbols": []
     },
     "docs/README.md": {
-      "sha256": "a89774ff98edaad558ccf369b2bd39b8addcd95147dbdcebcc9b983778406b15",
+      "sha256": "ccc0f5aa2f7680f1a10eac437fab55f9527b24cf123062d0e695ad35c96d2e8b",
       "language": "Markdown",
-      "bytes": 3385,
+      "bytes": 3519,
       "symbols": []
     },
     "docs/ad_breaks.md": {
@@ -23652,9 +24242,9 @@
       "symbols": []
     },
     "docs/api.md": {
-      "sha256": "cffd10464b0441d691dee7040f60a311114797944546ffe14d928690e284b7c5",
+      "sha256": "db40c4beaf36c8636fddfd61b198b66afaaf97a4c30df4adc2a2e25eba7c6ef3",
       "language": "Markdown",
-      "bytes": 81723,
+      "bytes": 83496,
       "symbols": []
     },
     "docs/closed_captions.md": {
@@ -23706,9 +24296,9 @@
       "symbols": []
     },
     "docs/images/readme-captures.json": {
-      "sha256": "cca9526371a5ac7edf3279fc2ff8b0a22e4a43cf682d94ad6ac9888fac1ca8ef",
+      "sha256": "b0a1e6e8878998dfbb69e5d8615e3d69cc8e28ab13b95150915ba35cbb55edc4",
       "language": "JSON",
-      "bytes": 7149,
+      "bytes": 7985,
       "symbols": []
     },
     "docs/ingest_error.md": {
@@ -23781,6 +24371,12 @@
       "sha256": "3774ea5ece848a2966731c5ee806edd7a5c7be1705398e346a8581458c645434",
       "language": "Markdown",
       "bytes": 5348,
+      "symbols": []
+    },
+    "docs/s3_storage.md": {
+      "sha256": "e3f119134a614cc0f73408455b635bfb3d02e0aff30d67907e2f61578e1e8f9f",
+      "language": "Markdown",
+      "bytes": 5185,
       "symbols": []
     },
     "docs/scheduler.md": {
@@ -31032,6 +31628,121 @@
         }
       ]
     },
+    "frontend/src/components/settings/SettingsS3.vue": {
+      "sha256": "db15c489e002a12275a1d7dc1a07cd32d699f1674402ea41d270192db877530a",
+      "language": "Vue",
+      "bytes": 14731,
+      "symbols": [
+        {
+          "name": "authStore",
+          "line": 24
+        },
+        {
+          "name": "configStore",
+          "line": 25
+        },
+        {
+          "name": "indexStore",
+          "line": 26
+        },
+        {
+          "name": "settings",
+          "line": 29
+        },
+        {
+          "name": "saved",
+          "line": 30
+        },
+        {
+          "name": "status",
+          "line": 31
+        },
+        {
+          "name": "secret",
+          "line": 33
+        },
+        {
+          "name": "saving",
+          "line": 34
+        },
+        {
+          "name": "testing",
+          "line": 35
+        },
+        {
+          "name": "testResult",
+          "line": 36
+        },
+        {
+          "name": "askingDeletions",
+          "line": 37
+        },
+        {
+          "name": "poll",
+          "line": 38
+        },
+        {
+          "name": "channelId",
+          "line": 40
+        },
+        {
+          "name": "changes",
+          "line": 41
+        },
+        {
+          "name": "report",
+          "line": 42
+        },
+        {
+          "name": "held",
+          "line": 43
+        },
+        {
+          "name": "headers",
+          "line": 45
+        },
+        {
+          "name": "when",
+          "line": 49
+        },
+        {
+          "name": "apply",
+          "line": 63
+        },
+        {
+          "name": "load",
+          "line": 73
+        },
+        {
+          "name": "body",
+          "line": 95
+        },
+        {
+          "name": "save",
+          "line": 99
+        },
+        {
+          "name": "discard",
+          "line": 124
+        },
+        {
+          "name": "test",
+          "line": 129
+        },
+        {
+          "name": "result",
+          "line": 134
+        },
+        {
+          "name": "runNow",
+          "line": 149
+        },
+        {
+          "name": "confirmDeletions",
+          "line": 164
+        }
+      ]
+    },
     "frontend/src/components/settings/SettingsServer.vue": {
       "sha256": "9c0d8d38b5f32c4d9e563ce98316839be15e4f4252de656fa69962bccb2f0fdd",
       "language": "Vue",
@@ -35540,15 +36251,15 @@
       "symbols": []
     },
     "frontend/src/locales/en-US.ts": {
-      "sha256": "e3d25c9096b79ca77d6275105ae4b55326edfdefdb6ed43a041295d16ed76723",
+      "sha256": "fba0c184a1d3b73c26942117066149f73c1ab6267d1c60be57c582a577852035",
       "language": "TypeScript",
-      "bytes": 128797,
+      "bytes": 132848,
       "symbols": []
     },
     "frontend/src/locales/pt-BR.ts": {
-      "sha256": "a9db3c7641640364a2f58381d9625bcb72ba40369f697d6d28007a56a4328c4a",
+      "sha256": "7e354f2f2ed8456874d94a3fd2c2a9f72d1cd8ce1e1c23013eafb4019714d444",
       "language": "TypeScript",
-      "bytes": 134030,
+      "bytes": 138465,
       "symbols": []
     },
     "frontend/src/main.ts": {
@@ -35563,9 +36274,9 @@
       ]
     },
     "frontend/src/router/index.ts": {
-      "sha256": "5ff66cc44d949bc378516ef1d5c421a73ffecbd75089e37b5a1b49592ea6beac",
+      "sha256": "ef75220816b510e034eed8e34dad60d232d6874e5181173b1fd1117deb638da1",
       "language": "TypeScript",
-      "bytes": 13453,
+      "bytes": 13711,
       "symbols": [
         {
           "name": "router",
@@ -35755,9 +36466,9 @@
       ]
     },
     "frontend/src/stores/settings.ts": {
-      "sha256": "79f566bb571b1db76e363366f13f92c13a987a003e4793cf736d8e100eaa1a45",
+      "sha256": "1ce005ac9bf594a61ce1b3284a33096f935783afd699031efebddcb9e93cd2e9",
       "language": "TypeScript",
-      "bytes": 7652,
+      "bytes": 7815,
       "symbols": [
         {
           "name": "SettingsSectionName",
@@ -35765,55 +36476,55 @@
         },
         {
           "name": "SettingsSection",
-          "line": 27
+          "line": 28
         },
         {
           "name": "getPath",
-          "line": 90
+          "line": 93
         },
         {
           "name": "setPath",
-          "line": 96
+          "line": 99
         },
         {
           "name": "countChannelChanges",
-          "line": 119
+          "line": 122
         },
         {
           "name": "useSettings",
-          "line": 124
+          "line": 127
         },
         {
           "name": "saving",
-          "line": 129
+          "line": 132
         },
         {
           "name": "restartPending",
-          "line": 131
+          "line": 134
         },
         {
           "name": "visibleSections",
-          "line": 133
+          "line": 136
         },
         {
           "name": "sectionChanges",
-          "line": 139
+          "line": 142
         },
         {
           "name": "changedSections",
-          "line": 160
+          "line": 163
         },
         {
           "name": "discardSection",
-          "line": 164
+          "line": 167
         },
         {
           "name": "savePlayout",
-          "line": 183
+          "line": 186
         },
         {
           "name": "restartPlayout",
-          "line": 211
+          "line": 214
         }
       ]
     },
@@ -36403,6 +37114,25 @@
         {
           "name": "SSEMessage",
           "line": 5
+        }
+      ]
+    },
+    "frontend/src/types/storage_sync.d.ts": {
+      "sha256": "3e55389db90b1f4e11eca3d9df541e4f48399d2ff732181f1571e126ef637f50",
+      "language": "TypeScript",
+      "bytes": 2283,
+      "symbols": [
+        {
+          "name": "S3Settings",
+          "line": 6
+        },
+        {
+          "name": "SyncReport",
+          "line": 38
+        },
+        {
+          "name": "SyncStatus",
+          "line": 77
         }
       ]
     },
@@ -38614,14 +39344,20 @@
       "bytes": 1804,
       "symbols": []
     },
+    "migrations/00038_storage_s3.sql": {
+      "sha256": "39c43314d9f48a2ca9b6b77ba4e19785f06848e0d6ffbcc55a5125e713ccda32",
+      "language": "SQL",
+      "bytes": 1274,
+      "symbols": []
+    },
     "package-lock.json": {
-      "sha256": "1f78bbba3f37991870c93d02e9c3e1e6e0e6b56f374937c357d63f91a0b2e68c",
+      "sha256": "8f3eb4e445743613242168f508b27ac0797bf8e030c0ac79810510d040651d7c",
       "language": "JSON",
       "bytes": 227847,
       "symbols": []
     },
     "package.json": {
-      "sha256": "2a081c65ed00d866a88cc617343b98b900df5c07dc54ab626332ef9471c2218f",
+      "sha256": "edcc687a266d8699630deeea47cf2e399bf8350b361fab016f59910642a5b5ea",
       "language": "JSON",
       "bytes": 1581,
       "symbols": []
@@ -38991,6 +39727,21 @@
       "bytes": 478,
       "symbols": []
     },
+    "qa/e2e/tests/s3-storage.spec.ts": {
+      "sha256": "03476cf35eacfb98e23c1fc03be32b48ec629598f3dddc0b77c5b26ddced34b8",
+      "language": "TypeScript",
+      "bytes": 3268,
+      "symbols": [
+        {
+          "name": "headers",
+          "line": 6
+        },
+        {
+          "name": "savedS3",
+          "line": 10
+        }
+      ]
+    },
     "qa/e2e/tests/storage.spec.ts": {
       "sha256": "0e895095b69e8cdad6432bf24d4d687ed6e91902529cf9404499e62ad28e2282",
       "language": "TypeScript",
@@ -39037,78 +39788,78 @@
       "symbols": []
     },
     "qa/screenshots/README.md": {
-      "sha256": "310ce958efbac9640e8cf4d5fe0a56fb12947535ae1c4b9674ec7b71e9a265c8",
+      "sha256": "854da4d4197c0ccdc38dfdb24ea4e45b7ff8eebc5201a8b764194a89a43a0180",
       "language": "Markdown",
-      "bytes": 5468,
+      "bytes": 6376,
       "symbols": []
     },
     "qa/screenshots/build_demo.py": {
-      "sha256": "e709010156d2e3057cb0a61fedaae96b9e8fb0f9e3627206e199b9234e88dfd8",
+      "sha256": "b04b4fe88be6a6ba72f359732254354a59316510576ab7776dffdf4803542503",
       "language": "Python",
-      "bytes": 20313,
+      "bytes": 21904,
       "symbols": [
         {
           "name": "Api",
-          "line": 49
+          "line": 51
         },
         {
           "name": "__init__",
-          "line": 50
+          "line": 52
         },
         {
           "name": "call",
-          "line": 54
+          "line": 56
         },
         {
           "name": "run",
-          "line": 72
+          "line": 74
         },
         {
           "name": "card",
-          "line": 76
+          "line": 78
         },
         {
           "name": "video",
-          "line": 94
+          "line": 96
         },
         {
           "name": "build_media",
-          "line": 112
+          "line": 114
         },
         {
           "name": "sheets",
-          "line": 156
+          "line": 158
         },
         {
           "name": "save",
-          "line": 157
+          "line": 159
         },
         {
           "name": "playlist",
-          "line": 184
+          "line": 186
         },
         {
           "name": "graphics",
-          "line": 218
+          "line": 220
         },
         {
           "name": "layer",
-          "line": 232
+          "line": 234
         },
         {
           "name": "model",
-          "line": 241
+          "line": 243
         },
         {
           "name": "main",
-          "line": 280
+          "line": 282
         }
       ]
     },
     "qa/screenshots/capture.cjs": {
-      "sha256": "771ad4c310ea4ff618746798e8202c643dd29886be33d6ca46eaf5c8e4221b8e",
+      "sha256": "8c5e129d05c12377c681785805866974f0e33b124a7998c6066ebf09494898f3",
       "language": "Other",
-      "bytes": 14019,
+      "bytes": 15187,
       "symbols": []
     },
     "qa/screenshots/social-preview.cjs": {

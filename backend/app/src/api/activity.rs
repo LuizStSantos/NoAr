@@ -130,10 +130,13 @@ pub fn action_of(method: &Method, route: &str) -> Option<&'static str> {
         (_, "/api/file/{id}/artwork/remove") => "storage.artworkRemove",
         (_, "/api/file/{id}/photo") => "storage.photo",
         ("PUT", "/api/file/{id}/logo-marks") => "storage.marks",
+        ("POST", "/api/storage/s3/{id}/run") => "storage.s3Sync",
 
         ("PUT", "/api/playout/config/{id}") => "settings.channel",
         ("POST", "/api/playout/config/{id}/test-alert") => "settings.testAlert",
         ("POST", "/api/playout/config/{id}/keys/{kind}") => "settings.keys",
+        ("PUT", "/api/storage/s3/{id}") => "settings.s3",
+        ("POST", "/api/storage/s3/{id}/test") => "settings.s3Test",
         ("PUT", "/api/global") => "settings.global",
         ("POST", "/api/global/test-mail") => "settings.testMail",
         ("POST", "/api/channel") => "settings.channelCreate",

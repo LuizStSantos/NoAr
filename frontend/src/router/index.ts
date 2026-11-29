@@ -227,6 +227,12 @@ const router = createRouter({
                     meta: { showHeader: true, roles: ADMINS },
                 },
                 {
+                    path: 's3',
+                    name: 'settings-s3',
+                    component: () => import('@/components/settings/SettingsS3.vue'),
+                    meta: { showHeader: true, roles: ADMINS },
+                },
+                {
                     path: 'breaks',
                     name: 'settings-breaks',
                     component: () => import('@/components/settings/SettingsBreaks.vue'),

@@ -6,6 +6,7 @@ use tokio_util::sync::CancellationToken;
 
 use crate::{
     api::file_access::FileAccessState,
+    file::s3::service::StorageSync,
     player::controller::ChannelController,
     sse::{SseAuthState, broadcast::Broadcaster},
     utils::{mail::MailQueue, system::SystemStat},
@@ -20,5 +21,7 @@ pub struct AppState {
     pub mail_queues: Arc<Mutex<Vec<Arc<Mutex<MailQueue>>>>>,
     pub pool: SqlitePool,
     pub shutdown: CancellationToken,
+    /// The channels' S3 storage syncs.
+    pub storage_sync: Arc<StorageSync>,
     pub system: SystemStat,
 }

@@ -14,6 +14,7 @@ pub mod schedule;
 pub mod scte35;
 pub mod setup;
 pub mod source;
+pub mod storage_s3;
 pub mod update;
 pub mod user;
 
@@ -33,5 +34,6 @@ pub use schedule::*;
 pub use scte35::*;
 pub use setup::*;
 pub use source::*;
+pub use storage_s3::*;
 pub use update::*;
 pub use user::*;

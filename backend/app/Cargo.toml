@@ -71,6 +71,12 @@ mime_guess = "2"
 nix = { version = "0.31", features = ["user", "fs"] }
 notify = "8.0"
 notify-debouncer-full = { version = "0.7", default-features = false }
+object_store = { version = "0.14", default-features = false, features = [
+    "aws-base",
+    "reqwest",
+    "ring",
+    "tokio",
+] }
 path-clean = "1.0"
 quick-xml = "0.41"
 protect-axum = "0.2"

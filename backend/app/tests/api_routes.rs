@@ -34,6 +34,8 @@ mod report;
 mod schedule;
 #[path = "api/server.rs"]
 mod server;
+#[path = "api/storage_s3.rs"]
+mod storage_s3;
 #[path = "api/users.rs"]
 mod users;
 #[path = "api/xmltv.rs"]
@@ -186,6 +188,7 @@ async fn security_fixture() -> SecurityFixture {
         controller,
         file_access: Arc::new(FileAccessState::default()),
         mail_queues: Arc::new(Mutex::new(Vec::new())),
+        storage_sync: noar::file::s3::service::StorageSync::new(pool.clone(), shutdown.clone()),
         pool,
         shutdown,
         system,

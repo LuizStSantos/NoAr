@@ -566,6 +566,36 @@ curl 'http://127.0.0.1:8787/file/1/folder/file.mp4?access=<ACCESS_TOKEN>'
 `GET /file/{id}/{filename}` also accepts a normal bearer token and supports a
 single HTTP `Range` request for seeking.
 
+## S3 storage
+
+A channel's storage kept the same as a folder of an S3 bucket, both ways
+([guide](s3_storage.md)). All endpoints require `GA, CA` access to the
+channel.
+
+| Method | Endpoint | Request body | Response |
+| ------ | -------- | ------------ | -------- |
+| `GET`  | `/api/storage/s3/{id}` | | `{ "settings": {...}, "status": {...} }` |
+| `PUT`  | `/api/storage/s3/{id}` | the settings | as `GET`; the sync starts again with them |
+| `POST` | `/api/storage/s3/{id}/test` | the settings | `{ "objects": 12, "more": false }`: objects in the bucket folder, up to 1000 |
+| `POST` | `/api/storage/s3/{id}/run` | `{ "allow_deletions": false }` | the status; `409` when the sync is off |
+
+The settings are `enabled`, `endpoint` (empty for AWS S3), `region`, `bucket`,
+`prefix` (the folder in the bucket), `access_key_id`, `secret_access_key`,
+`path_style` and `interval_minutes` (1 to 1440). `secret_access_key` is never
+sent back: responses have it empty and say `has_secret`, and a request with
+it empty keeps the saved one. Settings that cannot work are refused with
+`400`, as is a second channel keeping the same storage folder in S3. A test
+that cannot reach the bucket answers `400` with the reason.
+
+The status has `enabled`, `running`, `current` (the file being copied),
+`last_started`, `last_finished` and `next_run` (Unix milliseconds), `error`
+(why the last run could not be done) and `report`, what the last run did:
+`uploaded`, `downloaded`, `deleted_local`, `deleted_remote`, `conflicts`,
+`bytes_up`, `bytes_down`, `files` (kept the same on both sides),
+`held_local` and `held_remote` (deletions held back because they would remove
+most files), `failures` and `failed` (the first 20, with why).
+`allow_deletions: true` carries out the held back deletions.
+
 ## Users
 
 | Method   | Endpoint         | Access       | Description                                                                                                                                                            |

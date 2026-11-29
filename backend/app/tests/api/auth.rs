@@ -12,6 +12,10 @@ async fn test_login() {
         mail_queues: Arc::new(Mutex::new(vec![])),
         pool: pool.clone(),
         shutdown: CancellationToken::new(),
+        storage_sync: noar::file::s3::service::StorageSync::new(
+            pool.clone(),
+            CancellationToken::new(),
+        ),
         system: manager.system.clone(),
     };
 

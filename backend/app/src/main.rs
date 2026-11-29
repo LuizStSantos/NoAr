@@ -28,6 +28,7 @@ use noar::{
     api::{self, state::AppState},
     db::{db_drop, db_pool, handles, init_globales},
     extract,
+    file::s3::service::StorageSync,
     middleware::{client_ip::client_ip_layer, governor::rate_limit},
     player::{
         controller::{ChannelController, ChannelManager},
@@ -159,6 +160,7 @@ async fn async_main() -> Result<(), ProcessError> {
         mail_queues: Arc::new(Mutex::new(vec![])),
         pool: pool.clone(),
         shutdown: shutdown.clone(),
+        storage_sync: StorageSync::new(pool.clone(), shutdown.clone()),
         system: system.clone(),
     };
 
@@ -178,6 +180,8 @@ async fn async_main() -> Result<(), ProcessError> {
                 init,
             )
             .await?;
+            let managers = app_state.controller.read().await.managers.clone();
+            app_state.storage_sync.start_all(&managers).await;
         }
 
         init_rate_limiter!(

@@ -139,10 +139,10 @@ pub async fn move_rename(
     }
     .ok_or_else(|| ServiceError::BadRequest(format!("Channel {id} not found!")))?;
 
-    match manager.storage.rename(&data).await {
-        Ok(obj) => Ok(Json(obj)),
-        Err(e) => Err(e),
-    }
+    let moved = manager.storage.rename(&data).await?;
+    state.storage_sync.changed(id);
+
+    Ok(Json(moved))
 }
 
 /// **Remove File/Folder**
@@ -172,10 +172,10 @@ pub async fn remove(
 
     let recursive = data.recursive;
 
-    match manager.storage.remove(&data.source, recursive).await {
-        Ok(_) => Ok(StatusCode::OK),
-        Err(e) => Err(e),
-    }
+    manager.storage.remove(&data.source, recursive).await?;
+    state.storage_sync.changed(id);
+
+    Ok(StatusCode::OK)
 }
 
 /// **Upload File**
@@ -231,6 +231,7 @@ pub async fn upload_file(
     if let Some(file) = manager.storage.upload(payload, &obj.path, user.id).await? {
         let config = manager.config.read().await.clone();
         manager.conversions.enqueue(&config, &file);
+        state.storage_sync.changed(id);
     }
 
     Ok(StatusCode::OK)

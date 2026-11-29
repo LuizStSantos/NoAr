@@ -92,9 +92,12 @@ async function open(page, route, heading) {
     await pause(700)
 }
 
-async function shot(page, name) {
+/** `scrolled`: keep the page where the screen scrolled it, instead of its top. */
+async function shot(page, name, { scrolled = false } = {}) {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'ffp-dark')
-    await page.evaluate(() => window.scrollTo(0, 0))
+    if (!scrolled) {
+        await page.evaluate(() => window.scrollTo(0, 0))
+    }
     await page.mouse.move(1439, 999)
     await pause(350)
     const geometry = await page.evaluate(() => ({
@@ -274,6 +277,29 @@ const screens = {
         await open(page, '/configure/output')
         await expect(page.getByText('HLS', { exact: true }).first()).toBeVisible()
         await shot(page, 'settings')
+    },
+    async 'extra-outputs'(page) {
+        await open(page, '/configure/output')
+        const heading = page.getByRole('heading', { name: 'Extra outputs', exact: true })
+        await expect(heading).toBeVisible()
+        await expect(page.getByText('The channel encodes the program 2 times', { exact: true })).toBeVisible()
+        await heading.evaluate((element) => {
+            element.closest('section').scrollIntoView({ block: 'start' })
+            // Below the menu bar.
+            window.scrollBy(0, -72)
+        })
+        await pause(400)
+        await shot(page, 'extra-outputs', { scrolled: true })
+    },
+    async s3(page) {
+        if (!manifest.s3) {
+            console.log('SKIP s3: the demo was seeded without --s3-endpoint')
+            return
+        }
+        await open(page, '/configure/s3', 'S3 storage')
+        // The first run copies the whole library up.
+        await expect(page.getByText('Last result', { exact: true })).toBeVisible({ timeout: 180000 })
+        await shot(page, 's3')
     },
     async remote(page) {
         await open(page, '/configure/remote#graphics')
