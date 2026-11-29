@@ -11,6 +11,8 @@ one is tagged.
 
 ## [Unreleased]
 
+## [3.7.0] - 2026-11-29
+
 ### Added
 
 - **S3 storage.** A channel keeps its storage folder the same as a folder of
@@ -1600,7 +1602,8 @@ adds and changes.
   on air no longer airs in its old form.
 - The playout keeps running when a scheduled live starts or stops.
 
-[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.6.0...HEAD
+[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.7.0...HEAD
+[3.7.0]: https://github.com/LuizStSantos/NoAr/compare/v3.6.0...v3.7.0
 [3.6.0]: https://github.com/LuizStSantos/NoAr/compare/v3.5.0...v3.6.0
 [3.5.0]: https://github.com/LuizStSantos/NoAr/compare/v3.4.0...v3.5.0
 [3.4.0]: https://github.com/LuizStSantos/NoAr/compare/v3.3.3...v3.4.0
