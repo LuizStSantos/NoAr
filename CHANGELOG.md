@@ -11,6 +11,8 @@ one is tagged.
 
 ## [Unreleased]
 
+## [3.9.0] - 2026-11-30
+
 ### Fixed
 
 - A video copied straight into the media folder, not uploaded in Storage, no
@@ -1652,7 +1654,8 @@ adds and changes.
   on air no longer airs in its old form.
 - The playout keeps running when a scheduled live starts or stops.
 
-[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.8.1...HEAD
+[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.9.0...HEAD
+[3.9.0]: https://github.com/LuizStSantos/NoAr/compare/v3.8.1...v3.9.0
 [3.8.1]: https://github.com/LuizStSantos/NoAr/compare/v3.8.0...v3.8.1
 [3.8.0]: https://github.com/LuizStSantos/NoAr/compare/v3.7.0...v3.8.0
 [3.7.0]: https://github.com/LuizStSantos/NoAr/compare/v3.6.0...v3.7.0
