@@ -11,6 +11,24 @@ one is tagged.
 
 ## [Unreleased]
 
+## [3.8.1] - 2026-11-30
+
+### Fixed
+
+- The Composer's preview no longer gets smaller as layers are added on a
+  wide screen: the timeline under it takes the height left, keeps at least a
+  few rows and scrolls them.
+
+### Security
+
+- Updated `jsonwebtoken` to 12.0.0, which signs and checks the sign-in
+  tokens. Its crypto dependencies move to their new releases, so
+  `curve25519-dalek` 4.1.3 (RUSTSEC-2026-0620, which failed the weekly
+  dependency audit), `rsa` 0.9 (RUSTSEC-2023-0071) and `crypto-bigint` 0.5
+  (RUSTSEC-2026-0387) are gone from the build. NoAr signs its tokens with
+  HS256 only, so none of these ever ran; the last two no longer need an
+  exception in the audit. Signed-in users stay signed in.
+
 ## [3.8.0] - 2026-11-29
 
 ### Changed
@@ -1621,7 +1639,8 @@ adds and changes.
   on air no longer airs in its old form.
 - The playout keeps running when a scheduled live starts or stops.
 
-[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.8.0...HEAD
+[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.8.1...HEAD
+[3.8.1]: https://github.com/LuizStSantos/NoAr/compare/v3.8.0...v3.8.1
 [3.8.0]: https://github.com/LuizStSantos/NoAr/compare/v3.7.0...v3.8.0
 [3.7.0]: https://github.com/LuizStSantos/NoAr/compare/v3.6.0...v3.7.0
 [3.6.0]: https://github.com/LuizStSantos/NoAr/compare/v3.5.0...v3.6.0
