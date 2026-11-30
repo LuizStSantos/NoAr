@@ -48,7 +48,7 @@ runs:
     # one that goes on air. The build is cached by the script's hash.
     - name: Restore the image's GStreamer build
       id: gstreamer-cache
-      uses: actions/cache@v4
+      uses: actions/cache@v5
       with:
         path: /opt/noar-gst
         key: gstreamer-trixie-${{ hashFiles('docker/gstreamer/build.sh') }}
