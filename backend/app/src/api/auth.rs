@@ -206,15 +206,20 @@ fn jwt_secret() -> Result<&'static str, ServiceError> {
         ServiceError::InternalServerError
     })?;
 
-    config.secret.as_deref().ok_or_else(|| {
-        error!("JWT secret has not been initialized");
-        ServiceError::InternalServerError
-    })
+    // An empty secret is refused as well: no key can be made from it.
+    config
+        .secret
+        .as_deref()
+        .filter(|secret| !secret.is_empty())
+        .ok_or_else(|| {
+            error!("JWT secret has not been initialized");
+            ServiceError::InternalServerError
+        })
 }
 
 /// Create a json web token (JWT)
 pub async fn encode_jwt(claims: Claims) -> Result<String, ServiceError> {
-    let encoding_key = EncodingKey::from_secret(jwt_secret()?.as_bytes());
+    let encoding_key = EncodingKey::from_secret(jwt_secret()?.as_bytes())?;
 
     Ok(jsonwebtoken::encode(
         &Header::default(),
@@ -224,7 +229,7 @@ pub async fn encode_jwt(claims: Claims) -> Result<String, ServiceError> {
 }
 
 fn decode_jwt_with_type(token: &str, expected: TokenType) -> Result<Claims, ServiceError> {
-    let decoding_key = DecodingKey::from_secret(jwt_secret()?.as_bytes());
+    let decoding_key = DecodingKey::from_secret(jwt_secret()?.as_bytes())?;
     let claims = jsonwebtoken::decode::<Claims>(token, &decoding_key, &Validation::default())
         .map(|data| data.claims)
         .map_err(|e| ServiceError::Unauthorized(e.to_string()))?;

@@ -13,9 +13,4 @@ ignore = [
     # for gstreamer-rs 0.25. NoAr builds the NDI sink only.
     "RUSTSEC-2026-0194",
     "RUSTSEC-2026-0195",
-    # rsa and crypto-bigint come from the rust_crypto backend of jsonwebtoken.
-    # NoAr signs and checks its tokens with HS256 only, so their RSA and
-    # elliptic-curve code never runs. rsa has no fixed release.
-    "RUSTSEC-2023-0071",
-    "RUSTSEC-2026-0387",
 ]

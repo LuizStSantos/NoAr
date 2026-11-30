@@ -11,6 +11,16 @@ one is tagged.
 
 ## [Unreleased]
 
+### Security
+
+- Updated `jsonwebtoken` to 12.0.0, which signs and checks the sign-in
+  tokens. Its crypto dependencies move to their new releases, so
+  `curve25519-dalek` 4.1.3 (RUSTSEC-2026-0620, which failed the weekly
+  dependency audit), `rsa` 0.9 (RUSTSEC-2023-0071) and `crypto-bigint` 0.5
+  (RUSTSEC-2026-0387) are gone from the build. NoAr signs its tokens with
+  HS256 only, so none of these ever ran; the last two no longer need an
+  exception in the audit. Signed-in users stay signed in.
+
 ## [3.8.0] - 2026-11-29
 
 ### Changed
