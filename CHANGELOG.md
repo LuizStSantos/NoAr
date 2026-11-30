@@ -11,6 +11,12 @@ one is tagged.
 
 ## [Unreleased]
 
+### Fixed
+
+- The Composer's preview no longer gets smaller as layers are added on a
+  wide screen: the timeline under it takes the height left, keeps at least a
+  few rows and scrolls them.
+
 ### Security
 
 - Updated `jsonwebtoken` to 12.0.0, which signs and checks the sign-in

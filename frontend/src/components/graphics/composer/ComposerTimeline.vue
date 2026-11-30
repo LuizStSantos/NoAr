@@ -19,7 +19,7 @@ const { layerName } = useGraphicsDisplayNames()
 </script>
 <template>
     <section
-        class="card-box px-3 py-2 flex flex-col gap-1.5 shrink-0 max-h-[40%] overflow-y-auto"
+        class="composer-timeline card-box px-3 py-2 flex flex-col gap-1.5 overflow-y-auto"
         :aria-label="t('graphics.composer.timeline')"
     >
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">

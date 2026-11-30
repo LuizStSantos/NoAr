@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "c918db41ede3aed4dcddb1026d59f02ed3fdf8d93488c2faf79f102916040220",
+      "sha256": "3735c2c46926ec8dfde26a00bb5ea9aec0f2fd09bc41d51cee3deabbaa91701d",
       "language": "Markdown",
-      "bytes": 87708,
+      "bytes": 87899,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -24949,9 +24949,9 @@
       ]
     },
     "frontend/src/components/graphics/GraphicsComposer.vue": {
-      "sha256": "ee5a09f9ec0a8937aad666d89ea1c10991bd3917f47401ab4382f525b7a270bc",
+      "sha256": "50299c8c992fcd227443a808087b868da0ac433003543a328a1095b35982cd67",
       "language": "Vue",
-      "bytes": 47368,
+      "bytes": 47676,
       "symbols": [
         {
           "name": "configStore",
@@ -26388,9 +26388,9 @@
       ]
     },
     "frontend/src/components/graphics/composer/ComposerCanvas.vue": {
-      "sha256": "4835cfad901983cf443153db19083bfee1eb70fec36eda3211175600c924dee0",
+      "sha256": "67d4d1da9043493279f59b1fb55dd47839ec9589e0a0062e68ade9c9e0abb87e",
       "language": "Vue",
-      "bytes": 12699,
+      "bytes": 12774,
       "symbols": [
         {
           "name": "props",
@@ -26644,9 +26644,9 @@
       ]
     },
     "frontend/src/components/graphics/composer/ComposerTimeline.vue": {
-      "sha256": "2208360cd5125778503377ca0cad2ec0a8b1f620d4364d13eb9fd50611500269",
+      "sha256": "9833f43dde353d205a736b2fd1cbb1b93f3147f239a843595cd6d5b2717d1ea4",
       "language": "Vue",
-      "bytes": 4431,
+      "bytes": 4428,
       "symbols": [
         {
           "name": "selectedId",
@@ -39583,6 +39583,21 @@
         {
           "name": "save",
           "line": 25
+        }
+      ]
+    },
+    "qa/e2e/tests/graphics-composer-layout.spec.ts": {
+      "sha256": "91bec3c7b565109dc7f2b52329c4859dceae6da8611e506a6248769f809eadab",
+      "language": "TypeScript",
+      "bytes": 2542,
+      "symbols": [
+        {
+          "name": "addTextLayer",
+          "line": 6
+        },
+        {
+          "name": "canvasHeight",
+          "line": 14
         }
       ]
     },

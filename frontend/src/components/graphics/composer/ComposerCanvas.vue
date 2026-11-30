@@ -255,7 +255,8 @@ function endInteraction() {
 }
 /* On a wide screen the editor fits the window. The preview is as tall as a
    16:9 picture of the column's width, so the timeline sits right under it;
-   in a low window it shrinks to the height left by the timeline, centred.
+   in a low window it shrinks to the height left above the timeline's few
+   rows (GraphicsComposer), centred. The number of layers never changes it.
    The 16:9 comes from aspect-ratio, not from the column as a query
    container: with the column one, a notice appearing above the editor as the
    preview drew a new layer left Chromium with no layout for the whole column

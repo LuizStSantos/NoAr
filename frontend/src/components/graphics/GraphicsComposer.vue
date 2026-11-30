@@ -1254,6 +1254,13 @@ onBeforeUnmount(() => {
         align-items: stretch;
         grid-template-columns: 236px minmax(0, 1fr) 300px;
     }
+    /* The timeline takes the height the preview leaves, never less than a
+       few rows, and scrolls its rows: adding layers does not shrink the
+       preview, whose size only depends on the window. */
+    .composer-grid > main > .composer-timeline {
+        flex: 1 1 0;
+        min-height: 8rem;
+    }
     /* The side panels are as tall as their content, up to the window, then scroll. */
     .composer-grid > aside {
         align-self: start;
