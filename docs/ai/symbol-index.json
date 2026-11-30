@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "3735c2c46926ec8dfde26a00bb5ea9aec0f2fd09bc41d51cee3deabbaa91701d",
+      "sha256": "4e74b6d712fef398da4f19502e6d1032b35c268edbd78e2ac2ff514c78a373cf",
       "language": "Markdown",
-      "bytes": 87899,
+      "bytes": 87994,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -1017,7 +1017,7 @@
       "symbols": []
     },
     "Cargo.toml": {
-      "sha256": "9735e8173e60a3e47d30580f45050808c8d912998ae2d1d9485fdd902abe54b8",
+      "sha256": "d18f23ae2557d492345cc3433a49cf21058cf8d2212522a2a36669f3440ee37f",
       "language": "TOML",
       "bytes": 1223,
       "symbols": []
@@ -39371,13 +39371,13 @@
       "symbols": []
     },
     "package-lock.json": {
-      "sha256": "87a1a8de306b1ae3f8295944bd9dcb31d0693996efcbbfe5a4bda948126f1e56",
+      "sha256": "eb347edd7a719f2342fb20191f70cce4161e8a9036fee4a9f031e84d25fec23f",
       "language": "JSON",
       "bytes": 227847,
       "symbols": []
     },
     "package.json": {
-      "sha256": "010824e54cc3b267e67d2b746b5f75ddab2f15fdcd980f4726479d8cddc06ff3",
+      "sha256": "d59ea62ce6010a3e5c87a7d885c2c4d025ff6ca05d2e2d5cd02bdf7b522021a2",
       "language": "JSON",
       "bytes": 1581,
       "symbols": []
