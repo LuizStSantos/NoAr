@@ -251,6 +251,10 @@ declare global {
         program?: boolean
         /** A live's address file (`.live`); its length is the live's usual one. */
         live?: boolean
+        /** Of an accepted type, but it could not be read; it cannot go on air. */
+        unreadable?: boolean
+        /** A video or audio type the channel does not accept (Settings › Media). */
+        not_accepted?: boolean
     }
 
     interface Folder {

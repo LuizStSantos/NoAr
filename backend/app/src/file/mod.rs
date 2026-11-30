@@ -101,6 +101,16 @@ pub struct VideoFile {
     /// A live's address file (`.live`); its length is the live's usual one.
     #[serde(default)]
     live: bool,
+    /// Of an accepted video type, but it could not be read (empty, damaged,
+    /// still being copied or not readable by NoAr): it cannot go on air.
+    /// Listed with all files only.
+    #[serde(default)]
+    unreadable: bool,
+    /// A video or audio file whose type is not among the channel's accepted
+    /// video types (Settings › Media), so the channel does not play it.
+    /// Listed with all files only.
+    #[serde(default)]
+    not_accepted: bool,
 }
 
 /// Find the same packaged assets before storage is initialized and when copying them.

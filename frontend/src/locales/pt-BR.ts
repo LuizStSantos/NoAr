@@ -146,6 +146,13 @@ export default {
         show: 'Mostrar',
         videos: 'Vídeos',
         allFiles: 'Todos os arquivos',
+        unreadable: 'Não pode ser lido',
+        unreadableHint:
+            'O NoAr não conseguiu ler este arquivo: ele pode estar vazio, danificado, ainda sendo copiado ou sem permissão de leitura. Ele não pode ir ao ar; o log diz o motivo.',
+        notAccepted: '.{type} não aceito',
+        notAcceptedHint:
+            'O canal só reproduz os tipos de vídeo aceitos em Configurações › Mídia. Adicione .{type} lá ou converta o arquivo.',
+        notAcceptedLink: 'Aceitar este tipo',
         conversion: {
             queued: 'na fila para converter',
             converting: 'convertendo {percent}%',

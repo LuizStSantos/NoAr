@@ -172,6 +172,9 @@ impl LocalStorage {
                 .to_lowercase();
             let program = crate::utils::assembled::is_program(&name);
             let live = crate::utils::schedule::live::is_live_file(&name);
+            // A file that cannot be read is still there: with all files it is
+            // listed, so it can be seen, renamed or deleted, but not played.
+            let mut unreadable = false;
             let duration = if live {
                 // Its usual length, or an hour: the slot a playlist gives it.
                 crate::utils::schedule::live::live_guide_sync(&file)
@@ -183,7 +186,8 @@ impl LocalStorage {
                     Ok(program) => program.duration(),
                     Err(e) => {
                         error!("{e:?}");
-                        continue;
+                        unreadable = true;
+                        0.0
                     }
                 }
             } else if media {
@@ -191,12 +195,18 @@ impl LocalStorage {
                     Ok(probe) => probe.format.duration.unwrap_or_default(),
                     Err(e) => {
                         error!("{e:?}");
-                        continue;
+                        unreadable = true;
+                        0.0
                     }
                 }
             } else {
                 0.0
             };
+
+            if unreadable && !path_obj.all_files {
+                continue;
+            }
+            let media = media && !unreadable;
 
             // Read the marks file only when there is one: whether it keeps the
             // has graphics cues or marks breaks, and its trim, are told apart.
@@ -212,8 +222,10 @@ impl LocalStorage {
             };
 
             media_files.push(VideoFile {
-                program,
+                program: program && !unreadable,
                 live,
+                unreadable,
+                not_accepted: !media && !unreadable && is_other_media_type(&name),
                 sheet: media && sheet_stems.contains(&stem),
                 logo_marks,
                 trim,
@@ -653,6 +665,29 @@ async fn holds_live(dir: &Path) -> bool {
     false
 }
 
+/// A video or audio file by its type: one the channel would play once its
+/// type is among the accepted ones (Settings › Media), unlike sheets,
+/// pictures, subtitles or playlists.
+fn is_other_media_type(name: &str) -> bool {
+    let extension = Path::new(name)
+        .extension()
+        .map(|extension| extension.to_string_lossy().to_lowercase())
+        .unwrap_or_default();
+
+    match extension.as_str() {
+        // Broadcast containers that are not known as video by their type.
+        "ts" | "m2ts" | "mts" | "mxf" => true,
+        // Stream playlists have an audio type but hold no media.
+        "m3u" | "m3u8" | "pls" => false,
+        _ => mime_guess::from_path(name).iter().any(|mime| {
+            matches!(
+                mime.type_(),
+                mime_guess::mime::VIDEO | mime_guess::mime::AUDIO
+            )
+        }),
+    }
+}
+
 async fn rename_only(source: &PathBuf, target: &PathBuf) -> Result<MoveObject, ServiceError> {
     match fs::rename(source, target).await {
         Ok(_) => Ok(MoveObject {
@@ -764,6 +799,83 @@ mod tests {
             .unwrap();
 
         assert_eq!(listing.live_folders, Some(vec!["Big Match".to_string()]));
+        fs::remove_dir_all(base).await.unwrap();
+    }
+
+    #[test]
+    fn video_and_audio_types_are_told_from_other_files() {
+        for name in [
+            "camera.mov",
+            "CAMERA.MOV",
+            "show.avi",
+            "feed.ts",
+            "master.mxf",
+            "clip.m4v",
+            "song.mp3",
+        ] {
+            assert!(is_other_media_type(name), "{name}");
+        }
+        for name in [
+            "clip.nfo",
+            "poster.jpg",
+            "clip.vtt",
+            "stream.m3u8",
+            "list.m3u",
+            "clip.marks.json",
+            "notes.txt",
+            "no-extension",
+        ] {
+            assert!(!is_other_media_type(name), "{name}");
+        }
+    }
+
+    #[tokio::test]
+    async fn files_put_straight_into_the_folder_are_never_silently_left_out() {
+        let base = std::env::temp_dir().join(format!(
+            "noar-storage-direct-{}-{}",
+            std::process::id(),
+            uuid::Uuid::new_v4()
+        ));
+        let storage = LocalStorage::new(base.clone(), vec!["mp4".to_string()])
+            .await
+            .unwrap();
+        // An accepted type that cannot be read, an empty one, a video of a
+        // type the channel does not take, and a file that is neither.
+        fs::write(base.join("broken.mp4"), "not a video")
+            .await
+            .unwrap();
+        fs::write(base.join("empty.mp4"), "").await.unwrap();
+        fs::write(base.join("camera.MOV"), "from a camera")
+            .await
+            .unwrap();
+        fs::write(base.join("notes.txt"), "notes").await.unwrap();
+
+        async fn listing(storage: &LocalStorage, all_files: bool) -> Vec<VideoFile> {
+            let path = PathObject {
+                source: "/".to_string(),
+                all_files,
+                ..PathObject::default()
+            };
+
+            storage.browser(&path).await.unwrap().files.unwrap()
+        }
+        let all = listing(&storage, true).await;
+        let file = |name: &str| {
+            all.iter()
+                .find(|file| file.name == name)
+                .unwrap_or_else(|| panic!("{name} is not listed"))
+        };
+
+        for name in ["broken.mp4", "empty.mp4"] {
+            assert!(file(name).unreadable, "{name}");
+            assert!(!file(name).media && !file(name).not_accepted, "{name}");
+        }
+        assert!(file("camera.MOV").not_accepted);
+        assert!(!file("camera.MOV").unreadable && !file("camera.MOV").media);
+        assert!(!file("notes.txt").not_accepted && !file("notes.txt").unreadable);
+
+        // The playable list, for playlists and pickers, still leaves them out.
+        assert!(listing(&storage, false).await.is_empty());
         fs::remove_dir_all(base).await.unwrap();
     }
 

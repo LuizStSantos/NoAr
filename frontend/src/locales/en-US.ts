@@ -146,6 +146,13 @@ export default {
         show: 'Show',
         videos: 'Videos',
         allFiles: 'All files',
+        unreadable: 'Cannot be read',
+        unreadableHint:
+            'NoAr could not read this file: it may be empty, damaged, still being copied or not readable by NoAr. It cannot go on air; the log says why.',
+        notAccepted: '.{type} not accepted',
+        notAcceptedHint:
+            'The channel only plays the video types accepted in Settings › Media. Add .{type} there, or convert the file.',
+        notAcceptedLink: 'Accept this type',
         conversion: {
             queued: 'queued to convert',
             converting: 'converting {percent}%',

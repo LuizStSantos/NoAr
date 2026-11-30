@@ -3509,7 +3509,7 @@ dependencies = [
 
 [[package]]
 name = "noar"
-version = "3.8.1"
+version = "3.9.0"
 dependencies = [
  "argon2",
  "async-walkdir",
@@ -3564,7 +3564,7 @@ dependencies = [
 
 [[package]]
 name = "noar-engine"
-version = "3.8.1"
+version = "3.9.0"
 dependencies = [
  "anyhow",
  "bytemuck",
