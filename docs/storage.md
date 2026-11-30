@@ -32,6 +32,18 @@ or the other files listed, both set in **Settings › Media**. **All files**
 shows every file. Hidden files and folders (names starting with a dot) are
 never listed.
 
+A video that cannot go on air is listed with **Videos** too, with why, so a
+file copied straight into the media folder never goes unseen:
+
+- **Cannot be read**: its type is accepted, but NoAr could not open it. It
+  may be empty, damaged, still being copied, or not readable by the user
+  NoAr runs as. The log says why. Rename or delete it, or copy it again.
+- **.mov not accepted** (or another type): a video or audio file whose type
+  is not among the accepted video types. Admins get a link to **Settings ›
+  Media** to add it; converting the file to an accepted type also works.
+
+Neither can be put in a playlist until it is fixed.
+
 ## Keeping the storage in S3
 
 The storage can also be kept the same as a folder of an S3 bucket, both ways:

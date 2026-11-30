@@ -5,6 +5,7 @@ import { useHead } from '@unhead/vue'
 import { useRoute, useRouter } from 'vue-router'
 import dayjs from 'dayjs'
 
+import { useAuth } from '@/stores/auth'
 import { useConfig } from '@/stores/config'
 import { useIndex } from '@/stores/index'
 import { useMedia } from '@/stores/media'
@@ -60,6 +61,7 @@ const DRAG_TYPE = 'application/x-noar-files'
 const IMAGE_TYPES = ['jpg', 'jpeg', 'png', 'webp', 'gif']
 
 const channelId = computed(() => configStore.channels[configStore.i]?.id ?? 0)
+const authStore = useAuth()
 const current = computed(() => storageJoin(mediaStore.folderTree.source))
 const crumbs = computed(() => {
     const parts = current.value ? current.value.split('/') : []
@@ -144,7 +146,16 @@ const rows = computed<Row[]>(() => {
     const needle = filter.value.trim().toLowerCase()
     const folders: Row[] = mediaStore.folderTree.folders.map((folder) => ({ name: folder.name, folder: true }))
     const files: Row[] = mediaStore.folderTree.files
-        .filter((file) => view.value === 'all' || isLiveFolder.value || isVideo(file) || isProgram(file))
+        .filter(
+            (file) =>
+                view.value === 'all' ||
+                isLiveFolder.value ||
+                isVideo(file) ||
+                isProgram(file) ||
+                // A video that cannot go on air is shown, with why, rather than left out.
+                file.unreadable ||
+                file.not_accepted,
+        )
         .map((file) => ({ name: file.name, folder: false, file }))
 
     return [...folders, ...files].filter((row) => !needle || row.name.toLowerCase().includes(needle))
@@ -1158,6 +1169,28 @@ const uploadAccept = computed(() =>
                                             >
                                                 {{ row.name }}
                                             </span>
+                                            <span
+                                                v-if="row.file?.unreadable"
+                                                class="shrink-0 text-[11px] text-error border border-error/50 rounded-md px-1.5 leading-4"
+                                                :title="t('storage.unreadableHint')"
+                                            >
+                                                <i class="bi bi-exclamation-triangle" aria-hidden="true" />
+                                                {{ t('storage.unreadable') }}
+                                            </span>
+                                            <span
+                                                v-else-if="row.file?.not_accepted"
+                                                class="shrink-0 text-[11px] text-warning border border-warning/50 rounded-md px-1.5 leading-4"
+                                                :title="t('storage.notAcceptedHint', { type: extension(row.name) })"
+                                            >
+                                                {{ t('storage.notAccepted', { type: extension(row.name) }) }}
+                                            </span>
+                                            <RouterLink
+                                                v-if="row.file?.not_accepted && authStore.role !== 'user'"
+                                                :to="{ name: 'settings-media', query: { channel: channelId } }"
+                                                class="shrink-0 text-[11px] link-accent"
+                                            >
+                                                {{ t('storage.notAcceptedLink') }}
+                                            </RouterLink>
                                             <span
                                                 v-if="isLiveFolder && liveRole(row.name)"
                                                 class="text-xs text-subtle whitespace-nowrap"

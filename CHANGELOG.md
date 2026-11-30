@@ -11,6 +11,19 @@ one is tagged.
 
 ## [Unreleased]
 
+### Fixed
+
+- A video copied straight into the media folder, not uploaded in Storage, no
+  longer goes unseen there. One that cannot be read (empty, damaged, still
+  being copied or not readable by NoAr) used to be left out of every view,
+  even **All files**, so it could not be deleted from Storage; it is now
+  listed under **Videos** marked **Cannot be read**. A video of a type the
+  channel does not accept, such as `.mov`, showed only under **All files**;
+  it is now listed under **Videos** marked as not accepted, with a link to
+  **Settings › Media** for admins. Neither can go in a playlist. The browse
+  API gains `unreadable` and `not_accepted` on files listed with
+  `all_files`.
+
 ## [3.8.1] - 2026-11-30
 
 ### Fixed

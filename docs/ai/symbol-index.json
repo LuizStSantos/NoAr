@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "4e74b6d712fef398da4f19502e6d1032b35c268edbd78e2ac2ff514c78a373cf",
+      "sha256": "37eed2ed8be26870649c0c2200124a3e2d2173e180733126f0fd14315458b8f2",
       "language": "Markdown",
-      "bytes": 87994,
+      "bytes": 88690,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -4537,9 +4537,9 @@
       ]
     },
     "backend/app/src/file/local.rs": {
-      "sha256": "f674db5c0d1afced063a0b3726d9784777d87b2d81ca08cb9427396ded20d1b2",
+      "sha256": "f18cf5f336ab81b8debeb3bc552b3d8d41ba8eecd025a97cde4c9e76632e7473",
       "language": "Rust",
-      "bytes": 27030,
+      "bytes": 31126,
       "symbols": [
         {
           "name": "LocalStorage",
@@ -4563,78 +4563,94 @@
         },
         {
           "name": "mkdir",
-          "line": 280
+          "line": 292
         },
         {
           "name": "rename",
-          "line": 295
+          "line": 307
         },
         {
           "name": "remove",
-          "line": 341
+          "line": 353
         },
         {
           "name": "upload_output_file",
-          "line": 382
+          "line": 394
         },
         {
           "name": "upload_status",
-          "line": 400
+          "line": 412
         },
         {
           "name": "upload",
-          "line": 416
+          "line": 428
         },
         {
           "name": "watchman",
-          "line": 467
+          "line": 479
         },
         {
           "name": "stop_watch",
-          "line": 487
+          "line": 499
         },
         {
           "name": "fill_filler_list",
-          "line": 493
+          "line": 505
         },
         {
           "name": "copy_assets",
-          "line": 561
+          "line": 573
         },
         {
           "name": "holds_live",
-          "line": 636
+          "line": 648
+        },
+        {
+          "name": "is_other_media_type",
+          "line": 671
         },
         {
           "name": "rename_only",
-          "line": 656
+          "line": 691
         },
         {
           "name": "copy_and_delete",
-          "line": 681
-        },
-        {
-          "name": "tests",
-          "line": 712
-        },
-        {
-          "name": "renames_directory_within_storage",
           "line": 716
         },
         {
+          "name": "tests",
+          "line": 747
+        },
+        {
+          "name": "renames_directory_within_storage",
+          "line": 751
+        },
+        {
           "name": "browse_marks_the_folders_of_lives",
-          "line": 739
+          "line": 774
+        },
+        {
+          "name": "video_and_audio_types_are_told_from_other_files",
+          "line": 806
+        },
+        {
+          "name": "files_put_straight_into_the_folder_are_never_silently_left_out",
+          "line": 833
+        },
+        {
+          "name": "listing",
+          "line": 853
         },
         {
           "name": "storage_creation_returns_error_instead_of_panicking",
-          "line": 771
+          "line": 883
         }
       ]
     },
     "backend/app/src/file/mod.rs": {
-      "sha256": "53c801b8c451b9eef7a623f6a5545afcafbe12ac1f402cf0d97cd6f2dcf5e8fb",
+      "sha256": "3e5efe946aeb53561fef7807f5ea6a6dd54ca022ea7668dbd1bb57978ec4e406",
       "language": "Rust",
-      "bytes": 8900,
+      "bytes": 9365,
       "symbols": [
         {
           "name": "local",
@@ -4674,39 +4690,39 @@
         },
         {
           "name": "default_asset_path",
-          "line": 107
+          "line": 117
         },
         {
           "name": "default_true",
-          "line": 120
+          "line": 130
         },
         {
           "name": "init_storage",
-          "line": 124
+          "line": 134
         },
         {
           "name": "norm_abs_path",
-          "line": 141
+          "line": 151
         },
         {
           "name": "ensure_path_within_root",
-          "line": 187
+          "line": 197
         },
         {
           "name": "tests",
-          "line": 206
+          "line": 216
         },
         {
           "name": "normalized_paths_preserve_virtual_roots_and_use_component_boundaries",
-          "line": 210
+          "line": 220
         },
         {
           "name": "normalized_paths_reject_parent_traversal",
-          "line": 232
+          "line": 242
         },
         {
           "name": "containment_checks_symlinks_for_existing_files_and_new_targets",
-          "line": 251
+          "line": 261
         }
       ]
     },
@@ -24242,9 +24258,9 @@
       "symbols": []
     },
     "docs/api.md": {
-      "sha256": "e0b19fb734467e6b8cdf0922e67b9c274529a4a230cb315e79a8685a83377f73",
+      "sha256": "2c1fbea63695142eb1278a81b0122b1e0ff11ceb41cfe5c09bd8a7a47524cf9f",
       "language": "Markdown",
-      "bytes": 84138,
+      "bytes": 84390,
       "symbols": []
     },
     "docs/closed_captions.md": {
@@ -24398,9 +24414,9 @@
       "symbols": []
     },
     "docs/storage.md": {
-      "sha256": "0036c9b5ced86347f55b953f02a2455f0dbbcfb098a98abaa9a01ced93d2ee7e",
+      "sha256": "f1d8f4d71eb646c7a33fef4bd5fe5ff74c434c624ab497c4564fc8ffe16425c8",
       "language": "Markdown",
-      "bytes": 1908,
+      "bytes": 2548,
       "symbols": []
     },
     "docs/trim.md": {
@@ -36245,15 +36261,15 @@
       "symbols": []
     },
     "frontend/src/locales/en-US.ts": {
-      "sha256": "e059a0ac8b0c265ebfb75e27119c3a6eb2c43e4288e9f7ff11369896b5dfc35e",
+      "sha256": "637d8b7869ae5aee1492d4ee39e93a3a8749ca5665e60ab1865bcdcc296d0e05",
       "language": "TypeScript",
-      "bytes": 133789,
+      "bytes": 134247,
       "symbols": []
     },
     "frontend/src/locales/pt-BR.ts": {
-      "sha256": "9e96cfa7dd60d2450902c85e8e16aab38c724ddf78a918152e14969881a78c05",
+      "sha256": "1da9df141f24036c6b45ba76151a38145ee551a9b560078cdb2eb6f80f4a6d84",
       "language": "TypeScript",
-      "bytes": 139478,
+      "bytes": 139980,
       "symbols": []
     },
     "frontend/src/main.ts": {
@@ -36687,9 +36703,9 @@
       ]
     },
     "frontend/src/types/index.d.ts": {
-      "sha256": "247bc539e32689a9f6bc2512ff2b0256fd99c49fef2585debf8f48927335c377",
+      "sha256": "986b590839bd8d3a8f6275db114f163a7d6453bef473bb3ee076f3c9cf6be081",
       "language": "TypeScript",
-      "bytes": 13056,
+      "bytes": 13286,
       "symbols": [
         {
           "name": "JwtPayloadExt",
@@ -36801,99 +36817,99 @@
         },
         {
           "name": "Folder",
-          "line": 256
+          "line": 260
         },
         {
           "name": "FileFolderObject",
-          "line": 261
+          "line": 265
         },
         {
           "name": "SheetKind",
-          "line": 279
-        },
-        {
-          "name": "ArtworkKind",
-          "line": 280
-        },
-        {
-          "name": "CreditRole",
           "line": 283
         },
         {
+          "name": "ArtworkKind",
+          "line": 284
+        },
+        {
+          "name": "CreditRole",
+          "line": 287
+        },
+        {
           "name": "Credit",
-          "line": 296
+          "line": 300
         },
         {
           "name": "SheetFields",
-          "line": 307
+          "line": 311
         },
         {
           "name": "MediaSheet",
-          "line": 323
+          "line": 327
         },
         {
           "name": "FolderObject",
-          "line": 344
+          "line": 348
         },
         {
           "name": "SourceObject",
-          "line": 350
+          "line": 354
         },
         {
           "name": "TemplateItem",
-          "line": 355
+          "line": 359
         },
         {
           "name": "Template",
-          "line": 362
-        },
-        {
-          "name": "BodyObject",
           "line": 366
         },
         {
+          "name": "BodyObject",
+          "line": 370
+        },
+        {
           "name": "SystemStatistics",
-          "line": 372
+          "line": 376
         },
         {
           "name": "PlayoutStatus",
-          "line": 382
+          "line": 386
         },
         {
           "name": "PlayoutFailure",
-          "line": 401
+          "line": 405
         },
         {
           "name": "ExtraOutputStatus",
-          "line": 411
+          "line": 415
         },
         {
           "name": "OutputLinkStatus",
-          "line": 418
+          "line": 422
         },
         {
           "name": "ClipProgramme",
-          "line": 429
+          "line": 433
         },
         {
           "name": "AudioLevel",
-          "line": 440
+          "line": 444
         },
         {
           "name": "LiveLoudnessMetrics",
-          "line": 445
+          "line": 449
         },
         {
           "name": "SplitTime",
-          "line": 454
+          "line": 458
         },
         {
           "name": "Key",
-          "line": 460
+          "line": 464
         },
         {
           "name": "supportedValuesOf",
-          "line": 462
+          "line": 466
         }
       ]
     },
@@ -37774,581 +37790,585 @@
       ]
     },
     "frontend/src/views/MediaView.vue": {
-      "sha256": "0983bd05a3cedea08b4475eec77f851b71b11443fbb63c87ddd5f1e2f185bd43",
+      "sha256": "52874a4085f10ab89dac3889f1a9f8453ad408b21ff2fe0dcda9153f538685e5",
       "language": "Vue",
-      "bytes": 63083,
+      "bytes": 65187,
       "symbols": [
         {
           "name": "configStore",
-          "line": 50
-        },
-        {
-          "name": "indexStore",
           "line": 51
         },
         {
-          "name": "mediaStore",
+          "name": "indexStore",
           "line": 52
         },
         {
-          "name": "route",
+          "name": "mediaStore",
           "line": 53
         },
         {
-          "name": "router",
+          "name": "route",
           "line": 54
         },
         {
-          "name": "scheduleStore",
+          "name": "router",
           "line": 55
         },
         {
+          "name": "scheduleStore",
+          "line": 56
+        },
+        {
           "name": "uploads",
-          "line": 57
+          "line": 58
         },
         {
           "name": "DRAG_TYPE",
-          "line": 59
-        },
-        {
-          "name": "IMAGE_TYPES",
           "line": 60
         },
         {
-          "name": "channelId",
-          "line": 62
+          "name": "IMAGE_TYPES",
+          "line": 61
         },
         {
-          "name": "current",
+          "name": "channelId",
           "line": 63
         },
         {
-          "name": "crumbs",
+          "name": "authStore",
           "line": 64
         },
         {
-          "name": "parts",
+          "name": "current",
           "line": 65
         },
         {
-          "name": "FILE_VIEWS",
-          "line": 73
-        },
-        {
-          "name": "view",
-          "line": 75
-        },
-        {
-          "name": "filter",
-          "line": 76
-        },
-        {
-          "name": "selected",
-          "line": 77
-        },
-        {
-          "name": "sheet",
-          "line": 78
-        },
-        {
-          "name": "editorPath",
-          "line": 79
-        },
-        {
-          "name": "logoMarksPath",
-          "line": 81
-        },
-        {
-          "name": "logoMarksLength",
-          "line": 82
-        },
-        {
-          "name": "logoMarksKind",
-          "line": 84
-        },
-        {
-          "name": "treeVersion",
-          "line": 85
-        },
-        {
-          "name": "disk",
-          "line": 86
-        },
-        {
-          "name": "dropActive",
-          "line": 87
-        },
-        {
-          "name": "uploadInput",
-          "line": 88
-        },
-        {
-          "name": "preview",
-          "line": 112
-        },
-        {
-          "name": "readSetting",
-          "line": 116
-        },
-        {
-          "name": "writeSetting",
-          "line": 124
-        },
-        {
-          "name": "initialView",
-          "line": 132
-        },
-        {
-          "name": "saved",
-          "line": 133
-        },
-        {
-          "name": "rows",
-          "line": 143
-        },
-        {
-          "name": "needle",
-          "line": 144
-        },
-        {
-          "name": "folders",
-          "line": 145
-        },
-        {
-          "name": "files",
-          "line": 146
-        },
-        {
-          "name": "isVideo",
-          "line": 154
-        },
-        {
-          "name": "isProgram",
-          "line": 159
-        },
-        {
-          "name": "isImage",
-          "line": 163
-        },
-        {
-          "name": "videos",
-          "line": 167
-        },
-        {
-          "name": "images",
-          "line": 168
-        },
-        {
-          "name": "shownImages",
-          "line": 169
-        },
-        {
-          "name": "needle",
-          "line": 170
-        },
-        {
-          "name": "viewerBusy",
-          "line": 182
-        },
-        {
-          "name": "imagesSummary",
-          "line": 184
-        },
-        {
-          "name": "bytes",
-          "line": 185
-        },
-        {
-          "name": "artworkOwner",
-          "line": 195
-        },
-        {
-          "name": "artworkHere",
-          "line": 204
+          "name": "crumbs",
+          "line": 66
         },
         {
           "name": "parts",
-          "line": 209
+          "line": 67
         },
         {
-          "name": "name",
-          "line": 210
+          "name": "FILE_VIEWS",
+          "line": 75
         },
         {
-          "name": "posterHere",
-          "line": 215
+          "name": "view",
+          "line": 77
         },
         {
-          "name": "backdropHere",
-          "line": 216
+          "name": "filter",
+          "line": 78
         },
         {
-          "name": "useAsArtwork",
-          "line": 219
+          "name": "selected",
+          "line": 79
         },
         {
-          "name": "file",
-          "line": 220
+          "name": "sheet",
+          "line": 80
         },
         {
-          "name": "url",
-          "line": 221
+          "name": "editorPath",
+          "line": 81
         },
         {
-          "name": "response",
-          "line": 230
+          "name": "logoMarksPath",
+          "line": 83
         },
         {
-          "name": "blob",
-          "line": 236
+          "name": "logoMarksLength",
+          "line": 84
         },
         {
-          "name": "guide",
-          "line": 246
+          "name": "logoMarksKind",
+          "line": 86
         },
         {
-          "name": "folderSheet",
-          "line": 248
+          "name": "treeVersion",
+          "line": 87
         },
         {
-          "name": "loadGuide",
-          "line": 256
+          "name": "disk",
+          "line": 88
         },
         {
-          "name": "storage",
-          "line": 257
+          "name": "dropActive",
+          "line": 89
+        },
+        {
+          "name": "uploadInput",
+          "line": 90
+        },
+        {
+          "name": "preview",
+          "line": 114
+        },
+        {
+          "name": "readSetting",
+          "line": 118
+        },
+        {
+          "name": "writeSetting",
+          "line": 126
+        },
+        {
+          "name": "initialView",
+          "line": 134
+        },
+        {
+          "name": "saved",
+          "line": 135
+        },
+        {
+          "name": "rows",
+          "line": 145
+        },
+        {
+          "name": "needle",
+          "line": 146
+        },
+        {
+          "name": "folders",
+          "line": 147
         },
         {
           "name": "files",
-          "line": 258
+          "line": 148
         },
         {
-          "name": "found",
-          "line": 266
+          "name": "isVideo",
+          "line": 165
         },
         {
-          "name": "summary",
-          "line": 277
+          "name": "isProgram",
+          "line": 170
         },
         {
-          "name": "seconds",
-          "line": 278
+          "name": "isImage",
+          "line": 174
         },
         {
-          "name": "allSelected",
-          "line": 282
+          "name": "videos",
+          "line": 178
         },
         {
-          "name": "sheetFolders",
-          "line": 285
+          "name": "images",
+          "line": 179
         },
         {
-          "name": "liveFolders",
-          "line": 286
+          "name": "shownImages",
+          "line": 180
         },
         {
-          "name": "commercialFolders",
-          "line": 287
+          "name": "needle",
+          "line": 181
         },
         {
-          "name": "commercialOf",
-          "line": 289
+          "name": "viewerBusy",
+          "line": 193
         },
         {
-          "name": "commercialBusy",
-          "line": 290
+          "name": "imagesSummary",
+          "line": 195
         },
         {
-          "name": "setCommercial",
-          "line": 292
+          "name": "bytes",
+          "line": 196
         },
         {
-          "name": "liveFile",
-          "line": 313
+          "name": "artworkOwner",
+          "line": 206
         },
         {
-          "name": "isLiveFolder",
-          "line": 314
+          "name": "artworkHere",
+          "line": 215
         },
         {
-          "name": "currentLive",
-          "line": 315
+          "name": "parts",
+          "line": 220
+        },
+        {
+          "name": "name",
+          "line": 221
+        },
+        {
+          "name": "posterHere",
+          "line": 226
+        },
+        {
+          "name": "backdropHere",
+          "line": 227
+        },
+        {
+          "name": "useAsArtwork",
+          "line": 230
         },
         {
           "name": "file",
-          "line": 316
+          "line": 231
         },
         {
-          "name": "path",
-          "line": 322
+          "name": "url",
+          "line": 232
         },
         {
-          "name": "liveEditor",
+          "name": "response",
+          "line": 241
+        },
+        {
+          "name": "blob",
+          "line": 247
+        },
+        {
+          "name": "guide",
+          "line": 257
+        },
+        {
+          "name": "folderSheet",
+          "line": 259
+        },
+        {
+          "name": "loadGuide",
+          "line": 267
+        },
+        {
+          "name": "storage",
+          "line": 268
+        },
+        {
+          "name": "files",
+          "line": 269
+        },
+        {
+          "name": "found",
+          "line": 277
+        },
+        {
+          "name": "summary",
+          "line": 288
+        },
+        {
+          "name": "seconds",
+          "line": 289
+        },
+        {
+          "name": "allSelected",
+          "line": 293
+        },
+        {
+          "name": "sheetFolders",
+          "line": 296
+        },
+        {
+          "name": "liveFolders",
+          "line": 297
+        },
+        {
+          "name": "commercialFolders",
+          "line": 298
+        },
+        {
+          "name": "commercialOf",
+          "line": 300
+        },
+        {
+          "name": "commercialBusy",
+          "line": 301
+        },
+        {
+          "name": "setCommercial",
+          "line": 303
+        },
+        {
+          "name": "liveFile",
+          "line": 324
+        },
+        {
+          "name": "isLiveFolder",
+          "line": 325
+        },
+        {
+          "name": "currentLive",
           "line": 326
         },
         {
-          "name": "programEditor",
-          "line": 328
-        },
-        {
-          "name": "liveTests",
-          "line": 329
-        },
-        {
-          "name": "liveTesting",
-          "line": 330
-        },
-        {
-          "name": "liveNext",
-          "line": 332
+          "name": "file",
+          "line": 327
         },
         {
           "name": "path",
           "line": 333
         },
         {
-          "name": "active",
+          "name": "liveEditor",
+          "line": 337
+        },
+        {
+          "name": "programEditor",
           "line": 339
         },
         {
+          "name": "liveTests",
+          "line": 340
+        },
+        {
+          "name": "liveTesting",
+          "line": 341
+        },
+        {
+          "name": "liveNext",
+          "line": 343
+        },
+        {
+          "name": "path",
+          "line": 344
+        },
+        {
+          "name": "active",
+          "line": 350
+        },
+        {
           "name": "next",
-          "line": 345
+          "line": 356
         },
         {
           "name": "loadLiveInfo",
-          "line": 363
+          "line": 374
         },
         {
           "name": "testLive",
-          "line": 370
+          "line": 381
         },
         {
           "name": "live",
-          "line": 371
+          "line": 382
         },
         {
           "name": "result",
-          "line": 380
+          "line": 391
         },
         {
           "name": "scheduleLive",
-          "line": 394
+          "line": 405
         },
         {
           "name": "liveSaved",
-          "line": 400
+          "line": 411
         },
         {
           "name": "folder",
-          "line": 409
+          "line": 420
         },
         {
           "name": "liveRole",
-          "line": 421
+          "line": 432
         },
         {
           "name": "lower",
-          "line": 422
+          "line": 433
         },
         {
           "name": "movieFolders",
-          "line": 442
-        },
-        {
-          "name": "clock",
-          "line": 444
-        },
-        {
-          "name": "total",
-          "line": 445
-        },
-        {
-          "name": "hours",
-          "line": 446
-        },
-        {
-          "name": "minutes",
-          "line": 447
-        },
-        {
-          "name": "rest",
-          "line": 448
-        },
-        {
-          "name": "modifiedLabel",
           "line": 453
         },
         {
+          "name": "clock",
+          "line": 455
+        },
+        {
+          "name": "total",
+          "line": 456
+        },
+        {
+          "name": "hours",
+          "line": 457
+        },
+        {
+          "name": "minutes",
+          "line": 458
+        },
+        {
+          "name": "rest",
+          "line": 459
+        },
+        {
+          "name": "modifiedLabel",
+          "line": 464
+        },
+        {
           "name": "extension",
-          "line": 461
+          "line": 472
         },
         {
           "name": "fileIcon",
-          "line": 465
+          "line": 476
         },
         {
           "name": "ext",
-          "line": 470
+          "line": 481
         },
         {
           "name": "canPreview",
-          "line": 487
+          "line": 498
         },
         {
           "name": "load",
-          "line": 491
+          "line": 502
         },
         {
           "name": "conversions",
-          "line": 499
+          "line": 510
         },
         {
           "name": "conversionOf",
-          "line": 501
+          "line": 512
         },
         {
           "name": "conversionLabel",
-          "line": 505
+          "line": 516
         },
         {
           "name": "refresh",
-          "line": 527
+          "line": 538
         },
         {
           "name": "loadSheet",
-          "line": 534
+          "line": 545
         },
         {
           "name": "path",
-          "line": 535
+          "line": 546
         },
         {
           "name": "next",
-          "line": 543
+          "line": 554
         },
         {
           "name": "loadDisk",
-          "line": 553
+          "line": 564
         },
         {
           "name": "stat",
-          "line": 559
-        },
-        {
-          "name": "linked",
           "line": 570
         },
         {
+          "name": "linked",
+          "line": 581
+        },
+        {
           "name": "toggle",
-          "line": 603
-        },
-        {
-          "name": "toggleAll",
-          "line": 609
-        },
-        {
-          "name": "dragRow",
           "line": 614
         },
         {
-          "name": "names",
-          "line": 615
+          "name": "toggleAll",
+          "line": 620
         },
         {
-          "name": "droppedNames",
+          "name": "dragRow",
           "line": 625
         },
         {
+          "name": "names",
+          "line": 626
+        },
+        {
+          "name": "droppedNames",
+          "line": 636
+        },
+        {
           "name": "dropOnFolder",
-          "line": 633
+          "line": 644
         },
         {
           "name": "files",
-          "line": 634
+          "line": 645
         },
         {
           "name": "names",
-          "line": 643
+          "line": 654
         },
         {
           "name": "dropOnRow",
-          "line": 651
+          "line": 662
         },
         {
           "name": "allowFolderDrop",
-          "line": 660
+          "line": 671
         },
         {
           "name": "types",
-          "line": 661
+          "line": 672
         },
         {
           "name": "onDragOverFiles",
-          "line": 669
+          "line": 680
         },
         {
           "name": "onDropFiles",
-          "line": 676
-        },
-        {
-          "name": "files",
-          "line": 679
-        },
-        {
-          "name": "onPickFiles",
-          "line": 686
-        },
-        {
-          "name": "input",
           "line": 687
         },
         {
-          "name": "upload",
-          "line": 695
+          "name": "files",
+          "line": 690
         },
         {
-          "name": "existing",
-          "line": 696
-        },
-        {
-          "name": "fresh",
+          "name": "onPickFiles",
           "line": 697
         },
         {
+          "name": "input",
+          "line": 698
+        },
+        {
+          "name": "upload",
+          "line": 706
+        },
+        {
+          "name": "existing",
+          "line": 707
+        },
+        {
+          "name": "fresh",
+          "line": 708
+        },
+        {
           "name": "uploadNfo",
-          "line": 718
+          "line": 729
         },
         {
           "name": "cardArtwork",
-          "line": 723
+          "line": 734
         },
         {
           "name": "onSheetSaved",
-          "line": 733
+          "line": 744
         },
         {
           "name": "openLogoMarks",
-          "line": 742
-        },
-        {
-          "name": "openPreview",
-          "line": 748
-        },
-        {
-          "name": "path",
-          "line": 749
-        },
-        {
-          "name": "url",
-          "line": 752
-        },
-        {
-          "name": "ext",
           "line": 753
         },
         {
+          "name": "openPreview",
+          "line": 759
+        },
+        {
+          "name": "path",
+          "line": 760
+        },
+        {
+          "name": "url",
+          "line": 763
+        },
+        {
+          "name": "ext",
+          "line": 764
+        },
+        {
           "name": "uploadAccept",
-          "line": 779
+          "line": 790
         }
       ]
     },
@@ -39797,6 +39817,17 @@
         {
           "name": "save",
           "line": 24
+        }
+      ]
+    },
+    "qa/e2e/tests/storage-direct-files.spec.ts": {
+      "sha256": "93d8d34bd3e4051bdbee9b9d1d71b1bf470d4846f08c5b202215005d37337a10",
+      "language": "TypeScript",
+      "bytes": 2704,
+      "symbols": [
+        {
+          "name": "row",
+          "line": 23
         }
       ]
     },
