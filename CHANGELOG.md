@@ -42,6 +42,20 @@ one is tagged.
   time to the end of the program, as its row does, and no longer to the end
   of the block.
 
+### Security
+
+- Updated `lettre` to 0.11.26, which sends the alert e-mails, and
+  `serde_json` to 1.0.157, which reads the API's requests. Their eight
+  advisories (RUSTSEC-2026-0649, -0650, -0659 and -0665 to -0669) failed
+  the weekly dependency audit. `serde`, `pin-project-lite` and
+  `email-encoding` move to their newest patch releases, the first two off
+  releases pulled from crates.io.
+- Updated the interface's `vue-i18n` (11.5.3), `dompurify` (3.5.2) and
+  `es-toolkit` (1.54.0), which ship to the browser, and the build tools'
+  `cross-spawn`, ESLint, typescript-eslint, `minimatch`, `semver` and
+  `postcss-selector-parser`. The npm audit had one critical, five high and
+  thirteen moderate findings; it now has none.
+
 ## [3.9.0] - 2026-11-30
 
 ### Fixed
