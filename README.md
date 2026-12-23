@@ -28,7 +28,7 @@ You put the videos in, plan the day, and NoAr does the rest:
 
 Everything is done from a web page, by one person or a whole team.
 
-![The Player: the channel on air, what comes next, and every output](docs/images/player.png)
+![The Player: the channel on air, what comes next and the controls, with the day's playlist under them](docs/images/player.png)
 
 ## Who it is for
 
@@ -53,8 +53,8 @@ flowchart LR
 1. **Bring the media.** Upload videos in **Storage**, or keep the library in
    an S3 bucket that NoAr syncs both ways. Program folders carry their guide
    sheet and artwork.
-2. **Plan the day.** Build the **Playlist** by dragging programmes, or
-   generate it from folders; or let NoAr play a folder on its own. Put breaks,
+2. **Plan the day.** Build the day's playlist in the **Player**, under what
+   is on air, by dragging programmes, or generate it from folders; or let NoAr play a folder on its own. Put breaks,
    clips, lives and graphics at set times in the **Scheduler**.
 3. **Go on air.** NoAr plays the day, switches to lives and back, inserts
    logos, lower thirds and tickers, and marks the ad breaks for ad
@@ -78,7 +78,7 @@ docker compose up -d --no-build
 
 Open `http://<server>:8787`, create the admin user on the setup page and keep
 the suggested folders. Upload a few videos in **Storage**, add them to today's
-**Playlist** and start the channel in the **Player**. The HLS output plays at
+playlist in the **Player** and start the channel there. The HLS output plays at
 the address shown in **Settings › Output**.
 
 [Install and configuration details](#install-with-docker) are further down.
@@ -91,7 +91,7 @@ dark mode; it also speaks Brazilian Portuguese and has a light mode.
 
 | | |
 |---|---|
-| **Playlist**: the library on the left, the day on the right. Drag programmes in, select, move, mark breaks; it shows how much of the day is left to fill.<br/><a href="docs/images/builder.png"><img src="docs/images/builder.png" alt="Building a playlist" /></a> | **Scheduler**: breaks, lives and graphics at set times over whatever is on air, on one timeline with the day's programme.<br/><a href="docs/images/scheduler.png"><img src="docs/images/scheduler.png" alt="Scheduler" /></a> |
+| **Playlist**, in the Player under the air: the library on the left, the day on the right. Drag programmes in, select, move, mark breaks; it shows how much of the day is left to fill.<br/><a href="docs/images/builder.png"><img src="docs/images/builder.png" alt="Building a playlist" /></a> | **Scheduler**: breaks, lives and graphics at set times over whatever is on air, on one timeline with the day's programme.<br/><a href="docs/images/scheduler.png"><img src="docs/images/scheduler.png" alt="Scheduler" /></a> |
 | **Graphics on air**: fill a template's fields, compare the preview with the real program and put it on air.<br/><a href="docs/images/onair.png"><img src="docs/images/onair.png" alt="Graphics on air" /></a> | **Composer**: design logos, lower thirds, clocks and tickers as layers, with animations and fields to fill.<br/><a href="docs/images/composer.png"><img src="docs/images/composer.png" alt="Composer" /></a> |
 | **Storage**: program folders with their guide sheet, poster and episodes, ready for the guide.<br/><a href="docs/images/storage.png"><img src="docs/images/storage.png" alt="Storage" /></a> | **Marks in a video**: trim it once, and mark its ad breaks and graphics cues on one timeline.<br/><a href="docs/images/marks.png"><img src="docs/images/marks.png" alt="Marks in a video" /></a> |
 | **Extra outputs**: send the program to more places at once, each on the main encoding or its own.<br/><a href="docs/images/extra-outputs.png"><img src="docs/images/extra-outputs.png" alt="Extra outputs" /></a> | **S3 storage**: keep the library in an S3 bucket (AWS, MinIO, R2...), synced both ways.<br/><a href="docs/images/s3.png"><img src="docs/images/s3.png" alt="S3 storage" /></a> |
@@ -134,7 +134,8 @@ and audio encoding.
 ## Features
 
 **Playing out**
-- Daily playlists with their own day start, editable while on air, or
+- Daily playlists with their own day start, built in the **Player** under
+  what is on air and editable while it airs, or
   **folder mode**, which plays a folder without a playlist
   ([docs](docs/folder_mode.md)). Filler clips cover anything missing.
 - **Playlist generator** from folders or by time blocks, reviewed before

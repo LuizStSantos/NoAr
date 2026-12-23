@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { SCTE35_COPIES, clockLength, secondsUntil, useScte35 } from '@/composables/scte35'
+import { useAuth } from '@/stores/auth'
 import { useConfig } from '@/stores/config'
 import { useIndex } from '@/stores/index'
 
@@ -11,10 +12,13 @@ import { useIndex } from '@/stores/index'
  * one on air and when it returns, and a break by hand.
  */
 const { t } = useI18n()
+const authStore = useAuth()
 const configStore = useConfig()
 const indexStore = useIndex()
 
 const channelId = computed(() => configStore.channels[configStore.i]?.id)
+/** Breaks are signalled and cancelled with the Player or the Scheduler area. */
+const canAct = computed(() => authStore.canUse('player') || authStore.canUse('schedule'))
 const { status, now, busy, onAir, next, insertBreak, cancelBreak } = useScte35(channelId)
 
 const DURATIONS = [30, 60, 90, 120, 180, 240]
@@ -91,7 +95,7 @@ async function cancel(eventId: number) {
             </span>
             <span v-else class="text-[13px] text-muted">{{ t('scte35.noneAhead') }}</span>
 
-            <div v-if="status.active && !status.error" class="ms-auto flex items-center gap-2">
+            <div v-if="canAct && status.active && !status.error" class="ms-auto flex items-center gap-2">
                 <button
                     v-if="next && next.state !== 'on_air'"
                     class="btn-quiet min-h-8 text-xs"

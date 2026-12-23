@@ -10,6 +10,7 @@ import GraphicsQuickBar from '@/components/player/GraphicsQuickBar.vue'
 import LivePreview from '@/components/player/LivePreview.vue'
 import NowPanel from '@/components/player/NowPanel.vue'
 import PlaylistGenerator from '@/components/player/PlaylistGenerator.vue'
+import PlaylistLocked from '@/components/player/PlaylistLocked.vue'
 import PlaylistPanel from '@/components/player/PlaylistPanel.vue'
 import TransportBar from '@/components/player/TransportBar.vue'
 import GenericModal from '@/components/utils/GenericModal.vue'
@@ -18,18 +19,16 @@ import VideoPlayer from '@/components/utils/VideoPlayer.vue'
 import { createFilePreviewUrl } from '@/composables/fileAccess'
 import { stringFormatter } from '@/composables/helper'
 import { fileName, isRemoteSource, type AddPlace, type LibraryFile } from '@/composables/player'
+import { useAuth } from '@/stores/auth'
 import { useConfig } from '@/stores/config'
 import { useIndex } from '@/stores/index'
-import { useOnAir } from '@/composables/onAir'
 import { usePlaylist } from '@/stores/playlist'
 import { useProgrammes } from '@/stores/programmes'
 import { useSchedule } from '@/stores/schedule'
 
-/** The Playlist page (`build`) or the Player page. */
-const props = withDefaults(defineProps<{ build?: boolean }>(), { build: false })
-
 const { t } = useI18n()
 const { mediaType } = stringFormatter()
+const authStore = useAuth()
 const configStore = useConfig()
 const indexStore = useIndex()
 const playlistStore = usePlaylist()
@@ -46,19 +45,23 @@ let statusTimer: ReturnType<typeof setInterval> | undefined
 let dayTimer: ReturnType<typeof setInterval> | undefined
 
 useHead({
-    title: computed(() => (props.build ? t('nav.playlist') : t('nav.player'))),
+    title: computed(() => t('nav.player')),
 })
 
 const playlistMode = computed(() => configStore.playout.processing?.mode !== 'folder')
-const { currentTitle } = useOnAir()
 
 /**
- * The Playlist page builds the list: the library and the list fill the
- * screen, with a line saying what is on air. The Player page shows the air:
- * the video, clock and transport. Both are this view, so the list the
- * clock and "up next" read stays loaded.
+ * The Player shows the air (the video, the clock and the transport) with the
+ * day's playlist and the library under it, where the playlist is built, so
+ * what comes next is seen and changed without leaving it. In folder mode
+ * there is no playlist: the library and a note take its place.
  */
-const building = computed(() => props.build)
+const withList = playlistMode
+/** An operator without the Playlist area sees the lists frosted and locked. */
+const canEditList = computed(() => authStore.canUse('playlist'))
+/** And one without the Player area, the controls. */
+const canControl = computed(() => authStore.canUse('player'))
+const listShown = computed(() => !playlistMode.value || canEditList.value)
 
 // The guide lookup runs a moment after the last change, not on every keystroke.
 const refreshProgrammes = useDebounceFn(() => programmes.refresh(), 400)
@@ -158,20 +161,18 @@ async function openPreview(source: string) {
 </script>
 <template>
     <div
-        class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-5 flex flex-col gap-4"
-        :class="building && playlistMode ? 'pb-4 lg:h-[calc(100dvh-57px)]' : 'pb-8'"
+        class="mx-auto px-4 sm:px-6 flex flex-col"
+        :class="withList ? 'player-page max-w-[1920px] pt-4 pb-4 gap-3' : 'max-w-[1440px] pt-5 gap-4 pb-8'"
     >
-        <div v-if="building" class="flex flex-wrap items-center gap-3">
-            <h1 class="m-0 text-xl font-semibold">{{ t('nav.playlist') }}</h1>
-            <p v-if="playlistMode" class="m-0 text-[13px] text-muted truncate" role="status">
-                <span v-if="playlistStore.playoutIsRunning" class="text-on-air-text font-semibold"
-                    >● {{ t('nav.onAir') }}:</span
-                >
-                {{ playlistStore.playoutIsRunning ? currentTitle : t('onair.notRunning') }}
-            </p>
-        </div>
-
-        <template v-if="!building">
+        <template v-if="withList">
+            <h1 class="sr-only">{{ t('nav.player') }}</h1>
+            <div class="player-air">
+                <LivePreview class="player-preview" fit />
+                <NowPanel class="player-now" fit />
+                <TransportBar class="player-side" stacked :allowed="canControl" />
+            </div>
+        </template>
+        <template v-else>
             <div class="flex flex-wrap gap-4">
                 <div class="flex-[999_1_640px] min-w-0 flex flex-col gap-3">
                     <LivePreview />
@@ -180,27 +181,19 @@ async function openPreview(source: string) {
                 <NowPanel class="flex-[1_1_380px] min-w-0" />
             </div>
 
-            <TransportBar />
+            <TransportBar :allowed="canControl" />
         </template>
 
         <!--
-            Live: the air only. Building: the playlist fills the screen and
-            the library is as tall as its folders, at most as tall as the
-            playlist; only the lists scroll. The editor stays mounted while
-            hidden, since the clock and "up next" read the list it loads.
+            The air with the day's playlist under it. The editor stays mounted
+            while hidden (an operator without the Playlist area), since the
+            clock and "up next" read the list it loads.
         -->
-        <div
-            v-show="building || !playlistMode"
-            class="flex flex-wrap gap-4 items-start"
-            :class="building && playlistMode ? 'lg:flex-1 lg:min-h-0 lg:flex-nowrap lg:items-stretch' : ''"
-        >
+        <div v-show="listShown" class="flex flex-wrap gap-4 items-start" :class="{ 'player-lists': withList }">
             <LibraryPanel
+                v-if="!withList || canEditList"
                 class="flex-[1_1_280px] w-full lg:max-w-[340px] max-h-[70vh]"
-                :class="
-                    building && playlistMode
-                        ? 'lg:max-h-full lg:self-start'
-                        : 'lg:sticky lg:top-[72px] lg:max-h-[calc(100vh-96px)]'
-                "
+                :class="withList ? 'player-library' : 'lg:sticky lg:top-[72px] lg:max-h-[calc(100vh-96px)]'"
                 :allow-add="playlistMode"
                 @preview="openPreview"
                 @add="addFile"
@@ -210,7 +203,8 @@ async function openPreview(source: string) {
                 v-if="playlistMode"
                 ref="playlistPanel"
                 class="flex-[999_1_640px]"
-                :active="building"
+                :class="{ 'player-playlist': withList }"
+                :active="canEditList"
                 fill
                 @preview="openPreview"
                 @generate="openGenerator"
@@ -230,6 +224,8 @@ async function openPreview(source: string) {
                 </RouterLink>
             </section>
         </div>
+
+        <PlaylistLocked v-if="withList && !canEditList" class="player-lists" />
 
         <GenericModal
             :show="preview !== null"
@@ -253,3 +249,121 @@ async function openPreview(source: string) {
         />
     </div>
 </template>
+
+<style scoped>
+/*
+ * The Player with its playlist. On a narrow or low window the page scrolls,
+ * the cards stack and the lists keep a height of their own. From 1200 x 640
+ * the page fits the window and never scrolls: the three cards of the air are
+ * as tall as the player's card, whose picture is 16:9, and the library and
+ * the playlist take the rest and scroll inside, each under the mouse. The
+ * playlist comes first: the air takes 20% of the height and 40 px (240 to
+ * 300 px), the day map loses its hours under 900 px, and the playlist's
+ * header keeps to one line: under 1900 px wide it drops the day's total, its
+ * visible title and Open all and Close all, which the More menu also has.
+ */
+.player-air {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.player-preview {
+    flex: 999 1 560px;
+    min-width: 0;
+}
+
+.player-now {
+    flex: 1 1 360px;
+    min-width: 0;
+}
+
+.player-side {
+    flex: 1 1 280px;
+    min-width: 0;
+}
+
+.player-playlist {
+    height: 75vh;
+    min-height: 420px;
+}
+
+@media (min-width: 1200px) and (min-height: 640px) {
+    .player-page {
+        height: calc(100dvh - 57px);
+        overflow: hidden;
+        --air: clamp(240px, calc(20vh + 40px), 300px);
+    }
+
+    .player-air {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) clamp(270px, 20vw, 340px);
+        height: var(--air);
+        flex: none;
+    }
+
+    /* The card: 1 px border and 10 px padding around the picture, 28 px for the status line. */
+    .player-preview {
+        width: calc((var(--air) - 50px) * 16 / 9 + 22px);
+    }
+
+    .player-now,
+    .player-side {
+        min-height: 0;
+    }
+
+    .player-side {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .player-lists {
+        flex: 1 1 0;
+        min-height: 0;
+        flex-wrap: nowrap;
+        align-items: stretch;
+    }
+
+    .player-library {
+        flex: 0 0 clamp(260px, 18vw, 340px);
+        max-height: 100%;
+        align-self: flex-start;
+    }
+
+    .player-playlist {
+        height: auto;
+        min-height: 0;
+    }
+}
+
+@media (min-width: 1200px) and (max-height: 899px) {
+    .player-playlist :deep(.day-map) {
+        padding-block: 8px;
+    }
+
+    .player-playlist :deep(.day-map-bar) {
+        height: 22px;
+    }
+
+    .player-playlist :deep(.day-map-hours) {
+        display: none;
+    }
+}
+
+@media (max-width: 1899px) {
+    .player-playlist :deep(.day-total),
+    .player-playlist :deep(.expand-all) {
+        display: none;
+    }
+
+    /* The card is the playlist: its title stays for screen readers only. */
+    .player-playlist :deep(.playlist-title) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+</style>

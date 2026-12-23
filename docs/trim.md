@@ -56,7 +56,7 @@ only sets where a video starts and ends when it goes into a playlist. A
 playlist clip can always have its own in and out, which win over the trim.
 Fillers play whole.
 
-## In the Playlist's clip editor
+## In the playlist's clip editor
 
 The clip editor of the playlist has the same bar: drag the handles, use the
 arrows, or type the in and out points. Below it:

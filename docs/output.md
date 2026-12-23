@@ -150,13 +150,19 @@ The preview does not depend on the destination being reachable: see
 browser cannot play the preview, the Player shows the reason instead of a
 black picture.
 
+With a playlist, the picture carries no labels: under the mouse, the quality
+switch and full screen (also a double click on the picture) show at its top,
+and the preview's own volume at its bottom. That volume is only for the
+browser listening; the channel's volume is in **Settings › Audio**. The audio
+meter sits at the picture's bottom right.
+
 ### Light and High quality
 
 The Player opens the preview in **Light** quality: 640×360, 15 frames per
 second, about 0.6 Mb/s with the sound, so it plays on a slow connection
 (a phone, a VPN, the studio Wi-Fi). **High** sends the output itself, with its
-picture and bit rate. The switch is on the preview, next to the output
-label, and the browser remembers the choice.
+picture and bit rate. The switch is on the preview (with a playlist, under
+the mouse), and the browser remembers the choice.
 
 Light is encoded by NoAr from the preview copy, only while someone watches it
 in Light, and stops a moment after the last viewer leaves. It takes some CPU

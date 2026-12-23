@@ -638,7 +638,9 @@ or `null` for every page (the default, also for users created before 3.1).
 Only a global admin sets it, in `POST /api/user` or `PUT /api/user/{id}`; a
 `PUT` without `areas` leaves the saved list as it is, and an unknown name is
 refused. `GET /api/user`, `/api/users` and the access token carry it.
-Administrators always use every page.
+Administrators always use every page. The Player opens with `player` or
+`playlist`: without `player` its controls are locked, and without `playlist`
+its playlist and library are.
 
 The server checks the saved list on every request, so a change applies at
 once: the operator's token from before it answers `401` and is renewed (the
@@ -658,8 +660,8 @@ channel is checked, and the Report and Log, which only their pages read:
 | `log`      | `GET /api/log/{id}`                                                                                                                             |
 
 Other reads stay open to everyone on the channel, because pages share them:
-the Player shows the playlist, the Scheduler and the Playlist browse the
-storage, and every page shows what is on air.
+the Player shows the playlist, the Scheduler and the Player's library browse
+the storage, and every page shows what is on air.
 
 ## Activity
 

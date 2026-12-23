@@ -14,7 +14,7 @@ async function api(page: Page, path: string) {
 }
 
 test('playlist edits, undo/redo and save survive a full reload', async ({ page }) => {
-    await page.goto('/playlist')
+    await page.goto('/player')
     const playlist = page.getByRole('region', { name: 'Playlist', exact: true })
     const library = page.getByRole('complementary', { name: 'Library' })
     await library.getByRole('button', { name: 'Add e2e-clip.mp4 to the playlist', exact: true }).click()
@@ -63,7 +63,7 @@ test('a channel switch asks before it drops unsaved playlist edits', async ({ pa
     page.on('request', (request) => {
         if (/\/api\/[a-z/]+\/987654/.test(request.url())) destinationRequests += 1
     })
-    await page.goto('/playlist?channel=1')
+    await page.goto('/player?channel=1')
     const playlist = page.getByRole('region', { name: 'Playlist', exact: true })
     const library = page.getByRole('complementary', { name: 'Library' })
     await library.getByRole('button', { name: 'Add e2e-clip.mp4 to the playlist', exact: true }).click()
@@ -139,7 +139,7 @@ test('schedule create, edit and delete persist through the real API and reload',
 })
 
 test('a failed playlist load cannot overwrite the saved day', async ({ page }) => {
-    await page.goto('/playlist')
+    await page.goto('/player')
     const playlist = page.getByRole('region', { name: 'Playlist', exact: true })
     const nextDayLoad = page.waitForResponse(
         (response) => response.url().includes('/api/playlist/1?date=') && response.request().method() === 'GET',
@@ -702,7 +702,7 @@ test('the channel logo can explicitly restore its natural size and corner with u
     }
 })
 
-test('On air uses permanent model controls and the Player only reports graphics state', async ({ page }) => {
+test('On air uses permanent model controls and the Player leaves graphics to Graphics', async ({ page }) => {
     await page.goto('/graphics/onair?channel=1')
     await page.getByRole('tab', { name: /^Always on air/ }).click()
     const permanent = page.getByRole('region', { name: 'Always on air', exact: true })
@@ -734,13 +734,9 @@ test('On air uses permanent model controls and the Player only reports graphics 
     await page.setViewportSize({ width: 390, height: 844 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await page.goto('/player?channel=1')
-    const graphics = page.getByRole('region', { name: 'Graphics', exact: true })
-    await expect(graphics.getByRole('link', { name: 'Open Graphics', exact: true })).toHaveAttribute(
-        'href',
-        '/graphics/onair?channel=1',
-    )
-    await expect(graphics.getByRole('button')).toHaveCount(0)
-    await expect(graphics.getByRole('switch')).toHaveCount(0)
+    // The Player with its playlist has no graphics card or control: they are all in Graphics.
+    await expect(page.getByRole('region', { name: 'Playout controls', exact: true })).toBeVisible()
+    await expect(page.getByRole('region', { name: 'Graphics', exact: true })).toHaveCount(0)
 })
 
 test('free template names and groups support permanent compositions and deletion', async ({ page }) => {

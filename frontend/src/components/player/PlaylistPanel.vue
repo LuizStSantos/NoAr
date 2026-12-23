@@ -205,6 +205,9 @@ function openDatePicker() {
     input?.focus()
 }
 
+/** The list came before the status saying what is on air: scroll once it does. */
+let scrollWhenOnAir = false
+
 async function scrollToOnAir() {
     // The program names merge the first folder groups and move every row, so
     // the on-air clip is only looked for once they are in.
@@ -212,6 +215,7 @@ async function scrollToOnAir() {
     await nextTick()
 
     const index = onAirIndex.value
+    scrollWhenOnAir = index < 0
 
     if (index < 0) {
         return
@@ -286,6 +290,12 @@ watch(
         }
     },
 )
+
+watch(onAirIndex, (index) => {
+    if (index >= 0 && scrollWhenOnAir) {
+        scrollToOnAir()
+    }
+})
 
 // A drag that ends outside the table must not leave the drop marker behind.
 useEventListener(window, 'dragend', () => dragEnd())
@@ -808,7 +818,7 @@ defineExpose({ addFile, addFiles })
             class="flex flex-wrap items-center gap-x-3.5 gap-y-2.5 px-4 py-3.5 border-b border-line bg-base-100 rounded-t-box z-10"
             :class="fill ? '' : 'lg:sticky lg:top-[57px]'"
         >
-            <h2 class="m-0 text-[15px] font-semibold">{{ t('onair.playlist') }}</h2>
+            <h2 class="playlist-title m-0 text-[15px] font-semibold">{{ t('onair.playlist') }}</h2>
             <div v-if="!infinite" class="flex items-center bg-raised border border-line-strong rounded-field">
                 <button
                     class="btn-icon"
@@ -847,7 +857,7 @@ defineExpose({ addFile, addFiles })
             >
                 {{ t('onair.backToToday') }}
             </button>
-            <span class="font-mono text-xs text-muted bg-raised rounded-md px-2 py-1">
+            <span class="day-total font-mono text-xs text-muted bg-raised rounded-md px-2 py-1">
                 {{ totalLength(totalSeconds) }} ·
                 {{
                     t(
@@ -887,10 +897,15 @@ defineExpose({ addFile, addFiles })
                 </button>
             </div>
             <template v-if="view === 'program' && programmes.groups.length > 1">
-                <button type="button" class="link-accent text-[13px] text-muted" @click="setAllGroups(true)">
+                <!-- Wide only; the More menu has them at every width. -->
+                <button type="button" class="expand-all link-accent text-[13px] text-muted" @click="setAllGroups(true)">
                     {{ t('onair.openAll') }}
                 </button>
-                <button type="button" class="link-accent text-[13px] text-muted" @click="setAllGroups(false)">
+                <button
+                    type="button"
+                    class="expand-all link-accent text-[13px] text-muted"
+                    @click="setAllGroups(false)"
+                >
                     {{ t('onair.closeAll') }}
                 </button>
             </template>
@@ -952,6 +967,15 @@ defineExpose({ addFile, addFiles })
                     :aria-label="t('onair.moreActions')"
                     class="absolute end-0 mt-2 w-[340px] max-w-[calc(100vw-32px)] z-20 bg-raised border border-line-strong rounded-xl p-1.5 shadow-xl flex flex-col"
                 >
+                    <template v-if="view === 'program' && programmes.groups.length > 1">
+                        <button role="menuitem" class="menu-row" @click="((menuOpen = false), setAllGroups(true))">
+                            <i class="bi bi-arrows-expand" aria-hidden="true" />{{ t('onair.openAll') }}
+                        </button>
+                        <button role="menuitem" class="menu-row" @click="((menuOpen = false), setAllGroups(false))">
+                            <i class="bi bi-arrows-collapse" aria-hidden="true" />{{ t('onair.closeAll') }}
+                        </button>
+                        <div class="h-px bg-line-strong my-1.5 mx-1" aria-hidden="true" />
+                    </template>
                     <button
                         role="menuitem"
                         class="menu-row"

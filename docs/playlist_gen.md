@@ -1,7 +1,7 @@
 **Playlist generation**
 ================
 
-**Playlist › Generate** fills one or more days from the folders you pick, or
+**Generate**, in the playlist of the **Player**, fills one or more days from the folders you pick, or
 block by block at set times, as a draft you review before saving.
 
 The same can be done from a template, through the API or the command line. A

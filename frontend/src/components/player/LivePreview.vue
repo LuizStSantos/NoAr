@@ -1,18 +1,26 @@
 <script setup lang="ts">
 import mpegts from 'mpegts.js'
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import AudioMeterBars from '@/components/player/AudioMeterBars.vue'
 import LiveVideo from '@/components/player/LiveVideo.vue'
+import OutputStatus from '@/components/player/OutputStatus.vue'
 import { useOnAir } from '@/composables/onAir'
-import { storageLabel, uptimeLabel } from '@/composables/player'
+import { storageLabel } from '@/composables/player'
 import { useAuth } from '@/stores/auth'
 import { useConfig } from '@/stores/config'
 import { usePlaylist } from '@/stores/playlist'
 import { useSchedule } from '@/stores/schedule'
 
-/** `compact`: a small monitor (Graphics › On air) keeps its picture clear; the details go under it. */
-withDefaults(defineProps<{ compact?: boolean }>(), { compact: false })
+/**
+ * `compact`: a small monitor (Graphics › On air) keeps its picture clear; the details go under it.
+ * `fit`: the Player with its playlist: a card as tall as the cards next to it, the picture
+ * sized from that height with the audio meter on it, and the status line kept to one line.
+ * The card next to it says what is on air, so the picture carries no badges or title; its
+ * quality, sound and full screen show under the mouse.
+ */
+withDefaults(defineProps<{ compact?: boolean; fit?: boolean }>(), { compact: false, fit: false })
 const { t } = useI18n()
 const authStore = useAuth()
 const configStore = useConfig()
@@ -21,6 +29,47 @@ const scheduleStore = useSchedule()
 const { currentTitle } = useOnAir()
 
 const muted = ref(true)
+
+/** How loud the preview plays here, kept in this browser; 0 to 100. */
+function savedVolume(): number {
+    try {
+        const value = Number(localStorage.getItem('noar.preview.volume') ?? 100)
+
+        return Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : 100
+    } catch {
+        return 100
+    }
+}
+
+const listenVolume = ref(savedVolume())
+
+function chooseVolume() {
+    muted.value = listenVolume.value === 0
+
+    try {
+        localStorage.setItem('noar.preview.volume', String(listenVolume.value))
+    } catch {
+        // A private window keeps it only while open.
+    }
+}
+
+const stage = ref<HTMLElement>()
+const fullscreen = ref(false)
+
+function toggleFullscreen() {
+    if (document.fullscreenElement) {
+        void document.exitFullscreen()
+    } else {
+        void stage.value?.requestFullscreen?.()
+    }
+}
+
+function fullscreenChanged() {
+    fullscreen.value = Boolean(stage.value) && document.fullscreenElement === stage.value
+}
+
+onMounted(() => document.addEventListener('fullscreenchange', fullscreenChanged))
+onBeforeUnmount(() => document.removeEventListener('fullscreenchange', fullscreenChanged))
 
 const channel = computed(() => configStore.channels[configStore.i])
 /** Optional outside address (public HLS, CDN) set in the channel settings. */
@@ -224,59 +273,15 @@ const title = computed(() => {
 
     return playlistStore.playoutIsRunning ? currentTitle.value : t('onair.notRunning')
 })
-
-/** Whether a network output reaches its receiver; empty for HLS and desktop. */
-const outputLinkLabel = computed(() => {
-    const link = playlistStore.outputLink
-
-    if (!playlistStore.playoutIsRunning || playlistStore.failure || !link || link.state === 'idle') {
-        return ''
-    }
-
-    const destination = link.destination ?? ''
-
-    switch (link.state) {
-        case 'connecting':
-            return t('onair.outputConnecting', { destination })
-        case 'listening':
-            return t('onair.outputListening', { destination })
-        case 'connected':
-            return t('onair.outputConnected', { destination })
-        default:
-            return t('onair.outputRetrying', { destination, error: link.error ?? '' })
-    }
-})
-
-/** Each extra output on air, and how it reaches its destination. */
-const extraOutputs = computed(() =>
-    !playlistStore.playoutIsRunning || playlistStore.failure
-        ? []
-        : playlistStore.extraOutputs
-              .filter((extra) => extra.state !== 'idle')
-              .map((extra) => {
-                  const destination = extra.destination ?? ''
-                  const status =
-                      extra.state === 'connecting'
-                          ? t('onair.extraConnecting', { destination })
-                          : extra.state === 'listening'
-                            ? t('onair.extraListening', { destination })
-                            : extra.state === 'connected'
-                              ? t('onair.extraConnected', { destination })
-                              : t('onair.extraRetrying', { error: extra.error ?? '' })
-
-                  return {
-                      id: extra.id,
-                      state: extra.state,
-                      text: t('onair.extraOutput', { label: extra.label, status }),
-                  }
-              }),
-)
-
-const xmltvUrl = computed(() => (channel.value ? `/xmltv/${channel.value.id}/guide.xml` : ''))
 </script>
 <template>
-    <section :aria-label="t('onair.output')" class="flex flex-col gap-2.5">
-        <div class="relative aspect-video bg-[#0b0c0d] rounded-box overflow-hidden border border-line">
+    <section :aria-label="t('onair.output')" class="flex flex-col" :class="fit ? 'card-box p-2.5 gap-2' : 'gap-2.5'">
+        <div
+            ref="stage"
+            class="relative aspect-video bg-[#0b0c0d] rounded-box overflow-hidden border border-line"
+            :class="{ 'preview-stage': fit }"
+            @dblclick="fit && previewUrl && toggleFullscreen()"
+        >
             <LiveVideo
                 v-if="previewUrl"
                 :key="`${source}:${previewUrl}`"
@@ -284,6 +289,7 @@ const xmltvUrl = computed(() => (channel.value ? `/xmltv/${channel.value.id}/gui
                 :direct="direct"
                 :token="authStore.jwtToken"
                 :muted="muted"
+                :volume="listenVolume / 100"
                 @playing="previewPlaying"
                 @failed="previewFailed"
             />
@@ -303,7 +309,7 @@ const xmltvUrl = computed(() => (channel.value ? `/xmltv/${channel.value.id}/gui
                 {{ placeholder }}
             </div>
 
-            <div v-if="!compact" class="absolute top-3.5 left-3.5 flex gap-2">
+            <div v-if="!compact && !fit" class="absolute top-3.5 left-3.5 flex gap-2">
                 <span
                     v-if="playlistStore.playoutIsRunning && playlistStore.failure"
                     class="bg-[#5a2a2d] text-white font-semibold text-xs tracking-wider px-2.5 py-1 rounded-md"
@@ -326,9 +332,13 @@ const xmltvUrl = computed(() => (channel.value ? `/xmltv/${channel.value.id}/gui
                     sourceLabel
                 }}</span>
             </div>
-            <div v-if="!compact" class="absolute top-3.5 right-3.5 flex items-center gap-2">
+            <div
+                v-if="!compact"
+                class="absolute top-3.5 right-3.5 flex items-center gap-2"
+                :class="{ 'on-hover': fit }"
+            >
                 <span
-                    v-if="outputLabel"
+                    v-if="outputLabel && !fit"
                     class="bg-[rgba(23,24,26,0.86)] text-[#c9c7c3] font-mono text-xs px-2.5 py-1 rounded-md hidden sm:inline"
                 >
                     {{ outputLabel }}
@@ -373,10 +383,58 @@ const xmltvUrl = computed(() => (channel.value ? `/xmltv/${channel.value.id}/gui
                         {{ option === 'direct' ? t('onair.previewDirect') : t('onair.previewAddress') }}
                     </button>
                 </div>
+                <button
+                    v-if="fit"
+                    type="button"
+                    class="w-7 h-7 rounded-md bg-[rgba(23,24,26,0.86)] text-[#e8e6e3] flex items-center justify-center cursor-pointer hover:bg-[#3c3e44] disabled:opacity-40"
+                    :aria-label="fullscreen ? t('onair.exitFullscreen') : t('onair.fullscreen')"
+                    :title="fullscreen ? t('onair.exitFullscreen') : t('onair.fullscreen')"
+                    :disabled="!previewUrl"
+                    @click="toggleFullscreen"
+                >
+                    <i
+                        class="bi text-[13px]"
+                        :class="fullscreen ? 'bi-fullscreen-exit' : 'bi-fullscreen'"
+                        aria-hidden="true"
+                    />
+                </button>
+            </div>
+
+            <AudioMeterBars
+                v-if="fit && playlistStore.playoutIsRunning"
+                class="absolute right-2.5 bottom-2.5 h-[38%]"
+            />
+
+            <div
+                v-if="fit"
+                class="on-hover absolute left-2.5 bottom-2.5 ps-1 pe-3 py-1 flex items-center gap-2 rounded-full bg-black/70 text-[#e8e6e3]"
+            >
+                <button
+                    type="button"
+                    class="rounded-full w-8 h-8 flex-none flex items-center justify-center cursor-pointer hover:bg-white/10 disabled:opacity-40"
+                    :aria-label="muted ? t('onair.listen') : t('onair.mute')"
+                    :aria-pressed="!muted"
+                    :disabled="!previewUrl"
+                    @click="muted = !muted"
+                >
+                    <i class="bi" :class="muted ? 'bi-volume-mute' : 'bi-volume-up'" aria-hidden="true" />
+                </button>
+                <input
+                    v-model.number="listenVolume"
+                    type="range"
+                    min="0"
+                    max="100"
+                    step="5"
+                    class="range range-xs range-accent w-24"
+                    :aria-label="t('onair.listenVolume')"
+                    :title="t('onair.listenVolume')"
+                    :disabled="!previewUrl"
+                    @input="chooseVolume"
+                />
             </div>
 
             <div
-                v-if="!compact"
+                v-if="!compact && !fit"
                 class="absolute inset-x-0 bottom-0 bg-[rgba(11,12,13,0.82)] px-4 py-3 flex items-center gap-3.5 text-[#e8e6e3]"
             >
                 <button
@@ -447,70 +505,24 @@ const xmltvUrl = computed(() => (channel.value ? `/xmltv/${channel.value.id}/gui
             </button>
         </div>
 
-        <div class="flex flex-wrap gap-x-4.5 gap-y-2 text-muted text-[13px]">
-            <span
-                v-if="playlistStore.playoutIsRunning && playlistStore.failure"
-                class="inline-flex items-center gap-1.5 text-on-air-text font-medium"
-                role="alert"
-            >
-                <span class="dot bg-on-air" aria-hidden="true" />
-                {{
-                    t('onair.failing', {
-                        error: playlistStore.failure.message,
-                        seconds: playlistStore.failure.retry_in,
-                        attempts: playlistStore.failure.attempts,
-                    })
-                }}
-            </span>
-            <span v-else-if="playlistStore.playoutIsRunning" class="inline-flex items-center gap-1.5">
-                <span class="dot bg-ok" aria-hidden="true" />
-                {{
-                    playlistStore.uptime !== null
-                        ? t('onair.runningFor', { time: uptimeLabel(playlistStore.uptime) })
-                        : t('onair.running')
-                }}
-            </span>
-            <span v-else class="inline-flex items-center gap-1.5">
-                <span class="dot bg-subtle" aria-hidden="true" />{{ t('onair.notRunning') }}
-            </span>
-            <span
-                v-if="outputLinkLabel"
-                class="inline-flex items-center gap-1.5"
-                :class="playlistStore.outputLink?.state === 'retrying' ? 'text-on-air-text' : ''"
-                role="status"
-            >
-                <span
-                    class="dot"
-                    :class="
-                        playlistStore.outputLink?.state === 'connected'
-                            ? 'bg-ok'
-                            : playlistStore.outputLink?.state === 'retrying'
-                              ? 'bg-on-air'
-                              : 'bg-subtle'
-                    "
-                    aria-hidden="true"
-                />
-                {{ outputLinkLabel }}
-            </span>
-            <span
-                v-for="extra in extraOutputs"
-                :key="extra.id"
-                class="inline-flex items-center gap-1.5"
-                :class="extra.state === 'retrying' ? 'text-on-air-text' : ''"
-                role="status"
-            >
-                <span
-                    class="dot"
-                    :class="
-                        extra.state === 'connected' ? 'bg-ok' : extra.state === 'retrying' ? 'bg-on-air' : 'bg-subtle'
-                    "
-                    aria-hidden="true"
-                />
-                {{ extra.text }}
-            </span>
-            <a v-if="xmltvUrl" :href="xmltvUrl" target="_blank" rel="noopener" class="link-accent">
-                {{ t('onair.xmltvLink') }}
-            </a>
-        </div>
+        <OutputStatus :one-line="fit" />
     </section>
 </template>
+<style scoped>
+/* The fitted player shows its choices under the mouse, or when one has the focus; always on touch. */
+.on-hover {
+    opacity: 0;
+    transition: opacity 150ms;
+}
+
+.preview-stage:hover .on-hover,
+.on-hover:focus-within {
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .on-hover {
+        opacity: 1;
+    }
+}
+</style>

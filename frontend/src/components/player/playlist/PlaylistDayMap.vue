@@ -12,9 +12,9 @@ const { t } = useI18n()
     <div
         :aria-label="t('onair.dayMap')"
         role="group"
-        class="px-4 pt-3 pb-3.5 flex flex-col gap-1.5 border-b border-line"
+        class="day-map px-4 pt-3 pb-3.5 flex flex-col gap-1.5 border-b border-line"
     >
-        <div class="relative h-8.5 rounded-lg overflow-hidden bg-base-200">
+        <div class="day-map-bar relative h-8.5 rounded-lg overflow-hidden bg-base-200">
             <button
                 v-for="(block, position) in map.blocks"
                 :key="block.id"
@@ -59,7 +59,7 @@ const { t } = useI18n()
             />
         </div>
         <div
-            class="flex justify-between font-mono text-[11px] text-subtle whitespace-nowrap max-sm:[&>:nth-child(even)]:hidden"
+            class="day-map-hours flex justify-between font-mono text-[11px] text-subtle whitespace-nowrap max-sm:[&>:nth-child(even)]:hidden"
             aria-hidden="true"
         >
             <span v-for="(tick, index) in map.ticks" :key="index">{{ tick }}</span>

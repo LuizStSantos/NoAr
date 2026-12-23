@@ -105,7 +105,6 @@ test.describe('signed in', () => {
 
     const routes = [
       '/player',
-      '/playlist',
       '/schedule',
       '/graphics/onair',
       '/graphics/templates',

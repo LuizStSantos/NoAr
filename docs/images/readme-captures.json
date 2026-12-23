@@ -22,7 +22,7 @@
       "file": "player.png",
       "width": 1440,
       "height": 1000,
-      "sha256": "6229030dd67e799dc15ee493d0ceaefe4a60c0b209f36d3afc92f8c31921d757",
+      "sha256": "865526e6963390962bb9f1ded377b4ba1ef97d1e00c72813602b03fc61729e5b",
       "theme": "ffp-dark",
       "viewport": 1440,
       "viewport_height": 1000,
@@ -34,7 +34,7 @@
       "file": "scheduler.png",
       "width": 1440,
       "height": 1000,
-      "sha256": "0a96e7b02d63329825baec2a3759745234e184942ec0557f51e3533af9ddc28f",
+      "sha256": "6b3d6e69a2e1e94722ceb86a53ce72f180b7c4803616d131343fd6394e8ff7fd",
       "theme": "ffp-dark",
       "viewport": 1440,
       "viewport_height": 1000,
@@ -46,7 +46,7 @@
       "file": "storage.png",
       "width": 1440,
       "height": 1000,
-      "sha256": "5be37c029ef7324d7b9766cc4748b89036b378ccb3084e713900a8f0b128c34f",
+      "sha256": "c65db43f53409bfcdeb7558c963202302b40d4e0eafe7f88d8eef5c07b508468",
       "theme": "ffp-dark",
       "viewport": 1440,
       "viewport_height": 1000,
@@ -58,7 +58,7 @@
       "file": "builder.png",
       "width": 1440,
       "height": 1000,
-      "sha256": "4614f34e9e5944e42bcbc71a02c0fe0f797b237f12f17b2f8b065a666de9bf6e",
+      "sha256": "c1e596577648fc11acbd27bd22e64999197a99419bf635894ef3d755296fc9bc",
       "theme": "ffp-dark",
       "viewport": 1440,
       "viewport_height": 1000,
@@ -70,7 +70,7 @@
       "file": "program-folder.png",
       "width": 1440,
       "height": 1000,
-      "sha256": "cade408d6fa923e37e42f12e44f04f61fae130ec1cc5804198badfc4013ab6f5",
+      "sha256": "9c071572df7bf82009691dc2ebadb9cea5c73d76e446b33293c0e7a0f6d0d34f",
       "theme": "ffp-dark",
       "viewport": 1440,
       "viewport_height": 1000,
@@ -82,7 +82,7 @@
       "file": "program-editor.png",
       "width": 1440,
       "height": 1000,
-      "sha256": "2f2388b9880f6b8b3d2a8bebd53bc00083e9eca0d669e98234faa5443945fd4d",
+      "sha256": "019569492a096f2671d4e8c380dd15c1d267d95b06679d0c59744d8775c7f986",
       "theme": "ffp-dark",
       "viewport": 1440,
       "viewport_height": 1000,
@@ -94,7 +94,7 @@
       "file": "marks.png",
       "width": 1440,
       "height": 1000,
-      "sha256": "321ce4710ab0ac991dee5651b0b820bdc65318cb47d27575b60380a196459e93",
+      "sha256": "6a1e6700106e338d6e1cc8d40660d36e6d8b415dece32525402b6ab0a80fa62e",
       "theme": "ffp-dark",
       "viewport": 1440,
       "viewport_height": 1000,
@@ -106,7 +106,7 @@
       "file": "graphics.png",
       "width": 1440,
       "height": 1000,
-      "sha256": "f44e4ca005adab8e9d62501af48190d494ffdcc6baf882cb639bdb10144bb577",
+      "sha256": "db621df609951612191b77c178f5009f4721dcc439fe1c5b797765e023bd5297",
       "preview_background": {
         "color": "rgb(36, 39, 44)",
         "image": "conic-gradient(rgb(48, 52, 58) 25%, rgba(0, 0, 0, 0) 0deg, rgba(0, 0, 0, 0) 50%, rgb(48, 52, 58) 0deg, rgb(48, 52, 58) 75%, rgba(0, 0, 0, 0) 0deg)",
@@ -123,7 +123,7 @@
       "file": "composer.png",
       "width": 1440,
       "height": 1000,
-      "sha256": "e4c3978075ac8807447d368b1128741be99f74319f9e24a35ab68cc157c5fd46",
+      "sha256": "0ab9e439f13a3b078dc317b6e1027b91ba766ab7592ec4b9734d669e2ec56d44",
       "preview_background": {
         "color": "rgb(36, 39, 44)",
         "image": "linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(rgba(255, 255, 255, 0.14) 1px, rgba(0, 0, 0, 0) 1px), conic-gradient(rgb(48, 52, 58) 25%, rgba(0, 0, 0, 0) 0deg, rgba(0, 0, 0, 0) 50%, rgb(48, 52, 58) 0deg, rgb(48, 52, 58) 75%, rgba(0, 0, 0, 0) 0deg)",
@@ -140,7 +140,7 @@
       "file": "onair.png",
       "width": 1440,
       "height": 1000,
-      "sha256": "96a4695f757931e7aafee48d8ab648a0c4cf7a32f47cf083db4d087ea389a14c",
+      "sha256": "55357f7ec8061a00d68e982a99765211066f74b79160d88817f53af938e64818",
       "preview_background": {
         "color": "rgb(36, 39, 44)",
         "image": "conic-gradient(rgb(48, 52, 58) 25%, rgba(0, 0, 0, 0) 0deg, rgba(0, 0, 0, 0) 50%, rgb(48, 52, 58) 0deg, rgb(48, 52, 58) 75%, rgba(0, 0, 0, 0) 0deg)",
@@ -157,7 +157,7 @@
       "file": "data-sources.png",
       "width": 1440,
       "height": 1000,
-      "sha256": "a51aeef91c625daeef090874a055f95bb7d74d2e02799fd7bf28aa4c04d4c494",
+      "sha256": "8d3de23fb230a5e0720135c96470232128c847b15bcfa7a7fa060f3f38367d18",
       "theme": "ffp-dark",
       "viewport": 1440,
       "viewport_height": 1000,
@@ -169,7 +169,7 @@
       "file": "report.png",
       "width": 1440,
       "height": 1000,
-      "sha256": "9047d4cdf5b0b7c1549391e75f6ca40bbfb6498682e29adbaed4a4347965a7c6",
+      "sha256": "c161b45eee851e7d03c52a47bb76d4043209e7589e6cbf3a7698fcda333060fd",
       "theme": "ffp-dark",
       "viewport": 1440,
       "viewport_height": 1000,
@@ -181,7 +181,7 @@
       "file": "settings.png",
       "width": 1440,
       "height": 1000,
-      "sha256": "4093d6da238364cb0180bfcbddd284bae91b9ded9eb2bdb19025502b5e6e07b8",
+      "sha256": "2ac8569744c5ccf36f4b8fc0d86931e7e1f77998cc05136bbfb04624ed541f34",
       "theme": "ffp-dark",
       "viewport": 1440,
       "viewport_height": 1000,
@@ -193,7 +193,7 @@
       "file": "extra-outputs.png",
       "width": 1440,
       "height": 1000,
-      "sha256": "8aa6b59a2bf3896419e80875c20760fb39de637f401e9fde434b0c507a88abef",
+      "sha256": "3cb52771f610e061ee811741305980393c46d378ec34258351f5aaf88115046d",
       "theme": "ffp-dark",
       "viewport": 1440,
       "viewport_height": 1000,
@@ -205,7 +205,7 @@
       "file": "s3.png",
       "width": 1440,
       "height": 1000,
-      "sha256": "a09b0804fb5b3421e6399ab78619d32c4224c8be2ce2912b5041731c93ec9c61",
+      "sha256": "1bc1dd30be91437a1bc4d92a3b4fd91b52383e5073d670b4a89b8fd4fd15048d",
       "theme": "ffp-dark",
       "viewport": 1440,
       "viewport_height": 1000,
@@ -217,7 +217,7 @@
       "file": "remote.png",
       "width": 1440,
       "height": 1000,
-      "sha256": "b35d4ba4260e97f5a148ae76281666c96836867758129421f26605b9f61c6a96",
+      "sha256": "b900b2fffe07a786c38c8323137cd423a58eacbd05ac847fb12b72faea70bda3",
       "theme": "ffp-dark",
       "viewport": 1440,
       "viewport_height": 1000,
@@ -229,36 +229,50 @@
   "video_checks": [
     {
       "screen": "player",
-      "previous_time": 0.149006,
+      "previous_time": 0.89844,
       "width": 640,
       "height": 360,
-      "time": 0.166201
+      "time": 0.916854
+    },
+    {
+      "screen": "builder",
+      "previous_time": 2.582241,
+      "width": 640,
+      "height": 360,
+      "time": 2.666572
+    },
+    {
+      "screen": "program-folder",
+      "previous_time": 22.81663,
+      "width": 640,
+      "height": 360,
+      "time": 25.652129
     },
     {
       "screen": "onair",
-      "previous_time": 0.009772,
+      "previous_time": 0.131836,
       "width": 640,
       "height": 360,
-      "time": 0.115413
+      "time": 0.146382
     }
   ],
   "page_errors": [],
-  "application_revision": "82ad6bb5521289bbfbecaf6318ec987bf5ccc7e8",
+  "application_revision": "285865c11007e2d9e30f4a473e7ac22c0d9ec871",
   "application_source_sha256": {
     "frontend/src/components/graphics/TemplatePreview.vue": "a936caddd2fecadda743e7408f2d8f88a45d54a0ddb90c5b35ae9d16206a511c",
     "frontend/src/components/graphics/GraphicsLibrary.vue": "72ffc6cb103573573b3680ab23cd6d383ab7d271292f5c7b5247886e7d9cf0b1",
     "frontend/src/components/graphics/GraphicsOnAir.vue": "0f35f4e5ccd8e98524efd6f429286ff80f9aa48998f0f79255c5060ff6918699",
-    "frontend/src/components/graphics/composer/ComposerCanvas.vue": "4835cfad901983cf443153db19083bfee1eb70fec36eda3211175600c924dee0"
+    "frontend/src/components/graphics/composer/ComposerCanvas.vue": "67d4d1da9043493279f59b1fb55dd47839ec9589e0a0062e68ade9c9e0abb87e"
   },
   "health": {
     "status": "ok",
-    "version": "3.7.0",
+    "version": "3.9.0",
     "channels": [
       {
         "id": 1,
         "state": "on_air",
-        "uptime": 63,
-        "output_age": 0.1,
+        "uptime": 1246,
+        "output_age": 0.5,
         "outputs": [
           {
             "id": 1,

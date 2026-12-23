@@ -816,7 +816,7 @@
                                 src="docs/images/player.png"
                                 width="1440"
                                 height="1000"
-                                alt="The NoAr Player: the channel's output with a lower third on air, the clock, what comes next, the audio meter and the transport controls."
+                                alt="The NoAr Player: the channel's output with a lower third on air, the clock, what comes next, the audio meter and the transport controls, with the day's playlist under them."
                                 data-i18n-alt="heroAlt"
                             />
                         </div>
@@ -888,7 +888,7 @@
                             </div>
                             <h3 data-i18n="f2t">Playlists and Scheduler</h3>
                             <p data-i18n="f2p">
-                                Build each day in the Playlist page, or play a folder. The Scheduler places a break, a
+                                Build each day in the Player, under what is on air, or play a folder. The Scheduler places a break, a
                                 clip or a live over whatever is on air, waiting for the clip or cutting in, once or on
                                 chosen weekdays.
                             </p>
@@ -1173,11 +1173,11 @@
             const TEXT = {
                 en: {
                     screens: {
-                        player: 'What is on air, about a second behind the output, with the clock, what comes next, the next break and event, the sync state and the audio levels. The transport controls lock against a stray click.',
+                        player: 'What is on air, about a second behind the output, with the clock, what comes next, the next break and event, the sync state and the audio levels, and the day’s playlist under it. The transport controls lock against a stray click.',
                         scheduler:
                             'The day’s programme with each clip at its real length, a scheduled break and a live on the events lane, and a template on its own graphics lane, with one list of the day’s events below.',
                         builder:
-                            'The library and the day’s playlist, grouped by programme the way the guide names it. Add files or a whole programme folder at the end, after the selection or at a time.',
+                            'In the Player, under the air: the library and the day’s playlist, grouped by programme the way the guide names it. Add files or a whole programme folder at the end, after the selection or at a time.',
                         storage:
                             'A series folder with one guide sheet for every episode, its poster and wide image, and how each video shows up in the guide. Uploads keep going while you work on other pages.',
                         onair: 'Fill the template’s fields on the preview, compare it with the real program monitor and put it on air. Templates, the graphics on air and the always-on ones sit in three tabs.',
@@ -1206,7 +1206,7 @@
                     latest: 'Última versão: {tag}',
                     changelog: 'Novidades',
                     heroAlt:
-                        'O Player do NoAr: a saída do canal com um GC no ar, o relógio, o que vem a seguir, o medidor de áudio e os controles.',
+                        'O Player do NoAr: a saída do canal com um GC no ar, o relógio, o que vem a seguir, o medidor de áudio e os controles, com a playlist do dia embaixo.',
                     outputs: 'Saídas',
                     featuresTitle: 'Tudo o que um canal precisa para ficar no ar',
                     featuresIntro:
@@ -1214,7 +1214,7 @@
                     f1t: 'Saída que não para',
                     f1p: 'HLS com renditions adaptativas, SRT, RTMP ou UDP, NDI e SDI/HDMI DeckLink. Um destino fora do ar nunca para o canal: o NoAr reconecta sozinho e diz o motivo.',
                     f2t: 'Playlists e Agendador',
-                    f2p: 'Monte cada dia na página Playlist ou toque uma pasta. O Agendador coloca um intervalo, um clipe ou uma live sobre o que está no ar, esperando o clipe acabar ou entrando na hora, uma vez ou nos dias escolhidos.',
+                    f2p: 'Monte cada dia no Player, embaixo do que está no ar, ou toque uma pasta. O Agendador coloca um intervalo, um clipe ou uma live sobre o que está no ar, esperando o clipe acabar ou entrando na hora, uma vez ou nos dias escolhidos.',
                     f3t: 'Lives agendadas',
                     f3p: 'O NoAr puxa SRT, RTMP, RTSP, HLS ou UDP de um servidor de ingest como o MediaMTX e troca entre arquivos e lives pelo GStreamer, esperando o sinal que caiu voltar.',
                     f4t: 'Grafismo e Composer',
@@ -1255,11 +1255,11 @@
                     issues: 'Relatar um problema',
                     close: 'Fechar',
                     screens: {
-                        player: 'O que está no ar, cerca de um segundo atrás da saída, com o relógio, o que vem a seguir, o próximo intervalo e evento, a sincronia e o nível de áudio. Os controles travam contra um clique sem querer.',
+                        player: 'O que está no ar, cerca de um segundo atrás da saída, com o relógio, o que vem a seguir, o próximo intervalo e evento, a sincronia e o nível de áudio, e a playlist do dia embaixo. Os controles travam contra um clique sem querer.',
                         scheduler:
                             'A programação do dia com cada clipe no tamanho real, um intervalo e uma live agendados na faixa de eventos e um modelo na sua própria faixa de grafismo, com a lista dos eventos do dia embaixo.',
                         builder:
-                            'A biblioteca e a playlist do dia, agrupada por programa como o guia mostra. Adicione arquivos ou a pasta inteira de um programa no fim, depois da seleção ou num horário.',
+                            'No Player, embaixo do ar: a biblioteca e a playlist do dia, agrupada por programa como o guia mostra. Adicione arquivos ou a pasta inteira de um programa no fim, depois da seleção ou num horário.',
                         storage:
                             'Uma pasta de série com uma ficha do guia para cada episódio, o pôster e a imagem larga, e como cada vídeo aparece no guia. Os envios continuam enquanto você usa outras páginas.',
                         onair: 'Preencha os campos do modelo na prévia, compare com o monitor real do programa e coloque no ar. Modelos, grafismos no ar e os sempre no ar ficam em três abas.',

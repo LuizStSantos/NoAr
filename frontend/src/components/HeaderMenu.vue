@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { onClickOutside, useEventListener } from '@vueuse/core'
 
 import { locales } from '@/i18n'
-import { type AreaName, useAuth } from '@/stores/auth'
+import { type AreaName, pageAreas, useAuth } from '@/stores/auth'
 import { useIndex } from '@/stores/index'
 import { useConfig } from '@/stores/config'
 import { usePlaylist } from '@/stores/playlist'
@@ -69,8 +69,14 @@ const navItems = computed(() =>
     (
         [
             { name: 'home', label: t('nav.home'), path: '/', icon: 'bi-house' },
-            { name: 'player', label: t('nav.player'), path: '/player', icon: 'bi-play-btn', area: 'player' },
-            { name: 'playlist', label: t('nav.playlist'), path: '/playlist', icon: 'bi-list-check', area: 'playlist' },
+            // The Player also builds the playlist: the Playlist area alone shows it.
+            {
+                name: 'player',
+                label: t('nav.player'),
+                path: '/player',
+                icon: 'bi-play-btn',
+                area: ['player', 'playlist'],
+            },
             {
                 name: 'schedule',
                 label: t('nav.schedule'),
@@ -82,8 +88,12 @@ const navItems = computed(() =>
             { name: 'media', label: t('nav.media'), path: '/media', icon: 'bi-folder2', area: 'storage' },
             { name: 'report', label: t('nav.report'), path: '/report', icon: 'bi-bar-chart', area: 'report' },
             { name: 'configure', label: t('nav.configure'), path: '/configure', icon: 'bi-gear' },
-        ] as { name: string; label: string; path: string; icon: string; area?: AreaName }[]
-    ).filter((item) => !item.area || authStore.canUse(item.area)),
+        ] as { name: string; label: string; path: string; icon: string; area?: AreaName | AreaName[] }[]
+    ).filter((item) => {
+        const areas = pageAreas(item.area)
+
+        return !areas.length || areas.some((area) => authStore.canUse(area))
+    }),
 )
 
 const channelId = computed(() => configStore.channels[configStore.i]?.id)

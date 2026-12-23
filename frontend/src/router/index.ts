@@ -4,7 +4,7 @@ import HomeView from '@/views/HomeView.vue'
 import LoginView from '@/views/LoginView.vue'
 import { confirmEditorNavigation } from '@/composables/editorNavigation'
 
-import { type AreaName, useAuth } from '@/stores/auth'
+import { pageAreas, useAuth } from '@/stores/auth'
 import { useConfig } from '@/stores/config'
 
 const ALL = ['global_admin', 'channel_admin', 'user']
@@ -55,14 +55,14 @@ const router = createRouter({
             path: '/player',
             name: 'player',
             component: () => import('@/views/PlayerView.vue'),
-            meta: { showHeader: true, area: 'player' },
+            // The Player also builds the day's playlist: either area opens it.
+            meta: { showHeader: true, area: ['player', 'playlist'] },
         },
         {
+            // The playlist moved into the Player; old links and bookmarks open it.
             path: '/playlist',
             name: 'playlist',
-            component: () => import('@/views/PlayerView.vue'),
-            props: { build: true },
-            meta: { showHeader: true, area: 'playlist' },
+            redirect: (to) => ({ path: '/player', query: to.query, hash: to.hash }),
         },
         {
             path: '/graphics',
@@ -361,9 +361,9 @@ router.beforeEach(async (to) => {
     }
 
     // An operator opens only the pages of the areas they were given.
-    const area = to.meta.area as AreaName | undefined
+    const areas = pageAreas(to.meta.area)
 
-    if (area && !auth.canUse(area)) {
+    if (areas.length && !areas.some((area) => auth.canUse(area))) {
         return { name: 'home', query: to.query }
     }
 

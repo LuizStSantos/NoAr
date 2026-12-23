@@ -10,6 +10,12 @@ import { playlistOperations } from '../composables/helper'
 
 const { genUID } = playlistOperations()
 
+// Each kind of listing numbers its requests. An answer that a newer request
+// overtook is dropped, so a slow listing started before an upload finished
+// cannot hide the new file, nor show a folder the user already left.
+let treeRequests = 0
+let folderRequests = 0
+
 export const useMedia = defineStore('media', {
     state: () => ({
         currentPath: '',
@@ -47,6 +53,8 @@ export const useMedia = defineStore('media', {
             const id = configStore.channels[configStore.i]?.id
             const crumbs: Crumb[] = []
             let root = '/'
+            const request = foldersOnly ? ++folderRequests : ++treeRequests
+            const latest = () => request === (foldersOnly ? folderRequests : treeRequests)
 
             await authFetch<any>(`/api/file/${id}/browse`, {
                 method: 'POST',
@@ -54,6 +62,10 @@ export const useMedia = defineStore('media', {
                 body: JSON.stringify({ source: path, folders_only: foldersOnly, all_files: allFiles }),
             })
                 .then((data) => {
+                    if (!latest()) {
+                        return
+                    }
+
                     const pathStr = `${data.parent}/` + data.source
                     const pathArr = pathStr.split('/')
 
@@ -90,10 +102,14 @@ export const useMedia = defineStore('media', {
                     }
                 })
                 .catch(() => {
-                    indexStore.msgAlert('error', i18n.t('media.notExists'), 3)
+                    if (latest()) {
+                        indexStore.msgAlert('error', i18n.t('media.notExists'), 3)
+                    }
                 })
 
-            this.isLoading = false
+            if (foldersOnly || latest()) {
+                this.isLoading = false
+            }
         },
     },
 })

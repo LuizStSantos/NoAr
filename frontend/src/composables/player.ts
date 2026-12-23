@@ -163,3 +163,16 @@ export function meterPercent(db: number | null | undefined): number {
 
     return Math.min(100, Math.max(0, ((db + 60) / 60) * 100))
 }
+
+/**
+ * Whether the playlist item at the index the status names is what airs. A
+ * clip airs as itself; an assembled program (`.program`) airs its blocks one
+ * by one, and the status names the block, so its entry is taken at its index.
+ */
+export function airsAsEntry(item: { source: string } | undefined, airing: string | undefined): boolean {
+    if (!item || !airing) {
+        return false
+    }
+
+    return item.source === airing || /\.program$/i.test(item.source)
+}

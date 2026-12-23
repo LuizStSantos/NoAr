@@ -26,7 +26,6 @@ const PROFILES = {
 const ROUTES = [
     '/',
     '/player',
-    '/playlist',
     '/schedule',
     '/graphics/live',
     '/graphics/logo',

@@ -4,18 +4,30 @@ import { useI18n } from 'vue-i18n'
 
 import BreakStrip from '@/components/player/BreakStrip.vue'
 import { useOnAir } from '@/composables/onAir'
-import { clockShort, lengthLabel, meterPercent } from '@/composables/player'
+import { useAudioMeter } from '@/composables/audioMeter'
+import { clockShort, lengthLabel } from '@/composables/player'
 import { fileStem, formatLength, splitDateTime } from '@/composables/schedule'
+import { useAuth } from '@/stores/auth'
 import { useConfig } from '@/stores/config'
 import { useIndex } from '@/stores/index'
 import { usePlaylist } from '@/stores/playlist'
 import { useSchedule } from '@/stores/schedule'
 
+/** `fit`: the Player with its playlist: tighter, and it scrolls inside when it cannot fit its row. */
+const props = withDefaults(defineProps<{ fit?: boolean }>(), { fit: false })
+
+/** The tiles keep to one line in a fitted card; the full text shows on hover. */
+const tileText = computed(() => (props.fit ? 'truncate' : 'line-clamp-2 break-words'))
+const tileTime = computed(() => (props.fit ? 'truncate' : ''))
+
 const { t, locale } = useI18n()
+const authStore = useAuth()
 const configStore = useConfig()
 const indexStore = useIndex()
 const playlistStore = usePlaylist()
 const scheduleStore = useSchedule()
+/** Ending or extending what the Scheduler put on air needs the Player or the Scheduler area. */
+const canAct = computed(() => authStore.canUse('player') || authStore.canUse('schedule'))
 const { channelNow, listNow, airsAt, clipLength, clipPosition, clipRemaining, currentTitle, nextGroup, onAirIndex } =
     useOnAir()
 
@@ -84,32 +96,7 @@ function eventMode(occurrence: ScheduleOccurrence): string {
     return occurrence.event.entry_mode === 'interrupt' ? t('onair.eventInterrupts') : t('onair.eventAfterClip')
 }
 
-const loudnessLabel = computed(() => {
-    const loudness = playlistStore.loudness
-    const level = playlistStore.audioLevel
-    const format = (value: number) =>
-        `${value < 0 ? '−' : ''}${Math.abs(value).toLocaleString(locale.value, {
-            minimumFractionDigits: 1,
-            maximumFractionDigits: 1,
-        })}`
-
-    if (loudness?.short_term_lufs !== null && loudness?.short_term_lufs !== undefined) {
-        const peak = loudness.true_peak_dbtp ?? level?.peak_db
-
-        return `${format(loudness.short_term_lufs)} LUFS${peak !== null && peak !== undefined ? ` · ${t('onair.peak')} ${format(peak)} dBTP` : ''}`
-    }
-
-    if (level) {
-        return `${format(level.rms_db)} dB RMS · ${t('onair.peak')} ${format(level.peak_db)} dB`
-    }
-
-    return t('onair.noAudio')
-})
-
-const meters = computed(() => [
-    { label: 'RMS', value: meterPercent(playlistStore.audioLevel?.rms_db) },
-    { label: t('onair.peakShort'), value: meterPercent(playlistStore.audioLevel?.peak_db) },
-])
+const { loudnessLabel, meters } = useAudioMeter()
 
 async function backToProgramme() {
     stopping.value = true
@@ -125,189 +112,217 @@ async function backToProgramme() {
 }
 </script>
 <template>
-    <section :aria-label="t('onair.now')" class="card-box px-5 py-4.5 flex flex-col gap-4.5">
-        <div class="flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
-            <div>
-                <div class="text-muted text-xs uppercase tracking-[0.08em]">{{ t('onair.now') }}</div>
-                <div class="font-mono text-[40px] sm:text-[52px] font-medium leading-[1.05] tabular">
-                    {{ channelNow.format('HH:mm:ss') }}
+    <section
+        :aria-label="t('onair.now')"
+        class="card-box"
+        :class="fit ? 'px-4 py-3 overflow-y-auto overscroll-contain' : 'px-5 py-4.5'"
+    >
+        <!-- Fitted, the clock, the clip and the tiles share the card's height evenly. -->
+        <div class="flex flex-col" :class="fit ? 'min-h-full justify-between gap-2.5' : 'gap-4.5'">
+            <div class="flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
+                <div>
+                    <div class="text-muted text-xs uppercase tracking-[0.08em]">{{ t('onair.now') }}</div>
+                    <div
+                        class="font-mono font-medium leading-[1.05] tabular"
+                        :class="fit ? 'text-[clamp(30px,4.2vh,48px)]' : 'text-[40px] sm:text-[52px]'"
+                    >
+                        {{ channelNow.format('HH:mm:ss') }}
+                    </div>
+                </div>
+                <div class="ms-auto text-right text-muted text-[13px]">
+                    {{ dateLabel }}<br />{{ configStore.timezone }}
                 </div>
             </div>
-            <div class="ms-auto text-right text-muted text-[13px]">{{ dateLabel }}<br />{{ configStore.timezone }}</div>
-        </div>
 
-        <div
-            v-if="active"
-            class="rounded-[10px] border px-3.5 py-3 flex flex-col gap-2"
-            :class="active.kind === 'live' ? 'border-live bg-live-soft' : 'border-accent bg-accent-soft'"
-        >
-            <div class="flex items-center justify-between gap-2">
-                <span class="font-semibold truncate">
-                    {{
-                        active.interrupted
-                            ? t('schedule.interruptedFor', { title: active.title })
-                            : t('schedule.onAirNow', { title: active.title })
-                    }}
-                </span>
-                <span class="font-mono text-xs tabular">
-                    {{ formatLength(active.elapsed_seconds) }} / {{ formatLength(active.planned_seconds) }}
-                </span>
-            </div>
-            <div class="h-1.5 rounded bg-base-300 overflow-hidden">
-                <div
-                    class="h-full"
-                    :class="active.kind === 'live' ? 'bg-live' : 'bg-accent'"
-                    :style="{ width: `${activeProgress}%` }"
-                />
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 text-[13px]">
-                <span class="text-muted">
-                    <template v-if="active.after_mode === 'continue' && active.interrupted">
+            <div
+                v-if="active"
+                class="rounded-[10px] border px-3.5 py-3 flex flex-col gap-2"
+                :class="active.kind === 'live' ? 'border-live bg-live-soft' : 'border-accent bg-accent-soft'"
+            >
+                <div class="flex items-center justify-between gap-2">
+                    <span class="font-semibold truncate">
                         {{
-                            t('schedule.returnsTo', {
-                                title:
-                                    active.interrupted.program ||
-                                    active.interrupted.title ||
-                                    fileStem(active.interrupted.source),
-                                position: formatLength(active.interrupted.position),
+                            active.interrupted
+                                ? t('schedule.interruptedFor', { title: active.title })
+                                : t('schedule.onAirNow', { title: active.title })
+                        }}
+                    </span>
+                    <span class="font-mono text-xs tabular">
+                        {{ formatLength(active.elapsed_seconds) }} / {{ formatLength(active.planned_seconds) }}
+                    </span>
+                </div>
+                <div class="h-1.5 rounded bg-base-300 overflow-hidden">
+                    <div
+                        class="h-full"
+                        :class="active.kind === 'live' ? 'bg-live' : 'bg-accent'"
+                        :style="{ width: `${activeProgress}%` }"
+                    />
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[13px]">
+                    <span class="text-muted">
+                        <template v-if="active.after_mode === 'continue' && active.interrupted">
+                            {{
+                                t('schedule.returnsTo', {
+                                    title:
+                                        active.interrupted.program ||
+                                        active.interrupted.title ||
+                                        fileStem(active.interrupted.source),
+                                    position: formatLength(active.interrupted.position),
+                                })
+                            }}
+                        </template>
+                        <template v-else-if="active.after_mode === 'continue'">{{
+                            t('schedule.returnsWhereStopped')
+                        }}</template>
+                        <template v-else>{{ t('schedule.returnsOnClock') }}</template>
+                    </span>
+                    <button v-if="canAct" class="btn-quiet min-h-9" :disabled="stopping" @click="backToProgramme">
+                        {{ active.kind === 'live' ? t('schedule.endLiveNow') : t('schedule.backToProgramme') }}
+                    </button>
+                </div>
+                <div
+                    v-if="active.kind === 'live' && liveEnd"
+                    class="flex flex-wrap items-center gap-2 text-[13px] border-t border-live/40 pt-2"
+                    role="group"
+                    :aria-label="t('schedule.extendLive')"
+                >
+                    <span class="text-muted">
+                        {{ t('schedule.liveEndsAt', { end: liveEnd }) }}
+                        <template v-if="active.extended_seconds">
+                            · {{ t('schedule.liveExtendedBy', { length: formatLength(active.extended_seconds) }) }}
+                        </template>
+                    </span>
+                    <span v-if="canAct" class="ms-auto flex flex-wrap items-center gap-1.5">
+                        <button
+                            v-for="minutes in [5, 15, 30]"
+                            :key="minutes"
+                            class="btn-quiet min-h-8 px-2.5"
+                            :disabled="extending"
+                            @click="extend({ minutes })"
+                        >
+                            +{{ minutes }} min
+                        </button>
+                        <form
+                            class="flex items-center gap-1.5"
+                            @submit.prevent="extendUntil && extend({ until: extendUntil })"
+                        >
+                            <input
+                                v-model="extendUntil"
+                                type="time"
+                                class="field-input font-mono min-h-8 py-0 w-28"
+                                :aria-label="t('schedule.extendUntil')"
+                            />
+                            <button
+                                class="btn-quiet min-h-8 px-2.5"
+                                type="submit"
+                                :disabled="extending || !extendUntil"
+                            >
+                                {{ t('schedule.extendUntilButton') }}
+                            </button>
+                        </form>
+                        <RouterLink
+                            :to="{ name: 'settings-remote', hash: '#live-api' }"
+                            class="link-accent text-[12px]"
+                            >{{ t('schedule.liveRemote.link') }}</RouterLink
+                        >
+                    </span>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <div class="flex justify-between items-baseline gap-2">
+                    <span class="font-semibold text-[17px] truncate" :title="currentTitle">
+                        {{ playlistStore.playoutIsRunning ? currentTitle : t('onair.notRunning') }}
+                    </span>
+                    <span
+                        class="font-mono font-medium text-accent-text tabular"
+                        :class="fit ? 'text-[clamp(24px,3vh,32px)]' : 'text-[26px]'"
+                    >
+                        −{{ lengthLabel(clipRemaining) }}
+                    </span>
+                </div>
+                <div class="h-2 rounded bg-base-300 overflow-hidden">
+                    <div
+                        class="h-full bg-accent transition-[width] duration-1000 ease-linear"
+                        :style="{ width: `${progress}%` }"
+                    />
+                </div>
+                <div class="flex justify-between text-muted font-mono text-xs">
+                    <span>{{
+                        t('onair.positionOf', { position: lengthLabel(clipPosition), length: lengthLabel(clipLength) })
+                    }}</span>
+                    <span v-if="onAirIndex >= 0">
+                        {{
+                            t('onair.clipOf', {
+                                index: (onAirIndex + 1).toLocaleString(locale),
+                                total: playlistStore.playlist.length.toLocaleString(locale),
                             })
                         }}
-                    </template>
-                    <template v-else-if="active.after_mode === 'continue'">{{
-                        t('schedule.returnsWhereStopped')
-                    }}</template>
-                    <template v-else>{{ t('schedule.returnsOnClock') }}</template>
-                </span>
-                <button class="btn-quiet min-h-9" :disabled="stopping" @click="backToProgramme">
-                    {{ active.kind === 'live' ? t('schedule.endLiveNow') : t('schedule.backToProgramme') }}
-                </button>
+                    </span>
+                </div>
             </div>
-            <div
-                v-if="active.kind === 'live' && liveEnd"
-                class="flex flex-wrap items-center gap-2 text-[13px] border-t border-live/40 pt-2"
-                role="group"
-                :aria-label="t('schedule.extendLive')"
-            >
-                <span class="text-muted">
-                    {{ t('schedule.liveEndsAt', { end: liveEnd }) }}
-                    <template v-if="active.extended_seconds">
-                        · {{ t('schedule.liveExtendedBy', { length: formatLength(active.extended_seconds) }) }}
+
+            <BreakStrip />
+
+            <div class="grid grid-cols-1 xs:grid-cols-3" :class="fit ? 'gap-2' : 'gap-2.5'">
+                <div class="bg-raised rounded-[10px] px-3 min-w-0" :class="fit ? 'py-2' : 'py-2.5'">
+                    <div class="text-muted text-xs">{{ t('onair.upNext') }}</div>
+                    <template v-if="nextGroup">
+                        <div class="font-semibold" :class="tileText" :title="nextGroup.title">
+                            {{ nextGroup.title }}
+                        </div>
+                        <div class="font-mono text-xs text-muted" :class="tileTime">
+                            {{ clockShort(airsAt(nextGroup.start)) }} ·
+                            {{ t('onair.inTime', { time: lengthLabel(nextIn) }) }}
+                        </div>
                     </template>
-                </span>
-                <span class="ms-auto flex flex-wrap items-center gap-1.5">
-                    <button
-                        v-for="minutes in [5, 15, 30]"
-                        :key="minutes"
-                        class="btn-quiet min-h-8 px-2.5"
-                        :disabled="extending"
-                        @click="extend({ minutes })"
-                    >
-                        +{{ minutes }} min
-                    </button>
-                    <form
-                        class="flex items-center gap-1.5"
-                        @submit.prevent="extendUntil && extend({ until: extendUntil })"
-                    >
-                        <input
-                            v-model="extendUntil"
-                            type="time"
-                            class="field-input font-mono min-h-8 py-0 w-28"
-                            :aria-label="t('schedule.extendUntil')"
-                        />
-                        <button class="btn-quiet min-h-8 px-2.5" type="submit" :disabled="extending || !extendUntil">
-                            {{ t('schedule.extendUntilButton') }}
-                        </button>
-                    </form>
-                    <RouterLink :to="{ name: 'settings-remote', hash: '#live-api' }" class="link-accent text-[12px]">{{
-                        t('schedule.liveRemote.link')
+                    <div v-else class="text-muted">—</div>
+                </div>
+                <div class="bg-raised rounded-[10px] px-3 min-w-0" :class="fit ? 'py-2' : 'py-2.5'">
+                    <div class="text-muted text-xs">{{ t('onair.sync') }}</div>
+                    <template v-if="playlistStore.playoutIsRunning">
+                        <div class="font-semibold" :class="sync.ok ? 'text-ok' : 'text-accent-text'">
+                            {{ sync.ok ? t('onair.inSync') : t('onair.correcting') }}
+                        </div>
+                        <div class="font-mono text-xs text-muted" :class="tileTime">{{ sync.value }}</div>
+                    </template>
+                    <div v-else class="text-muted">—</div>
+                </div>
+                <div class="bg-raised rounded-[10px] px-3 min-w-0" :class="fit ? 'py-2' : 'py-2.5'">
+                    <div class="text-muted text-xs">{{ t('onair.nextEvent') }}</div>
+                    <template v-if="nextEvent">
+                        <div class="font-semibold" :class="tileText" :title="nextEvent.event.title">
+                            {{ nextEvent.event.title }}
+                        </div>
+                        <div class="font-mono text-xs text-muted" :class="tileTime">
+                            {{ splitDateTime(nextEvent.start).time.slice(0, 5) }} · {{ eventMode(nextEvent) }}
+                        </div>
+                    </template>
+                    <RouterLink v-else to="/schedule" class="link-accent text-[13px]">{{
+                        t('onair.noEvent')
                     }}</RouterLink>
-                </span>
+                </div>
             </div>
-        </div>
 
-        <div class="flex flex-col gap-2">
-            <div class="flex justify-between items-baseline gap-2">
-                <span class="font-semibold text-[17px] truncate">
-                    {{ playlistStore.playoutIsRunning ? currentTitle : t('onair.notRunning') }}
-                </span>
-                <span class="font-mono text-[26px] font-medium text-accent-text tabular">
-                    −{{ lengthLabel(clipRemaining) }}
-                </span>
-            </div>
-            <div class="h-2 rounded bg-base-300 overflow-hidden">
-                <div
-                    class="h-full bg-accent transition-[width] duration-1000 ease-linear"
-                    :style="{ width: `${progress}%` }"
-                />
-            </div>
-            <div class="flex justify-between text-muted font-mono text-xs">
-                <span>{{
-                    t('onair.positionOf', { position: lengthLabel(clipPosition), length: lengthLabel(clipLength) })
-                }}</span>
-                <span v-if="onAirIndex >= 0">
-                    {{
-                        t('onair.clipOf', {
-                            index: (onAirIndex + 1).toLocaleString(locale),
-                            total: playlistStore.playlist.length.toLocaleString(locale),
-                        })
-                    }}
-                </span>
-            </div>
-        </div>
-
-        <BreakStrip />
-
-        <div class="grid grid-cols-1 xs:grid-cols-3 gap-2.5">
-            <div class="bg-raised rounded-[10px] px-3 py-2.5 min-w-0">
-                <div class="text-muted text-xs">{{ t('onair.upNext') }}</div>
-                <template v-if="nextGroup">
-                    <div class="font-semibold line-clamp-2 break-words">{{ nextGroup.title }}</div>
-                    <div class="font-mono text-xs text-muted">
-                        {{ clockShort(airsAt(nextGroup.start)) }} ·
-                        {{ t('onair.inTime', { time: lengthLabel(nextIn) }) }}
-                    </div>
-                </template>
-                <div v-else class="text-muted">—</div>
-            </div>
-            <div class="bg-raised rounded-[10px] px-3 py-2.5 min-w-0">
-                <div class="text-muted text-xs">{{ t('onair.sync') }}</div>
-                <template v-if="playlistStore.playoutIsRunning">
-                    <div class="font-semibold" :class="sync.ok ? 'text-ok' : 'text-accent-text'">
-                        {{ sync.ok ? t('onair.inSync') : t('onair.correcting') }}
-                    </div>
-                    <div class="font-mono text-xs text-muted">{{ sync.value }}</div>
-                </template>
-                <div v-else class="text-muted">—</div>
-            </div>
-            <div class="bg-raised rounded-[10px] px-3 py-2.5 min-w-0">
-                <div class="text-muted text-xs">{{ t('onair.nextEvent') }}</div>
-                <template v-if="nextEvent">
-                    <div class="font-semibold line-clamp-2 break-words">{{ nextEvent.event.title }}</div>
-                    <div class="font-mono text-xs text-muted">
-                        {{ splitDateTime(nextEvent.start).time.slice(0, 5) }} · {{ eventMode(nextEvent) }}
-                    </div>
-                </template>
-                <RouterLink v-else to="/schedule" class="link-accent text-[13px]">{{ t('onair.noEvent') }}</RouterLink>
-            </div>
-        </div>
-
-        <div class="flex flex-col gap-1.5">
-            <div class="flex justify-between text-muted text-xs gap-2">
-                <span>{{ t('onair.audio') }}</span>
-                <span class="font-mono truncate">{{ loudnessLabel }}</span>
-            </div>
-            <div class="grid grid-cols-[34px_minmax(0,1fr)] gap-1.5 items-center font-mono text-[11px] text-muted">
-                <template v-for="meter in meters" :key="meter.label">
-                    <span>{{ meter.label }}</span>
-                    <div class="h-2 rounded bg-base-300 overflow-hidden flex">
-                        <div class="bg-ok" :style="{ width: `${Math.min(meter.value, 85)}%` }" />
-                        <div
-                            class="bg-[#e0b43c]"
-                            :style="{ width: `${Math.max(0, Math.min(meter.value, 95) - 85)}%` }"
-                        />
-                        <div class="bg-[#ff5a5f]" :style="{ width: `${Math.max(0, meter.value - 95)}%` }" />
-                    </div>
-                </template>
+            <!-- Fitted, the player's picture shows the meter. -->
+            <div v-if="!fit" class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-muted text-xs gap-2">
+                    <span>{{ t('onair.audio') }}</span>
+                    <span class="font-mono truncate">{{ loudnessLabel }}</span>
+                </div>
+                <div class="grid grid-cols-[34px_minmax(0,1fr)] gap-1.5 items-center font-mono text-[11px] text-muted">
+                    <template v-for="meter in meters" :key="meter.label">
+                        <span>{{ meter.label }}</span>
+                        <div class="h-2 rounded bg-base-300 overflow-hidden flex">
+                            <div class="bg-ok" :style="{ width: `${Math.min(meter.value, 85)}%` }" />
+                            <div
+                                class="bg-[#e0b43c]"
+                                :style="{ width: `${Math.max(0, Math.min(meter.value, 95) - 85)}%` }"
+                            />
+                            <div class="bg-[#ff5a5f]" :style="{ width: `${Math.max(0, meter.value - 95)}%` }" />
+                        </div>
+                    </template>
+                </div>
             </div>
         </div>
     </section>

@@ -70,6 +70,11 @@ export function initAuthChannel() {
 export const AREAS = ['player', 'playlist', 'schedule', 'graphics', 'storage', 'report', 'log'] as const
 export type AreaName = (typeof AREAS)[number]
 
+/** The areas a page names in `meta.area`: one, several (any of them opens it) or none. */
+export function pageAreas(area: unknown): AreaName[] {
+    return (Array.isArray(area) ? area : area ? [area] : []) as AreaName[]
+}
+
 export const useAuth = defineStore('auth', {
     state: () => ({
         isLogin: false,

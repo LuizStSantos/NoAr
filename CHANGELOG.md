@@ -11,6 +11,55 @@ one is tagged.
 
 ## [Unreleased]
 
+## [3.10.0] - 2026-12-23
+
+### Changed
+
+- The Player now holds the day's playlist: the library and the playlist sit
+  under the preview, the **Now** card and the controls, so what comes next is
+  seen and changed without leaving the air. From a 1200 × 640 window the page
+  fits it and only the lists scroll. The **Playlist** page leaves the menu,
+  and its old address opens the Player. An operator with the Playlist area
+  alone now opens the Player with its controls locked; one without it sees
+  the lists frosted under a padlock.
+- The playout controls lock with a padlock and unlock from the **Controls
+  locked** badge; they still start locked while on air. On the Player with a
+  playlist they are keys: back, play and next above, stop, restart and sync
+  under.
+- The Player's preview carries no labels: its quality, full screen and a
+  volume for the browser alone show under the mouse, and the audio meter sits
+  on the picture. The channel's volume left the Player and stays in
+  **Settings › Audio**. The graphics card under the preview shows in folder
+  mode only.
+- An operator without the Player or the Scheduler area no longer sees the
+  buttons to end or extend a live, or to signal or cancel a break, which they
+  could not use.
+
+### Fixed
+
+- While an assembled program airs, its row in the playlist is marked on air
+  and opening the Player brings it into view; the **Now** card counts its
+  time to the end of the program, as its row does, and no longer to the end
+  of the block.
+- Storage no longer drops a file it has just shown. A folder listing that
+  started before an upload finished could answer after the newer one and
+  hide the new file until the page was reloaded; a slow listing could also
+  show a folder the user had already left. The older answer is now ignored.
+
+### Security
+
+- Updated `lettre` to 0.11.26, which sends the alert e-mails, and
+  `serde_json` to 1.0.157, which reads the API's requests. Their eight
+  advisories (RUSTSEC-2026-0649, -0650, -0659 and -0665 to -0669) failed
+  the weekly dependency audit. `serde`, `pin-project-lite` and
+  `email-encoding` move to their newest patch releases, the first two off
+  releases pulled from crates.io.
+- Updated the interface's `vue-i18n` (11.5.3), `dompurify` (3.5.2) and
+  `es-toolkit` (1.54.0), which ship to the browser, and the build tools'
+  `cross-spawn`, ESLint, typescript-eslint, `minimatch`, `semver` and
+  `postcss-selector-parser`. The npm audit had one critical, five high and
+  thirteen moderate findings; it now has none.
+
 ## [3.9.0] - 2026-11-30
 
 ### Fixed
@@ -1654,7 +1703,8 @@ adds and changes.
   on air no longer airs in its old form.
 - The playout keeps running when a scheduled live starts or stops.
 
-[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.9.0...HEAD
+[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.10.0...HEAD
+[3.10.0]: https://github.com/LuizStSantos/NoAr/compare/v3.9.0...v3.10.0
 [3.9.0]: https://github.com/LuizStSantos/NoAr/compare/v3.8.1...v3.9.0
 [3.8.1]: https://github.com/LuizStSantos/NoAr/compare/v3.8.0...v3.8.1
 [3.8.0]: https://github.com/LuizStSantos/NoAr/compare/v3.7.0...v3.8.0
