@@ -11,6 +11,16 @@ one is tagged.
 
 ## [Unreleased]
 
+## [3.11.1] - 2026-12-23
+
+### Fixed
+
+- The **XMLTV guide** link under the Player's preview stays in view while the
+  playout is on air. Since 3.10.0 the status line there does not wrap, and
+  with the outputs listed the link had slid out of sight.
+- The status line under the Player's preview shows whole under the mouse when
+  it is too long for its room, so the outputs it cuts off can be read.
+
 ## [3.11.0] - 2026-12-23
 
 ### Added
@@ -1720,7 +1730,8 @@ adds and changes.
   on air no longer airs in its old form.
 - The playout keeps running when a scheduled live starts or stops.
 
-[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.11.0...HEAD
+[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.11.1...HEAD
+[3.11.1]: https://github.com/LuizStSantos/NoAr/compare/v3.11.0...v3.11.1
 [3.11.0]: https://github.com/LuizStSantos/NoAr/compare/v3.10.0...v3.11.0
 [3.10.0]: https://github.com/LuizStSantos/NoAr/compare/v3.9.0...v3.10.0
 [3.9.0]: https://github.com/LuizStSantos/NoAr/compare/v3.8.1...v3.9.0
