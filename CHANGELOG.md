@@ -11,6 +11,8 @@ one is tagged.
 
 ## [Unreleased]
 
+## [3.11.2] - 2026-12-23
+
 ### Fixed
 
 - An **SRT live** no longer breaks up and stutters over an internet link with
@@ -1745,7 +1747,8 @@ adds and changes.
   on air no longer airs in its old form.
 - The playout keeps running when a scheduled live starts or stops.
 
-[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.11.1...HEAD
+[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.11.2...HEAD
+[3.11.2]: https://github.com/LuizStSantos/NoAr/compare/v3.11.1...v3.11.2
 [3.11.1]: https://github.com/LuizStSantos/NoAr/compare/v3.11.0...v3.11.1
 [3.11.0]: https://github.com/LuizStSantos/NoAr/compare/v3.10.0...v3.11.0
 [3.10.0]: https://github.com/LuizStSantos/NoAr/compare/v3.9.0...v3.10.0

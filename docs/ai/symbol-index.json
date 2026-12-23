@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "c999f0d6d2b450c26c7f360a6781e487e363c73a8a9589b6140b4edcd441d859",
+      "sha256": "2f043497b88b58e13e396de6bf76c49e08106aacc8b9942fcdeda9a5ac2ac1d1",
       "language": "Markdown",
-      "bytes": 92602,
+      "bytes": 93336,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -1017,7 +1017,7 @@
       "symbols": []
     },
     "Cargo.toml": {
-      "sha256": "6c78a399ab2d0fdb098d304eea3948888d7b1ca44a7abccbde938bcb41167d5b",
+      "sha256": "a79500c37cc86220f0b6bd7f2bdbe38e97be0e3673e45f3e7690835ddd44a2cc",
       "language": "TOML",
       "bytes": 1224,
       "symbols": []
@@ -17635,9 +17635,9 @@
       ]
     },
     "backend/engine/src/input/gstreamer.rs": {
-      "sha256": "1ee2aa734c5b2bbb98f60058fd561f6513ca577b9fe9fce45949f2fc24bb9085",
+      "sha256": "3913518595b17ba3cf1d646563078dca6bfab752b75105ac1cf57e3e203bf64b",
       "language": "Rust",
-      "bytes": 59297,
+      "bytes": 61568,
       "symbols": [
         {
           "name": "OpenStalled",
@@ -17752,112 +17752,120 @@
           "line": 724
         },
         {
+          "name": "with_srt_read_latency",
+          "line": 744
+        },
+        {
           "name": "source_uri",
-          "line": 736
+          "line": 760
         },
         {
           "name": "Drop",
-          "line": 789
+          "line": 814
         },
         {
           "name": "drop",
-          "line": 790
+          "line": 815
         },
         {
           "name": "normalized_audio_bin",
-          "line": 795
+          "line": 820
         },
         {
           "name": "guard_hls_transport_rollover",
-          "line": 811
+          "line": 836
         },
         {
           "name": "unwrap_hls_buffer",
-          "line": 866
+          "line": 891
         },
         {
           "name": "unwrap_hls_timestamp",
-          "line": 871
+          "line": 896
         },
         {
           "name": "sample_pts",
-          "line": 886
+          "line": 911
         },
         {
           "name": "sample_timestamp",
-          "line": 890
+          "line": 915
         },
         {
           "name": "video_frame",
-          "line": 904
+          "line": 929
         },
         {
           "name": "audio_frame",
-          "line": 946
+          "line": 971
         },
         {
           "name": "configure_source",
-          "line": 977
+          "line": 1002
         },
         {
           "name": "loopback_proxy_exception",
-          "line": 1028
+          "line": 1053
         },
         {
           "name": "set_property",
-          "line": 1052
+          "line": 1077
         },
         {
           "name": "tests",
-          "line": 1064
+          "line": 1089
         },
         {
           "name": "a_clip_without_audio_seeks",
-          "line": 1072
+          "line": 1097
         },
         {
           "name": "a_source_left_paused_still_starts",
-          "line": 1099
+          "line": 1124
         },
         {
           "name": "a_seek_on_a_source_that_is_not_ready_yet_waits_for_it",
-          "line": 1127
+          "line": 1152
         },
         {
           "name": "ndi_addresses_name_the_source_as_receivers_list_it",
-          "line": 1150
+          "line": 1175
+        },
+        {
+          "name": "an_srt_live_is_read_with_a_second_of_latency_unless_its_address_sets_one",
+          "line": 1194
         },
         {
           "name": "ndi_input_without_the_runtime_is_refused_with_a_reason",
-          "line": 1169
+          "line": 1227
         },
         {
           "name": "asynchronous_tracks_are_ordered_before_advancing_the_playout",
-          "line": 1184
+          "line": 1242
         },
         {
           "name": "hls_transport_rollover_uses_the_current_segment_cycle",
-          "line": 1256
+          "line": 1314
         },
         {
           "name": "hls_rollover_preserves_payload_duration_and_composition_offset",
-          "line": 1278
+          "line": 1336
         },
         {
           "name": "decoded_frames_use_stream_time_across_adaptive_timestamp_origins_and_file_seeks",
-          "line": 1296
+          "line": 1354
         },
         {
           "name": "native_audio_normalization_preserves_samples_through_timestamp_jitter",
-          "line": 1338
+          "line": 1396
         },
         {
           "name": "stream_selection_opens_sources_with_only_one_track",
-          "line": 1415
+          "line": 1473
         },
         {
           "name": "explicit_proxy_exceptions_are_limited_to_exact_loopback_hosts",
-          "line": 1477
+          "line": 1535
         }
       ]
     },
@@ -24330,15 +24338,15 @@
       "symbols": []
     },
     "docs/ingest_error.md": {
-      "sha256": "af4a66a447db8eed7223d843c3f21f99c3aa57ce496b30c7c1839866de072944",
+      "sha256": "a71506187aed15129f9b1d7281d5c1ab82f2151e8b9c19d1ab128f525523e9d2",
       "language": "Markdown",
-      "bytes": 2589,
+      "bytes": 2818,
       "symbols": []
     },
     "docs/live_ingest.md": {
-      "sha256": "279558345458a26952ff5fc37dcab43e5d502a45fa0aaaa0cbadd24da46a32ed",
+      "sha256": "30709a77e53d3fb0e139d107f884ba74c9528f6540989d18d531ce74cf054d81",
       "language": "Markdown",
-      "bytes": 2973,
+      "bytes": 4076,
       "symbols": []
     },
     "docs/logo.md": {
@@ -39582,13 +39590,13 @@
       "symbols": []
     },
     "package-lock.json": {
-      "sha256": "5580be4c35ff8d7de477f2104e95f701f46a0ba55472d567671ed7614ebdb8b9",
+      "sha256": "23035697f9f3385747ba6947615323bb4cff69fefbd7d37f36e914dba390e288",
       "language": "JSON",
       "bytes": 227306,
       "symbols": []
     },
     "package.json": {
-      "sha256": "f1a3640be8c7a29bb470888cdab687bc5102c3f8e9895330d440f31a99ffdf01",
+      "sha256": "8b4ee6678c104c92961d6da43f9131e35b0e50d223f9bf4338ea554a32691984",
       "language": "JSON",
       "bytes": 1582,
       "symbols": []
