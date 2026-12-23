@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "973b7867196af2cad20a31a1ca6d3b872c5fd9ddca4abad3b3de4a4229031410",
+      "sha256": "c999f0d6d2b450c26c7f360a6781e487e363c73a8a9589b6140b4edcd441d859",
       "language": "Markdown",
-      "bytes": 92354,
+      "bytes": 92602,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -1017,7 +1017,7 @@
       "symbols": []
     },
     "Cargo.toml": {
-      "sha256": "3b07cd77346e9a5d02585bf621604c2bc6c6b9e7bb3e8cd8b55b0427e815d4da",
+      "sha256": "6c78a399ab2d0fdb098d304eea3948888d7b1ca44a7abccbde938bcb41167d5b",
       "language": "TOML",
       "bytes": 1224,
       "symbols": []
@@ -27968,49 +27968,69 @@
       ]
     },
     "frontend/src/components/player/OutputStatus.vue": {
-      "sha256": "9483afdd71f6164dadf1892613a3ed997d87e169a22c0ae8bb9ecc6b245d0d23",
+      "sha256": "d89ed0f2f65f28a2bd09f160375708503044eabe3c24754910ad3257b5a84e03",
       "language": "Vue",
-      "bytes": 5957,
+      "bytes": 6743,
       "symbols": [
         {
           "name": "configStore",
-          "line": 20
-        },
-        {
-          "name": "playlistStore",
           "line": 21
         },
         {
+          "name": "playlistStore",
+          "line": 22
+        },
+        {
           "name": "channel",
-          "line": 23
+          "line": 24
         },
         {
-          "name": "outputLinkLabel",
-          "line": 26
-        },
-        {
-          "name": "link",
+          "name": "stateLabel",
           "line": 27
         },
         {
+          "name": "outputLinkLabel",
+          "line": 46
+        },
+        {
+          "name": "link",
+          "line": 47
+        },
+        {
           "name": "destination",
-          "line": 33
+          "line": 53
         },
         {
           "name": "extraOutputs",
-          "line": 48
+          "line": 68
         },
         {
           "name": "destination",
-          "line": 54
+          "line": 74
         },
         {
           "name": "status",
-          "line": 55
+          "line": 75
         },
         {
           "name": "xmltvUrl",
-          "line": 72
+          "line": 92
+        },
+        {
+          "name": "cutOff",
+          "line": 95
+        },
+        {
+          "name": "wholeStatus",
+          "line": 96
+        },
+        {
+          "name": "measure",
+          "line": 104
+        },
+        {
+          "name": "line",
+          "line": 105
         }
       ]
     },
@@ -39562,13 +39582,13 @@
       "symbols": []
     },
     "package-lock.json": {
-      "sha256": "ae4fda5904a8ff44c0be34c8b82e3c6b3d9c5c32bf8ce1dfa1d2bb849e7026aa",
+      "sha256": "5580be4c35ff8d7de477f2104e95f701f46a0ba55472d567671ed7614ebdb8b9",
       "language": "JSON",
       "bytes": 227306,
       "symbols": []
     },
     "package.json": {
-      "sha256": "4a1d1084913535730de37bbb24ef5cb93b3d61f0eb574bc0166e1994f3cbb2b2",
+      "sha256": "f1a3640be8c7a29bb470888cdab687bc5102c3f8e9895330d440f31a99ffdf01",
       "language": "JSON",
       "bytes": 1582,
       "symbols": []
@@ -39918,12 +39938,6 @@
         }
       ]
     },
-    "qa/e2e/tests/player-guide-link.spec.ts": {
-      "sha256": "7fc7dc67341e611eed1636911e6aa2a0a830e88a82275b685a9b7b442c5ebbd5",
-      "language": "TypeScript",
-      "bytes": 1502,
-      "symbols": []
-    },
     "qa/e2e/tests/player-next-day.spec.ts": {
       "sha256": "ac17a3ad0db7e3efd3d3c39defb73a9270fd8ed4305d76f5d4c857901de79bdd",
       "language": "TypeScript",
@@ -39965,6 +39979,12 @@
           "line": 87
         }
       ]
+    },
+    "qa/e2e/tests/player-status-line.spec.ts": {
+      "sha256": "9158c0fb00f4e22eb394d7ea04928b361da707f6210c02382baed36eb2042f7e",
+      "language": "TypeScript",
+      "bytes": 1937,
+      "symbols": []
     },
     "qa/e2e/tests/protected-routes.spec.ts": {
       "sha256": "d320e104ca9e9046550de915ec5a4a43e0da6550e46bb0926b4ae00a9a903bee",

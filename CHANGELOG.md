@@ -18,6 +18,8 @@ one is tagged.
 - The **XMLTV guide** link under the Player's preview stays in view while the
   playout is on air. Since 3.10.0 the status line there does not wrap, and
   with the outputs listed the link had slid out of sight.
+- The status line under the Player's preview shows whole under the mouse when
+  it is too long for its room, so the outputs it cuts off can be read.
 
 ## [3.11.0] - 2026-12-23
 

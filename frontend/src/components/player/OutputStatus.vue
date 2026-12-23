@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { uptimeLabel } from '@/composables/player'
@@ -12,7 +12,8 @@ import { usePlaylist } from '@/stores/playlist'
  */
 /**
  * `oneLine`: under a picture sized to fit, the line does not wrap: the status
- * scrolls sideways and the guide link stays in view at its end.
+ * scrolls sideways, shows whole under the mouse, and the guide link stays in
+ * view at its end.
  */
 withDefaults(defineProps<{ oneLine?: boolean }>(), { oneLine: false })
 
@@ -21,6 +22,25 @@ const configStore = useConfig()
 const playlistStore = usePlaylist()
 
 const channel = computed(() => configStore.channels[configStore.i])
+
+/** On air, failing or stopped, as the line's first item says it. */
+const stateLabel = computed(() => {
+    if (playlistStore.playoutIsRunning && playlistStore.failure) {
+        return t('onair.failing', {
+            error: playlistStore.failure.message,
+            seconds: playlistStore.failure.retry_in,
+            attempts: playlistStore.failure.attempts,
+        })
+    }
+
+    if (playlistStore.playoutIsRunning) {
+        return playlistStore.uptime !== null
+            ? t('onair.runningFor', { time: uptimeLabel(playlistStore.uptime) })
+            : t('onair.running')
+    }
+
+    return t('onair.notRunning')
+})
 
 /** Whether a network output reaches its receiver; empty for HLS and desktop. */
 const outputLinkLabel = computed(() => {
@@ -70,6 +90,22 @@ const extraOutputs = computed(() =>
 )
 
 const xmltvUrl = computed(() => (channel.value ? `/xmltv/${channel.value.id}/guide.xml` : ''))
+
+/** The one-line status is wider than its room: the mouse over it shows it whole. */
+const cutOff = ref(false)
+const wholeStatus = computed(() =>
+    cutOff.value
+        ? [stateLabel.value, outputLinkLabel.value, ...extraOutputs.value.map((extra) => extra.text)]
+              .filter(Boolean)
+              .join(' · ')
+        : undefined,
+)
+
+function measure(event: MouseEvent) {
+    const line = event.currentTarget as HTMLElement
+
+    cutOff.value = line.scrollWidth > line.clientWidth
+}
 </script>
 <template>
     <div class="flex gap-x-4.5 gap-y-2 text-muted text-[13px]" :class="oneLine ? 'h-5 items-center' : 'flex-wrap'">
@@ -80,6 +116,8 @@ const xmltvUrl = computed(() => (channel.value ? `/xmltv/${channel.value.id}/gui
                     ? 'flex min-w-0 items-center overflow-x-auto whitespace-nowrap [scrollbar-width:none]'
                     : 'contents'
             "
+            :title="oneLine ? wholeStatus : undefined"
+            @mouseenter="measure"
         >
             <span
                 v-if="playlistStore.playoutIsRunning && playlistStore.failure"
@@ -87,24 +125,14 @@ const xmltvUrl = computed(() => (channel.value ? `/xmltv/${channel.value.id}/gui
                 role="alert"
             >
                 <span class="dot bg-on-air" aria-hidden="true" />
-                {{
-                    t('onair.failing', {
-                        error: playlistStore.failure.message,
-                        seconds: playlistStore.failure.retry_in,
-                        attempts: playlistStore.failure.attempts,
-                    })
-                }}
+                {{ stateLabel }}
             </span>
             <span v-else-if="playlistStore.playoutIsRunning" class="inline-flex items-center gap-1.5">
                 <span class="dot bg-ok" aria-hidden="true" />
-                {{
-                    playlistStore.uptime !== null
-                        ? t('onair.runningFor', { time: uptimeLabel(playlistStore.uptime) })
-                        : t('onair.running')
-                }}
+                {{ stateLabel }}
             </span>
             <span v-else class="inline-flex items-center gap-1.5">
-                <span class="dot bg-subtle" aria-hidden="true" />{{ t('onair.notRunning') }}
+                <span class="dot bg-subtle" aria-hidden="true" />{{ stateLabel }}
             </span>
             <span
                 v-if="outputLinkLabel"

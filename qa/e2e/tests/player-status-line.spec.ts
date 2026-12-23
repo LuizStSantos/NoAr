@@ -31,15 +31,27 @@ const onAir = {
     ],
 }
 
-test('the XMLTV guide link stays in view under a Player on air with its outputs', async ({ page }) => {
+test.beforeEach(async ({ page }) => {
     await page.route('**/data/event/**', (route) =>
         route.fulfill({ contentType: 'text/event-stream', body: `data: ${JSON.stringify(onAir)}\n\n` }),
     )
     await page.setViewportSize({ width: 1366, height: 768 })
     await page.goto('/player')
-
     await expect(page.getByText('Output: sending to srt://mediamtx.lan:8890')).toBeAttached()
+})
+
+test('the XMLTV guide link stays in view under a Player on air with its outputs', async ({ page }) => {
     const link = page.getByRole('link', { name: 'XMLTV guide', exact: true })
     await expect(link).toBeInViewport({ ratio: 1 })
     await expect(link).toHaveAttribute('href', /^\/xmltv\/\d+\/guide\.xml$/)
+})
+
+test('the status cut off under the Player shows whole under the mouse', async ({ page }) => {
+    const status = page.getByText('Output: sending to srt://mediamtx.lan:8890').locator('..')
+
+    await status.hover()
+    await expect(status).toHaveAttribute(
+        'title',
+        'On air for 3 d 04 h · Output: sending to srt://mediamtx.lan:8890 · NDI: sending to NoAr Channel 1',
+    )
 })
