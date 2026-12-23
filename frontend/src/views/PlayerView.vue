@@ -259,7 +259,8 @@ async function openPreview(source: string) {
  * the playlist take the rest and scroll inside, each under the mouse. The
  * playlist comes first: the air takes 20% of the height and 40 px (240 to
  * 300 px), the day map loses its hours under 900 px, and the playlist's
- * header keeps to one line.
+ * header keeps to one line: under 1900 px wide it drops the day's total, its
+ * visible title and Open all and Close all, which the More menu also has.
  */
 .player-air {
     display: flex;
@@ -349,10 +350,20 @@ async function openPreview(source: string) {
     }
 }
 
-@media (max-width: 1599px) {
+@media (max-width: 1899px) {
     .player-playlist :deep(.day-total),
     .player-playlist :deep(.expand-all) {
         display: none;
+    }
+
+    /* The card is the playlist: its title stays for screen readers only. */
+    .player-playlist :deep(.playlist-title) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
 }
 </style>

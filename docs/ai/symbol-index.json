@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "2be2f542f459f9874cf173612eebd80389c3230fdb76a7adbb8e09351484a4e5",
+      "sha256": "00300e54e034b1f55cba1f22b34b63fa336d3a5a363ed281e36ae97896caa840",
       "language": "Markdown",
-      "bytes": 90010,
+      "bytes": 90264,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -24312,9 +24312,9 @@
       "symbols": []
     },
     "docs/images/readme-captures.json": {
-      "sha256": "fba788685bf650fb37f6622f5ebdddebf327b488822bec597d0b2da10c8ee558",
+      "sha256": "b8ed8b7ca3cc1075cfab9d5227773b863e6c1441a74a80a95228d7dc021d1f5f",
       "language": "JSON",
-      "bytes": 7989,
+      "bytes": 8272,
       "symbols": []
     },
     "docs/ingest_error.md": {
@@ -28249,9 +28249,9 @@
       ]
     },
     "frontend/src/components/player/PlaylistPanel.vue": {
-      "sha256": "bbd2f9492ef0c04c94eac68fc78790951605d3c470e2f1c4d2691697fa7c6862",
+      "sha256": "ce25fe31e3aa470ebe2edb8d97648436fea5b06a01467e9c3525161c53440572",
       "language": "Vue",
-      "bytes": 59523,
+      "bytes": 60589,
       "symbols": [
         {
           "name": "props",
@@ -28426,372 +28426,376 @@
           "line": 194
         },
         {
+          "name": "scrollWhenOnAir",
+          "line": 209
+        },
+        {
           "name": "scrollToOnAir",
-          "line": 208
+          "line": 211
         },
         {
           "name": "index",
-          "line": 214
+          "line": 217
         },
         {
           "name": "uid",
-          "line": 220
+          "line": 224
         },
         {
           "name": "date",
-          "line": 228
+          "line": 232
         },
         {
           "name": "channelSwitchConfirmed",
-          "line": 240
+          "line": 244
         },
         {
           "name": "unregisterNavigationGuard",
-          "line": 241
+          "line": 245
         },
         {
           "name": "target",
-          "line": 242
+          "line": 246
         },
         {
           "name": "jumpTo",
-          "line": 311
+          "line": 321
         },
         {
           "name": "selectedIndices",
-          "line": 320
-        },
-        {
-          "name": "selectionIsBreak",
-          "line": 325
-        },
-        {
-          "name": "toggleSelect",
-          "line": 327
-        },
-        {
-          "name": "items",
-          "line": 328
-        },
-        {
-          "name": "anchor",
-          "line": 329
-        },
-        {
-          "name": "index",
           "line": 330
         },
         {
+          "name": "selectionIsBreak",
+          "line": 335
+        },
+        {
+          "name": "toggleSelect",
+          "line": 337
+        },
+        {
+          "name": "items",
+          "line": 338
+        },
+        {
+          "name": "anchor",
+          "line": 339
+        },
+        {
+          "name": "index",
+          "line": 340
+        },
+        {
           "name": "range",
-          "line": 334
+          "line": 344
         },
         {
           "name": "takeSelected",
-          "line": 347
-        },
-        {
-          "name": "taken",
-          "line": 348
-        },
-        {
-          "name": "shiftSelection",
-          "line": 356
-        },
-        {
-          "name": "indices",
           "line": 357
         },
         {
-          "name": "first",
-          "line": 363
-        },
-        {
-          "name": "last",
-          "line": 364
-        },
-        {
-          "name": "neighbour",
-          "line": 370
-        },
-        {
           "name": "taken",
-          "line": 371
+          "line": 358
         },
         {
-          "name": "at",
-          "line": 372
-        },
-        {
-          "name": "duplicateSelection",
-          "line": 378
+          "name": "shiftSelection",
+          "line": 366
         },
         {
           "name": "indices",
-          "line": 379
-        },
-        {
-          "name": "copies",
-          "line": 381
-        },
-        {
-          "name": "toggleBreakSelection",
-          "line": 393
-        },
-        {
-          "name": "value",
-          "line": 394
-        },
-        {
-          "name": "item",
-          "line": 397
-        },
-        {
-          "name": "removeSelection",
-          "line": 407
-        },
-        {
-          "name": "count",
-          "line": 408
-        },
-        {
-          "name": "moveSelectionTo",
-          "line": 419
-        },
-        {
-          "name": "taken",
-          "line": 420
-        },
-        {
-          "name": "undo",
-          "line": 436
-        },
-        {
-          "name": "redo",
-          "line": 441
-        },
-        {
-          "name": "target",
-          "line": 447
-        },
-        {
-          "name": "typing",
-          "line": 448
-        },
-        {
-          "name": "key",
-          "line": 464
-        },
-        {
-          "name": "command",
-          "line": 465
-        },
-        {
-          "name": "openMoveTime",
-          "line": 484
+          "line": 367
         },
         {
           "name": "first",
-          "line": 485
+          "line": 373
         },
         {
-          "name": "moveToTime",
-          "line": 491
+          "name": "last",
+          "line": 374
         },
         {
-          "name": "value",
-          "line": 492
-        },
-        {
-          "name": "target",
-          "line": 501
+          "name": "neighbour",
+          "line": 380
         },
         {
           "name": "taken",
-          "line": 507
+          "line": 381
         },
         {
           "name": "at",
-          "line": 508
+          "line": 382
         },
         {
-          "name": "markAdded",
-          "line": 518
+          "name": "duplicateSelection",
+          "line": 388
         },
         {
-          "name": "itemFromFile",
-          "line": 522
+          "name": "indices",
+          "line": 389
         },
         {
-          "name": "insertAt",
-          "line": 533
+          "name": "copies",
+          "line": 391
         },
         {
-          "name": "placeIndex",
-          "line": 539
+          "name": "toggleBreakSelection",
+          "line": 403
         },
         {
-          "name": "addFiles",
-          "line": 556
-        },
-        {
-          "name": "index",
-          "line": 557
-        },
-        {
-          "name": "addFile",
-          "line": 581
-        },
-        {
-          "name": "place",
-          "line": 582
-        },
-        {
-          "name": "index",
-          "line": 583
+          "name": "value",
+          "line": 404
         },
         {
           "name": "item",
-          "line": 584
+          "line": 407
         },
         {
-          "name": "removeItem",
-          "line": 603
+          "name": "removeSelection",
+          "line": 417
         },
         {
-          "name": "startEdit",
-          "line": 608
+          "name": "count",
+          "line": 418
         },
         {
-          "name": "applyEdit",
-          "line": 613
+          "name": "moveSelectionTo",
+          "line": 429
         },
         {
-          "name": "index",
-          "line": 618
+          "name": "taken",
+          "line": 430
         },
         {
-          "name": "items",
-          "line": 621
+          "name": "undo",
+          "line": 446
         },
         {
-          "name": "addRemote",
-          "line": 631
-        },
-        {
-          "name": "applyRemote",
-          "line": 637
-        },
-        {
-          "name": "split",
-          "line": 643
-        },
-        {
-          "name": "length",
-          "line": 648
-        },
-        {
-          "name": "pick",
-          "line": 658
+          "name": "redo",
+          "line": 451
         },
         {
           "name": "target",
-          "line": 659
+          "line": 457
         },
         {
-          "name": "absolute",
-          "line": 660
+          "name": "typing",
+          "line": 458
         },
         {
-          "name": "hasPayload",
-          "line": 677
+          "name": "key",
+          "line": 474
         },
         {
-          "name": "types",
-          "line": 678
+          "name": "command",
+          "line": 475
         },
         {
-          "name": "rowDragStart",
-          "line": 683
+          "name": "openMoveTime",
+          "line": 494
         },
         {
-          "name": "uids",
-          "line": 684
+          "name": "first",
+          "line": 495
         },
         {
-          "name": "dragOverRow",
-          "line": 694
+          "name": "moveToTime",
+          "line": 501
         },
         {
-          "name": "target",
-          "line": 701
-        },
-        {
-          "name": "rect",
-          "line": 702
-        },
-        {
-          "name": "dragOverEnd",
-          "line": 711
-        },
-        {
-          "name": "dragEnd",
-          "line": 720
-        },
-        {
-          "name": "drop",
-          "line": 725
-        },
-        {
-          "name": "index",
-          "line": 726
-        },
-        {
-          "name": "media",
-          "line": 727
-        },
-        {
-          "name": "folder",
-          "line": 728
-        },
-        {
-          "name": "uid",
-          "line": 729
-        },
-        {
-          "name": "uids",
-          "line": 749
-        },
-        {
-          "name": "items",
-          "line": 757
-        },
-        {
-          "name": "moving",
-          "line": 758
+          "name": "value",
+          "line": 502
         },
         {
           "name": "target",
-          "line": 759
+          "line": 511
         },
         {
-          "name": "rest",
-          "line": 766
+          "name": "taken",
+          "line": 517
         },
         {
           "name": "at",
+          "line": 518
+        },
+        {
+          "name": "markAdded",
+          "line": 528
+        },
+        {
+          "name": "itemFromFile",
+          "line": 532
+        },
+        {
+          "name": "insertAt",
+          "line": 543
+        },
+        {
+          "name": "placeIndex",
+          "line": 549
+        },
+        {
+          "name": "addFiles",
+          "line": 566
+        },
+        {
+          "name": "index",
+          "line": 567
+        },
+        {
+          "name": "addFile",
+          "line": 591
+        },
+        {
+          "name": "place",
+          "line": 592
+        },
+        {
+          "name": "index",
+          "line": 593
+        },
+        {
+          "name": "item",
+          "line": 594
+        },
+        {
+          "name": "removeItem",
+          "line": 613
+        },
+        {
+          "name": "startEdit",
+          "line": 618
+        },
+        {
+          "name": "applyEdit",
+          "line": 623
+        },
+        {
+          "name": "index",
+          "line": 628
+        },
+        {
+          "name": "items",
+          "line": 631
+        },
+        {
+          "name": "addRemote",
+          "line": 641
+        },
+        {
+          "name": "applyRemote",
+          "line": 647
+        },
+        {
+          "name": "split",
+          "line": 653
+        },
+        {
+          "name": "length",
+          "line": 658
+        },
+        {
+          "name": "pick",
+          "line": 668
+        },
+        {
+          "name": "target",
+          "line": 669
+        },
+        {
+          "name": "absolute",
+          "line": 670
+        },
+        {
+          "name": "hasPayload",
+          "line": 687
+        },
+        {
+          "name": "types",
+          "line": 688
+        },
+        {
+          "name": "rowDragStart",
+          "line": 693
+        },
+        {
+          "name": "uids",
+          "line": 694
+        },
+        {
+          "name": "dragOverRow",
+          "line": 704
+        },
+        {
+          "name": "target",
+          "line": 711
+        },
+        {
+          "name": "rect",
+          "line": 712
+        },
+        {
+          "name": "dragOverEnd",
+          "line": 721
+        },
+        {
+          "name": "dragEnd",
+          "line": 730
+        },
+        {
+          "name": "drop",
+          "line": 735
+        },
+        {
+          "name": "index",
+          "line": 736
+        },
+        {
+          "name": "media",
+          "line": 737
+        },
+        {
+          "name": "folder",
+          "line": 738
+        },
+        {
+          "name": "uid",
+          "line": 739
+        },
+        {
+          "name": "uids",
+          "line": 759
+        },
+        {
+          "name": "items",
           "line": 767
         },
         {
+          "name": "moving",
+          "line": 768
+        },
+        {
+          "name": "target",
+          "line": 769
+        },
+        {
+          "name": "rest",
+          "line": 776
+        },
+        {
+          "name": "at",
+          "line": 777
+        },
+        {
           "name": "dropClass",
-          "line": 775
+          "line": 785
         },
         {
           "name": "focusLibrary",
-          "line": 787
+          "line": 797
         },
         {
           "name": "search",
-          "line": 788
+          "line": 798
         }
       ]
     },
@@ -34404,6 +34408,12 @@
         }
       ]
     },
+    "frontend/src/composables/__tests__/player.spec.ts": {
+      "sha256": "0871c6388280b592e1c3b8fe80abe9da4be296a05dfec2b799c86a4dbd868cfb",
+      "language": "TypeScript",
+      "bytes": 1252,
+      "symbols": []
+    },
     "frontend/src/composables/__tests__/schedule.spec.ts": {
       "sha256": "e1ea3aad64446727daa2b5f2ffe23321aff8d6025cdd937ddc977f457d9282fb",
       "language": "TypeScript",
@@ -35260,9 +35270,9 @@
       ]
     },
     "frontend/src/composables/onAir.ts": {
-      "sha256": "e6e09570bc0d87ecb722adc99a7704279e533df08bfc83fa5646715ae290e6f1",
+      "sha256": "99dd17155817e58d063c934aadd245acda912be27c6a977149688ab654830619",
       "language": "TypeScript",
-      "bytes": 5819,
+      "bytes": 5791,
       "symbols": [
         {
           "name": "now",
@@ -35314,42 +35324,42 @@
         },
         {
           "name": "clipLength",
-          "line": 85
+          "line": 82
         },
         {
           "name": "clipPosition",
-          "line": 94
+          "line": 91
         },
         {
           "name": "clipRemaining",
-          "line": 95
+          "line": 92
         },
         {
           "name": "currentGroup",
-          "line": 97
+          "line": 94
         },
         {
           "name": "nextInList",
-          "line": 100
+          "line": 97
         },
         {
           "name": "nextDate",
-          "line": 114
+          "line": 111
         },
         {
           "name": "nextGroup",
-          "line": 142
+          "line": 139
         },
         {
           "name": "currentTitle",
-          "line": 145
+          "line": 142
         }
       ]
     },
     "frontend/src/composables/player.ts": {
-      "sha256": "02a8983ccae4cc4e79571b3cc04219610ca697d6cf5d06fabc02bec960dd59bc",
+      "sha256": "e55bf411ab0330f1af5a54b40baf59917e7a96b4ae179b316ed899f9fd4a393a",
       "language": "TypeScript",
-      "bytes": 5328,
+      "bytes": 5801,
       "symbols": [
         {
           "name": "LibraryFile",
@@ -35410,6 +35420,10 @@
         {
           "name": "meterPercent",
           "line": 159
+        },
+        {
+          "name": "airsAsEntry",
+          "line": 172
         }
       ]
     },
@@ -38476,9 +38490,9 @@
       ]
     },
     "frontend/src/views/PlayerView.vue": {
-      "sha256": "8cc704ba2e6a2372b90f5d571c1015ce740a3f9408c5f9449c7f6e6fe1363a51",
+      "sha256": "a95a3a40fc0f5073e95c1017379c3af6f2706c26205636ac064dfb2b1876d885",
       "language": "Vue",
-      "bytes": 12038,
+      "bytes": 12447,
       "symbols": [
         {
           "name": "authStore",
@@ -40080,9 +40094,9 @@
       ]
     },
     "qa/screenshots/capture.cjs": {
-      "sha256": "2327985d17b173731d2abbff8464f05dc26ed40e329e457581018f443f49d4dd",
+      "sha256": "a9188ade8a20f0db3c64a2e53ac776d35038ca674c311c86aeaf6a81c41f1ef4",
       "language": "Other",
-      "bytes": 15486,
+      "bytes": 15694,
       "symbols": []
     },
     "qa/screenshots/social-preview.cjs": {

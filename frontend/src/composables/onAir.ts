@@ -4,7 +4,7 @@ import utc from 'dayjs/plugin/utc.js'
 
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
-import { fileName } from '@/composables/player'
+import { airsAsEntry, fileName } from '@/composables/player'
 import { useConfig } from '@/stores/config'
 import { usePlaylist } from '@/stores/playlist'
 import { type ProgrammeGroup, useProgrammes } from '@/stores/programmes'
@@ -74,10 +74,7 @@ export function useOnAir() {
     const onAirIndex = computed(() => {
         const item = playlistStore.playlist[playlistStore.currentIndex]
 
-        return playlistStore.playoutIsRunning &&
-            viewingOnAir.value &&
-            item &&
-            item.source === playlistStore.current.source
+        return playlistStore.playoutIsRunning && viewingOnAir.value && airsAsEntry(item, playlistStore.current.source)
             ? playlistStore.currentIndex
             : -1
     })

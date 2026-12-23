@@ -33,6 +33,13 @@ one is tagged.
   buttons to end or extend a live, or to signal or cancel a break, which they
   could not use.
 
+### Fixed
+
+- While an assembled program airs, its row in the playlist is marked on air
+  and opening the Player brings it into view; the **Now** card counts its
+  time to the end of the program, as its row does, and no longer to the end
+  of the block.
+
 ## [3.9.0] - 2026-11-30
 
 ### Fixed

@@ -199,8 +199,10 @@ const screens = {
     // The playlist is built in the Player, under the air.
     async builder(page) {
         await open(page, '/player')
+        await waitForActualVideo(page, 'builder')
         const playlist = page.getByRole('region', { name: 'Playlist', exact: true })
-        await playlist.getByRole('button', { name: 'Open all', exact: true }).click()
+        await playlist.getByRole('button', { name: 'More playlist actions', exact: true }).click()
+        await playlist.getByRole('menuitem', { name: 'Open all', exact: true }).click()
         const boxes = playlist.locator('input[type=checkbox]:visible')
         await boxes.nth(1).check()
         await boxes.nth(2).check()
@@ -208,6 +210,7 @@ const screens = {
     },
     async 'program-folder'(page) {
         await open(page, '/player')
+        await waitForActualVideo(page, 'program-folder')
         const library = page.getByRole('complementary', { name: 'Library' })
         await library.getByText('Series', { exact: true }).click()
         await library
