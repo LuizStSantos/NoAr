@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "23af8c1dad086aa39ed94a7460e2f36951e6311f582822dd764f80a1abebd686",
+      "sha256": "eb80888cf10e56b7af043244c1cf7ad1cd3dba770916245c1dd2c1559559a187",
       "language": "Markdown",
-      "bytes": 91095,
+      "bytes": 91393,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -36407,6 +36407,17 @@
         }
       ]
     },
+    "frontend/src/stores/__tests__/media.spec.ts": {
+      "sha256": "6871bd571ef6c72864ef19a968fd018d56f11638433b74262b03cc8be05b2e09",
+      "language": "TypeScript",
+      "bytes": 2614,
+      "symbols": [
+        {
+          "name": "listing",
+          "line": 17
+        }
+      ]
+    },
     "frontend/src/stores/__tests__/settingsSections.spec.ts": {
       "sha256": "4479a34a89f4f82d510273ec8f6ef5a4e0867159ae0f3857b18fdaef28498680",
       "language": "TypeScript",
@@ -36475,13 +36486,17 @@
       ]
     },
     "frontend/src/stores/media.ts": {
-      "sha256": "2c3d1307cd86c35c39cb89232f0dd04ae24de17be08f39e35e46c26ef1cb8246",
+      "sha256": "8c6b0ab06bfc67cf08b6c572d9a50d6e253985fe239123097e384340479b63b1",
       "language": "TypeScript",
-      "bytes": 3821,
+      "bytes": 4470,
       "symbols": [
         {
           "name": "useMedia",
-          "line": 13
+          "line": 19
+        },
+        {
+          "name": "latest",
+          "line": 57
         }
       ]
     },

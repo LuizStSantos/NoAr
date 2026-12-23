@@ -41,6 +41,10 @@ one is tagged.
   and opening the Player brings it into view; the **Now** card counts its
   time to the end of the program, as its row does, and no longer to the end
   of the block.
+- Storage no longer drops a file it has just shown. A folder listing that
+  started before an upload finished could answer after the newer one and
+  hide the new file until the page was reloaded; a slow listing could also
+  show a folder the user had already left. The older answer is now ignored.
 
 ### Security
 
