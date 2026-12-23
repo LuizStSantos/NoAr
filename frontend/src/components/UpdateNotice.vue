@@ -5,7 +5,10 @@ import { useI18n } from 'vue-i18n'
 import { useConfig } from '@/stores/config'
 import { useUpdates } from '@/stores/updates'
 
-/** A new version is out: shown to global admins until they hide it. */
+/**
+ * For global admins: the update check cannot reach GitHub because the server
+ * has no DNS server, or a new version is out (until they hide it).
+ */
 const { t, locale } = useI18n()
 const configStore = useConfig()
 const updates = useUpdates()
@@ -40,7 +43,18 @@ const detail = computed(() => {
 </script>
 <template>
     <div
-        v-if="updates.showNotice"
+        v-if="updates.dnsMissing"
+        role="alert"
+        class="bg-warning/10 border border-warning/50 rounded-xl px-4 py-3 flex flex-wrap items-center gap-x-3.5 gap-y-2.5"
+    >
+        <i class="bi bi-exclamation-triangle text-warning" aria-hidden="true" />
+        <span class="flex-[1_1_400px] min-w-0 font-semibold">{{ t('settings.updates.dnsNotice') }}</span>
+        <RouterLink :to="{ name: 'settings-updates', query: { channel: channelId } }" class="btn-main">
+            {{ t('settings.updates.dnsNoticeOpen') }}
+        </RouterLink>
+    </div>
+    <div
+        v-else-if="updates.showNotice"
         role="status"
         class="bg-accent-soft border border-accent/60 rounded-xl px-4 py-3 flex flex-wrap items-center gap-x-3.5 gap-y-2.5"
     >

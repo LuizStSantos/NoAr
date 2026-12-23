@@ -2728,6 +2728,11 @@ export default {
             newest: 'it is the newest version',
             latestIs: 'the newest published one is {commit}',
             checkFailed: 'The last check failed: {error}',
+            dnsMissing: 'This server has no DNS server',
+            dnsMissingText:
+                'NoAr cannot find GitHub by name: Docker gave its container no DNS server, so other names fail too, such as an S3 server or a live given by name. Docker takes the DNS servers of the server (its /etc/resolv.conf) when NoAr starts, and a server that started NoAr before its network was ready leaves it with none.',
+            dnsMissingFix:
+                'docker restart noar fixes it until the next reboot. For good: give the noar service its DNS servers with dns: (in docker-compose.override.yml with NDI) and run docker compose up -d. See docs/docker.md, "No DNS server".',
             checkNow: 'Check now',
             foundNew: 'There is a new version.',
             upToDate: 'NoAr is on the newest version.',
@@ -2780,6 +2785,8 @@ export default {
             noticeChanges: '1 change | {count} changes',
             noticeOpen: 'See the update',
             noticeHide: 'Hide until the next version',
+            dnsNotice: 'NoAr cannot look for new versions: this server has no DNS server',
+            dnsNoticeOpen: 'See how to fix it',
         },
         server: {
             intro: 'Shared by every channel. Only global admins see this page.',

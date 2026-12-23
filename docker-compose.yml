@@ -53,6 +53,12 @@ services:
     #   - /dev/blackmagic:/dev/blackmagic
     #   - /dev/video0:/dev/video0
     #   - /dev/snd:/dev/snd
+    # DNS servers for NoAr, your network's first. Without them Docker takes
+    # the server's when NoAr starts, none if its network was not ready yet
+    # (see docs/docker.md, "No DNS server").
+    # dns:
+    #   - 192.168.1.1
+    #   - 1.1.1.1
     # NDI: run `sudo sh docker/ndi/enable-ndi.sh` (see docs/ndi.md); it
     # writes docker-compose.override.yml instead of changing this file.
     ports:

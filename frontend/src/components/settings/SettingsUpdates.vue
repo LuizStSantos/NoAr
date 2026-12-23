@@ -307,6 +307,19 @@ async function copy(text: string) {
                 <span v-if="status?.error" class="text-[13px] text-on-air-text" role="status">
                     {{ t('settings.updates.checkFailed', { error: status.error }) }}
                 </span>
+                <div
+                    v-if="updates.dnsMissing"
+                    class="mt-2 flex flex-col gap-1 rounded-field border border-warning/50 bg-warning/10 px-3.5 py-2.5 text-[14px]"
+                    role="alert"
+                >
+                    <span class="font-semibold">
+                        <i class="bi bi-exclamation-triangle me-1" aria-hidden="true" />{{
+                            t('settings.updates.dnsMissing')
+                        }}
+                    </span>
+                    <span>{{ t('settings.updates.dnsMissingText') }}</span>
+                    <span>{{ t('settings.updates.dnsMissingFix') }}</span>
+                </div>
             </div>
             <button type="button" class="btn-quiet" :disabled="updates.checking" @click="check">
                 <span v-if="updates.checking" class="loading loading-spinner loading-xs" aria-hidden="true" />

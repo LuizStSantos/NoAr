@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "eb80888cf10e56b7af043244c1cf7ad1cd3dba770916245c1dd2c1559559a187",
+      "sha256": "0a2b98c181e83ec54dbb3b18688663afe3831d44b1257912825895e4b6aa7421",
       "language": "Markdown",
-      "bytes": 91393,
+      "bytes": 92032,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -11887,177 +11887,189 @@
       ]
     },
     "backend/app/src/utils/update.rs": {
-      "sha256": "979895f44af2bfa126004e0ebd4af1c8a27b672a8c0f6550568e172e78fc09d1",
+      "sha256": "3a8a470dd88e1f02c5b1444c2380190ed465b00c7dafa381f78b0f1960b74181",
       "language": "Rust",
-      "bytes": 18576,
+      "bytes": 22024,
       "symbols": [
         {
           "name": "installed_commit",
-          "line": 41
+          "line": 48
         },
         {
           "name": "repository",
-          "line": 47
+          "line": 54
         },
         {
           "name": "UpdateStatus",
-          "line": 57
+          "line": 64
         },
         {
           "name": "Release",
-          "line": 83
+          "line": 93
         },
         {
           "name": "Change",
-          "line": 98
+          "line": 108
         },
         {
           "name": "Checked",
-          "line": 105
+          "line": 115
         },
         {
           "name": "status",
-          "line": 128
+          "line": 139
         },
         {
           "name": "is_available",
-          "line": 151
+          "line": 163
         },
         {
           "name": "checked_ago",
-          "line": 159
+          "line": 171
         },
         {
           "name": "check",
-          "line": 168
+          "line": 180
         },
         {
           "name": "spawn_checker",
-          "line": 205
+          "line": 219
         },
         {
           "name": "Found",
-          "line": 229
+          "line": 243
         },
         {
           "name": "LatestRelease",
-          "line": 236
+          "line": 250
         },
         {
           "name": "tag_version",
-          "line": 241
+          "line": 255
         },
         {
           "name": "WorkflowRuns",
-          "line": 246
+          "line": 260
         },
         {
           "name": "WorkflowRun",
-          "line": 251
+          "line": 265
         },
         {
           "name": "Comparison",
-          "line": 257
+          "line": 271
         },
         {
           "name": "ComparedCommit",
-          "line": 268
+          "line": 282
         },
         {
           "name": "CommitDetail",
-          "line": 274
+          "line": 288
         },
         {
           "name": "CommitSignature",
-          "line": 280
+          "line": 294
         },
         {
           "name": "CommitInfo",
-          "line": 285
+          "line": 299
         },
         {
           "name": "find_newest",
-          "line": 289
+          "line": 303
         },
         {
           "name": "release",
-          "line": 370
+          "line": 384
         },
         {
           "name": "installed_time",
-          "line": 412
+          "line": 426
         },
         {
           "name": "with_causes",
-          "line": 425
+          "line": 439
         },
         {
           "name": "get_json",
-          "line": 443
+          "line": 457
         },
         {
-          "name": "same_commit",
-          "line": 467
-        },
-        {
-          "name": "millis",
-          "line": 477
-        },
-        {
-          "name": "tests",
+          "name": "dns_missing",
           "line": 484
         },
         {
-          "name": "comparison",
-          "line": 487
+          "name": "has_dns_server",
+          "line": 505
         },
         {
-          "name": "changes_are_listed_newest_first_by_their_first_line",
-          "line": 507
+          "name": "same_commit",
+          "line": 519
         },
         {
-          "name": "a_long_list_keeps_its_count",
-          "line": 524
+          "name": "millis",
+          "line": 529
         },
         {
-          "name": "without_a_comparison_the_release_links_its_commit",
+          "name": "tests",
           "line": 536
         },
         {
+          "name": "comparison",
+          "line": 539
+        },
+        {
+          "name": "changes_are_listed_newest_first_by_their_first_line",
+          "line": 559
+        },
+        {
+          "name": "a_long_list_keeps_its_count",
+          "line": 576
+        },
+        {
+          "name": "without_a_comparison_the_release_links_its_commit",
+          "line": 588
+        },
+        {
           "name": "short_and_full_commits_match",
-          "line": 545
+          "line": 597
         },
         {
           "name": "a_failed_request_says_why",
-          "line": 555
+          "line": 607
         },
         {
           "name": "Outer",
-          "line": 564
+          "line": 616
         },
         {
           "name": "std",
-          "line": 565
+          "line": 617
         },
         {
           "name": "fmt",
-          "line": 566
+          "line": 618
         },
         {
           "name": "std",
-          "line": 570
+          "line": 622
         },
         {
           "name": "source",
-          "line": 571
+          "line": 623
+        },
+        {
+          "name": "a_resolv_conf_gives_a_dns_server_only_with_its_address",
+          "line": 636
         },
         {
           "name": "a_release_tag_names_its_version",
-          "line": 584
+          "line": 665
         },
         {
           "name": "github_times_become_milliseconds",
-          "line": 590
+          "line": 671
         }
       ]
     },
@@ -13334,9 +13346,9 @@
       ]
     },
     "backend/app/tests/api/server.rs": {
-      "sha256": "57c8a3808b765f465aab20a839f91351f71d27fba4779549680fde383c43db23",
+      "sha256": "770fc4b978c2eb3e2cfebcc4b5baccbec9c0548a23336966d87bf7825ca094c1",
       "language": "Rust",
-      "bytes": 6418,
+      "bytes": 6524,
       "symbols": [
         {
           "name": "request",
@@ -13364,11 +13376,11 @@
         },
         {
           "name": "an_update_is_scheduled_on_the_server_clock_and_cancelled",
-          "line": 165
+          "line": 167
         },
         {
           "name": "installing_needs_the_updater",
-          "line": 220
+          "line": 222
         }
       ]
     },
@@ -24204,9 +24216,9 @@
       ]
     },
     "docker-compose.yml": {
-      "sha256": "3e31c36153b914d4ff48f366b45d20ad158f20c42194d9dfada36a701b3fd86d",
+      "sha256": "f37a80bce47eb35604ec2b52c8a1f7ab7a54777f4f3a0cf467f8d80b90f7e469",
       "language": "YAML",
-      "bytes": 3702,
+      "bytes": 3949,
       "symbols": []
     },
     "docker/gstreamer/build.sh": {
@@ -24216,9 +24228,9 @@
       "symbols": []
     },
     "docker/ndi/enable-ndi.sh": {
-      "sha256": "437c967fd48ec6f14264a8271656f993cbd035249bf9ea7480c3e082ba9fcda5",
+      "sha256": "c226c8b32d03aa171412cdd66a29bed7bf6dc5f5b04981571e2e7c66d4776742",
       "language": "Shell",
-      "bytes": 7525,
+      "bytes": 9149,
       "symbols": []
     },
     "docker/runtime/entrypoint.sh": {
@@ -24258,9 +24270,9 @@
       "symbols": []
     },
     "docs/api.md": {
-      "sha256": "4310ef575e60cc4d4baacdc43e393e447bb412de9d9769ae7e9063628bd662fc",
+      "sha256": "8f5729ed3d7ec4a2ce35017807f67ddb6696bfcbc0dac5763637ed148ed9a1b1",
       "language": "Markdown",
-      "bytes": 84539,
+      "bytes": 84610,
       "symbols": []
     },
     "docs/closed_captions.md": {
@@ -24282,9 +24294,9 @@
       "symbols": []
     },
     "docs/docker.md": {
-      "sha256": "d44a84300e6a4ca4f1c962cd3f6209e337519ffa06b88c6c8fab54a20c6a9786",
+      "sha256": "3bbb6b6123922adf208692fe5115acb6fb9ec671251b7abbdf6a9dd289d3d4b0",
       "language": "Markdown",
-      "bytes": 20817,
+      "bytes": 22410,
       "symbols": []
     },
     "docs/external_tasks.md": {
@@ -24342,9 +24354,9 @@
       "symbols": []
     },
     "docs/ndi.md": {
-      "sha256": "9743afb1c4e33677221cf95ce430393960404562672df585062b12a9e0aa5992",
+      "sha256": "d36541d0e62956a9fda98cc4a8a5dbaac570bb5921e67263dda2262c87dc0ba2",
       "language": "Markdown",
-      "bytes": 5295,
+      "bytes": 6065,
       "symbols": []
     },
     "docs/notifications.md": {
@@ -24693,45 +24705,45 @@
       ]
     },
     "frontend/src/components/UpdateNotice.vue": {
-      "sha256": "d553055de32bdc20835f73d57239526feb6d0af82cecdbf290d389e3aa468d6b",
+      "sha256": "bbd185b88c236d99934b4fe66a455bc738fa140f6f8a509f989fb8618c2750a7",
       "language": "Vue",
-      "bytes": 2250,
+      "bytes": 2909,
       "symbols": [
         {
           "name": "configStore",
-          "line": 10
-        },
-        {
-          "name": "updates",
-          "line": 11
-        },
-        {
-          "name": "latest",
           "line": 13
         },
         {
-          "name": "channelId",
+          "name": "updates",
           "line": 14
         },
         {
-          "name": "detail",
+          "name": "latest",
           "line": 16
         },
         {
-          "name": "parts",
+          "name": "channelId",
           "line": 17
         },
         {
-          "name": "published",
-          "line": 18
-        },
-        {
-          "name": "count",
+          "name": "detail",
           "line": 19
         },
         {
-          "name": "date",
+          "name": "parts",
+          "line": 20
+        },
+        {
+          "name": "published",
+          "line": 21
+        },
+        {
+          "name": "count",
           "line": 22
+        },
+        {
+          "name": "date",
+          "line": 25
         }
       ]
     },
@@ -31957,9 +31969,9 @@
       ]
     },
     "frontend/src/components/settings/SettingsUpdates.vue": {
-      "sha256": "41f4414527be498aa3ce283e9f208dd22a3bf63e12e832565768f8ccd12e0951",
+      "sha256": "a64c872d1ca06d198c2a5d86e3049502da34abdbfa454e59b017bd877da5744f",
       "language": "Vue",
-      "bytes": 17639,
+      "bytes": 18319,
       "symbols": [
         {
           "name": "indexStore",
@@ -36374,15 +36386,15 @@
       "symbols": []
     },
     "frontend/src/locales/en-US.ts": {
-      "sha256": "35c174e8d6a53262eadd3f23513b55e054dbf4b5248a3b71fb38958527a20a37",
+      "sha256": "f4f4f50db50a14fbd7d85eceac5f02ed3602935ebdcf94a34e557f6a9b7121a9",
       "language": "TypeScript",
-      "bytes": 135025,
+      "bytes": 135843,
       "symbols": []
     },
     "frontend/src/locales/pt-BR.ts": {
-      "sha256": "00c03785c7a79eff9d91dc7d96f6e72cb174b5954489841f03ceca4e12c41090",
+      "sha256": "bce2e0b8d85e42cb59375fc5dfcef0436522bcfb70322985e1463a33fa281fd1",
       "language": "TypeScript",
-      "bytes": 140776,
+      "bytes": 141687,
       "symbols": []
     },
     "frontend/src/main.ts": {
@@ -36423,6 +36435,17 @@
       "language": "TypeScript",
       "bytes": 2263,
       "symbols": []
+    },
+    "frontend/src/stores/__tests__/updates.spec.ts": {
+      "sha256": "6f7c2a5c0ae4fd9f23e6ad945ed5af4c49d9725f5e796e9745bda3609a2580b7",
+      "language": "TypeScript",
+      "bytes": 2123,
+      "symbols": [
+        {
+          "name": "status",
+          "line": 11
+        }
+      ]
     },
     "frontend/src/stores/auth.ts": {
       "sha256": "a2815e59d67130d3d0dab3cb663c1002f0859580d50c50dd9283f95b33bae858",
@@ -36693,9 +36716,9 @@
       ]
     },
     "frontend/src/stores/updates.ts": {
-      "sha256": "65664f082faa8783def02037a33dd1dd5aa3fcd47e737e50be08687a8da0929c",
+      "sha256": "aa1b7443cf01a6e6c6627be81fcf760fa8a61af471bb7ce626a1c136d2e49e4a",
       "language": "TypeScript",
-      "bytes": 3566,
+      "bytes": 3774,
       "symbols": [
         {
           "name": "useUpdates",
@@ -36722,40 +36745,44 @@
           "line": 23
         },
         {
-          "name": "load",
+          "name": "dnsMissing",
           "line": 25
         },
         {
+          "name": "load",
+          "line": 27
+        },
+        {
           "name": "watchStatus",
-          "line": 38
+          "line": 40
         },
         {
           "name": "check",
-          "line": 44
+          "line": 46
         },
         {
           "name": "saveSettings",
-          "line": 55
+          "line": 57
         },
         {
           "name": "install",
-          "line": 64
+          "line": 66
         },
         {
           "name": "schedule",
-          "line": 69
+          "line": 71
         },
         {
           "name": "cancelSchedule",
-          "line": 77
+          "line": 79
         },
         {
           "name": "dismiss",
-          "line": 81
+          "line": 83
         },
         {
           "name": "readDismissed",
-          "line": 113
+          "line": 116
         }
       ]
     },
@@ -37301,9 +37328,9 @@
       ]
     },
     "frontend/src/types/update.d.ts": {
-      "sha256": "8f8a454531b4f2e88f5e67547c85d569802e5c709f1f2596898ab98ed9159d37",
+      "sha256": "9b20b8c70e2f49ec130493423d40f75438956981c8013ae7cf4249ef02844210",
       "language": "TypeScript",
-      "bytes": 1616,
+      "bytes": 1749,
       "symbols": [
         {
           "name": "UpdateChange",
@@ -40006,6 +40033,17 @@
         {
           "name": "opacity",
           "line": 168
+        }
+      ]
+    },
+    "qa/e2e/tests/update-dns.spec.ts": {
+      "sha256": "37f0bb4843264b41b1540ebb19e1015f56f88fbf87c32c0ded828b0786d1f322",
+      "language": "TypeScript",
+      "bytes": 2129,
+      "symbols": [
+        {
+          "name": "failedCheck",
+          "line": 9
         }
       ]
     },

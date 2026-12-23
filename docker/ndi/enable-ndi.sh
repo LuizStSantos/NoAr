@@ -20,6 +20,9 @@
 #                      installed in --runtime-dir (no download, no sudo needed
 #                      if the folder is writable).
 #   --no-compose       Install the runtime only.
+#   --dns ADDRESS      A DNS server for NoAr; repeat for more (up to 3).
+#                      Default: the servers of /etc/resolv.conf now, plus
+#                      1.1.1.1 as a fallback.
 #
 # Nothing in the NoAr image changes: the NDI elements are already in it and
 # NoAr enables NDI when it finds the runtime at start.
@@ -31,6 +34,9 @@ sdk=
 compose_file=docker-compose.override.yml
 write_compose=1
 install_runtime=1
+dns_servers=
+# Used when the server lists fewer than three DNS servers.
+FALLBACK_DNS=1.1.1.1
 
 fail() {
     printf 'enable-ndi: %s\n' "$*" >&2
@@ -48,7 +54,8 @@ while [ $# -gt 0 ]; do
         --compose-file) compose_file=${2:?--compose-file needs a file}; shift 2 ;;
         --compose-only) install_runtime=0; shift ;;
         --no-compose) write_compose=0; shift ;;
-        -h | --help) sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        --dns) dns_servers="$dns_servers ${2:?--dns needs an address}"; shift 2 ;;
+        -h | --help) sed -n '2,28p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) fail "unknown option $1 (see --help)" ;;
     esac
 done
@@ -141,6 +148,22 @@ if [ "$write_compose" -eq 1 ]; then
             fail "Docker Compose $compose_version is too old; NDI needs 2.24 or newer"
         fi
     fi
+    # On the server's network Docker copies /etc/resolv.conf when NoAr
+    # starts: a server that starts NoAr before its network has written the
+    # file leaves NoAr without DNS. Fixed servers do not depend on that.
+    if [ -z "$dns_servers" ]; then
+        # glibc reads up to three; a zone (fe80::1%eth0) is not valid here.
+        dns_servers=$(awk '$1 == "nameserver" && $2 != "" && $2 !~ /%/ { print $2 }' /etc/resolv.conf 2>/dev/null |
+            head -n 3 | tr '\n' ' ')
+        if [ "$(printf '%s\n' $dns_servers | grep -c .)" -lt 3 ] &&
+            ! printf '%s\n' $dns_servers | grep -qxF "$FALLBACK_DNS"; then
+            dns_servers="$dns_servers $FALLBACK_DNS"
+        fi
+        [ "$dns_servers" != " $FALLBACK_DNS" ] ||
+            echo "warning: /etc/resolv.conf lists no DNS server now; NoAr gets $FALLBACK_DNS only (see --dns)"
+    fi
+    [ "$(printf '%s\n' $dns_servers | grep -c .)" -le 3 ] || fail "--dns takes up to 3 servers"
+    dns_lines=$(printf '      - %s\n' $dns_servers)
     cat >"$compose_file" <<EOF
 # Written by docker/ndi/enable-ndi.sh: NDI for NoAr (see docs/ndi.md).
 # NDI finds sources through mDNS, so NoAr uses the server's network; its web
@@ -158,6 +181,11 @@ services:
       # The NDI library announces sources through the server's avahi-daemon,
       # which it reaches over the system D-Bus.
       - /run/dbus:/run/dbus:ro
+    # DNS servers taken when this file was written: Docker would otherwise
+    # copy the server's /etc/resolv.conf at start, empty if the network was
+    # not ready yet. To change them: run the script again, or edit them here.
+    dns:
+$dns_lines
   # Settings > Updates keeps working: the updater answers on the server only.
   noar-updater:
     ports:

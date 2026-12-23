@@ -11,6 +11,23 @@ one is tagged.
 
 ## [Unreleased]
 
+## [3.11.0] - 2026-12-23
+
+### Added
+
+- *Settings › Updates* and the global admin's home page say when the update
+  check failed because the server has no DNS server, and how to fix it. The
+  update status has `dns_missing` for it.
+- `docker/ndi/enable-ndi.sh --dns ADDRESS` sets NoAr's DNS servers.
+
+### Fixed
+
+- With NDI, NoAr no longer loses DNS when the server starts it before its
+  network is ready: `docker/ndi/enable-ndi.sh` writes the server's DNS
+  servers, plus `1.1.1.1`, in `docker-compose.override.yml`. Run it again with
+  `--compose-only` to add them to an override it wrote before. See
+  [Docker › No DNS server](docs/docker.md#no-dns-server).
+
 ## [3.10.0] - 2026-12-23
 
 ### Changed
@@ -1703,7 +1720,8 @@ adds and changes.
   on air no longer airs in its old form.
 - The playout keeps running when a scheduled live starts or stops.
 
-[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.10.0...HEAD
+[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.11.0...HEAD
+[3.11.0]: https://github.com/LuizStSantos/NoAr/compare/v3.10.0...v3.11.0
 [3.10.0]: https://github.com/LuizStSantos/NoAr/compare/v3.9.0...v3.10.0
 [3.9.0]: https://github.com/LuizStSantos/NoAr/compare/v3.8.1...v3.9.0
 [3.8.1]: https://github.com/LuizStSantos/NoAr/compare/v3.8.0...v3.8.1

@@ -123,6 +123,45 @@ NoAr does not host RTMP/SRT input listeners. Publish sources to MediaMTX or
 another ingest server, then configure their client URLs as scheduled lives in
 NoAr. These outgoing connections need no published input port on NoAr.
 
+## No DNS server
+
+NoAr looks up every name it reaches: GitHub for the update check, an S3
+server, and a live, an output or a mail server given by name. Docker gives the
+container its DNS servers once, when the container starts. On the server's
+network (`network_mode: host`, as with [NDI](ndi.md)) it copies the server's
+`/etc/resolv.conf`; on a Compose network its own resolver keeps the servers
+that file lists. If the server's network writes that file only after Docker
+has started NoAr (`dhcpcd` after a reboot, for example), NoAr is left with
+none until the container starts again. The update check then fails with
+`dns error ... Temporary failure in name resolution`, and *Settings › Updates*
+and the home page say that the server has no DNS server.
+
+To see it, on the server:
+
+```sh
+docker exec noar sh -c 'grep nameserver /etc/resolv.conf; getent hosts api.github.com'
+```
+
+No `nameserver` line and no address means that NoAr has no DNS server.
+`docker restart noar` takes the servers the server has now, until the next
+reboot. To fix it for good, give the `noar` service its DNS servers, your
+network's first (often the router) and a public one after it, then run
+`docker compose up -d`:
+
+```yaml
+services:
+  noar:
+    dns:
+      - 192.168.1.1
+      - 1.1.1.1
+```
+
+Public servers alone do not know the names of your own network (such as
+`mediamtx.lan`), so list your network's first. With NDI,
+`docker/ndi/enable-ndi.sh` writes these lines in `docker-compose.override.yml`
+itself; an override written by an older version gets them when the script
+runs again with `--compose-only`.
+
 ## Container health
 
 `docker ps` shows the NoAr container as `healthy` while its web server
