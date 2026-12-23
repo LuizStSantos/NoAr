@@ -11,6 +11,8 @@ one is tagged.
 
 ## [Unreleased]
 
+## [3.10.0] - 2026-12-23
+
 ### Changed
 
 - The Player now holds the day's playlist: the library and the playlist sit
@@ -1683,7 +1685,8 @@ adds and changes.
   on air no longer airs in its old form.
 - The playout keeps running when a scheduled live starts or stops.
 
-[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.9.0...HEAD
+[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.10.0...HEAD
+[3.10.0]: https://github.com/LuizStSantos/NoAr/compare/v3.9.0...v3.10.0
 [3.9.0]: https://github.com/LuizStSantos/NoAr/compare/v3.8.1...v3.9.0
 [3.8.1]: https://github.com/LuizStSantos/NoAr/compare/v3.8.0...v3.8.1
 [3.8.0]: https://github.com/LuizStSantos/NoAr/compare/v3.7.0...v3.8.0

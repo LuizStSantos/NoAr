@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "00300e54e034b1f55cba1f22b34b63fa336d3a5a363ed281e36ae97896caa840",
+      "sha256": "c0346edc19b106ae74b4ca4974e8e3452491537ad8107104524a270491b55263",
       "language": "Markdown",
-      "bytes": 90264,
+      "bytes": 90363,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -1017,9 +1017,9 @@
       "symbols": []
     },
     "Cargo.toml": {
-      "sha256": "1d3ab4f1365aed6b62d0acce58181cd3a171417acda617737d766e0ac7bcb65a",
+      "sha256": "6abeb095dc833279d4115d82987f9630e7c3bc68a002f9039945c546c86a6c69",
       "language": "TOML",
-      "bytes": 1223,
+      "bytes": 1224,
       "symbols": []
     },
     "Dockerfile": {
@@ -39520,15 +39520,15 @@
       "symbols": []
     },
     "package-lock.json": {
-      "sha256": "0aa1bb3ffd56e86e07274a9baa0deb63afc7b7df1822b9e83e7d94995d2636af",
+      "sha256": "e87cb2fa4a1ab3897134fe0f9b3e3465187b901aa24dec2c526adf9e7d415836",
       "language": "JSON",
-      "bytes": 227847,
+      "bytes": 227849,
       "symbols": []
     },
     "package.json": {
-      "sha256": "bcd541c8d39b0e254eb8c73c52b04a6ac43422e7e9fcc1ec2b944cdebf310e2a",
+      "sha256": "2000a0f376bdc876c259d65c02aeb9e0d97840156c5c82b67e14214ac44d7084",
       "language": "JSON",
-      "bytes": 1581,
+      "bytes": 1582,
       "symbols": []
     },
     "qa/architecture/check.py": {
