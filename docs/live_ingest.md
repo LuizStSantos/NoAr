@@ -24,6 +24,15 @@ GStreamer's `uridecodebin3` and adaptive `hlsdemux2`; `audiorate` normalizes
 incoming audio timestamps before the common playout timeline. It preserves
 continuous samples through small FLV/PCR timestamp differences while normal
 source-loss and output continuity handling remain active.
+
+Prefer SRT or RTSP to HLS for a live. GStreamer 1.26's `hlsdemux2` can abort
+the whole NoAr process when a server answers two playlist requests about
+1 ms apart ([GStreamer issue 5551](https://gitlab.freedesktop.org/gstreamer/gstreamer/-/issues/5551)).
+The channel then goes off air until Docker restarts the container. This
+happened in testing with MediaMTX's HLS, which also offers every path over
+SRT and RTSP. The older `hlsdemux` is no way out: it does not read MediaMTX's
+fMP4 HLS. [Issue 68](https://github.com/LuizStSantos/NoAr/issues/68) follows
+the fix.
 The Scheduler explicitly marks live events during preloading, including HTTP
 URLs. This keeps HLS at the live edge without treating ordinary HTTP video
 files as live or losing the event's live context when an input is reopened.
@@ -31,6 +40,14 @@ files as live or losing the event's live context when an input is reopened.
 NoAr's SRT client defaults to caller mode. Do not put `mode=listener`, `listen=1`
 or RTMP listener options in a live source. For saved SRT URL options, legacy
 latency values remain in microseconds and are converted to GStreamer's units.
+
+An SRT live whose address sets no `latency` is read with 1 s of latency, so
+packets lost on the way can be sent again in time. GStreamer's own default,
+125 ms, is too short for most internet links: there the live's picture breaks
+up and stutters. Set `latency` (in microseconds) in the address to choose
+another value, for example `srt://media.example.com:8890?streamid=read:live&latency=2000000`
+for 2 s on a poor link, or a lower one on a local network. The encoder's link
+to the ingest server has its own latency, set on the encoder.
 Stream IDs and passphrases are URL-encoded when passed to the native plugin.
 
 The output encoder, muxer and transport stay open while input pipelines change.
