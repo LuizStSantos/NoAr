@@ -33,6 +33,9 @@ See [Scheduler](scheduler.md) for how lives are set up and timed.
   long it waits for data from a publisher.
 - **For NoAr**, a longer `retry_seconds` on the live event waits longer for
   the signal before giving the air back to the programme.
+- **Between the ingest server and NoAr**, NoAr reads an SRT live with 1 s of
+  latency unless its address sets `latency` (in microseconds). A live that
+  still breaks up over a poor link can take more, such as `latency=2000000`.
 
 ## Testing it
 

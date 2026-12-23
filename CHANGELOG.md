@@ -11,6 +11,21 @@ one is tagged.
 
 ## [Unreleased]
 
+### Fixed
+
+- An **SRT live** no longer breaks up and stutters over an internet link with
+  some packet loss. NoAr read SRT with GStreamer's 125 ms of latency, too short
+  for lost packets to be sent again; a live whose address sets no `latency` is
+  now read with 1 s. An address that sets `latency` keeps its own value
+  ([External live sources](docs/live_ingest.md)).
+
+### Documentation
+
+- [External live sources](docs/live_ingest.md) advises SRT or RTSP over HLS
+  for a live: GStreamer 1.26's HLS demuxer can abort NoAr when a server
+  answers two playlist requests about 1 ms apart, as happened in testing with
+  MediaMTX's HLS.
+
 ## [3.11.1] - 2026-12-23
 
 ### Fixed

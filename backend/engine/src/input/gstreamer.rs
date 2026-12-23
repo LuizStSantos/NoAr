@@ -733,6 +733,30 @@ pub(crate) fn ndi_source_name(path: &str) -> Result<Option<String>> {
     Ok(Some(name.to_owned()))
 }
 
+/// The latency an SRT source is read with when its address sets none, in
+/// microseconds like the address's own option. GStreamer's srtsrc waits only
+/// 125 ms for a lost packet to be sent again: over the internet, packets
+/// then come too late, and the picture of the live breaks up and stutters.
+const SRT_READ_LATENCY_US: &str = "1000000";
+
+/// `options` with [`SRT_READ_LATENCY_US`] when neither they nor the address
+/// set a latency.
+fn with_srt_read_latency(
+    path: &str,
+    options: &BTreeMap<String, String>,
+) -> BTreeMap<String, String> {
+    let sets_latency = |name: &str| matches!(name, "latency" | "rcvlatency" | "peerlatency");
+    let in_address =
+        Url::parse(path).is_ok_and(|uri| uri.query_pairs().any(|(name, _)| sets_latency(&name)));
+    let mut options = options.clone();
+
+    if !in_address && !options.keys().any(|name| sets_latency(name)) {
+        options.insert("latency".to_string(), SRT_READ_LATENCY_US.to_string());
+    }
+
+    options
+}
+
 fn source_uri(
     path: &str,
     options: &BTreeMap<String, String>,
@@ -741,8 +765,9 @@ fn source_uri(
         .get(..6)
         .is_some_and(|prefix| prefix.eq_ignore_ascii_case("srt://"))
     {
+        let options = with_srt_read_latency(path, options);
         let normalized =
-            crate::output::link::normalize_srt_uri(path, options).map_err(anyhow::Error::msg)?;
+            crate::output::link::normalize_srt_uri(path, &options).map_err(anyhow::Error::msg)?;
         let uri = Url::parse(&normalized)?;
         ensure!(
             uri.query_pairs()
@@ -1163,6 +1188,39 @@ mod tests {
         assert_eq!(ndi_source_name("srt://10.0.0.5:9000").unwrap(), None);
         assert_eq!(ndi_source_name("/media/clip.mp4").unwrap(), None);
         assert!(ndi_source_name("ndi://").is_err());
+    }
+
+    #[test]
+    fn an_srt_live_is_read_with_a_second_of_latency_unless_its_address_sets_one() {
+        let query = |path: &str, options: &BTreeMap<String, String>| {
+            let (uri, _) = source_uri(path, options).unwrap();
+            Url::parse(&uri)
+                .unwrap()
+                .query_pairs()
+                .filter(|(name, _)| name.ends_with("latency"))
+                .map(|(name, value)| format!("{name}={value}"))
+                .collect::<Vec<_>>()
+        };
+        let none = BTreeMap::new();
+
+        assert_eq!(
+            query("srt://127.0.0.1:8890?streamid=read:live", &none),
+            ["latency=1000"]
+        );
+        // Microseconds in the address, as NoAr has always read them.
+        assert_eq!(
+            query(
+                "srt://127.0.0.1:8890?streamid=read:live&latency=200000",
+                &none
+            ),
+            ["latency=200"]
+        );
+        assert_eq!(
+            query("srt://127.0.0.1:8890?rcvlatency=300000", &none),
+            ["rcvlatency=300"]
+        );
+        let configured = BTreeMap::from([("latency".to_string(), "2500000".to_string())]);
+        assert_eq!(query("srt://127.0.0.1:8890", &configured), ["latency=2500"]);
     }
 
     #[test]
