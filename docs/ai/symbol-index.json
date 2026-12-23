@@ -27092,6 +27092,12 @@
         }
       ]
     },
+    "frontend/src/components/player/AudioMeterBars.vue": {
+      "sha256": "84612d2b75c77e803e36fb22eae10df8c8fd1a17db9cb5b5e123fb603aa62797",
+      "language": "Vue",
+      "bytes": 1252,
+      "symbols": []
+    },
     "frontend/src/components/player/BreakStrip.vue": {
       "sha256": "b2d1f643590bbd78321491a87e61f4813b2306d5f3f058a33287f88c1b34e90d",
       "language": "Vue",
@@ -27505,431 +27511,470 @@
       ]
     },
     "frontend/src/components/player/LivePreview.vue": {
-      "sha256": "e1795e2ff40f470a082958397bde8ee6f69362413888582ce54f607e8bab74d3",
+      "sha256": "f3eb8b86a5165e64a6d9a883dae4e31bbdec54b6c065ad90bbff6f322e499bd4",
       "language": "Vue",
-      "bytes": 20189,
+      "bytes": 20011,
       "symbols": [
         {
           "name": "authStore",
-          "line": 17
-        },
-        {
-          "name": "configStore",
-          "line": 18
-        },
-        {
-          "name": "playlistStore",
-          "line": 19
-        },
-        {
-          "name": "scheduleStore",
-          "line": 20
-        },
-        {
-          "name": "muted",
-          "line": 23
-        },
-        {
-          "name": "channel",
           "line": 25
         },
         {
-          "name": "addressUrl",
+          "name": "configStore",
+          "line": 26
+        },
+        {
+          "name": "playlistStore",
           "line": 27
         },
         {
-          "name": "savedQuality",
+          "name": "scheduleStore",
+          "line": 28
+        },
+        {
+          "name": "muted",
           "line": 31
         },
         {
-          "name": "quality",
-          "line": 39
-        },
-        {
-          "name": "chooseQuality",
-          "line": 41
-        },
-        {
-          "name": "directUrl",
-          "line": 51
-        },
-        {
-          "name": "url",
-          "line": 56
-        },
-        {
-          "name": "savedSource",
-          "line": 63
-        },
-        {
-          "name": "source",
-          "line": 71
-        },
-        {
-          "name": "useAddress",
-          "line": 72
-        },
-        {
-          "name": "directSupported",
-          "line": 74
-        },
-        {
-          "name": "direct",
-          "line": 75
-        },
-        {
-          "name": "hlsUrl",
-          "line": 77
-        },
-        {
-          "name": "output",
-          "line": 78
-        },
-        {
-          "name": "previewUrl",
-          "line": 87
-        },
-        {
-          "name": "placeholder",
-          "line": 102
-        },
-        {
-          "name": "WAIT_NOTICE_MS",
-          "line": 115
-        },
-        {
-          "name": "previewHasPicture",
-          "line": 117
-        },
-        {
-          "name": "previewWaiting",
-          "line": 118
-        },
-        {
-          "name": "previewError",
-          "line": 119
-        },
-        {
-          "name": "waitTimer",
-          "line": 120
-        },
-        {
-          "name": "previewNotice",
-          "line": 122
-        },
-        {
-          "name": "resetPreviewState",
-          "line": 138
-        },
-        {
-          "name": "previewPlaying",
-          "line": 146
-        },
-        {
-          "name": "previewFailed",
-          "line": 152
-        },
-        {
-          "name": "chooseSource",
-          "line": 160
-        },
-        {
-          "name": "sourceLabel",
-          "line": 176
-        },
-        {
-          "name": "active",
-          "line": 177
-        },
-        {
-          "name": "outputLabel",
-          "line": 187
-        },
-        {
-          "name": "output",
-          "line": 188
-        },
-        {
-          "name": "kinds",
-          "line": 194
-        },
-        {
-          "name": "kind",
-          "line": 195
-        },
-        {
-          "name": "fps",
-          "line": 196
-        },
-        {
-          "name": "parts",
-          "line": 197
-        },
-        {
-          "name": "bitrate",
-          "line": 198
-        },
-        {
-          "name": "match",
-          "line": 201
+          "name": "savedVolume",
+          "line": 34
         },
         {
           "name": "value",
-          "line": 205
+          "line": 36
         },
         {
-          "name": "clipLabel",
-          "line": 214
+          "name": "listenVolume",
+          "line": 44
+        },
+        {
+          "name": "chooseVolume",
+          "line": 46
+        },
+        {
+          "name": "stage",
+          "line": 56
+        },
+        {
+          "name": "fullscreen",
+          "line": 57
+        },
+        {
+          "name": "toggleFullscreen",
+          "line": 59
+        },
+        {
+          "name": "fullscreenChanged",
+          "line": 67
+        },
+        {
+          "name": "channel",
+          "line": 74
+        },
+        {
+          "name": "addressUrl",
+          "line": 76
+        },
+        {
+          "name": "savedQuality",
+          "line": 80
+        },
+        {
+          "name": "quality",
+          "line": 88
+        },
+        {
+          "name": "chooseQuality",
+          "line": 90
+        },
+        {
+          "name": "directUrl",
+          "line": 100
+        },
+        {
+          "name": "url",
+          "line": 105
+        },
+        {
+          "name": "savedSource",
+          "line": 112
         },
         {
           "name": "source",
-          "line": 215
+          "line": 120
         },
         {
-          "name": "title",
-          "line": 220
+          "name": "useAddress",
+          "line": 121
         },
         {
-          "name": "outputLinkLabel",
-          "line": 229
+          "name": "directSupported",
+          "line": 123
         },
         {
-          "name": "link",
-          "line": 230
+          "name": "direct",
+          "line": 124
         },
         {
-          "name": "destination",
+          "name": "hlsUrl",
+          "line": 126
+        },
+        {
+          "name": "output",
+          "line": 127
+        },
+        {
+          "name": "previewUrl",
+          "line": 136
+        },
+        {
+          "name": "placeholder",
+          "line": 151
+        },
+        {
+          "name": "WAIT_NOTICE_MS",
+          "line": 164
+        },
+        {
+          "name": "previewHasPicture",
+          "line": 166
+        },
+        {
+          "name": "previewWaiting",
+          "line": 167
+        },
+        {
+          "name": "previewError",
+          "line": 168
+        },
+        {
+          "name": "waitTimer",
+          "line": 169
+        },
+        {
+          "name": "previewNotice",
+          "line": 171
+        },
+        {
+          "name": "resetPreviewState",
+          "line": 187
+        },
+        {
+          "name": "previewPlaying",
+          "line": 195
+        },
+        {
+          "name": "previewFailed",
+          "line": 201
+        },
+        {
+          "name": "chooseSource",
+          "line": 209
+        },
+        {
+          "name": "sourceLabel",
+          "line": 225
+        },
+        {
+          "name": "active",
+          "line": 226
+        },
+        {
+          "name": "outputLabel",
           "line": 236
         },
         {
-          "name": "extraOutputs",
-          "line": 251
+          "name": "output",
+          "line": 237
         },
         {
-          "name": "destination",
-          "line": 257
+          "name": "kinds",
+          "line": 243
         },
         {
-          "name": "status",
-          "line": 258
+          "name": "kind",
+          "line": 244
         },
         {
-          "name": "xmltvUrl",
-          "line": 275
+          "name": "fps",
+          "line": 245
+        },
+        {
+          "name": "parts",
+          "line": 246
+        },
+        {
+          "name": "bitrate",
+          "line": 247
+        },
+        {
+          "name": "match",
+          "line": 250
+        },
+        {
+          "name": "value",
+          "line": 254
+        },
+        {
+          "name": "clipLabel",
+          "line": 263
+        },
+        {
+          "name": "source",
+          "line": 264
+        },
+        {
+          "name": "title",
+          "line": 269
         }
       ]
     },
     "frontend/src/components/player/LiveVideo.vue": {
-      "sha256": "e6b11c707d7fd1653c726aad5d0676092c443205a46a16870250f819d17eb27b",
+      "sha256": "9cbfc1c0c23a1340e36309c7e5a8eea828e92b19040e6cc3382c310971a1a046",
       "language": "Vue",
-      "bytes": 5371,
+      "bytes": 5805,
       "symbols": [
         {
           "name": "props",
-          "line": 13
-        },
-        {
-          "name": "emit",
           "line": 14
         },
         {
+          "name": "emit",
+          "line": 15
+        },
+        {
           "name": "STALL_SECONDS",
-          "line": 22
+          "line": 23
         },
         {
           "name": "video",
-          "line": 24
+          "line": 25
         },
         {
           "name": "streamed",
-          "line": 26
-        },
-        {
-          "name": "hlsPlayer",
           "line": 27
         },
         {
-          "name": "streamPlayer",
+          "name": "hlsPlayer",
           "line": 28
         },
         {
-          "name": "retry",
+          "name": "streamPlayer",
           "line": 29
         },
         {
-          "name": "watchdog",
+          "name": "retry",
           "line": 30
         },
         {
-          "name": "lastTime",
+          "name": "watchdog",
           "line": 31
         },
         {
-          "name": "stalledFor",
+          "name": "lastTime",
           "line": 32
         },
         {
+          "name": "stalledFor",
+          "line": 33
+        },
+        {
           "name": "isFlv",
-          "line": 34
+          "line": 35
         },
         {
           "name": "stop",
-          "line": 38
+          "line": 39
         },
         {
           "name": "scheduleRetry",
-          "line": 55
+          "line": 56
         },
         {
           "name": "streamError",
-          "line": 62
-        },
-        {
-          "name": "message",
           "line": 63
         },
         {
-          "name": "extra",
+          "name": "message",
           "line": 64
         },
         {
+          "name": "extra",
+          "line": 65
+        },
+        {
           "name": "watchStream",
-          "line": 70
+          "line": 71
         },
         {
           "name": "time",
-          "line": 74
+          "line": 75
         },
         {
           "name": "startStream",
-          "line": 88
+          "line": 89
         },
         {
           "name": "url",
-          "line": 93
-        },
-        {
-          "name": "headers",
           "line": 94
         },
         {
+          "name": "headers",
+          "line": 95
+        },
+        {
           "name": "start",
-          "line": 117
+          "line": 119
         },
         {
           "name": "streams",
-          "line": 124
+          "line": 126
         }
       ]
     },
     "frontend/src/components/player/NowPanel.vue": {
-      "sha256": "1ab52352a82ad58a0991601c2d3e00dc5d035ef1d447a0f2e1817220afd07fd9",
+      "sha256": "e317a46688de4da02984aec31d815403e82f1b4ef622f206943f816f1c78dd70",
       "language": "Vue",
-      "bytes": 13963,
+      "bytes": 13961,
       "symbols": [
         {
-          "name": "configStore",
-          "line": 15
-        },
-        {
-          "name": "indexStore",
+          "name": "props",
           "line": 16
         },
         {
-          "name": "playlistStore",
-          "line": 17
+          "name": "tileText",
+          "line": 19
         },
         {
-          "name": "scheduleStore",
-          "line": 18
+          "name": "tileTime",
+          "line": 20
         },
         {
-          "name": "stopping",
-          "line": 22
-        },
-        {
-          "name": "extending",
+          "name": "configStore",
           "line": 23
         },
         {
-          "name": "extendUntil",
+          "name": "indexStore",
+          "line": 24
+        },
+        {
+          "name": "playlistStore",
           "line": 25
         },
         {
-          "name": "liveEnd",
-          "line": 28
+          "name": "scheduleStore",
+          "line": 26
         },
         {
-          "name": "extend",
+          "name": "stopping",
           "line": 30
         },
         {
+          "name": "extending",
+          "line": 31
+        },
+        {
+          "name": "extendUntil",
+          "line": 33
+        },
+        {
+          "name": "liveEnd",
+          "line": 36
+        },
+        {
+          "name": "extend",
+          "line": 38
+        },
+        {
           "name": "dateLabel",
-          "line": 45
-        },
-        {
-          "name": "label",
-          "line": 46
-        },
-        {
-          "name": "progress",
-          "line": 51
-        },
-        {
-          "name": "nextIn",
           "line": 53
         },
         {
+          "name": "label",
+          "line": 54
+        },
+        {
+          "name": "progress",
+          "line": 59
+        },
+        {
+          "name": "nextIn",
+          "line": 61
+        },
+        {
           "name": "sync",
-          "line": 55
+          "line": 63
         },
         {
           "name": "shift",
-          "line": 56
+          "line": 64
         },
         {
           "name": "active",
-          "line": 67
-        },
-        {
-          "name": "activeProgress",
-          "line": 68
-        },
-        {
-          "name": "nextEvent",
-          "line": 73
-        },
-        {
-          "name": "eventMode",
           "line": 75
         },
         {
-          "name": "loudnessLabel",
-          "line": 87
+          "name": "activeProgress",
+          "line": 76
         },
         {
-          "name": "loudness",
-          "line": 88
+          "name": "nextEvent",
+          "line": 81
         },
         {
-          "name": "level",
-          "line": 89
-        },
-        {
-          "name": "format",
-          "line": 90
-        },
-        {
-          "name": "peak",
-          "line": 97
-        },
-        {
-          "name": "meters",
-          "line": 109
+          "name": "eventMode",
+          "line": 83
         },
         {
           "name": "backToProgramme",
-          "line": 114
+          "line": 97
+        }
+      ]
+    },
+    "frontend/src/components/player/OutputStatus.vue": {
+      "sha256": "c5d3f70606b3441bb93a167893bd217bce20cf02999731d25b1c444c7b30781c",
+      "language": "Vue",
+      "bytes": 5335,
+      "symbols": [
+        {
+          "name": "configStore",
+          "line": 17
+        },
+        {
+          "name": "playlistStore",
+          "line": 18
+        },
+        {
+          "name": "channel",
+          "line": 20
+        },
+        {
+          "name": "outputLinkLabel",
+          "line": 23
+        },
+        {
+          "name": "link",
+          "line": 24
+        },
+        {
+          "name": "destination",
+          "line": 30
+        },
+        {
+          "name": "extraOutputs",
+          "line": 45
+        },
+        {
+          "name": "destination",
+          "line": 51
+        },
+        {
+          "name": "status",
+          "line": 52
+        },
+        {
+          "name": "xmltvUrl",
+          "line": 69
         }
       ]
     },
@@ -28168,10 +28213,21 @@
         }
       ]
     },
-    "frontend/src/components/player/PlaylistPanel.vue": {
-      "sha256": "991c7c26904c3f9c75ec881b4d726ec17aea7f56a0a47b1ee59c270c2460b63e",
+    "frontend/src/components/player/PlaylistLocked.vue": {
+      "sha256": "0cf9763989ff695eece88f66e02cd62ad992d961fdc46c604826598dc2f28c2e",
       "language": "Vue",
-      "bytes": 59414,
+      "bytes": 2436,
+      "symbols": [
+        {
+          "name": "rows",
+          "line": 12
+        }
+      ]
+    },
+    "frontend/src/components/player/PlaylistPanel.vue": {
+      "sha256": "bbd2f9492ef0c04c94eac68fc78790951605d3c470e2f1c4d2691697fa7c6862",
+      "language": "Vue",
+      "bytes": 59523,
       "symbols": [
         {
           "name": "props",
@@ -28716,61 +28772,53 @@
       ]
     },
     "frontend/src/components/player/TransportBar.vue": {
-      "sha256": "b6d8525915506df5b3fc6eb8e240b39e96a52b46a349fc301cb9985d2685325a",
+      "sha256": "5a6adeff2724571bf0971a5246aaaa0222962c25e5d9a9422beb0b7513df7855",
       "language": "Vue",
-      "bytes": 8555,
+      "bytes": 10285,
       "symbols": [
         {
+          "name": "props",
+          "line": 12
+        },
+        {
           "name": "authStore",
-          "line": 13
-        },
-        {
-          "name": "configStore",
-          "line": 14
-        },
-        {
-          "name": "indexStore",
           "line": 15
         },
         {
-          "name": "playlistStore",
+          "name": "configStore",
           "line": 16
         },
         {
+          "name": "indexStore",
+          "line": 17
+        },
+        {
+          "name": "playlistStore",
+          "line": 18
+        },
+        {
           "name": "locked",
-          "line": 19
-        },
-        {
-          "name": "volume",
-          "line": 20
-        },
-        {
-          "name": "busy",
           "line": 21
         },
         {
+          "name": "busy",
+          "line": 22
+        },
+        {
           "name": "navigationBlocked",
-          "line": 36
+          "line": 34
         },
         {
           "name": "channelId",
-          "line": 38
+          "line": 36
         },
         {
           "name": "processCommand",
-          "line": 42
+          "line": 40
         },
         {
           "name": "playoutCommand",
-          "line": 66
-        },
-        {
-          "name": "applyVolume",
-          "line": 86
-        },
-        {
-          "name": "value",
-          "line": 91
+          "line": 64
         }
       ]
     },
@@ -28814,9 +28862,9 @@
       ]
     },
     "frontend/src/components/player/playlist/PlaylistDayMap.vue": {
-      "sha256": "45e10d2697ef65f8f9406cb22fff610b72a7b0c7df6ef11478b3508af7647630",
+      "sha256": "f81bd1723157270e73c88e9af905c2259b58022d753b6143e630a22d214da2e7",
       "language": "Vue",
-      "bytes": 2999,
+      "bytes": 3033,
       "symbols": [
         {
           "name": "emit",
@@ -34340,6 +34388,29 @@
       "bytes": 2106,
       "symbols": []
     },
+    "frontend/src/composables/audioMeter.ts": {
+      "sha256": "53dbe75af74ab33eed026ad9c6e8ebf64761aeb00f7ba8ae470a386f7bb08df0",
+      "language": "TypeScript",
+      "bytes": 1502,
+      "symbols": [
+        {
+          "name": "useAudioMeter",
+          "line": 8
+        },
+        {
+          "name": "loudnessLabel",
+          "line": 12
+        },
+        {
+          "name": "format",
+          "line": 15
+        },
+        {
+          "name": "meters",
+          "line": 34
+        }
+      ]
+    },
     "frontend/src/composables/authFetch.ts": {
       "sha256": "67702d647da0ad4eaf9bd32c4d829d512b8854e2b3fe503afd92e565a26bf14e",
       "language": "TypeScript",
@@ -36261,15 +36332,15 @@
       "symbols": []
     },
     "frontend/src/locales/en-US.ts": {
-      "sha256": "637d8b7869ae5aee1492d4ee39e93a3a8749ca5665e60ab1865bcdcc296d0e05",
+      "sha256": "69e3afc48d995d530fea8bda6ae9ba4f053bcf0096fe61ae4f8c6f535d2754fd",
       "language": "TypeScript",
-      "bytes": 134247,
+      "bytes": 134768,
       "symbols": []
     },
     "frontend/src/locales/pt-BR.ts": {
-      "sha256": "1da9df141f24036c6b45ba76151a38145ee551a9b560078cdb2eb6f80f4a6d84",
+      "sha256": "f006e8693d23844d2d91ac43a9c42dd131cd9c64151b244efef6cf496ac202cb",
       "language": "TypeScript",
-      "bytes": 139980,
+      "bytes": 140522,
       "symbols": []
     },
     "frontend/src/main.ts": {
@@ -38373,125 +38444,145 @@
       ]
     },
     "frontend/src/views/PlayerView.vue": {
-      "sha256": "a7ac23689c013225a44375e37a441a613ef9449ad8827c17a047c1ce1fd374e9",
+      "sha256": "1644e485fecd3cf898535c523899148e314517ef1be336fe44cb90a271969f92",
       "language": "Vue",
-      "bytes": 9740,
+      "bytes": 14770,
       "symbols": [
         {
           "name": "props",
-          "line": 29
+          "line": 31
         },
         {
-          "name": "configStore",
-          "line": 33
-        },
-        {
-          "name": "indexStore",
-          "line": 34
-        },
-        {
-          "name": "playlistStore",
+          "name": "authStore",
           "line": 35
         },
         {
-          "name": "programmes",
+          "name": "configStore",
           "line": 36
         },
         {
-          "name": "scheduleStore",
+          "name": "indexStore",
           "line": 37
         },
         {
-          "name": "playlistPanel",
+          "name": "playlistStore",
+          "line": 38
+        },
+        {
+          "name": "programmes",
           "line": 39
         },
         {
-          "name": "showGenerator",
+          "name": "scheduleStore",
           "line": 40
         },
         {
-          "name": "program",
+          "name": "playlistPanel",
           "line": 42
         },
         {
-          "name": "preview",
+          "name": "showGenerator",
           "line": 43
         },
         {
-          "name": "statusTimer",
+          "name": "program",
           "line": 45
         },
         {
-          "name": "dayTimer",
+          "name": "preview",
           "line": 46
         },
         {
+          "name": "statusTimer",
+          "line": 48
+        },
+        {
+          "name": "dayTimer",
+          "line": 49
+        },
+        {
           "name": "playlistMode",
-          "line": 52
+          "line": 55
         },
         {
           "name": "building",
-          "line": 61
+          "line": 65
         },
         {
-          "name": "refreshProgrammes",
-          "line": 64
-        },
-        {
-          "name": "loadStatus",
+          "name": "withList",
           "line": 68
         },
         {
-          "name": "loadDay",
+          "name": "modelo",
+          "line": 70
+        },
+        {
+          "name": "canEditList",
+          "line": 72
+        },
+        {
+          "name": "listShown",
+          "line": 73
+        },
+        {
+          "name": "refreshProgrammes",
           "line": 76
         },
         {
+          "name": "loadStatus",
+          "line": 80
+        },
+        {
+          "name": "loadDay",
+          "line": 88
+        },
+        {
           "name": "addFile",
-          "line": 99
+          "line": 111
         },
         {
           "name": "addProgram",
-          "line": 103
-        },
-        {
-          "name": "openGenerator",
-          "line": 108
-        },
-        {
-          "name": "accessPath",
-          "line": 113
-        },
-        {
-          "name": "storage",
-          "line": 114
-        },
-        {
-          "name": "parent",
           "line": 115
         },
         {
-          "name": "openPreview",
+          "name": "openGenerator",
           "line": 120
         },
         {
+          "name": "accessPath",
+          "line": 125
+        },
+        {
+          "name": "storage",
+          "line": 126
+        },
+        {
+          "name": "parent",
+          "line": 127
+        },
+        {
+          "name": "openPreview",
+          "line": 132
+        },
+        {
           "name": "name",
-          "line": 121
-        },
-        {
-          "name": "url",
-          "line": 122
-        },
-        {
-          "name": "kind",
           "line": 133
         },
         {
-          "name": "extension",
+          "name": "url",
           "line": 134
         },
         {
+          "name": "kind",
+          "line": 145
+        },
+        {
+          "name": "extension",
+          "line": 146
+        },
+        {
           "name": "type",
-          "line": 135
+          "line": 147
         }
       ]
     },
@@ -39721,9 +39812,9 @@
       ]
     },
     "qa/e2e/tests/operator.spec.ts": {
-      "sha256": "e91c6dbc9b798d85179348253e35fcd63477a1b31b2ecbb673be80ea1322355c",
+      "sha256": "4f2e0b6825e1edf6294cefa42194db2aac2b8b849644ad9686c75a301d818a5a",
       "language": "TypeScript",
-      "bytes": 69719,
+      "bytes": 69641,
       "symbols": [
         {
           "name": "api",
@@ -39743,7 +39834,7 @@
         },
         {
           "name": "add",
-          "line": 782
+          "line": 778
         }
       ]
     },
@@ -39767,6 +39858,21 @@
         {
           "name": "clip",
           "line": 58
+        }
+      ]
+    },
+    "qa/e2e/tests/player-playlist.spec.ts": {
+      "sha256": "6018a84dad00a306e3b85972ae9616d66cc917334413bbd1cebffc8289214c71",
+      "language": "TypeScript",
+      "bytes": 6772,
+      "symbols": [
+        {
+          "name": "adminHeaders",
+          "line": 7
+        },
+        {
+          "name": "pageScroll",
+          "line": 14
         }
       ]
     },

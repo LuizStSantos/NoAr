@@ -10,7 +10,8 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
  * (about a second behind the air); otherwise the address is HLS through
  * video.js, or an FLV stream.
  */
-const props = defineProps<{ src: string; muted: boolean; direct?: boolean; token?: string }>()
+/** `volume` (0-1) is how loud the preview plays on this page; the channel's own volume is in Settings. */
+const props = defineProps<{ src: string; muted: boolean; volume?: number; direct?: boolean; token?: string }>()
 const emit = defineEmits<{
     /** The stream could not play; `reason` says why, when the player knows. */
     failed: [reason: string]
@@ -110,6 +111,7 @@ function startStream(type: 'mpegts' | 'flv') {
         scheduleRetry(streamError(type, detail, info)),
     )
     video.value.muted = props.muted
+    video.value.volume = props.volume ?? 1
     void video.value.play()?.catch(() => undefined)
     watchStream()
 }
@@ -147,6 +149,7 @@ function start() {
 
     hlsPlayer.src({ src: props.src, type: 'application/x-mpegURL' })
     hlsPlayer.muted(props.muted)
+    hlsPlayer.volume(props.volume ?? 1)
     void hlsPlayer.play()?.catch(() => undefined)
 }
 
@@ -171,6 +174,17 @@ watch(
             void hlsPlayer.play()?.catch(() => undefined)
         } else if (video.value) {
             video.value.muted = muted
+        }
+    },
+)
+
+watch(
+    () => props.volume ?? 1,
+    (volume) => {
+        if (hlsPlayer && !streamPlayer) {
+            hlsPlayer.volume(volume)
+        } else if (video.value) {
+            video.value.volume = volume
         }
     },
 )

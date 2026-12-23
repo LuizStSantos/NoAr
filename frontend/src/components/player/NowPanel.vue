@@ -4,12 +4,20 @@ import { useI18n } from 'vue-i18n'
 
 import BreakStrip from '@/components/player/BreakStrip.vue'
 import { useOnAir } from '@/composables/onAir'
-import { clockShort, lengthLabel, meterPercent } from '@/composables/player'
+import { useAudioMeter } from '@/composables/audioMeter'
+import { clockShort, lengthLabel } from '@/composables/player'
 import { fileStem, formatLength, splitDateTime } from '@/composables/schedule'
 import { useConfig } from '@/stores/config'
 import { useIndex } from '@/stores/index'
 import { usePlaylist } from '@/stores/playlist'
 import { useSchedule } from '@/stores/schedule'
+
+/** `fit`: the Player with its playlist: tighter, and it scrolls inside when it cannot fit its row. */
+const props = withDefaults(defineProps<{ fit?: boolean }>(), { fit: false })
+
+/** The tiles keep to one line in a fitted card; the full text shows on hover. */
+const tileText = computed(() => (props.fit ? 'truncate' : 'line-clamp-2 break-words'))
+const tileTime = computed(() => (props.fit ? 'truncate' : ''))
 
 const { t, locale } = useI18n()
 const configStore = useConfig()
@@ -84,32 +92,7 @@ function eventMode(occurrence: ScheduleOccurrence): string {
     return occurrence.event.entry_mode === 'interrupt' ? t('onair.eventInterrupts') : t('onair.eventAfterClip')
 }
 
-const loudnessLabel = computed(() => {
-    const loudness = playlistStore.loudness
-    const level = playlistStore.audioLevel
-    const format = (value: number) =>
-        `${value < 0 ? '−' : ''}${Math.abs(value).toLocaleString(locale.value, {
-            minimumFractionDigits: 1,
-            maximumFractionDigits: 1,
-        })}`
-
-    if (loudness?.short_term_lufs !== null && loudness?.short_term_lufs !== undefined) {
-        const peak = loudness.true_peak_dbtp ?? level?.peak_db
-
-        return `${format(loudness.short_term_lufs)} LUFS${peak !== null && peak !== undefined ? ` · ${t('onair.peak')} ${format(peak)} dBTP` : ''}`
-    }
-
-    if (level) {
-        return `${format(level.rms_db)} dB RMS · ${t('onair.peak')} ${format(level.peak_db)} dB`
-    }
-
-    return t('onair.noAudio')
-})
-
-const meters = computed(() => [
-    { label: 'RMS', value: meterPercent(playlistStore.audioLevel?.rms_db) },
-    { label: t('onair.peakShort'), value: meterPercent(playlistStore.audioLevel?.peak_db) },
-])
+const { loudnessLabel, meters } = useAudioMeter()
 
 async function backToProgramme() {
     stopping.value = true
@@ -125,11 +108,20 @@ async function backToProgramme() {
 }
 </script>
 <template>
-    <section :aria-label="t('onair.now')" class="card-box px-5 py-4.5 flex flex-col gap-4.5">
+    <section
+        :aria-label="t('onair.now')"
+        class="card-box flex flex-col"
+        :class="
+            fit ? 'px-4 py-3 gap-[clamp(8px,1.3vh,14px)] overflow-y-auto overscroll-contain' : 'px-5 py-4.5 gap-4.5'
+        "
+    >
         <div class="flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
             <div>
                 <div class="text-muted text-xs uppercase tracking-[0.08em]">{{ t('onair.now') }}</div>
-                <div class="font-mono text-[40px] sm:text-[52px] font-medium leading-[1.05] tabular">
+                <div
+                    class="font-mono font-medium leading-[1.05] tabular"
+                    :class="fit ? 'text-[clamp(32px,4.6vh,52px)]' : 'text-[40px] sm:text-[52px]'"
+                >
                     {{ channelNow.format('HH:mm:ss') }}
                 </div>
             </div>
@@ -257,12 +249,12 @@ async function backToProgramme() {
 
         <BreakStrip />
 
-        <div class="grid grid-cols-1 xs:grid-cols-3 gap-2.5">
+        <div class="grid grid-cols-1 xs:grid-cols-3 gap-2.5" :class="{ 'mt-auto': fit }">
             <div class="bg-raised rounded-[10px] px-3 py-2.5 min-w-0">
                 <div class="text-muted text-xs">{{ t('onair.upNext') }}</div>
                 <template v-if="nextGroup">
-                    <div class="font-semibold line-clamp-2 break-words">{{ nextGroup.title }}</div>
-                    <div class="font-mono text-xs text-muted">
+                    <div class="font-semibold" :class="tileText" :title="nextGroup.title">{{ nextGroup.title }}</div>
+                    <div class="font-mono text-xs text-muted" :class="tileTime">
                         {{ clockShort(airsAt(nextGroup.start)) }} ·
                         {{ t('onair.inTime', { time: lengthLabel(nextIn) }) }}
                     </div>
@@ -275,15 +267,17 @@ async function backToProgramme() {
                     <div class="font-semibold" :class="sync.ok ? 'text-ok' : 'text-accent-text'">
                         {{ sync.ok ? t('onair.inSync') : t('onair.correcting') }}
                     </div>
-                    <div class="font-mono text-xs text-muted">{{ sync.value }}</div>
+                    <div class="font-mono text-xs text-muted" :class="tileTime">{{ sync.value }}</div>
                 </template>
                 <div v-else class="text-muted">—</div>
             </div>
             <div class="bg-raised rounded-[10px] px-3 py-2.5 min-w-0">
                 <div class="text-muted text-xs">{{ t('onair.nextEvent') }}</div>
                 <template v-if="nextEvent">
-                    <div class="font-semibold line-clamp-2 break-words">{{ nextEvent.event.title }}</div>
-                    <div class="font-mono text-xs text-muted">
+                    <div class="font-semibold" :class="tileText" :title="nextEvent.event.title">
+                        {{ nextEvent.event.title }}
+                    </div>
+                    <div class="font-mono text-xs text-muted" :class="tileTime">
                         {{ splitDateTime(nextEvent.start).time.slice(0, 5) }} · {{ eventMode(nextEvent) }}
                     </div>
                 </template>
@@ -291,7 +285,8 @@ async function backToProgramme() {
             </div>
         </div>
 
-        <div class="flex flex-col gap-1.5">
+        <!-- Fitted, the player's picture shows the meter. -->
+        <div v-if="!fit" class="flex flex-col gap-1.5">
             <div class="flex justify-between text-muted text-xs gap-2">
                 <span>{{ t('onair.audio') }}</span>
                 <span class="font-mono truncate">{{ loudnessLabel }}</span>

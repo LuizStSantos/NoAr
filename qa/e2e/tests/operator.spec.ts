@@ -702,7 +702,7 @@ test('the channel logo can explicitly restore its natural size and corner with u
     }
 })
 
-test('On air uses permanent model controls and the Player only reports graphics state', async ({ page }) => {
+test('On air uses permanent model controls and the Player leaves graphics to Graphics', async ({ page }) => {
     await page.goto('/graphics/onair?channel=1')
     await page.getByRole('tab', { name: /^Always on air/ }).click()
     const permanent = page.getByRole('region', { name: 'Always on air', exact: true })
@@ -734,13 +734,9 @@ test('On air uses permanent model controls and the Player only reports graphics 
     await page.setViewportSize({ width: 390, height: 844 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await page.goto('/player?channel=1')
-    const graphics = page.getByRole('region', { name: 'Graphics', exact: true })
-    await expect(graphics.getByRole('link', { name: 'Open Graphics', exact: true })).toHaveAttribute(
-        'href',
-        '/graphics/onair?channel=1',
-    )
-    await expect(graphics.getByRole('button')).toHaveCount(0)
-    await expect(graphics.getByRole('switch')).toHaveCount(0)
+    // The Player with its playlist has no graphics card or control: they are all in Graphics.
+    await expect(page.getByRole('region', { name: 'Playout controls', exact: true })).toBeVisible()
+    await expect(page.getByRole('region', { name: 'Graphics', exact: true })).toHaveCount(0)
 })
 
 test('free template names and groups support permanent compositions and deletion', async ({ page }) => {

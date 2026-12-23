@@ -847,7 +847,7 @@ defineExpose({ addFile, addFiles })
             >
                 {{ t('onair.backToToday') }}
             </button>
-            <span class="font-mono text-xs text-muted bg-raised rounded-md px-2 py-1">
+            <span class="day-total font-mono text-xs text-muted bg-raised rounded-md px-2 py-1">
                 {{ totalLength(totalSeconds) }} ·
                 {{
                     t(
@@ -887,10 +887,14 @@ defineExpose({ addFile, addFiles })
                 </button>
             </div>
             <template v-if="view === 'program' && programmes.groups.length > 1">
-                <button type="button" class="link-accent text-[13px] text-muted" @click="setAllGroups(true)">
+                <button type="button" class="expand-all link-accent text-[13px] text-muted" @click="setAllGroups(true)">
                     {{ t('onair.openAll') }}
                 </button>
-                <button type="button" class="link-accent text-[13px] text-muted" @click="setAllGroups(false)">
+                <button
+                    type="button"
+                    class="expand-all link-accent text-[13px] text-muted"
+                    @click="setAllGroups(false)"
+                >
                     {{ t('onair.closeAll') }}
                 </button>
             </template>
