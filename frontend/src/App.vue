@@ -6,7 +6,7 @@ import { useHead } from '@unhead/vue'
 
 import { usePlayoutStatusStream } from '@/composables/playoutStatus'
 import { locales } from '@/i18n'
-import { useAuth, type AreaName } from '@/stores/auth'
+import { pageAreas, useAuth } from '@/stores/auth'
 import { useIndex } from '@/stores/index'
 
 import AlertMsg from '@/components/utils/AlertMsg.vue'
@@ -37,10 +37,11 @@ usePlayoutStatusStream()
 watch(
     () => [auth.role, auth.areas],
     () => {
-        const area = route.meta.area as AreaName | undefined
+        const areas = pageAreas(route.meta.area)
         const roles = route.meta.roles as string[] | undefined
+        const refused = areas.length > 0 && !areas.some((area) => auth.canUse(area))
 
-        if (auth.isLogin && ((area && !auth.canUse(area)) || (roles && !roles.includes(auth.role)))) {
+        if (auth.isLogin && (refused || (roles && !roles.includes(auth.role)))) {
             void router.replace({ path: route.fullPath, force: true })
         }
     },

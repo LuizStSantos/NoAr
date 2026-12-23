@@ -1589,7 +1589,6 @@ export default {
         report: 'Relatório',
         configure: 'Configurações',
         graphics: 'Grafismo',
-        playlist: 'Playlist',
         onAir: 'NO AR',
         offAir: 'FORA DO AR',
         stopped: 'PARADO',
@@ -1705,9 +1704,11 @@ export default {
         next: 'Próximo',
         locked: 'Controles travados',
         unlockControls: 'Destravar os controles',
+        controlsNoAccess: 'Sem acesso aos controles',
+        controlsNoAccessText:
+            'Seu usuário não tem a área Player. Um administrador pode dar a você em Configurações › Usuários.',
         lockControls: 'Travar os controles',
         lockControlsHint: 'Travar os controles, para um clique sem querer não mexer no ar',
-        volume: 'Volume',
         library: 'Biblioteca',
         uploadFiles: 'Enviar arquivos',
         searchLibrary: 'Buscar arquivo ou pasta',
@@ -2687,7 +2688,7 @@ export default {
             },
             areas: 'Páginas que pode usar',
             areasHint:
-                'As páginas desmarcadas saem do menu, e o NoAr recusa na hora o que o operador faria nelas. O menu dele se atualiza quando ele entra de novo, ou em até 45 minutos.',
+                'As páginas desmarcadas saem do menu, e o NoAr recusa na hora o que o operador faria nelas. O Player abre com Player ou Playlist: sem Player, os controles ficam travados; sem Playlist, a playlist. O menu dele se atualiza quando ele entra de novo, ou em até 45 minutos.',
             areaNames: {
                 player: 'Player',
                 playlist: 'Playlist',

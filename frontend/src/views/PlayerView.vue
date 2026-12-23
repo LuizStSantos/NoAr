@@ -22,13 +22,9 @@ import { fileName, isRemoteSource, type AddPlace, type LibraryFile } from '@/com
 import { useAuth } from '@/stores/auth'
 import { useConfig } from '@/stores/config'
 import { useIndex } from '@/stores/index'
-import { useOnAir } from '@/composables/onAir'
 import { usePlaylist } from '@/stores/playlist'
 import { useProgrammes } from '@/stores/programmes'
 import { useSchedule } from '@/stores/schedule'
-
-/** The Playlist page (`build`) or the Player page. */
-const props = withDefaults(defineProps<{ build?: boolean }>(), { build: false })
 
 const { t } = useI18n()
 const { mediaType } = stringFormatter()
@@ -49,26 +45,23 @@ let statusTimer: ReturnType<typeof setInterval> | undefined
 let dayTimer: ReturnType<typeof setInterval> | undefined
 
 useHead({
-    title: computed(() => (props.build ? t('nav.playlist') : t('nav.player'))),
+    title: computed(() => t('nav.player')),
 })
 
 const playlistMode = computed(() => configStore.playout.processing?.mode !== 'folder')
-const { currentTitle } = useOnAir()
 
 /**
- * The Playlist page builds the list: the library and the list fill the
- * screen, with a line saying what is on air. The Player page shows the air,
- * the video, clock and transport, with the day's playlist and the library
- * under it, so what comes next is seen and changed without leaving it. Both
- * are this view, so the list the clock and "up next" read stays loaded.
+ * The Player shows the air (the video, the clock and the transport) with the
+ * day's playlist and the library under it, where the playlist is built, so
+ * what comes next is seen and changed without leaving it. In folder mode
+ * there is no playlist: the library and a note take its place.
  */
-const building = computed(() => props.build)
-
-/** The Player with its playlist: in folder mode there is none to show. */
-const withList = computed(() => !building.value && playlistMode.value)
-/** An operator without the Playlist page sees the lists frosted and locked. */
+const withList = playlistMode
+/** An operator without the Playlist area sees the lists frosted and locked. */
 const canEditList = computed(() => authStore.canUse('playlist'))
-const listShown = computed(() => building.value || !playlistMode.value || canEditList.value)
+/** And one without the Player area, the controls. */
+const canControl = computed(() => authStore.canUse('player'))
+const listShown = computed(() => !playlistMode.value || canEditList.value)
 
 // The guide lookup runs a moment after the last change, not on every keystroke.
 const refreshProgrammes = useDebounceFn(() => programmes.refresh(), 400)
@@ -169,33 +162,17 @@ async function openPreview(source: string) {
 <template>
     <div
         class="mx-auto px-4 sm:px-6 flex flex-col"
-        :class="
-            withList
-                ? 'player-page max-w-[1920px] pt-4 pb-4 gap-3'
-                : building && playlistMode
-                  ? 'max-w-[1440px] pt-5 gap-4 pb-4 lg:h-[calc(100dvh-57px)]'
-                  : 'max-w-[1440px] pt-5 gap-4 pb-8'
-        "
+        :class="withList ? 'player-page max-w-[1920px] pt-4 pb-4 gap-3' : 'max-w-[1440px] pt-5 gap-4 pb-8'"
     >
-        <div v-if="building" class="flex flex-wrap items-center gap-3">
-            <h1 class="m-0 text-xl font-semibold">{{ t('nav.playlist') }}</h1>
-            <p v-if="playlistMode" class="m-0 text-[13px] text-muted truncate" role="status">
-                <span v-if="playlistStore.playoutIsRunning" class="text-on-air-text font-semibold"
-                    >● {{ t('nav.onAir') }}:</span
-                >
-                {{ playlistStore.playoutIsRunning ? currentTitle : t('onair.notRunning') }}
-            </p>
-        </div>
-
         <template v-if="withList">
             <h1 class="sr-only">{{ t('nav.player') }}</h1>
             <div class="player-air">
                 <LivePreview class="player-preview" fit />
                 <NowPanel class="player-now" fit />
-                <TransportBar class="player-side" stacked />
+                <TransportBar class="player-side" stacked :allowed="canControl" />
             </div>
         </template>
-        <template v-else-if="!building">
+        <template v-else>
             <div class="flex flex-wrap gap-4">
                 <div class="flex-[999_1_640px] min-w-0 flex flex-col gap-3">
                     <LivePreview />
@@ -204,37 +181,19 @@ async function openPreview(source: string) {
                 <NowPanel class="flex-[1_1_380px] min-w-0" />
             </div>
 
-            <TransportBar />
+            <TransportBar :allowed="canControl" />
         </template>
 
         <!--
-            Player: the air with the day's playlist under it. Building: the
-            playlist fills the screen and the library is as tall as its
-            folders, at most as tall as the playlist; only the lists scroll.
-            The editor stays mounted while hidden (an operator without the
-            Playlist page), since the clock and "up next" read the list it loads.
+            The air with the day's playlist under it. The editor stays mounted
+            while hidden (an operator without the Playlist area), since the
+            clock and "up next" read the list it loads.
         -->
-        <div
-            v-show="listShown"
-            class="flex flex-wrap gap-4 items-start"
-            :class="
-                withList
-                    ? 'player-lists'
-                    : building && playlistMode
-                      ? 'lg:flex-1 lg:min-h-0 lg:flex-nowrap lg:items-stretch'
-                      : ''
-            "
-        >
+        <div v-show="listShown" class="flex flex-wrap gap-4 items-start" :class="{ 'player-lists': withList }">
             <LibraryPanel
                 v-if="!withList || canEditList"
                 class="flex-[1_1_280px] w-full lg:max-w-[340px] max-h-[70vh]"
-                :class="
-                    withList
-                        ? 'player-library'
-                        : building && playlistMode
-                          ? 'lg:max-h-full lg:self-start'
-                          : 'lg:sticky lg:top-[72px] lg:max-h-[calc(100vh-96px)]'
-                "
+                :class="withList ? 'player-library' : 'lg:sticky lg:top-[72px] lg:max-h-[calc(100vh-96px)]'"
                 :allow-add="playlistMode"
                 @preview="openPreview"
                 @add="addFile"
@@ -245,7 +204,7 @@ async function openPreview(source: string) {
                 ref="playlistPanel"
                 class="flex-[999_1_640px]"
                 :class="{ 'player-playlist': withList }"
-                :active="building || (withList && canEditList)"
+                :active="canEditList"
                 fill
                 @preview="openPreview"
                 @generate="openGenerator"

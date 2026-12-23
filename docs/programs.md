@@ -28,7 +28,7 @@ live in a playlist; it connects when its turn comes.
 
 ## Using it
 
-- **Playlist**: drag the program from the library like a clip. It shows as
+- **Playlist** (in the Player): drag the program from the library like a clip. It shows as
   one entry with its title and total length.
 - **Scheduler**: pick it as the clip of a media event.
 - **Guide (XMLTV)**: one programme with the title, breaks included.

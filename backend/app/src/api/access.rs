@@ -8,8 +8,8 @@
 //!
 //! What changes the channel is guarded, and the Report and Log, which only
 //! their pages read. Other reads stay open to everyone on the channel: the
-//! Player shows the playlist, the Scheduler and Playlist browse the storage,
-//! and every page shows what is on air.
+//! Player shows the playlist, the Scheduler and the Player's library browse
+//! the storage, and every page shows what is on air.
 
 use axum::{
     Json,

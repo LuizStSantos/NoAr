@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "9e31f95f5e9a4ffc6c472d123cc25d3693024b5e8336f7a2c3095252b412998c",
+      "sha256": "2be2f542f459f9874cf173612eebd80389c3230fdb76a7adbb8e09351484a4e5",
       "language": "Markdown",
-      "bytes": 88785,
+      "bytes": 90010,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -1035,9 +1035,9 @@
       "symbols": []
     },
     "README.md": {
-      "sha256": "6b8d0f2c7e6e3ac8bdf06b37f4e460f37aa06a0a56faf3c553a7bc6e15d8f7d4",
+      "sha256": "78ffe3924e5f5317f057f3f0eef430c062b245c3278553685a0d4aa76eab11ed",
       "language": "Markdown",
-      "bytes": 13732,
+      "bytes": 13893,
       "symbols": []
     },
     "assets/dummy.vtt": {
@@ -1269,9 +1269,9 @@
       ]
     },
     "backend/app/src/api/access.rs": {
-      "sha256": "64bed31d1254045863e3dc2fdf448cb4c559e9ade83e3cb68bc74f2fc9b5aab2",
+      "sha256": "6f45ee7d2046109defe5572da463e3ef51f0a1be504543fb3abc45de1df99ac1",
       "language": "Rust",
-      "bytes": 8961,
+      "bytes": 8973,
       "symbols": [
         {
           "name": "required_areas",
@@ -24252,15 +24252,15 @@
       "symbols": []
     },
     "docs/ad_breaks.md": {
-      "sha256": "a26d3ee72eb058e80d956b4e9cd4af2a1846d8543e92af1c6c440bd50a84adfc",
+      "sha256": "9d4b3b60248045674e4ee0d92abea624da86177ae66ec141787b0a04589ae7bb",
       "language": "Markdown",
       "bytes": 9584,
       "symbols": []
     },
     "docs/api.md": {
-      "sha256": "2c1fbea63695142eb1278a81b0122b1e0ff11ceb41cfe5c09bd8a7a47524cf9f",
+      "sha256": "4310ef575e60cc4d4baacdc43e393e447bb412de9d9769ae7e9063628bd662fc",
       "language": "Markdown",
-      "bytes": 84390,
+      "bytes": 84539,
       "symbols": []
     },
     "docs/closed_captions.md": {
@@ -24270,7 +24270,7 @@
       "symbols": []
     },
     "docs/commercials.md": {
-      "sha256": "d0b96b2abafea06a1f5220a1586afb2d3bf791814be6a578cacd30d20f79d91d",
+      "sha256": "6b93e727c460f61cc94d39c8431c66ca30df5bcf62026f29131928124def3460",
       "language": "Markdown",
       "bytes": 3010,
       "symbols": []
@@ -24330,9 +24330,9 @@
       "symbols": []
     },
     "docs/logo.md": {
-      "sha256": "c8c6aa2768805f54f82aaf435dc6857e0e05facb4bed0a4616d4226f20fd7a37",
+      "sha256": "2a4b80a16ef3b78a602d044fa36e0df53a35ac1638c89e88238937a3224bd94c",
       "language": "Markdown",
-      "bytes": 12295,
+      "bytes": 12428,
       "symbols": []
     },
     "docs/maintenance.md": {
@@ -24354,21 +24354,21 @@
       "symbols": []
     },
     "docs/output.md": {
-      "sha256": "a6e7c35868983370b0c0ef5bb226b313383c309b2358735d478d06b60aa26870",
+      "sha256": "6b8267d4bba244185b518a9147badc2ad2802e2dccb36c879c0216c6c1d4b8b8",
       "language": "Markdown",
-      "bytes": 10740,
+      "bytes": 11098,
       "symbols": []
     },
     "docs/playlist_gen.md": {
-      "sha256": "259e46078caaf9064319ef8139eeea432b83a3a63aaf4ea2a715d9a1298e2237",
+      "sha256": "11cffc6c8529262f0da56200cdbd2b66abcc5b3053859e1ad312208c775a531e",
       "language": "Markdown",
-      "bytes": 2212,
+      "bytes": 2235,
       "symbols": []
     },
     "docs/programs.md": {
-      "sha256": "5d5ad3dbb566218fa21d9a6dc2b47e637d396412e16709ebbbfb649e632aa3de",
+      "sha256": "2d1e6e4632e4b2e229f04a952d4ea804b9250513baccbae524b84b245bfb0aef",
       "language": "Markdown",
-      "bytes": 3554,
+      "bytes": 3570,
       "symbols": []
     },
     "docs/releasing.md": {
@@ -24420,7 +24420,7 @@
       "symbols": []
     },
     "docs/trim.md": {
-      "sha256": "0f0b07d90376b7923bf393e130d87c0e4198c7d742bd4e2803fc7907e003521a",
+      "sha256": "4ac3363a7e0b6539fc1b4fa9b7bac09c879594621f2a003d80242a31c08e853f",
       "language": "Markdown",
       "bytes": 3649,
       "symbols": []
@@ -24474,9 +24474,9 @@
       "symbols": []
     },
     "frontend/src/App.vue": {
-      "sha256": "a6f7a399cb928d5bdafb94e49d3bd960fdab8e16ccaba31bcc3c0221806432bd",
+      "sha256": "bb6358545a5a780e5105b1b3f19456eddf65f5648ab41a350087f39b7a695be0",
       "language": "Vue",
-      "bytes": 3552,
+      "bytes": 3600,
       "symbols": [
         {
           "name": "indexStore",
@@ -24499,7 +24499,7 @@
           "line": 22
         },
         {
-          "name": "area",
+          "name": "areas",
           "line": 40
         },
         {
@@ -24507,36 +24507,40 @@
           "line": 41
         },
         {
-          "name": "startLanguage",
-          "line": 50
+          "name": "refused",
+          "line": 42
         },
         {
-          "name": "saved",
+          "name": "startLanguage",
           "line": 51
         },
         {
-          "name": "code",
-          "line": 64
+          "name": "saved",
+          "line": 52
         },
         {
-          "name": "match",
+          "name": "code",
           "line": 65
         },
         {
-          "name": "darkThemeMq",
-          "line": 79
+          "name": "match",
+          "line": 66
         },
         {
-          "name": "theme",
+          "name": "darkThemeMq",
           "line": 80
         },
         {
+          "name": "theme",
+          "line": 81
+        },
+        {
           "name": "preferDark",
-          "line": 82
+          "line": 83
         },
         {
           "name": "showHeader",
-          "line": 108
+          "line": 109
         }
       ]
     },
@@ -24547,9 +24551,9 @@
       "symbols": []
     },
     "frontend/src/components/HeaderMenu.vue": {
-      "sha256": "410622a775122dc5e215f102fbaaf898ac88617e01b7ed98a80ab03fc7fe9ea6",
+      "sha256": "37928478265cd32a716aebb91e313ea6568b83c37ff49600dcd0a183e68284e7",
       "language": "Vue",
-      "bytes": 13261,
+      "bytes": 13445,
       "symbols": [
         {
           "name": "router",
@@ -24612,40 +24616,44 @@
           "line": 68
         },
         {
-          "name": "channelId",
-          "line": 89
-        },
-        {
-          "name": "isActive",
+          "name": "areas",
           "line": 93
         },
         {
-          "name": "channelLink",
-          "line": 97
+          "name": "channelId",
+          "line": 99
         },
         {
-          "name": "selectChannel",
-          "line": 101
-        },
-        {
-          "name": "selector",
-          "line": 102
-        },
-        {
-          "name": "id",
+          "name": "isActive",
           "line": 103
         },
         {
+          "name": "channelLink",
+          "line": 107
+        },
+        {
+          "name": "selectChannel",
+          "line": 111
+        },
+        {
+          "name": "selector",
+          "line": 112
+        },
+        {
+          "name": "id",
+          "line": 113
+        },
+        {
           "name": "changeLang",
-          "line": 109
+          "line": 119
         },
         {
           "name": "toggleTheme",
-          "line": 114
+          "line": 124
         },
         {
           "name": "logout",
-          "line": 119
+          "line": 129
         }
       ]
     },
@@ -27099,57 +27107,65 @@
       "symbols": []
     },
     "frontend/src/components/player/BreakStrip.vue": {
-      "sha256": "b2d1f643590bbd78321491a87e61f4813b2306d5f3f058a33287f88c1b34e90d",
+      "sha256": "c8137adf982b5f013c540b1fbca97f0f876ece42038cae3fa7ec8c0bde6a0dc9",
       "language": "Vue",
-      "bytes": 5040,
+      "bytes": 5289,
       "symbols": [
         {
-          "name": "configStore",
-          "line": 14
-        },
-        {
-          "name": "indexStore",
+          "name": "authStore",
           "line": 15
         },
         {
-          "name": "channelId",
+          "name": "configStore",
+          "line": 16
+        },
+        {
+          "name": "indexStore",
           "line": 17
         },
         {
-          "name": "DURATIONS",
-          "line": 20
+          "name": "channelId",
+          "line": 19
         },
         {
-          "name": "duration",
+          "name": "canAct",
           "line": 21
         },
         {
-          "name": "durations",
-          "line": 23
-        },
-        {
-          "name": "scte35",
+          "name": "DURATIONS",
           "line": 24
         },
         {
+          "name": "duration",
+          "line": 25
+        },
+        {
+          "name": "durations",
+          "line": 27
+        },
+        {
+          "name": "scte35",
+          "line": 28
+        },
+        {
           "name": "onAirProgress",
-          "line": 29
+          "line": 33
         },
         {
           "name": "item",
-          "line": 30
+          "line": 34
         },
         {
           "name": "elapsed",
-          "line": 36
+          "line": 40
         },
         {
           "name": "signal",
-          "line": 41
+          "line": 45
         },
         {
           "name": "cancel",
-          "line": 50
+          "line": 54
         }
       ]
     },
@@ -27833,101 +27849,109 @@
       ]
     },
     "frontend/src/components/player/NowPanel.vue": {
-      "sha256": "033652d6e8b990db77bf121772fc8ab294030884c46f5661acb35dc66c4900e7",
+      "sha256": "aabdbacbf6ed235822ebe6a9fb28c5c098a5f646dd271f3ea345e3e2682af91f",
       "language": "Vue",
-      "bytes": 15371,
+      "bytes": 15654,
       "symbols": [
         {
           "name": "props",
-          "line": 16
+          "line": 17
         },
         {
           "name": "tileText",
-          "line": 19
-        },
-        {
-          "name": "tileTime",
           "line": 20
         },
         {
-          "name": "configStore",
-          "line": 23
+          "name": "tileTime",
+          "line": 21
         },
         {
-          "name": "indexStore",
+          "name": "authStore",
           "line": 24
         },
         {
-          "name": "playlistStore",
+          "name": "configStore",
           "line": 25
         },
         {
-          "name": "scheduleStore",
+          "name": "indexStore",
           "line": 26
         },
         {
-          "name": "stopping",
+          "name": "playlistStore",
+          "line": 27
+        },
+        {
+          "name": "scheduleStore",
+          "line": 28
+        },
+        {
+          "name": "canAct",
           "line": 30
         },
         {
+          "name": "stopping",
+          "line": 34
+        },
+        {
           "name": "extending",
-          "line": 31
+          "line": 35
         },
         {
           "name": "extendUntil",
-          "line": 33
+          "line": 37
         },
         {
           "name": "liveEnd",
-          "line": 36
+          "line": 40
         },
         {
           "name": "extend",
-          "line": 38
+          "line": 42
         },
         {
           "name": "dateLabel",
-          "line": 53
+          "line": 57
         },
         {
           "name": "label",
-          "line": 54
+          "line": 58
         },
         {
           "name": "progress",
-          "line": 59
-        },
-        {
-          "name": "nextIn",
-          "line": 61
-        },
-        {
-          "name": "sync",
           "line": 63
         },
         {
+          "name": "nextIn",
+          "line": 65
+        },
+        {
+          "name": "sync",
+          "line": 67
+        },
+        {
           "name": "shift",
-          "line": 64
+          "line": 68
         },
         {
           "name": "active",
-          "line": 75
+          "line": 79
         },
         {
           "name": "activeProgress",
-          "line": 76
+          "line": 80
         },
         {
           "name": "nextEvent",
-          "line": 81
+          "line": 85
         },
         {
           "name": "eventMode",
-          "line": 83
+          "line": 87
         },
         {
           "name": "backToProgramme",
-          "line": 97
+          "line": 101
         }
       ]
     },
@@ -28772,53 +28796,57 @@
       ]
     },
     "frontend/src/components/player/TransportBar.vue": {
-      "sha256": "13a72b6d5690f9adf55b2c94849df99b2607937a38fb8a0162e76bee078b2977",
+      "sha256": "7e5ec936b6af72bef013f863478d2a489fd4a2390a2ab779a8d104bc7a8309d0",
       "language": "Vue",
-      "bytes": 10685,
+      "bytes": 11512,
       "symbols": [
         {
           "name": "props",
-          "line": 15
+          "line": 17
         },
         {
           "name": "authStore",
-          "line": 18
+          "line": 23
         },
         {
           "name": "configStore",
-          "line": 19
-        },
-        {
-          "name": "indexStore",
-          "line": 20
-        },
-        {
-          "name": "playlistStore",
-          "line": 21
-        },
-        {
-          "name": "locked",
           "line": 24
         },
         {
-          "name": "busy",
+          "name": "indexStore",
           "line": 25
         },
         {
-          "name": "navigationBlocked",
-          "line": 37
+          "name": "playlistStore",
+          "line": 26
         },
         {
-          "name": "channelId",
-          "line": 39
+          "name": "locked",
+          "line": 29
         },
         {
-          "name": "processCommand",
+          "name": "busy",
+          "line": 30
+        },
+        {
+          "name": "blocked",
           "line": 43
         },
         {
+          "name": "navigationBlocked",
+          "line": 44
+        },
+        {
+          "name": "channelId",
+          "line": 46
+        },
+        {
+          "name": "processCommand",
+          "line": 50
+        },
+        {
           "name": "playoutCommand",
-          "line": 67
+          "line": 74
         }
       ]
     },
@@ -36332,15 +36360,15 @@
       "symbols": []
     },
     "frontend/src/locales/en-US.ts": {
-      "sha256": "69e3afc48d995d530fea8bda6ae9ba4f053bcf0096fe61ae4f8c6f535d2754fd",
+      "sha256": "35c174e8d6a53262eadd3f23513b55e054dbf4b5248a3b71fb38958527a20a37",
       "language": "TypeScript",
-      "bytes": 134768,
+      "bytes": 135025,
       "symbols": []
     },
     "frontend/src/locales/pt-BR.ts": {
-      "sha256": "f006e8693d23844d2d91ac43a9c42dd131cd9c64151b244efef6cf496ac202cb",
+      "sha256": "00c03785c7a79eff9d91dc7d96f6e72cb174b5954489841f03ceca4e12c41090",
       "language": "TypeScript",
-      "bytes": 140522,
+      "bytes": 140776,
       "symbols": []
     },
     "frontend/src/main.ts": {
@@ -36355,9 +36383,9 @@
       ]
     },
     "frontend/src/router/index.ts": {
-      "sha256": "af9525a12648325175fff00743dc343593412cc75f435ee22e5e9bf2030b0c52",
+      "sha256": "6153633d251b057ebed3ceff951cc41478adcc19f21dfbb91950577db38d1fe5",
       "language": "TypeScript",
-      "bytes": 14604,
+      "bytes": 14724,
       "symbols": [
         {
           "name": "router",
@@ -36372,9 +36400,9 @@
       "symbols": []
     },
     "frontend/src/stores/auth.ts": {
-      "sha256": "b926a96e9ac13d530cbb54aeec41be16bc9bdb48cd562e27ee3cc721f4040054",
+      "sha256": "a2815e59d67130d3d0dab3cb663c1002f0859580d50c50dd9283f95b33bae858",
       "language": "TypeScript",
-      "bytes": 12341,
+      "bytes": 12565,
       "symbols": [
         {
           "name": "LoginResult",
@@ -36401,8 +36429,12 @@
           "line": 71
         },
         {
+          "name": "pageAreas",
+          "line": 74
+        },
+        {
           "name": "useAuth",
-          "line": 73
+          "line": 78
         }
       ]
     },
@@ -38444,141 +38476,137 @@
       ]
     },
     "frontend/src/views/PlayerView.vue": {
-      "sha256": "80b5826d4e65eaf6eb856d767885a8a838a9858653d44a3441bec82378fdd4d9",
+      "sha256": "8cc704ba2e6a2372b90f5d571c1015ce740a3f9408c5f9449c7f6e6fe1363a51",
       "language": "Vue",
-      "bytes": 13767,
+      "bytes": 12038,
       "symbols": [
         {
-          "name": "props",
+          "name": "authStore",
           "line": 31
         },
         {
-          "name": "authStore",
-          "line": 35
-        },
-        {
           "name": "configStore",
-          "line": 36
+          "line": 32
         },
         {
           "name": "indexStore",
-          "line": 37
+          "line": 33
         },
         {
           "name": "playlistStore",
-          "line": 38
+          "line": 34
         },
         {
           "name": "programmes",
-          "line": 39
+          "line": 35
         },
         {
           "name": "scheduleStore",
-          "line": 40
+          "line": 36
         },
         {
           "name": "playlistPanel",
-          "line": 42
+          "line": 38
         },
         {
           "name": "showGenerator",
-          "line": 43
+          "line": 39
         },
         {
           "name": "program",
-          "line": 45
+          "line": 41
         },
         {
           "name": "preview",
-          "line": 46
+          "line": 42
         },
         {
           "name": "statusTimer",
-          "line": 48
+          "line": 44
         },
         {
           "name": "dayTimer",
-          "line": 49
+          "line": 45
         },
         {
           "name": "playlistMode",
-          "line": 55
-        },
-        {
-          "name": "building",
-          "line": 65
+          "line": 51
         },
         {
           "name": "withList",
-          "line": 68
+          "line": 59
         },
         {
           "name": "canEditList",
-          "line": 70
+          "line": 61
+        },
+        {
+          "name": "canControl",
+          "line": 63
         },
         {
           "name": "listShown",
-          "line": 71
+          "line": 64
         },
         {
           "name": "refreshProgrammes",
-          "line": 74
+          "line": 67
         },
         {
           "name": "loadStatus",
-          "line": 78
+          "line": 71
         },
         {
           "name": "loadDay",
-          "line": 86
+          "line": 79
         },
         {
           "name": "addFile",
-          "line": 109
+          "line": 102
         },
         {
           "name": "addProgram",
-          "line": 113
+          "line": 106
         },
         {
           "name": "openGenerator",
-          "line": 118
+          "line": 111
         },
         {
           "name": "accessPath",
-          "line": 123
+          "line": 116
         },
         {
           "name": "storage",
-          "line": 124
+          "line": 117
         },
         {
           "name": "parent",
-          "line": 125
+          "line": 118
         },
         {
           "name": "openPreview",
-          "line": 130
+          "line": 123
         },
         {
           "name": "name",
-          "line": 131
+          "line": 124
         },
         {
           "name": "url",
-          "line": 132
+          "line": 125
         },
         {
           "name": "kind",
-          "line": 143
+          "line": 136
         },
         {
           "name": "extension",
-          "line": 144
+          "line": 137
         },
         {
           "name": "type",
-          "line": 145
+          "line": 138
         }
       ]
     },
@@ -39771,9 +39799,9 @@
       ]
     },
     "qa/e2e/tests/interface-headers.spec.ts": {
-      "sha256": "06d66f9d32958c2a898b77586b4e184b03969adfeba7bc7b35b33a2f9b18267c",
+      "sha256": "ee59989dbd578096afdb1596a64ffc5886ef21451038d82cd69e8b8ced26b4fc",
       "language": "TypeScript",
-      "bytes": 5246,
+      "bytes": 5227,
       "symbols": []
     },
     "qa/e2e/tests/login-navigation.spec.ts": {
@@ -39808,9 +39836,9 @@
       ]
     },
     "qa/e2e/tests/operator.spec.ts": {
-      "sha256": "4f2e0b6825e1edf6294cefa42194db2aac2b8b849644ad9686c75a301d818a5a",
+      "sha256": "4d9599307ce1af1b3294f72c45ef992563395beddaebd8a9d77896631f43846b",
       "language": "TypeScript",
-      "bytes": 69641,
+      "bytes": 69635,
       "symbols": [
         {
           "name": "api",
@@ -39858,9 +39886,9 @@
       ]
     },
     "qa/e2e/tests/player-playlist.spec.ts": {
-      "sha256": "6018a84dad00a306e3b85972ae9616d66cc917334413bbd1cebffc8289214c71",
+      "sha256": "0875e9358a06859bfb86c103fa35f2efe912ed81647049c17ca7b821299cc189",
       "language": "TypeScript",
-      "bytes": 6772,
+      "bytes": 9160,
       "symbols": [
         {
           "name": "adminHeaders",
@@ -39869,6 +39897,10 @@
         {
           "name": "pageScroll",
           "line": 14
+        },
+        {
+          "name": "asOperator",
+          "line": 87
         }
       ]
     },
@@ -39967,9 +39999,9 @@
       "symbols": []
     },
     "qa/layout/check-layout.cjs": {
-      "sha256": "7876c86c84e0f2b56646cd8e2e9c8a0811a3b977ad3bb7c043519582eb5a2624",
+      "sha256": "53e55651feee57739c489be34cd43769f631124a9c5f3263a16a119f6d1929c8",
       "language": "Other",
-      "bytes": 8719,
+      "bytes": 8702,
       "symbols": []
     },
     "qa/layout/package.json": {
@@ -40048,9 +40080,9 @@
       ]
     },
     "qa/screenshots/capture.cjs": {
-      "sha256": "8c5e129d05c12377c681785805866974f0e33b124a7998c6066ebf09494898f3",
+      "sha256": "2327985d17b173731d2abbff8464f05dc26ed40e329e457581018f443f49d4dd",
       "language": "Other",
-      "bytes": 15187,
+      "bytes": 15486,
       "symbols": []
     },
     "qa/screenshots/social-preview.cjs": {
@@ -40714,9 +40746,9 @@
       "symbols": []
     },
     "site/index.html": {
-      "sha256": "f9b858ae782c59ec102cff52f1eb7af60ba719563d6c00cdb2e929f8851d4e23",
+      "sha256": "325aaff7cadb8c63c4277c8ac3a7ff2a133e02fb3bcdd9a4491151b55f697421",
       "language": "HTML",
-      "bytes": 65639,
+      "bytes": 65860,
       "symbols": []
     },
     "tests_assets/fonts/LICENSE.txt": {

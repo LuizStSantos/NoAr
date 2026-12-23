@@ -11,8 +11,13 @@ import { usePlaylist } from '@/stores/playlist'
 /**
  * `stacked`: a narrow column (the Player with its playlist): the buttons as
  * keys in two rows, back, play and next above, stop, restart and sync under.
+ * `allowed`: false for an operator without the Player area, who sees the
+ * controls frosted under a padlock that does not open.
  */
-const props = withDefaults(defineProps<{ stacked?: boolean }>(), { stacked: false })
+const props = withDefaults(defineProps<{ stacked?: boolean; allowed?: boolean }>(), {
+    stacked: false,
+    allowed: true,
+})
 
 const { t } = useI18n()
 const authStore = useAuth()
@@ -34,14 +39,16 @@ watch(
     () => (locked.value = playlistStore.playoutIsRunning),
 )
 
-const navigationBlocked = computed(() => locked.value || !playlistStore.playoutIsRunning)
+/** Locked by the operator, or out of their areas. */
+const blocked = computed(() => locked.value || !props.allowed)
+const navigationBlocked = computed(() => blocked.value || !playlistStore.playoutIsRunning)
 
 function channelId() {
     return configStore.channels[configStore.i]?.id
 }
 
 async function processCommand(command: 'start' | 'stop' | 'restart') {
-    if (locked.value) {
+    if (blocked.value) {
         return
     }
 
@@ -65,7 +72,7 @@ async function processCommand(command: 'start' | 'stop' | 'restart') {
 }
 
 async function playoutCommand(control: 'back' | 'next' | 'reset') {
-    if (locked.value) {
+    if (blocked.value) {
         return
     }
 
@@ -93,7 +100,7 @@ async function playoutCommand(control: 'back' | 'next' | 'reset') {
         <div v-if="props.stacked" class="flex items-center justify-between gap-2 min-h-8 ps-1.5">
             <span class="text-muted text-xs uppercase tracking-[0.08em]">{{ t('onair.controls') }}</span>
             <button
-                v-if="!locked"
+                v-if="!blocked"
                 type="button"
                 class="btn-icon min-h-8 min-w-8"
                 :aria-label="t('onair.lockControls')"
@@ -115,10 +122,10 @@ async function playoutCommand(control: 'back' | 'next' | 'reset') {
                 class="gap-2 transition-[filter,opacity] duration-200"
                 :class="[
                     props.stacked ? 'keys grid grid-cols-3 h-full' : 'flex flex-wrap',
-                    { 'blur-[3px] opacity-60 select-none': locked },
+                    { 'blur-[3px] opacity-60 select-none': blocked },
                 ]"
-                :inert="locked"
-                :aria-hidden="locked ? 'true' : undefined"
+                :inert="blocked"
+                :aria-hidden="blocked ? 'true' : undefined"
             >
                 <button class="transport-btn" :disabled="navigationBlocked || !!busy" @click="playoutCommand('back')">
                     <svg
@@ -138,7 +145,7 @@ async function playoutCommand(control: 'back' | 'next' | 'reset') {
                     v-if="playlistStore.playoutIsRunning"
                     class="transport-btn bg-ok-soft! text-ok! border-ok/50! font-semibold"
                     aria-pressed="true"
-                    :disabled="locked || !!busy"
+                    :disabled="blocked || !!busy"
                     @click="processCommand('start')"
                 >
                     <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -149,7 +156,7 @@ async function playoutCommand(control: 'back' | 'next' | 'reset') {
                 <button
                     v-else
                     class="transport-btn font-semibold"
-                    :disabled="locked || !!busy"
+                    :disabled="blocked || !!busy"
                     @click="processCommand('start')"
                 >
                     <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -173,7 +180,7 @@ async function playoutCommand(control: 'back' | 'next' | 'reset') {
                 </button>
                 <button
                     class="transport-btn"
-                    :disabled="locked || !!busy || !playlistStore.playoutIsRunning"
+                    :disabled="blocked || !!busy || !playlistStore.playoutIsRunning"
                     @click="processCommand('stop')"
                 >
                     <svg
@@ -189,7 +196,7 @@ async function playoutCommand(control: 'back' | 'next' | 'reset') {
                     </svg>
                     {{ t('onair.stop') }}
                 </button>
-                <button class="transport-btn" :disabled="locked || !!busy" @click="processCommand('restart')">
+                <button class="transport-btn" :disabled="blocked || !!busy" @click="processCommand('restart')">
                     <svg
                         width="18"
                         height="18"
@@ -225,8 +232,18 @@ async function playoutCommand(control: 'back' | 'next' | 'reset') {
                     {{ t('onair.resync') }}
                 </button>
             </div>
-            <div v-if="locked" class="absolute inset-0 flex items-center justify-center">
+            <div v-if="blocked" class="absolute inset-0 flex items-center justify-center">
+                <span
+                    v-if="!props.allowed"
+                    class="inline-flex items-center gap-2 min-h-10 px-4 rounded-full border border-line-strong bg-base-100/90 text-[13px] font-semibold"
+                    data-testid="transport-no-access"
+                    :title="t('onair.controlsNoAccessText')"
+                >
+                    <i class="bi bi-lock-fill" aria-hidden="true" />
+                    {{ t('onair.controlsNoAccess') }}
+                </span>
                 <button
+                    v-else
                     type="button"
                     class="inline-flex items-center gap-2 min-h-10 px-4 rounded-full border border-line-strong bg-base-100/90 text-[13px] font-semibold cursor-pointer shadow-glow hover:bg-raised"
                     data-testid="transport-unlock"
@@ -240,7 +257,7 @@ async function playoutCommand(control: 'back' | 'next' | 'reset') {
             </div>
         </div>
         <button
-            v-if="!props.stacked && !locked"
+            v-if="!props.stacked && !blocked"
             type="button"
             class="btn-icon min-h-11 min-w-11"
             :aria-label="t('onair.lockControls')"

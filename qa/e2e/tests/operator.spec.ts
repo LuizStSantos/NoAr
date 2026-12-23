@@ -14,7 +14,7 @@ async function api(page: Page, path: string) {
 }
 
 test('playlist edits, undo/redo and save survive a full reload', async ({ page }) => {
-    await page.goto('/playlist')
+    await page.goto('/player')
     const playlist = page.getByRole('region', { name: 'Playlist', exact: true })
     const library = page.getByRole('complementary', { name: 'Library' })
     await library.getByRole('button', { name: 'Add e2e-clip.mp4 to the playlist', exact: true }).click()
@@ -63,7 +63,7 @@ test('a channel switch asks before it drops unsaved playlist edits', async ({ pa
     page.on('request', (request) => {
         if (/\/api\/[a-z/]+\/987654/.test(request.url())) destinationRequests += 1
     })
-    await page.goto('/playlist?channel=1')
+    await page.goto('/player?channel=1')
     const playlist = page.getByRole('region', { name: 'Playlist', exact: true })
     const library = page.getByRole('complementary', { name: 'Library' })
     await library.getByRole('button', { name: 'Add e2e-clip.mp4 to the playlist', exact: true }).click()
@@ -139,7 +139,7 @@ test('schedule create, edit and delete persist through the real API and reload',
 })
 
 test('a failed playlist load cannot overwrite the saved day', async ({ page }) => {
-    await page.goto('/playlist')
+    await page.goto('/player')
     const playlist = page.getByRole('region', { name: 'Playlist', exact: true })
     const nextDayLoad = page.waitForResponse(
         (response) => response.url().includes('/api/playlist/1?date=') && response.request().method() === 'GET',

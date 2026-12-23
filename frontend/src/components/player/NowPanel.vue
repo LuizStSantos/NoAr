@@ -7,6 +7,7 @@ import { useOnAir } from '@/composables/onAir'
 import { useAudioMeter } from '@/composables/audioMeter'
 import { clockShort, lengthLabel } from '@/composables/player'
 import { fileStem, formatLength, splitDateTime } from '@/composables/schedule'
+import { useAuth } from '@/stores/auth'
 import { useConfig } from '@/stores/config'
 import { useIndex } from '@/stores/index'
 import { usePlaylist } from '@/stores/playlist'
@@ -20,10 +21,13 @@ const tileText = computed(() => (props.fit ? 'truncate' : 'line-clamp-2 break-wo
 const tileTime = computed(() => (props.fit ? 'truncate' : ''))
 
 const { t, locale } = useI18n()
+const authStore = useAuth()
 const configStore = useConfig()
 const indexStore = useIndex()
 const playlistStore = usePlaylist()
 const scheduleStore = useSchedule()
+/** Ending or extending what the Scheduler put on air needs the Player or the Scheduler area. */
+const canAct = computed(() => authStore.canUse('player') || authStore.canUse('schedule'))
 const { channelNow, listNow, airsAt, clipLength, clipPosition, clipRemaining, currentTitle, nextGroup, onAirIndex } =
     useOnAir()
 
@@ -172,7 +176,7 @@ async function backToProgramme() {
                         }}</template>
                         <template v-else>{{ t('schedule.returnsOnClock') }}</template>
                     </span>
-                    <button class="btn-quiet min-h-9" :disabled="stopping" @click="backToProgramme">
+                    <button v-if="canAct" class="btn-quiet min-h-9" :disabled="stopping" @click="backToProgramme">
                         {{ active.kind === 'live' ? t('schedule.endLiveNow') : t('schedule.backToProgramme') }}
                     </button>
                 </div>
@@ -188,7 +192,7 @@ async function backToProgramme() {
                             · {{ t('schedule.liveExtendedBy', { length: formatLength(active.extended_seconds) }) }}
                         </template>
                     </span>
-                    <span class="ms-auto flex flex-wrap items-center gap-1.5">
+                    <span v-if="canAct" class="ms-auto flex flex-wrap items-center gap-1.5">
                         <button
                             v-for="minutes in [5, 15, 30]"
                             :key="minutes"

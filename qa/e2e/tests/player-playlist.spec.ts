@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto'
-import { test, expect, type Page } from '@playwright/test'
+import { test, expect, type Browser, type Page } from '@playwright/test'
 
 test.skip(process.env.NOAR_E2E_WRITES !== '1', 'Run with run_staging.py for disposable authenticated tests.')
 test.use({ storageState: process.env.NOAR_E2E_STATE_PATH })
@@ -83,21 +83,26 @@ test('the player keeps its picture clear: sound, quality and full screen show un
     await expect(choices.first()).toHaveCSS('opacity', '0')
 })
 
-test('an operator without the Playlist page sees it frosted and locked on the Player', async ({ page, browser }) => {
-    test.setTimeout(60_000)
+/** Signs in a new operator with the given areas in a page of its own, then deletes them. */
+async function asOperator(
+    page: Page,
+    browser: Browser,
+    username: string,
+    areas: string[],
+    check: (operator: Page) => Promise<void>,
+) {
     const headers = await adminHeaders(page)
-    const username = 'e2e-player-only'
     const password = randomBytes(18).toString('hex')
     const created = await page.request.post('/api/user', {
         headers,
         data: {
             username,
             password,
-            mail: 'player-only@example.invalid',
+            mail: `${username}@example.invalid`,
             role_id: 3,
             channel_ids: [1],
             two_factor: false,
-            areas: ['player'],
+            areas,
         },
     })
     expect(created.ok(), `create: ${created.status()}`).toBeTruthy()
@@ -116,21 +121,63 @@ test('an operator without the Playlist page sees it frosted and locked on the Pl
         await operator.locator('input[name="password"]').fill(password)
         await operator.getByRole('button', { name: 'Sign in', exact: true }).click()
         await expect(operator).not.toHaveURL(/\/login(?:\?|$)/)
+        await check(operator)
+    } finally {
+        await context.close()
+        await page.request.delete(`/api/user/${id}`, { headers })
+    }
+}
+
+test('the Playlist page is gone from the menu, and its old link opens the Player', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('language', 'en'))
+    await page.goto('/playlist?channel=1')
+    await expect(page).toHaveURL(/\/player\?channel=1$/)
+    await expect(page.getByRole('region', { name: 'Playlist', exact: true })).toBeVisible()
+    const menu = page.getByRole('navigation', { name: 'Main', exact: true })
+    await expect(menu.getByRole('link', { name: 'Player', exact: true })).toBeVisible()
+    await expect(menu.getByRole('link', { name: 'Playlist', exact: true })).toHaveCount(0)
+})
+
+test('an operator without the Playlist area sees it frosted and locked on the Player', async ({ page, browser }) => {
+    test.setTimeout(60_000)
+    await asOperator(page, browser, 'e2e-player-only', ['player'], async (operator) => {
         await operator.goto('/player?channel=1')
 
         const locked = operator.getByTestId('playlist-locked')
         await expect(locked).toBeVisible()
         await expect(locked.getByRole('heading', { name: 'The playlist is locked for you' })).toBeVisible()
-        // Neither the playlist nor the library is there to use, and the menu has no Playlist.
+        // Neither the playlist nor the library is there to use.
         await expect(operator.getByRole('region', { name: 'Playlist', exact: true })).toBeHidden()
         await expect(operator.getByRole('complementary', { name: 'Library', exact: true })).toHaveCount(0)
-        await expect(
-            operator.getByRole('navigation', { name: 'Main', exact: true }).getByRole('link', { name: 'Playlist' }),
-        ).toHaveCount(0)
         // The air and its controls are theirs.
         await expect(operator.getByRole('region', { name: 'Playout controls', exact: true })).toBeVisible()
-    } finally {
-        await context.close()
-        await page.request.delete(`/api/user/${id}`, { headers })
-    }
+        await expect(operator.getByTestId('transport-no-access')).toHaveCount(0)
+    })
+})
+
+test('an operator with only the Playlist area builds it on the Player, with the controls locked', async ({
+    page,
+    browser,
+}) => {
+    test.setTimeout(60_000)
+    await asOperator(page, browser, 'e2e-playlist-only', ['playlist'], async (operator) => {
+        await operator.goto('/')
+        const menu = operator.getByRole('navigation', { name: 'Main', exact: true })
+        await menu.getByRole('link', { name: 'Player', exact: true }).click()
+        await expect(operator).toHaveURL(/\/player/)
+
+        // The playlist and the library are theirs to use.
+        const playlist = operator.getByRole('region', { name: 'Playlist', exact: true })
+        await expect(playlist).toBeVisible()
+        await expect(operator.getByRole('complementary', { name: 'Library', exact: true })).toBeVisible()
+        await expect(operator.getByTestId('playlist-locked')).toHaveCount(0)
+
+        // The controls are frosted under a padlock that does not open.
+        const controls = operator.getByRole('region', { name: 'Playout controls', exact: true })
+        await expect(controls.getByTestId('transport-no-access')).toHaveText('No access to the controls')
+        // Hidden from the accessibility tree while frosted, so found by its role attribute.
+        await expect(controls.locator('[role="group"]')).toHaveAttribute('inert', '')
+        await expect(controls.getByRole('button', { name: 'Lock the controls' })).toHaveCount(0)
+        await expect(controls.getByTestId('transport-unlock')).toHaveCount(0)
+    })
 })

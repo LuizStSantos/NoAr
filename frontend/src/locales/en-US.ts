@@ -1578,7 +1578,6 @@ export default {
         report: 'Report',
         configure: 'Settings',
         graphics: 'Graphics',
-        playlist: 'Playlist',
         onAir: 'ON AIR',
         offAir: 'OFF AIR',
         stopped: 'STOPPED',
@@ -1695,9 +1694,11 @@ export default {
         next: 'Next',
         locked: 'Controls locked',
         unlockControls: 'Unlock the controls',
+        controlsNoAccess: 'No access to the controls',
+        controlsNoAccessText:
+            'Your user does not have the Player area. An administrator can give it to you in Settings › Users.',
         lockControls: 'Lock the controls',
         lockControlsHint: 'Lock the controls, so a stray click cannot change what is on air',
-        volume: 'Volume',
         library: 'Library',
         uploadFiles: 'Upload files',
         searchLibrary: 'Search file or folder',
@@ -2675,7 +2676,7 @@ export default {
             },
             areas: 'Pages they can use',
             areasHint:
-                'Unchecked pages leave the menu, and NoAr refuses what the operator would do there, at once. Their menu updates when they sign in again, or within 45 minutes.',
+                'Unchecked pages leave the menu, and NoAr refuses what the operator would do there, at once. The Player opens with Player or Playlist: without Player its controls are locked, without Playlist its playlist. Their menu updates when they sign in again, or within 45 minutes.',
             areaNames: {
                 player: 'Player',
                 playlist: 'Playlist',

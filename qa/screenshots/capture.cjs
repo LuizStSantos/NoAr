@@ -181,6 +181,9 @@ const screens = {
     async player(page) {
         await open(page, '/player')
         await waitForActualVideo(page, 'player')
+        // The controls start locked while on air; the picture shows them open.
+        await page.getByTestId('transport-unlock').click()
+        await expect(page.getByRole('button', { name: 'Lock the controls', exact: true })).toBeVisible()
         await shot(page, 'player')
     },
     async scheduler(page) {
@@ -193,8 +196,9 @@ const screens = {
         await expect(page.getByText('Kitchen Stories S01E01.mp4', { exact: true }).first()).toBeVisible()
         await shot(page, 'storage')
     },
+    // The playlist is built in the Player, under the air.
     async builder(page) {
-        await open(page, '/playlist')
+        await open(page, '/player')
         const playlist = page.getByRole('region', { name: 'Playlist', exact: true })
         await playlist.getByRole('button', { name: 'Open all', exact: true }).click()
         const boxes = playlist.locator('input[type=checkbox]:visible')
@@ -203,7 +207,7 @@ const screens = {
         await shot(page, 'builder')
     },
     async 'program-folder'(page) {
-        await open(page, '/playlist')
+        await open(page, '/player')
         const library = page.getByRole('complementary', { name: 'Library' })
         await library.getByText('Series', { exact: true }).click()
         await library

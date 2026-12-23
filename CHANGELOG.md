@@ -11,6 +11,28 @@ one is tagged.
 
 ## [Unreleased]
 
+### Changed
+
+- The Player now holds the day's playlist: the library and the playlist sit
+  under the preview, the **Now** card and the controls, so what comes next is
+  seen and changed without leaving the air. From a 1200 × 640 window the page
+  fits it and only the lists scroll. The **Playlist** page leaves the menu,
+  and its old address opens the Player. An operator with the Playlist area
+  alone now opens the Player with its controls locked; one without it sees
+  the lists frosted under a padlock.
+- The playout controls lock with a padlock and unlock from the **Controls
+  locked** badge; they still start locked while on air. On the Player with a
+  playlist they are keys: back, play and next above, stop, restart and sync
+  under.
+- The Player's preview carries no labels: its quality, full screen and a
+  volume for the browser alone show under the mouse, and the audio meter sits
+  on the picture. The channel's volume left the Player and stays in
+  **Settings › Audio**. The graphics card under the preview shows in folder
+  mode only.
+- An operator without the Player or the Scheduler area no longer sees the
+  buttons to end or extend a live, or to signal or cancel a break, which they
+  could not use.
+
 ## [3.9.0] - 2026-11-30
 
 ### Fixed

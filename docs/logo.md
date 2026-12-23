@@ -19,8 +19,9 @@ commands. Everything about them is in the **Graphics** tab of the main menu:
 Old `/graphics/logo` and `/graphics/lshape` links open the channel logo or
 L-shape in the Composer; the old `/graphics/scenes` link opens Templates.
 
-The Player reports what is on air below its preview, with **Open Graphics**
-linking to On air. The On air **Preview** is a browser illustration; **Program**
+In folder mode, the Player reports the graphics on air below its preview,
+with **Open Graphics** linking to On air; with a playlist, the day's playlist
+takes that place and the graphics stay in **Graphics › On air**. The On air **Preview** is a browser illustration; **Program**
 shows the actual decoded playout output. The logo and ticker switches report
 the requested state: commercials and an L-shape can still keep the logo off in
 the output.
@@ -182,7 +183,7 @@ option.
 ## Graphics inside a video
 
 Open the video's marks in Storage (**Trim, graphics and breaks in this
-video**, a row action, or the same button in the Playlist's clip editor) and use
+video**, a row action, or the same button in the playlist's clip editor) and use
 the **Graphics** tab. Each line is a cue: at a time of the video, a template
 goes on air (for a time, or until taken off) or goes off. **Template on at
 …** and **Template off at …** add a cue at the play position; type the time,
@@ -203,7 +204,7 @@ stretches marked by earlier versions are no longer read.
 
 ### Marks of one playlist item
 
-In the **Playlist** page, **Edit** on an item › **Marks of this entry** opens
+In the playlist of the **Player**, **Edit** on an item › **Marks of this entry** opens
 the same editor for that item alone: what is changed there applies only where
 it sits in that day's playlist, and the video's marks in the Storage stay as
 they are. The item shows **own** while it has them; **Back to the Storage's**
