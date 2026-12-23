@@ -134,6 +134,8 @@ async fn the_update_check_can_be_turned_off() {
 
     assert_eq!(status["auto_check"], true);
     assert_eq!(status["version"], env!("CARGO_PKG_VERSION"));
+    // Only a failed check can find the server without DNS.
+    assert_eq!(status["dns_missing"], false);
 
     let response = fixture
         .app

@@ -40,6 +40,8 @@ declare global {
         /** Unix milliseconds of the last check. */
         checked_at: number | null
         error: string | null
+        /** The last check failed because the server has no DNS server. Older servers leave it out. */
+        dns_missing?: boolean
         auto_check: boolean
         repository: string
         /** Install a new version at `update_time` on its own. */

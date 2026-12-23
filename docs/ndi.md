@@ -51,7 +51,10 @@ runtime: `docker compose exec noar ldd /opt/ndi/libndi.so.6 | grep 'not found'`
 (no output means it can).
 
 Options: `--sdk FILE` uses an installer already downloaded,
-`--runtime-dir DIR` another folder, `--no-compose` installs the runtime only.
+`--runtime-dir DIR` another folder, `--no-compose` installs the runtime only,
+and `--dns ADDRESS` (once per server, up to three) sets NoAr's DNS servers.
+Without `--dns`, the script gives NoAr the DNS servers the server has when it
+runs, plus `1.1.1.1` as a fallback (see below).
 The script never overwrites a `docker-compose.override.yml` of your own; it
 stops and asks you to add the lines below to it. Docker Compose 2.24 or newer
 is needed. To turn NDI off: delete `docker-compose.override.yml` and run
@@ -76,6 +79,9 @@ services:
     volumes:
       - /opt/ndi:/opt/ndi:ro
       - /run/dbus:/run/dbus:ro
+    dns:
+      - 192.168.1.1   # your network's DNS server, often the router
+      - 1.1.1.1
   noar-updater:
     ports:
       - "127.0.0.1:18080:8080"
@@ -84,6 +90,14 @@ services:
 On the server's network NoAr cannot resolve the `noar-updater` service name,
 so the updater is published on the server's loopback for *Settings ›
 Updates*.
+
+On the server's network Docker also copies the server's `/etc/resolv.conf`
+when NoAr starts. A server whose network writes that file a little later, after
+a reboot, would leave NoAr without DNS until it starts again; `dns:` gives NoAr
+fixed servers instead (see [Docker › No DNS server](docker.md#no-dns-server)).
+An override written by an older version of the script gets them when you run
+`sh docker/ndi/enable-ndi.sh --compose-only` again, then
+`docker compose up -d`.
 
 ## Without Docker
 

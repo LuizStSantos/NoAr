@@ -21,6 +21,8 @@ export const useUpdates = defineStore('updates', () => {
     const available = computed(() => allowed.value && !!status.value?.available)
     /** The home notice hides once dismissed, until another version comes out. */
     const showNotice = computed(() => available.value && dismissed.value !== status.value?.latest?.commit)
+    /** The check cannot reach GitHub because the server has no DNS server. */
+    const dnsMissing = computed(() => allowed.value && !!status.value?.error && !!status.value?.dns_missing)
 
     async function load() {
         if (!allowed.value) {
@@ -99,6 +101,7 @@ export const useUpdates = defineStore('updates', () => {
         checking,
         available,
         showNotice,
+        dnsMissing,
         load,
         watchStatus,
         check,

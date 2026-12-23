@@ -11,6 +11,21 @@ one is tagged.
 
 ## [Unreleased]
 
+### Added
+
+- *Settings › Updates* and the global admin's home page say when the update
+  check failed because the server has no DNS server, and how to fix it. The
+  update status has `dns_missing` for it.
+- `docker/ndi/enable-ndi.sh --dns ADDRESS` sets NoAr's DNS servers.
+
+### Fixed
+
+- With NDI, NoAr no longer loses DNS when the server starts it before its
+  network is ready: `docker/ndi/enable-ndi.sh` writes the server's DNS
+  servers, plus `1.1.1.1`, in `docker-compose.override.yml`. Run it again with
+  `--compose-only` to add them to an override it wrote before. See
+  [Docker › No DNS server](docs/docker.md#no-dns-server).
+
 ## [3.10.0] - 2026-12-23
 
 ### Changed
