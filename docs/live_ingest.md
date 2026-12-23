@@ -31,7 +31,8 @@ the whole NoAr process when a server answers two playlist requests about
 The channel then goes off air until Docker restarts the container. This
 happened in testing with MediaMTX's HLS, which also offers every path over
 SRT and RTSP. The older `hlsdemux` is no way out: it does not read MediaMTX's
-fMP4 HLS.
+fMP4 HLS. [Issue 68](https://github.com/LuizStSantos/NoAr/issues/68) follows
+the fix.
 The Scheduler explicitly marks live events during preloading, including HTTP
 URLs. This keeps HLS at the live edge without treating ordinary HTTP video
 files as live or losing the event's live context when an input is reopened.
