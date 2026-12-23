@@ -27833,9 +27833,9 @@
       ]
     },
     "frontend/src/components/player/NowPanel.vue": {
-      "sha256": "e317a46688de4da02984aec31d815403e82f1b4ef622f206943f816f1c78dd70",
+      "sha256": "033652d6e8b990db77bf121772fc8ab294030884c46f5661acb35dc66c4900e7",
       "language": "Vue",
-      "bytes": 13961,
+      "bytes": 15371,
       "symbols": [
         {
           "name": "props",
@@ -28772,53 +28772,53 @@
       ]
     },
     "frontend/src/components/player/TransportBar.vue": {
-      "sha256": "5a6adeff2724571bf0971a5246aaaa0222962c25e5d9a9422beb0b7513df7855",
+      "sha256": "13a72b6d5690f9adf55b2c94849df99b2607937a38fb8a0162e76bee078b2977",
       "language": "Vue",
-      "bytes": 10285,
+      "bytes": 10685,
       "symbols": [
         {
           "name": "props",
-          "line": 12
-        },
-        {
-          "name": "authStore",
           "line": 15
         },
         {
-          "name": "configStore",
-          "line": 16
-        },
-        {
-          "name": "indexStore",
-          "line": 17
-        },
-        {
-          "name": "playlistStore",
+          "name": "authStore",
           "line": 18
         },
         {
-          "name": "locked",
+          "name": "configStore",
+          "line": 19
+        },
+        {
+          "name": "indexStore",
+          "line": 20
+        },
+        {
+          "name": "playlistStore",
           "line": 21
         },
         {
+          "name": "locked",
+          "line": 24
+        },
+        {
           "name": "busy",
-          "line": 22
+          "line": 25
         },
         {
           "name": "navigationBlocked",
-          "line": 34
+          "line": 37
         },
         {
           "name": "channelId",
-          "line": 36
+          "line": 39
         },
         {
           "name": "processCommand",
-          "line": 40
+          "line": 43
         },
         {
           "name": "playoutCommand",
-          "line": 64
+          "line": 67
         }
       ]
     },
@@ -38444,9 +38444,9 @@
       ]
     },
     "frontend/src/views/PlayerView.vue": {
-      "sha256": "1644e485fecd3cf898535c523899148e314517ef1be336fe44cb90a271969f92",
+      "sha256": "80b5826d4e65eaf6eb856d767885a8a838a9858653d44a3441bec82378fdd4d9",
       "language": "Vue",
-      "bytes": 14770,
+      "bytes": 13767,
       "symbols": [
         {
           "name": "props",
@@ -38513,76 +38513,72 @@
           "line": 68
         },
         {
-          "name": "modelo",
+          "name": "canEditList",
           "line": 70
         },
         {
-          "name": "canEditList",
-          "line": 72
-        },
-        {
           "name": "listShown",
-          "line": 73
+          "line": 71
         },
         {
           "name": "refreshProgrammes",
-          "line": 76
+          "line": 74
         },
         {
           "name": "loadStatus",
-          "line": 80
+          "line": 78
         },
         {
           "name": "loadDay",
-          "line": 88
+          "line": 86
         },
         {
           "name": "addFile",
-          "line": 111
+          "line": 109
         },
         {
           "name": "addProgram",
-          "line": 115
+          "line": 113
         },
         {
           "name": "openGenerator",
-          "line": 120
+          "line": 118
         },
         {
           "name": "accessPath",
-          "line": 125
+          "line": 123
         },
         {
           "name": "storage",
-          "line": 126
+          "line": 124
         },
         {
           "name": "parent",
-          "line": 127
+          "line": 125
         },
         {
           "name": "openPreview",
-          "line": 132
+          "line": 130
         },
         {
           "name": "name",
-          "line": 133
+          "line": 131
         },
         {
           "name": "url",
-          "line": 134
+          "line": 132
         },
         {
           "name": "kind",
-          "line": 145
+          "line": 143
         },
         {
           "name": "extension",
-          "line": 146
+          "line": 144
         },
         {
           "name": "type",
-          "line": 147
+          "line": 145
         }
       ]
     },

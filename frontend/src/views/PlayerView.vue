@@ -66,8 +66,6 @@ const building = computed(() => props.build)
 
 /** The Player with its playlist: in folder mode there is none to show. */
 const withList = computed(() => !building.value && playlistMode.value)
-// TEMP-MODELO: layout choice for the screenshots, removed once one is chosen.
-const modelo = computed(() => `modelo-${new URLSearchParams(location.search).get('modelo') ?? '1'}`)
 /** An operator without the Playlist page sees the lists frosted and locked. */
 const canEditList = computed(() => authStore.canUse('playlist'))
 const listShown = computed(() => building.value || !playlistMode.value || canEditList.value)
@@ -173,7 +171,7 @@ async function openPreview(source: string) {
         class="mx-auto px-4 sm:px-6 flex flex-col"
         :class="
             withList
-                ? `player-page ${modelo} max-w-[1920px] pt-4 pb-4 gap-3`
+                ? 'player-page max-w-[1920px] pt-4 pb-4 gap-3'
                 : building && playlistMode
                   ? 'max-w-[1440px] pt-5 gap-4 pb-4 lg:h-[calc(100dvh-57px)]'
                   : 'max-w-[1440px] pt-5 gap-4 pb-8'
@@ -300,9 +298,9 @@ async function openPreview(source: string) {
  * the page fits the window and never scrolls: the three cards of the air are
  * as tall as the player's card, whose picture is 16:9, and the library and
  * the playlist take the rest and scroll inside, each under the mouse. The
- * lower the window, the more of it goes to the playlist: the air takes
- * 60% of the height less 200 px (240 to 440 px), the day map loses its
- * hours under 900 px, and the playlist's header keeps to one line.
+ * playlist comes first: the air takes 20% of the height and 40 px (240 to
+ * 300 px), the day map loses its hours under 900 px, and the playlist's
+ * header keeps to one line.
  */
 .player-air {
     display: flex;
@@ -334,7 +332,7 @@ async function openPreview(source: string) {
     .player-page {
         height: calc(100dvh - 57px);
         overflow: hidden;
-        --air: clamp(240px, calc(60vh - 200px), 440px);
+        --air: clamp(240px, calc(20vh + 40px), 300px);
     }
 
     .player-air {
@@ -375,36 +373,6 @@ async function openPreview(source: string) {
     .player-playlist {
         height: auto;
         min-height: 0;
-    }
-}
-
-/* TEMP-MODELO: models 2 and 3 differ from model 1 only on a tall window. */
-@media (min-width: 1200px) and (min-height: 861px) {
-    .player-page.modelo-2 {
-        --air: clamp(240px, calc(75vh - 290px), 540px);
-    }
-
-    .player-page.modelo-3 {
-        --air: clamp(240px, calc(75vh - 290px), 540px);
-    }
-}
-
-@media (min-width: 1200px) and (min-height: 1000px) {
-    .player-page.modelo-3 {
-        --air: clamp(240px, calc(85vh - 360px), 620px);
-    }
-
-    .modelo-3 .player-air {
-        grid-template-columns: auto minmax(0, 1fr);
-        grid-template-rows: minmax(0, 1fr) auto;
-    }
-
-    .modelo-3 .player-preview {
-        grid-row: 1 / 3;
-    }
-
-    .modelo-3 .player-side :deep([role='group']) {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 }
 

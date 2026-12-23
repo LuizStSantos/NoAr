@@ -8,7 +8,10 @@ import { useConfig } from '@/stores/config'
 import { useIndex } from '@/stores/index'
 import { usePlaylist } from '@/stores/playlist'
 
-/** `stacked`: a narrow column (the Player with its playlist): the buttons in a grid, icon over label. */
+/**
+ * `stacked`: a narrow column (the Player with its playlist): the buttons as
+ * keys in two rows, back, play and next above, stop, restart and sync under.
+ */
 const props = withDefaults(defineProps<{ stacked?: boolean }>(), { stacked: false })
 
 const { t } = useI18n()
@@ -111,7 +114,7 @@ async function playoutCommand(control: 'back' | 'next' | 'reset') {
                 :aria-label="t('onair.transport')"
                 class="gap-2 transition-[filter,opacity] duration-200"
                 :class="[
-                    props.stacked ? 'grid grid-cols-3 auto-rows-fr h-full' : 'flex flex-wrap',
+                    props.stacked ? 'keys grid grid-cols-3 h-full' : 'flex flex-wrap',
                     { 'blur-[3px] opacity-60 select-none': locked },
                 ]"
                 :inert="locked"
@@ -153,6 +156,20 @@ async function playoutCommand(control: 'back' | 'next' | 'reset') {
                         <path d="M4.5 2.5v11l9-5.5z" />
                     </svg>
                     {{ t('onair.start') }}
+                </button>
+                <button class="transport-btn" :disabled="navigationBlocked || !!busy" @click="playoutCommand('next')">
+                    {{ t('onair.next') }}
+                    <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        aria-hidden="true"
+                    >
+                        <path d="M12.5 3v10M3.5 3.5 10 8l-6.5 4.5z" />
+                    </svg>
                 </button>
                 <button
                     class="transport-btn"
@@ -207,20 +224,6 @@ async function playoutCommand(control: 'back' | 'next' | 'reset') {
                     </svg>
                     {{ t('onair.resync') }}
                 </button>
-                <button class="transport-btn" :disabled="navigationBlocked || !!busy" @click="playoutCommand('next')">
-                    {{ t('onair.next') }}
-                    <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                        aria-hidden="true"
-                    >
-                        <path d="M12.5 3v10M3.5 3.5 10 8l-6.5 4.5z" />
-                    </svg>
-                </button>
             </div>
             <div v-if="locked" class="absolute inset-0 flex items-center justify-center">
                 <button
@@ -263,15 +266,31 @@ async function playoutCommand(control: 'back' | 'next' | 'reset') {
     @apply opacity-45 cursor-not-allowed;
 }
 
-/* In a column: icon over label, as tall as the window allows. */
-.stacked .transport-btn {
-    @apply flex-col justify-center gap-1 px-1.5 text-[13px] text-center;
-    min-height: clamp(48px, 7vh, 72px);
+/*
+ * Stacked: keys, icon over label, filling the card. The first row (back,
+ * play, next) is taller and its icons larger than the second (stop,
+ * restart, sync), so stop sits away from play.
+ */
+.keys {
+    grid-template-rows: minmax(64px, 1.35fr) minmax(48px, 1fr);
 }
 
-@media (max-height: 820px) {
-    .stacked .transport-btn {
-        min-height: 44px;
-    }
+.stacked .transport-btn {
+    @apply flex-col justify-center gap-1.5 min-h-0 px-1 text-[13px] font-medium leading-tight text-center;
+}
+
+.stacked .transport-btn svg {
+    order: -1;
+    width: 22px;
+    height: 22px;
+}
+
+.stacked .transport-btn:nth-child(n + 4) {
+    @apply gap-1 text-[12px];
+}
+
+.stacked .transport-btn:nth-child(n + 4) svg {
+    width: 17px;
+    height: 17px;
 }
 </style>
