@@ -10,6 +10,12 @@ playlist, as a draft you review before saving:
 - **Build by time** fills the day block by block: each block has its start,
   its length and its own folders, videos and programs.
 
+In the storage picker, the **+** next to a folder adds the whole folder; an
+open folder can be added whole with the button at its top. A folder gives its
+videos and its programs: a program airs as one, with its breaks, and the
+videos it uses as blocks are left out, so they do not air twice. A video
+picked by itself always airs.
+
 Each takes an **order**: **By name** (folder after folder, as picked; each
 folder's files by name, with Episode 2 before Episode 10), **Shuffled**, or
 **Newest first** (the files changed last come first, so a short block airs

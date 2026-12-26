@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "c3c56ebcfee859b97c05a6c9abf6cd4865f291bbf96680b10a2fd1154bda8d20",
+      "sha256": "aa354fe71d19d839157b3a67eeb5420b56595f9f1016e69a15ac6a4ea7924640",
       "language": "Markdown",
-      "bytes": 97726,
+      "bytes": 98467,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -1017,7 +1017,7 @@
       "symbols": []
     },
     "Cargo.toml": {
-      "sha256": "b0643a5c635577175fc01e1e858a550ab46a214ee14bacedb25c2b20ff6a449e",
+      "sha256": "001d8f8fa6b3341dba3fc7b142713d952c03fa2e5a22591d35cc851874d90ecb",
       "language": "TOML",
       "bytes": 1224,
       "symbols": []
@@ -8545,9 +8545,9 @@
       ]
     },
     "backend/app/src/utils/assembled.rs": {
-      "sha256": "0d20e6d3171ef79542012054f380eff53ecd93f826d9c1387ac15a52bd512fb9",
+      "sha256": "d9d3b1b9a9133ec34daff80c6a83c8b730f9da08a1628aa46a462b9622d887ca",
       "language": "Rust",
-      "bytes": 23379,
+      "bytes": 23807,
       "symbols": [
         {
           "name": "ProgramClip",
@@ -8578,100 +8578,104 @@
           "line": 88
         },
         {
-          "name": "duration",
+          "name": "block_files",
           "line": 99
         },
         {
+          "name": "duration",
+          "line": 110
+        },
+        {
           "name": "follow_trims",
-          "line": 105
+          "line": 116
         },
         {
           "name": "is_program",
-          "line": 125
+          "line": 136
         },
         {
           "name": "parse",
-          "line": 132
+          "line": 143
         },
         {
           "name": "read_program_sync",
-          "line": 137
+          "line": 148
         },
         {
           "name": "read_current_program_sync",
-          "line": 153
+          "line": 164
         },
         {
           "name": "read_current_program",
-          "line": 160
+          "line": 171
         },
         {
           "name": "read_program",
-          "line": 172
+          "line": 183
         },
         {
           "name": "absolute",
-          "line": 180
+          "line": 191
         },
         {
           "name": "expand_playlist",
-          "line": 193
+          "line": 204
         },
         {
           "name": "refresh_entries",
-          "line": 231
+          "line": 242
         },
         {
           "name": "expand_sources",
-          "line": 249
+          "line": 260
         },
         {
           "name": "expand_sources_with_lengths",
-          "line": 259
+          "line": 270
         },
         {
           "name": "ProgramInput",
-          "line": 291
+          "line": 302
         },
         {
           "name": "SegmentInput",
-          "line": 298
+          "line": 309
         },
         {
           "name": "bad",
-          "line": 312
+          "line": 323
         },
         {
           "name": "prepare_program",
-          "line": 319
+          "line": 330
         },
         {
           "name": "read_clip",
-          "line": 409
+          "line": 420
         },
         {
           "name": "save_program",
-          "line": 433
+          "line": 444
         },
         {
           "name": "tests",
-          "line": 465
+          "line": 476
         },
         {
           "name": "program",
-          "line": 468
+          "line": 479
         },
         {
           "name": "a_trim_made_after_saving_applies_to_the_program",
-          "line": 492
+          "line": 503
         },
         {
           "name": "the_file_format_reads_back_and_totals_its_clips",
-          "line": 546
+          "line": 557
         },
         {
           "name": "playlists_air_the_clips_and_show_the_programme",
-          "line": 561
+          "line": 572
         }
       ]
     },
@@ -10217,221 +10221,237 @@
       ]
     },
     "backend/app/src/utils/generator.rs": {
-      "sha256": "c41611021423a55a78ab1f5f142302af8185855cc304f18a85d13ebbafaf708d",
+      "sha256": "47fc8fc88a4b9824fb5c8036b6e6b90197b74ca32deab6706d01e100362e9656",
       "language": "Rust",
-      "bytes": 31691,
+      "bytes": 34405,
       "symbols": [
         {
           "name": "GenerateRequest",
-          "line": 37
+          "line": 42
         },
         {
           "name": "GenerateRequest",
-          "line": 52
+          "line": 57
         },
         {
           "name": "from_config",
-          "line": 54
+          "line": 59
         },
         {
           "name": "Order",
-          "line": 68
+          "line": 73
         },
         {
           "name": "Order",
-          "line": 76
+          "line": 81
         },
         {
           "name": "of",
-          "line": 77
+          "line": 82
         },
         {
           "name": "plays",
-          "line": 90
-        },
-        {
-          "name": "is_programme",
           "line": 95
         },
         {
-          "name": "Idents",
-          "line": 101
+          "name": "is_programme",
+          "line": 100
         },
         {
           "name": "Idents",
           "line": 106
         },
         {
+          "name": "Idents",
+          "line": 111
+        },
+        {
           "name": "new",
-          "line": 107
+          "line": 112
         },
         {
           "name": "before",
-          "line": 115
+          "line": 120
         },
         {
           "name": "with_ident",
-          "line": 124
-        },
-        {
-          "name": "lead",
           "line": 129
         },
         {
+          "name": "lead",
+          "line": 134
+        },
+        {
           "name": "push",
-          "line": 135
+          "line": 140
         },
         {
           "name": "random_list",
-          "line": 144
+          "line": 149
         },
         {
           "name": "random_with_idents",
-          "line": 148
+          "line": 153
         },
         {
           "name": "ordered_list",
-          "line": 189
+          "line": 194
         },
         {
           "name": "ordered_with_idents",
-          "line": 193
+          "line": 198
         },
         {
           "name": "filler_list",
-          "line": 230
+          "line": 235
         },
         {
           "name": "Found",
-          "line": 270
+          "line": 275
         },
         {
           "name": "get_ready",
-          "line": 279
+          "line": 284
+        },
+        {
+          "name": "is_clip",
+          "line": 295
+        },
+        {
+          "name": "files_under",
+          "line": 301
+        },
+        {
+          "name": "program_blocks",
+          "line": 334
         },
         {
           "name": "collect",
-          "line": 292
+          "line": 352
         },
         {
           "name": "block_clips",
-          "line": 379
+          "line": 419
         },
         {
           "name": "Block",
-          "line": 388
+          "line": 428
         },
         {
           "name": "template_blocks",
-          "line": 396
+          "line": 436
         },
         {
           "name": "day_from_blocks",
-          "line": 420
-        },
-        {
-          "name": "Rounds",
           "line": 460
         },
         {
           "name": "Rounds",
-          "line": 466
+          "line": 500
+        },
+        {
+          "name": "Rounds",
+          "line": 506
         },
         {
           "name": "len",
-          "line": 467
+          "line": 507
         },
         {
           "name": "next",
-          "line": 471
+          "line": 511
         },
         {
           "name": "close_the_day",
-          "line": 494
+          "line": 534
         },
         {
           "name": "close_the_day_after_ident",
-          "line": 505
+          "line": 545
         },
         {
           "name": "playlist_generator",
-          "line": 524
+          "line": 564
         },
         {
           "name": "day_from_folders",
-          "line": 655
+          "line": 695
         },
         {
           "name": "tests",
-          "line": 718
+          "line": 758
         },
         {
           "name": "clips",
-          "line": 723
+          "line": 763
         },
         {
           "name": "a_day_shorter_than_its_length_ends_with_a_cut_clip",
-          "line": 741
+          "line": 781
         },
         {
           "name": "empty_or_lengthless_sources_give_an_empty_list",
-          "line": 760
+          "line": 800
         },
         {
           "name": "random_list_stays_within_the_requested_duration",
-          "line": 784
+          "line": 824
         },
         {
           "name": "ident",
-          "line": 795
+          "line": 835
         },
         {
           "name": "pairs",
-          "line": 807
+          "line": 847
         },
         {
           "name": "an_ident_goes_before_each_programme_in_turn",
-          "line": 823
+          "line": 863
         },
         {
           "name": "the_day_closes_with_the_ident_and_the_cut_programme",
-          "line": 864
+          "line": 904
         },
         {
           "name": "Scratch",
-          "line": 890
+          "line": 930
         },
         {
           "name": "Scratch",
-          "line": 892
-        },
-        {
-          "name": "new",
-          "line": 893
-        },
-        {
-          "name": "config",
-          "line": 917
-        },
-        {
-          "name": "Drop",
-          "line": 926
-        },
-        {
-          "name": "drop",
-          "line": 927
-        },
-        {
-          "name": "names",
           "line": 932
         },
         {
+          "name": "new",
+          "line": 933
+        },
+        {
+          "name": "config",
+          "line": 957
+        },
+        {
+          "name": "Drop",
+          "line": 966
+        },
+        {
+          "name": "drop",
+          "line": 967
+        },
+        {
+          "name": "names",
+          "line": 972
+        },
+        {
           "name": "folders_files_and_programs_in_name_or_newest_order",
-          "line": 946
+          "line": 986
+        },
+        {
+          "name": "a_folder_airs_its_programs_and_not_their_blocks",
+          "line": 1025
         },
         {
           "name": "ordered_list_fills_the_duration_in_source_order",
-          "line": 985
+          "line": 1076
         }
       ]
     },
@@ -24636,9 +24656,9 @@
       "symbols": []
     },
     "docs/playlist_gen.md": {
-      "sha256": "33b2b050f489062176667417ec17bc8652ebb986f3a49c5f6d52dfad379e86b8",
+      "sha256": "c35ab00baab3f51d16e58d2eb7d6ebf93abc5fb7a2a99f156f505e814a0ca3c2",
       "language": "Markdown",
-      "bytes": 4302,
+      "bytes": 4633,
       "symbols": []
     },
     "docs/programs.md": {
@@ -30670,9 +30690,9 @@
       ]
     },
     "frontend/src/components/schedule/StoragePicker.vue": {
-      "sha256": "440a6c1b5d9218fd6b60dd1e67ecdca23f74cb5d798948b47aec83ed90f6e0e4",
+      "sha256": "9d787f2974348a85ee5b99ccbfa3b7a8fc414a9cf6385864647962985257539f",
       "language": "Vue",
-      "bytes": 12869,
+      "bytes": 13372,
       "symbols": [
         {
           "name": "props",
@@ -37262,15 +37282,15 @@
       "symbols": []
     },
     "frontend/src/locales/en-US.ts": {
-      "sha256": "9acc491f78bca3f9c17eb691372b670553be14b4aaa602d7baf3a01d96689f03",
+      "sha256": "94ab41b35224b735224f040a8a10cb890fc8572f0d6209c35b176b449a7629bc",
       "language": "TypeScript",
-      "bytes": 138487,
+      "bytes": 138519,
       "symbols": []
     },
     "frontend/src/locales/pt-BR.ts": {
-      "sha256": "563fee891713ad6e4d6800073083ca05a55e0f35c87f38422acbbab0606b4e21",
+      "sha256": "610270f869ad02723df79bd64b83ecbf6a9b7a394a05a17cd0620a988995ac74",
       "language": "TypeScript",
-      "bytes": 144463,
+      "bytes": 144518,
       "symbols": []
     },
     "frontend/src/main.ts": {
@@ -40477,13 +40497,13 @@
       "symbols": []
     },
     "package-lock.json": {
-      "sha256": "b545a9e15798b3001e4f2c9af7d475c37a314b80bb64d30bb5c73bc2bad05e97",
+      "sha256": "0c1c0b32b67cc0019c4c9675466f128c7f91a57e88ea8b567ca482f1a448852f",
       "language": "JSON",
       "bytes": 227306,
       "symbols": []
     },
     "package.json": {
-      "sha256": "25fde947c971ad445316e945e22310c9c5af1fa51bd5717328a1abaeeeca8d35",
+      "sha256": "a96c007552f6b99b89aa11923334320d1d5e9cdc9f57312475b653e9f41612c9",
       "language": "JSON",
       "bytes": 1582,
       "symbols": []

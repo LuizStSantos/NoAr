@@ -11,6 +11,18 @@ one is tagged.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Generate left out the programs in a folder.** A folder picked in
+  Generate gave only its videos: an assembled program (`.program`) in it was
+  skipped, and the videos it uses as blocks aired one by one, without its
+  breaks. A folder now gives its programs, and leaves out the videos they use
+  as blocks. A video picked by itself still airs.
+- **An open folder could not be picked in Generate.** The storage picker
+  added a folder, of idents or of programmes, only through the **+** next to
+  it; once the folder was open, there was no way to add it. An open folder
+  now has an **Add the whole folder** button at its top.
+
 ## [3.14.0] - 2026-12-26
 
 ### Fixed

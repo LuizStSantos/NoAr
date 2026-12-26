@@ -639,8 +639,9 @@ export default {
         restored: 'Mesma configuração da última vez.',
         startOver: 'Recomeçar',
         removeBlock: 'Remover o bloco das {start}',
-        pickHint: 'Clique em + para usar uma pasta inteira, um vídeo ou um programa. Clique na pasta para abri-la.',
-        pickIdentHint: 'Clique em + para usar uma pasta de vinhetas ou uma vinheta só.',
+        pickHint:
+            'Clique em + para usar uma pasta inteira, um vídeo ou um programa. Uma pasta aberta também pode ser adicionada inteira.',
+        pickIdentHint: 'Clique em + ao lado de uma pasta ou vinheta, ou abra a pasta e adicione-a inteira.',
         pickDone: 'Pronto',
         addBlock: 'Adicionar bloco às {time}',
         gap: '{range} sem programação',
