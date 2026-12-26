@@ -1743,6 +1743,9 @@ export default {
         lockControls: 'Travar os controles',
         lockControlsHint: 'Travar os controles, para um clique sem querer não mexer no ar',
         library: 'Biblioteca',
+        resizeLibrary: 'Redimensionar a biblioteca',
+        resizeLibraryHint:
+            'Arraste para alargar ou estreitar a biblioteca. Clique duas vezes: largura padrão. As setas do teclado também funcionam.',
         uploadFiles: 'Enviar arquivos',
         searchLibrary: 'Buscar arquivo ou pasta',
         folder: 'Pasta',

@@ -306,3 +306,18 @@ html {
     @apply text-error-content border-error;
     --alert-color: var(--color-error);
 }
+
+/*
+ * A side panel widened or narrowed by dragging its edge (PanelResizer). Beside
+ * the rest of its row it keeps that width, but always leaves the rest
+ * --panel-reserve wide, so nothing wraps under it. On narrow screens, where
+ * the panel takes the whole row, the page's own width applies.
+ */
+@media (min-width: 64rem) {
+    .panel-sized {
+        flex: 0 0 clamp(240px, var(--panel-width), calc(100% - var(--panel-reserve, 600px)));
+        max-width: none;
+        /* Long names are cut inside the panel; they never hold it wide. */
+        min-width: 0;
+    }
+}

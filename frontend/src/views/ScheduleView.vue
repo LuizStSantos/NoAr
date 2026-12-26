@@ -13,6 +13,7 @@ import { useHead } from '@unhead/vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import GenericModal from '@/components/utils/GenericModal.vue'
+import PanelResizer from '@/components/utils/PanelResizer.vue'
 import GraphicsEventDialog from '@/components/schedule/GraphicsEventDialog.vue'
 import LiveDialog from '@/components/schedule/LiveDialog.vue'
 import ScheduleDialog from '@/components/schedule/ScheduleDialog.vue'
@@ -36,6 +37,7 @@ import {
     secondsToTime,
     timeToSeconds,
 } from '@/composables/schedule'
+import { usePanelWidth } from '@/composables/panelWidth'
 import { useConfig } from '@/stores/config'
 import { useIndex } from '@/stores/index'
 import { useSchedule } from '@/stores/schedule'
@@ -54,6 +56,15 @@ const { i } = storeToRefs(configStore)
 useHead({ title: computed(() => t('button.schedule')) })
 
 const tab = ref<'storage' | 'lives'>('storage')
+/** The library's width, dragged by its edge; the timeline keeps 560 px beside it. */
+const {
+    width: libraryWidth,
+    set: setLibraryWidth,
+    reset: resetLibraryWidth,
+    reserve: libraryReserve,
+    panelClass: libraryClass,
+    panelStyle: libraryStyle,
+} = usePanelWidth('schedule-library-width', 576)
 const zoom = ref(360)
 const date = ref(channelNow().format('YYYY-MM-DD'))
 const nowSeconds = ref(secondsOfDay())
@@ -486,8 +497,11 @@ watch(zoom, scrollToFocus)
 
         <div class="flex flex-wrap gap-4 items-start">
             <aside
+                id="schedule-library"
                 :aria-label="t('schedule.materials')"
                 class="card-box flex-[1_1_280px] w-full lg:max-w-[340px] flex flex-col lg:sticky lg:top-[72px] max-h-[70vh] lg:max-h-[calc(100vh-96px)]"
+                :class="libraryClass"
+                :style="libraryStyle"
             >
                 <div role="tablist" class="grid grid-cols-2 border-b border-line">
                     <button
@@ -554,6 +568,15 @@ watch(zoom, scrollToFocus)
                     <p class="m-0 text-[13px] text-subtle leading-relaxed">{{ t('schedule.dragHint') }}</p>
                 </div>
             </aside>
+            <PanelResizer
+                :width="libraryWidth"
+                :reserve="libraryReserve"
+                :label="t('onair.resizeLibrary')"
+                :hint="t('onair.resizeLibraryHint')"
+                controls="schedule-library"
+                @resize="setLibraryWidth"
+                @reset="resetLibraryWidth"
+            />
 
             <main class="flex-[999_1_560px] min-w-0 flex flex-col gap-4">
                 <ScheduleTimeline

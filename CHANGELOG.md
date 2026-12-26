@@ -11,6 +11,15 @@ one is tagged.
 
 ## [Unreleased]
 
+### Added
+
+- **A wider library.** In the Player and the Scheduler, drag the library's
+  right edge to widen it when file names are too long to read, or focus the
+  edge and use the arrow keys. The browser keeps the width for each page; a
+  double click on the edge gives the default width back. On narrow screens,
+  where the library takes the whole row, nothing changes. See
+  [Scheduler](docs/scheduler.md).
+
 ### Documentation
 
 - [Docker › NVIDIA encoding and decoding](docs/docker.md#nvidia-encoding-and-decoding-nvenc-nvdec)

@@ -1733,6 +1733,9 @@ export default {
         lockControls: 'Lock the controls',
         lockControlsHint: 'Lock the controls, so a stray click cannot change what is on air',
         library: 'Library',
+        resizeLibrary: 'Resize the library',
+        resizeLibraryHint:
+            'Drag to widen or narrow the library. Double-click: its default width. The arrow keys work too.',
         uploadFiles: 'Upload files',
         searchLibrary: 'Search file or folder',
         folder: 'Folder',
