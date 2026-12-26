@@ -40,7 +40,8 @@ The script:
 3. installs and starts `avahi-daemon` (mDNS discovery) when it is missing;
 4. writes `docker-compose.override.yml`, which Docker Compose loads by
    itself: NoAr uses the server's network (needed for NDI discovery; the web
-   interface stays on port 8787), reads the runtime from `/opt/ndi` and
+   interface stays on the port `docker-compose.yml` publishes, 8787 by
+   default), reads the runtime from `/opt/ndi` and
    reaches the server's system D-Bus (`/run/dbus`): the NDI library announces
    its sources through `avahi-daemon` over D-Bus, and without it receivers do
    not list NoAr.
@@ -52,7 +53,8 @@ runtime: `docker compose exec noar ldd /opt/ndi/libndi.so.6 | grep 'not found'`
 
 Options: `--sdk FILE` uses an installer already downloaded,
 `--runtime-dir DIR` another folder, `--no-compose` installs the runtime only,
-and `--dns ADDRESS` (once per server, up to three) sets NoAr's DNS servers.
+`--dns ADDRESS` (once per server, up to three) sets NoAr's DNS servers, and
+`--port PORT` the server port of the web interface.
 Without `--dns`, the script gives NoAr the DNS servers the server has when it
 runs, plus `1.1.1.1` as a fallback (see below).
 The script never overwrites a `docker-compose.override.yml` of your own; it
@@ -63,6 +65,26 @@ is needed. To turn NDI off: delete `docker-compose.override.yml` and run
 To check that the source is announced, choose NDI in *Settings › Output*, then
 on the server run `avahi-browse -rt _ndi._tcp` (package `avahi-utils`): it
 lists `SERVER (name)`.
+
+### Another web port
+
+On the server's network the `ports:` of `docker-compose.yml` no longer apply:
+NoAr itself listens on the server. The script keeps the port your
+`docker-compose.yml` publishes, so `"8788:8787"` stays 8788, for a server where
+another program already uses 8787. It then adds the port to NoAr's command and
+to its health check:
+
+```yaml
+services:
+  noar:
+    command: ["--listen", "0.0.0.0:8788"]
+    environment:
+      NOAR_HEALTHCHECK_URL: http://127.0.0.1:8788/health
+```
+
+`--port 8788` chooses the port whatever `docker-compose.yml` says. A port
+published on one address only, such as `"127.0.0.1:8788:8787"`, keeps that
+address.
 
 ## Docker settings by hand
 

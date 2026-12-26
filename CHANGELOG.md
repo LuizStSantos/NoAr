@@ -26,6 +26,10 @@ one is tagged.
   the part after it. Its playlist entry lists the parts with the time each
   airs, and its preview plays the program clip by clip, with the parts on the
   bar to jump between them ([docs](docs/programs.md#using-it)).
+- `docker/ndi/enable-ndi.sh --port PORT` sets the server port of NoAr's web
+  interface with NDI on. By default the script keeps the port
+  `docker-compose.yml` publishes, such as 8788 for `"8788:8787"`; before, NDI
+  always moved NoAr to 8787 ([docs](docs/ndi.md#another-web-port)).
 
 ### Fixed
 

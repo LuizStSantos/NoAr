@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "59e8f5190d13f4702872ae244f89972c0914d794098608db3b3d975add6bf2f2",
+      "sha256": "6d2fd9d56b469d0d304755e286eb2833447ec1126db385d0ce055fd5e0337f8b",
       "language": "Markdown",
-      "bytes": 94454,
+      "bytes": 94738,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -24308,9 +24308,9 @@
       "symbols": []
     },
     "docker/ndi/enable-ndi.sh": {
-      "sha256": "c226c8b32d03aa171412cdd66a29bed7bf6dc5f5b04981571e2e7c66d4776742",
+      "sha256": "6b5ddfb14a04489cf47d0bf62cb194afd29bc2d2193115aff0d9b84c9ffb164a",
       "language": "Shell",
-      "bytes": 9149,
+      "bytes": 10854,
       "symbols": []
     },
     "docker/runtime/entrypoint.sh": {
@@ -24434,9 +24434,9 @@
       "symbols": []
     },
     "docs/ndi.md": {
-      "sha256": "d36541d0e62956a9fda98cc4a8a5dbaac570bb5921e67263dda2262c87dc0ba2",
+      "sha256": "7802ca14c8caacae5bab31bb46ce790fe7e291ff971f9f25acbe010c0df45834",
       "language": "Markdown",
-      "bytes": 6065,
+      "bytes": 6820,
       "symbols": []
     },
     "docs/notifications.md": {
