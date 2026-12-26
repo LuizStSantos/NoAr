@@ -250,15 +250,21 @@ After the setup, each channel uses the paths saved for it; change them in
 the channel settings. Do not set `STORAGE`, `PLAYLISTS`, `PUBLIC` or `LOGS`:
 they override the paths of every channel.
 
-## NVIDIA encoding (NVENC)
+## NVIDIA encoding and decoding (NVENC, NVDEC)
 
 With an NVIDIA card, NoAr can encode its output on the card instead of the
 processor: choose **H.264 · NVIDIA** (`h264_nvenc`) or **H.265 · NVIDIA**
 (`hevc_nvenc`) as the video codec in Settings › Output. The image already has
 GStreamer's NVIDIA plugin (`nvh264enc`, `nvh265enc`, from
 `gstreamer1.0-plugins-bad`); the card's driver libraries come from the host
-when the container is given the card. Decoding the clips, the logo and the
-L-shape stay on the processor.
+when the container is given the card.
+
+The same card also decodes the clips, with nothing to set. The plugin's
+decoders (`nvh264dec`, `nvh265dec`) rank above the software ones
+(`primary + 1`), so GStreamer picks them for H.264 and H.265 clips whenever
+the container sees the card. Clips the card cannot decode, such as 10-bit or
+4:2:2 H.264, stay on the processor. Scaling, the frame rate, the logo,
+graphics and the L-shape always run on the processor.
 
 1. On the server, install the NVIDIA driver (`nvidia-smi` must work) and the
    [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html),
@@ -271,7 +277,7 @@ L-shape stay on the processor.
 
 2. In `docker-compose.yml`, uncomment the NVIDIA lines of the `noar` service
    (the `NVIDIA_DRIVER_CAPABILITIES` variable and the `deploy` block). The
-   `video` capability gives the container the encoder library.
+   `video` capability gives the container the encoder and decoder libraries.
 
 3. Recreate the container and check that GStreamer sees the card:
 
@@ -284,10 +290,26 @@ L-shape stay on the processor.
    The NVIDIA codecs appear in Settings › Output only when the last command
    finds the element.
 
+4. To see that the card decodes as well, check the decoder, then watch the
+   card while the channel is on air:
+
+   ```sh
+   docker exec noar gst-inspect-1.0 nvh264dec | grep -E 'Long-name|Rank'
+   nvidia-smi pmon -s u -c 5
+   ```
+
+   The first command shows `NVDEC H.264 Decoder` with rank `primary + 1`. In
+   the second, the `noar` process shows its share of the card's encoder
+   (`enc`) and decoder (`dec`) while a clip plays.
+
 GeForce cards limit how many encodes run at once (8 on current drivers);
 professional cards do not. Run a new encoder on a test server for a while
-before airing with it. The project has not been tested on NVIDIA hardware
-yet; report what you find.
+before airing with it.
+
+Tested on an NVIDIA T400 (Ubuntu 24.04, the image's GStreamer 1.26.2, an
+NVIDIA output codec): one channel used about 9% of the card's encoder and
+1–3% of its decoder, and `noar` was the only process on the card. Report what
+you find on other cards.
 
 ## Prebuilt image
 

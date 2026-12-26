@@ -1,3 +1,5 @@
+use std::path::{Path, PathBuf};
+
 use chrono::NaiveDate;
 use log::*;
 use tokio::fs;
@@ -8,7 +10,11 @@ use crate::{
         controller::ChannelManager,
         utils::{JsonPlaylist, json_reader, json_writer, playlist_file_path},
     },
-    utils::{config::PlayoutConfig, errors::ServiceError, generator::playlist_generator},
+    utils::{
+        config::PlayoutConfig,
+        errors::ServiceError,
+        generator::{GenerateRequest, playlist_generator},
+    },
 };
 
 pub async fn read_playlist(
@@ -98,38 +104,24 @@ pub async fn write_playlist(
 /// Generate the playlist of the date set in the channel config. With
 /// `write` it is saved (and refused when the day already has one); without,
 /// it is only returned.
+/// Generates the days `request` asks for. The template's folders, files and
+/// idents are taken inside the channel's storage. The channel's
+/// configuration and what it airs stay as they are.
 pub async fn generate_playlist(
     manager: ChannelManager,
-    shuffle_override: Option<bool>,
+    mut request: GenerateRequest,
     write: bool,
 ) -> Result<JsonPlaylist, ServiceError> {
-    let (template, storage_root) = {
-        let mut config = manager.config.write().await;
-        (
-            config.general.template.take(),
-            config.channel.storage.clone(),
-        )
-    };
+    let storage_root = manager.config.read().await.channel.storage.clone();
 
-    if let Some(mut template) = template {
+    if let Some(template) = &mut request.template {
         for source in &mut template.sources {
-            let mut resolved_paths = Vec::with_capacity(source.paths.len());
-
-            for path in &source.paths {
-                let (safe_path, _, _) = norm_abs_path(&storage_root, &path.to_string_lossy())?;
-                resolved_paths.push(safe_path);
-            }
-
-            source.paths = resolved_paths;
-        }
-
-        {
-            let mut config = manager.config.write().await;
-            config.general.template = Some(template);
+            source.paths = inside_storage(&storage_root, &source.paths)?;
+            source.idents = inside_storage(&storage_root, &source.idents)?;
         }
     }
 
-    match playlist_generator(&manager, shuffle_override, write).await {
+    match playlist_generator(&manager, request, write).await {
         Ok(playlists) => {
             if playlists.is_empty() {
                 Err(ServiceError::Conflict(
@@ -144,6 +136,17 @@ pub async fn generate_playlist(
             Err(ServiceError::InternalServerError)
         }
     }
+}
+
+/// `paths`, each taken inside the storage.
+pub fn inside_storage(
+    storage_root: &Path,
+    paths: &[PathBuf],
+) -> Result<Vec<PathBuf>, ServiceError> {
+    paths
+        .iter()
+        .map(|path| Ok(norm_abs_path(storage_root, &path.to_string_lossy())?.0))
+        .collect()
 }
 
 pub async fn delete_playlist(config: &PlayoutConfig, date: &str) -> Result<String, ServiceError> {

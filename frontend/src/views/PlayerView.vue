@@ -15,9 +15,11 @@ import PlaylistPanel from '@/components/player/PlaylistPanel.vue'
 import ProgramPreview from '@/components/player/ProgramPreview.vue'
 import TransportBar from '@/components/player/TransportBar.vue'
 import GenericModal from '@/components/utils/GenericModal.vue'
+import PanelResizer from '@/components/utils/PanelResizer.vue'
 import VideoPlayer from '@/components/utils/VideoPlayer.vue'
 
 import { createFilePreviewUrl } from '@/composables/fileAccess'
+import { usePanelWidth } from '@/composables/panelWidth'
 import { stringFormatter } from '@/composables/helper'
 import { fileName, isRemoteSource, type AddPlace, type LibraryFile } from '@/composables/player'
 import { useAuth } from '@/stores/auth'
@@ -37,6 +39,15 @@ const programmes = useProgrammes()
 const scheduleStore = useSchedule()
 
 const playlistPanel = ref<InstanceType<typeof PlaylistPanel>>()
+/** The library's width, dragged by its edge; the playlist keeps 640 px beside it. */
+const {
+    width: libraryWidth,
+    set: setLibraryWidth,
+    reset: resetLibraryWidth,
+    reserve: libraryReserve,
+    panelClass: libraryClass,
+    panelStyle: libraryStyle,
+} = usePanelWidth('player-library-width', 656)
 const showGenerator = ref(false)
 /** A program folder being added, from the library (+) or dropped at an index. */
 const program = ref<{ folder: string; dropIndex: number | null } | null>(null)
@@ -205,12 +216,27 @@ async function openPreview(source: string) {
         <div v-show="listShown" class="flex flex-wrap gap-4 items-start" :class="{ 'player-lists': withList }">
             <LibraryPanel
                 v-if="!withList || canEditList"
+                id="player-library"
                 class="flex-[1_1_280px] w-full lg:max-w-[340px] max-h-[70vh]"
-                :class="withList ? 'player-library' : 'lg:sticky lg:top-[72px] lg:max-h-[calc(100vh-96px)]'"
+                :class="[
+                    withList ? 'player-library' : 'lg:sticky lg:top-[72px] lg:max-h-[calc(100vh-96px)]',
+                    libraryClass,
+                ]"
+                :style="libraryStyle"
                 :allow-add="playlistMode"
                 @preview="openPreview"
                 @add="addFile"
                 @add-program="(folder) => (program = { folder, dropIndex: null })"
+            />
+            <PanelResizer
+                v-if="!withList || canEditList"
+                :width="libraryWidth"
+                :reserve="libraryReserve"
+                :label="t('onair.resizeLibrary')"
+                :hint="t('onair.resizeLibraryHint')"
+                controls="player-library"
+                @resize="setLibraryWidth"
+                @reset="resetLibraryWidth"
             />
             <PlaylistPanel
                 v-if="playlistMode"
@@ -346,6 +372,11 @@ async function openPreview(source: string) {
         flex: 0 0 clamp(260px, 18vw, 340px);
         max-height: 100%;
         align-self: flex-start;
+    }
+
+    /* The width dragged by the library's edge (see .panel-sized). */
+    .player-library.panel-sized {
+        flex-basis: clamp(240px, var(--panel-width), calc(100% - var(--panel-reserve)));
     }
 
     .player-playlist {

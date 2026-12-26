@@ -65,6 +65,114 @@ async fn a_generated_draft_is_returned_without_being_saved() {
 
 #[tokio::test]
 #[serial]
+async fn a_draft_takes_files_programs_and_idents_from_the_storage() {
+    let fixture = security_fixture().await;
+    let token = access_token(&fixture.state, 1).await;
+    let storage = fixture.root.join("storage");
+    let clip = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../../tests_assets/storage/media_mix/ad.mp4");
+    for folder in ["Shows", "Idents"] {
+        tokio::fs::create_dir_all(storage.join(folder))
+            .await
+            .unwrap();
+    }
+    for file in ["Shows/episode.mp4", "Idents/open.mp4"] {
+        tokio::fs::copy(&clip, storage.join(file)).await.unwrap();
+    }
+    tokio::fs::write(
+        storage.join("Shows/News.program"),
+        json!({
+            "title": "News",
+            "segments": [{ "kind": "block", "source": "Shows/episode.mp4", "in": 0.0, "out": 20.0 }],
+        })
+        .to_string(),
+    )
+    .await
+    .unwrap();
+
+    let generate = |body: serde_json::Value| {
+        let app = fixture.app.clone();
+        let request = json_request(
+            "POST",
+            "/api/playlist/1/generate/2026-10-21",
+            Some(&token),
+            body,
+        );
+
+        async move {
+            let response = app.oneshot(request).await.unwrap();
+            let status = response.status();
+            let bytes = to_bytes(response.into_body(), 64 << 20).await.unwrap();
+
+            (
+                status,
+                serde_json::from_slice::<serde_json::Value>(&bytes).unwrap_or_default(),
+            )
+        }
+    };
+    let names = |playlist: &serde_json::Value| -> Vec<String> {
+        playlist["program"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|entry| {
+                let source = entry["source"].as_str().unwrap();
+                source.rsplit('/').next().unwrap().to_string()
+            })
+            .collect()
+    };
+
+    // A block of a file and a program, an ident before each.
+    let (status, playlist) = generate(json!({
+        "draft": true,
+        "template": { "sources": [{
+            "start": "00:00:00", "duration": "00:05:00", "shuffle": false,
+            "paths": ["Shows/episode.mp4", "Shows/News.program"],
+            "idents": ["Idents"],
+        }]},
+    }))
+    .await;
+    assert_eq!(status, StatusCode::OK, "{playlist}");
+    let names = names(&playlist);
+    assert_eq!(
+        names[..4],
+        ["open.mp4", "episode.mp4", "open.mp4", "News.program"],
+        "{names:?}"
+    );
+    let program = &playlist["program"][3];
+    assert_eq!(program["title"], "News");
+    assert_eq!(program["out"], 20.0);
+
+    // The same from folders, the newest first.
+    let (status, playlist) = generate(json!({
+        "draft": true, "newest": true, "paths": ["Shows"], "idents": ["Idents/open.mp4"],
+    }))
+    .await;
+    assert_eq!(status, StatusCode::OK, "{playlist}");
+    assert_eq!(
+        playlist["program"][0]["source"]
+            .as_str()
+            .unwrap()
+            .rsplit('/')
+            .next(),
+        Some("open.mp4")
+    );
+
+    // Idents are kept inside the storage too.
+    for body in [
+        json!({"draft": true, "paths": ["Shows"], "idents": ["../outside"]}),
+        json!({"draft": true, "template": { "sources": [{
+            "start": "00:00:00", "duration": "00:05:00", "shuffle": false,
+            "paths": ["Shows"], "idents": ["../outside"],
+        }]}}),
+    ] {
+        let (status, _) = generate(body).await;
+        assert_eq!(status, StatusCode::FORBIDDEN);
+    }
+}
+
+#[tokio::test]
+#[serial]
 async fn the_next_episode_follows_the_last_one_that_aired() {
     let fixture = security_fixture().await;
     let token = access_token(&fixture.state, 1).await;

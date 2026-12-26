@@ -8,6 +8,11 @@ weekdays, and the output never stops while they take over.
 Open **Scheduler** in the web interface, drag a file or a live onto the
 timeline and choose how it goes on air.
 
+When file names are too long for the materials list, drag its right edge to
+widen it (or focus the edge and use the arrow keys). The browser keeps the
+width; a double click on the edge gives the list its default width back. The
+Player's library works the same way.
+
 ## How an event enters
 
 | Mode | `entry_mode` | What happens |

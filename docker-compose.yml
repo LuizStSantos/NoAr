@@ -33,9 +33,9 @@ services:
       # Keeps other sites from showing the interface inside a frame (see
       # docs/docker.md, "Interface security headers").
       # NOAR_FRAME_ANCESTORS: "'self'"
-      # NVIDIA encoding (see docs/docker.md): with the deploy block below.
+      # NVIDIA encoding and decoding (see docs/docker.md): with the deploy block below.
       # NVIDIA_DRIVER_CAPABILITIES: compute,video,utility
-    # The NVIDIA card, for the NVENC encoders (needs the NVIDIA Container Toolkit).
+    # The NVIDIA card, for the NVENC encoders and NVDEC decoders (needs the NVIDIA Container Toolkit).
     # deploy:
     #   resources:
     #     reservations:

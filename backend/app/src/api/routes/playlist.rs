@@ -1,3 +1,5 @@
+use std::path::PathBuf;
+
 use axum::{
     Json,
     extract::{Path, Query, State},
@@ -12,12 +14,14 @@ use crate::{
         state::AppState,
     },
     db::models::Role,
-    file::norm_abs_path,
     player::utils::JsonPlaylist,
     utils::{
         episodes::{ProgramEpisodes, program_episodes},
         errors::ServiceError,
-        playlist::{delete_playlist, generate_playlist, read_playlist, write_playlist},
+        generator::GenerateRequest,
+        playlist::{
+            delete_playlist, generate_playlist, inside_storage, read_playlist, write_playlist,
+        },
         xmltv::{ClipProgramme, ClipQuery, clip_programmes},
     },
 };
@@ -174,31 +178,23 @@ pub async fn gen_playlist(
     }
     .ok_or_else(|| ServiceError::BadRequest(format!("Channel {id} not found!")))?;
 
-    let shuffle = obj.template.is_none().then_some(obj.shuffle);
+    // The request is the generator's own: the channel on air keeps its
+    // configuration, its list and its place in it.
+    let storage_root = manager.config.read().await.channel.storage.clone();
+    let as_paths = |paths: &[String]| -> Vec<PathBuf> { paths.iter().map(PathBuf::from).collect() };
+    let request = GenerateRequest {
+        dates: vec![date],
+        template: obj.template,
+        paths: inside_storage(
+            &storage_root,
+            &as_paths(obj.paths.as_deref().unwrap_or_default()),
+        )?,
+        idents: inside_storage(&storage_root, &as_paths(&obj.idents))?,
+        shuffle: obj.shuffle,
+        newest: obj.newest,
+    };
 
-    {
-        let mut config = manager.config.write().await;
-
-        config.general.generate = Some(vec![date.clone()]);
-
-        if let Some(paths) = &obj.paths {
-            let mut path_list = Vec::with_capacity(paths.len());
-            let storage_root = config.channel.storage.clone();
-
-            for path in paths {
-                let (p, _, _) = norm_abs_path(&storage_root, path)?;
-                path_list.push(p);
-            }
-
-            config.storage.paths = path_list;
-        } else {
-            config.storage.paths.clear();
-        }
-
-        config.general.template = obj.template.clone();
-    }
-
-    match generate_playlist(manager, shuffle, !obj.draft).await {
+    match generate_playlist(manager, request, !obj.draft).await {
         Ok(playlist) => Ok(Json(playlist)),
         Err(e) => Err(e),
     }

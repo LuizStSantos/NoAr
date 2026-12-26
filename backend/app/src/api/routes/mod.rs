@@ -298,6 +298,12 @@ pub struct PathsObj {
     paths: Option<Vec<String>>,
     #[serde(default)]
     shuffle: bool,
+    /// The newest files first; wins over `shuffle`.
+    #[serde(default)]
+    newest: bool,
+    /// Idents put before each programme (folder mode).
+    #[serde(default)]
+    idents: Vec<String>,
     template: Option<Template>,
     /// Only return the playlist, without saving it.
     #[serde(default)]

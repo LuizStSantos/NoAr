@@ -1,8 +1,31 @@
 **Playlist generation**
 ================
 
-**Generate**, in the playlist of the **Player**, fills one or more days from the folders you pick, or
-block by block at set times, as a draft you review before saving.
+**Generate**, in the playlist of the **Player**, fills the day open in the
+playlist, as a draft you review before saving:
+
+- **Pick folders** fills the whole day from the folders you tick, or from the
+  whole storage. **File or program** adds single videos and assembled
+  programs (`.program`) too.
+- **Build by time** fills the day block by block: each block has its start,
+  its length and its own folders, videos and programs.
+
+Each takes an **order**: **By name** (folder after folder, as picked; each
+folder's files by name, with Episode 2 before Episode 10), **Shuffled**, or
+**Newest first** (the files changed last come first, so a short block airs
+only the latest episodes).
+
+**Idents before each programme** puts one ident before every programme of
+the day or the block: a video, or an assembled program. With several idents,
+or a folder of them, they take turns. Commercials, and idents among the
+programmes, get none. Mark the idents as idents in Storage (or keep them in an
+[idents folder](commercials.md)) so they air without the logo and the guide
+counts them in the programme after them.
+
+Generating changes nothing on air: the channel keeps its playlist and its
+place in it until you save. The dialog keeps its setup in the browser, so the
+next day opens with the same folders, blocks and idents: open the next day's
+playlist, press **Generate**, check and save. **Start over** clears it.
 
 The same can be done from a template, through the API or the command line. A
 template could look like this:
@@ -63,6 +86,15 @@ Saved as a file in `./data`, it can be run in the container:
 docker exec noar noar -g 2026-09-04 - 2026-09-10 --template /data/playlist_template.json
 ```
 
+Each block can also set:
+
+- `"newest": true`: the newest files first (wins over `shuffle`);
+- `"idents": ["Idents/Day", "Idents/open.mp4"]`: idents, folders or files,
+  one before each programme of the block, in turn.
+
+`paths` may name folders, video files or programs (`.program`). Through the
+API, paths are inside the channel's storage.
+
 Or through API:
 
 ```BASH
@@ -72,6 +104,18 @@ curl -X POST http://127.0.0.1:8787/api/playlist/1/generate/2026-09-05
                 {"start": "00:00:00", "duration": "10:00:00", "shuffle": true, "paths": ["path/1", "path/2"]}, \
                 {"start": "10:00:00", "duration": "14:00:00", "shuffle": false, "paths": ["path/3", "path/4"]}]}}'
 ```
+
+Without a template, the body takes the day's `paths` (none for the whole
+storage), `shuffle`, `newest` and `idents`:
+
+```BASH
+curl -X POST http://127.0.0.1:8787/api/playlist/1/generate/2026-09-05
+    -H 'Content-Type: application/json' -H 'Authorization: Bearer <TOKEN>'
+    --data '{"draft": true, "paths": ["Series/Kitchen Stories"], "newest": true, "idents": ["Idents"]}'
+```
+
+`"draft": true` only returns the playlist; without it, the day is saved
+unless it already has a playlist.
 
 ## Trimmed videos
 

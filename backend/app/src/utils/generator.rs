@@ -2,9 +2,10 @@
 ///
 /// You can call noar -g YYYY-mm-dd - YYYY-mm-dd to generate JSON playlists.
 ///
-/// The generator takes the files from storage, which are set in config.
-/// It also respect the shuffle/sort mode.
-use std::io::Error;
+/// The generator takes the files from storage, which are set in config, or
+/// from the folders, files and programs of a request. It builds its lists on
+/// its own: the channel on air keeps its list and its place in it.
+use std::{io::Error, path::PathBuf, time::SystemTime};
 
 use async_walkdir::WalkDir;
 use chrono::Timelike;
@@ -17,18 +18,72 @@ use tokio_stream::StreamExt;
 use crate::{
     player::{
         controller::ChannelManager,
-        input::folder::FolderSource,
         utils::{
             Media, get_date_range, include_file_extension, json_serializer::JsonPlaylist,
             playlist_file_path, sum_durations,
         },
     },
     utils::{
+        assembled::{is_program, refresh_entries},
+        commercial::{CommercialFolders, IdentFolders},
         config::{PlayoutConfig, Template},
         logging::Target,
         time_to_sec,
     },
 };
+
+/// What to generate: the days, and where their clips come from.
+#[derive(Clone, Debug, Default)]
+pub struct GenerateRequest {
+    /// `YYYY-MM-DD` days; `[from, "-", to]` is a range.
+    pub dates: Vec<String>,
+    /// Blocks of the day; without, the day fills from `paths`.
+    pub template: Option<Template>,
+    /// Folders, video files or programs to fill the day from; none is the
+    /// whole storage.
+    pub paths: Vec<PathBuf>,
+    /// Idents put before each programme of the day.
+    pub idents: Vec<PathBuf>,
+    pub shuffle: bool,
+    /// The newest files first; wins over `shuffle`.
+    pub newest: bool,
+}
+
+impl GenerateRequest {
+    /// What the command line asks for, through the channel's configuration.
+    pub fn from_config(config: &PlayoutConfig) -> Self {
+        Self {
+            dates: config.general.generate.clone().unwrap_or_default(),
+            template: config.general.template.clone(),
+            paths: config.storage.paths.clone(),
+            idents: vec![],
+            shuffle: config.storage.shuffle,
+            newest: false,
+        }
+    }
+}
+
+/// How the clips of a day or block follow each other.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Order {
+    /// Folder after folder, as picked; each folder's files by name.
+    ByName,
+    Shuffled,
+    /// The most recently changed files first.
+    Newest,
+}
+
+impl Order {
+    fn of(shuffle: bool, newest: bool) -> Self {
+        if newest {
+            Self::Newest
+        } else if shuffle {
+            Self::Shuffled
+        } else {
+            Self::ByName
+        }
+    }
+}
 
 /// A clip that adds time to a day: a file that could not be probed has none,
 /// and filling a day with such clips would never end.
@@ -36,7 +91,61 @@ fn plays(clip: &Media) -> bool {
     clip.length().is_finite() && clip.length() > 0.0
 }
 
+/// A clip an ident goes before: not a commercial, nor an ident itself.
+fn is_programme(clip: &Media) -> bool {
+    !clip.ad && !clip.ident
+}
+
+/// The idents put before each programme, taken in turn.
+#[derive(Debug, Default)]
+struct Idents {
+    list: Vec<Media>,
+    next: usize,
+}
+
+impl Idents {
+    fn new(list: Vec<Media>) -> Self {
+        Self {
+            list: list.into_iter().filter(plays).collect(),
+            next: 0,
+        }
+    }
+
+    /// The ident that goes before `clip`, if any.
+    fn before(&self, clip: &Media) -> Option<Media> {
+        if self.list.is_empty() || !is_programme(clip) {
+            return None;
+        }
+
+        Some(self.list[self.next % self.list.len()].clone())
+    }
+
+    /// `clip`'s length, with its ident.
+    fn with_ident(ident: &Option<Media>, clip: &Media) -> f64 {
+        clip.length() + ident.as_ref().map_or(0.0, Media::length)
+    }
+
+    /// Puts `ident` at the end of `list`; the next programme takes the next.
+    fn lead(&mut self, list: &mut Vec<Media>, ident: Media) {
+        list.push(ident);
+        self.next += 1;
+    }
+
+    /// Puts `clip` at the end of `list`, after its ident.
+    fn push(&mut self, list: &mut Vec<Media>, ident: Option<Media>, clip: Media) {
+        if let Some(ident) = ident {
+            self.lead(list, ident);
+        }
+
+        list.push(clip);
+    }
+}
+
 pub fn random_list(clip_list: Vec<Media>, total_length: f64) -> Vec<Media> {
+    random_with_idents(clip_list, &mut Idents::default(), total_length)
+}
+
+fn random_with_idents(clip_list: Vec<Media>, idents: &mut Idents, total_length: f64) -> Vec<Media> {
     let clip_list: Vec<Media> = clip_list.into_iter().filter(plays).collect();
 
     if clip_list.is_empty() {
@@ -45,6 +154,8 @@ pub fn random_list(clip_list: Vec<Media>, total_length: f64) -> Vec<Media> {
 
     let mut max_attempts = 10000;
     let mut randomized_clip_list: Vec<Media> = vec![];
+    // The clips placed, without their idents, to count how often each airs.
+    let mut placed: Vec<Media> = vec![];
     let mut target_duration = 0.0;
     let clip_list_length = clip_list.len();
     let usage_limit = (total_length / sum_durations(&clip_list)).floor() + 1.0;
@@ -53,21 +164,21 @@ pub fn random_list(clip_list: Vec<Media>, total_length: f64) -> Vec<Media> {
     while target_duration < total_length && max_attempts > 0 {
         let index = rand::rng().random_range(0..clip_list_length);
         let selected_clip = clip_list[index].clone();
-        let selected_clip_count = randomized_clip_list
-            .iter()
-            .filter(|&n| *n == selected_clip)
-            .count() as f64;
+        let selected_clip_count = placed.iter().filter(|&n| *n == selected_clip).count() as f64;
+        let ident = idents.before(&selected_clip);
+        let length = Idents::with_ident(&ident, &selected_clip);
 
         if selected_clip_count == usage_limit
             || last_clip == selected_clip
-            || target_duration + selected_clip.length() > total_length
+            || target_duration + length > total_length
         {
             max_attempts -= 1;
             continue;
         }
 
-        target_duration += selected_clip.length();
-        randomized_clip_list.push(selected_clip.clone());
+        target_duration += length;
+        placed.push(selected_clip.clone());
+        idents.push(&mut randomized_clip_list, ident, selected_clip.clone());
         max_attempts -= 1;
         last_clip = selected_clip;
     }
@@ -76,11 +187,20 @@ pub fn random_list(clip_list: Vec<Media>, total_length: f64) -> Vec<Media> {
 }
 
 pub fn ordered_list(clip_list: Vec<Media>, total_length: f64) -> Vec<Media> {
+    ordered_with_idents(clip_list, &mut Idents::default(), total_length)
+}
+
+fn ordered_with_idents(
+    clip_list: Vec<Media>,
+    idents: &mut Idents,
+    total_length: f64,
+) -> Vec<Media> {
     let clip_list: Vec<Media> = clip_list.into_iter().filter(plays).collect();
     let mut index = 0;
     let mut skip_count = 0;
     let mut ordered_clip_list: Vec<Media> = vec![];
     let mut target_duration = 0.0;
+    let mut last_clip: Option<Media> = None;
     let clip_list_length = clip_list.len();
 
     while target_duration < total_length && skip_count < clip_list_length {
@@ -89,18 +209,18 @@ pub fn ordered_list(clip_list: Vec<Media>, total_length: f64) -> Vec<Media> {
         }
 
         let selected_clip = clip_list[index].clone();
+        let ident = idents.before(&selected_clip);
+        let length = Idents::with_ident(&ident, &selected_clip);
 
-        if sum_durations(&ordered_clip_list) + selected_clip.length() > total_length
-            || (!ordered_clip_list.is_empty()
-                && selected_clip == ordered_clip_list[ordered_clip_list.len() - 1])
-        {
+        if target_duration + length > total_length || last_clip.as_ref() == Some(&selected_clip) {
             skip_count += 1;
             index += 1;
             continue;
         }
 
-        target_duration += selected_clip.length();
-        ordered_clip_list.push(selected_clip);
+        target_duration += length;
+        last_clip = Some(selected_clip.clone());
+        idents.push(&mut ordered_clip_list, ident, selected_clip);
         index += 1;
     }
 
@@ -146,60 +266,180 @@ pub async fn filler_list(
     filler_clip_list
 }
 
-pub async fn generate_from_template(
+/// A clip found for a day, with what it takes to order it.
+struct Found {
+    media: Media,
+    /// When the file was last changed, for [`Order::Newest`].
+    modified: SystemTime,
+    /// Its length is known: probed, or read from its program file.
+    ready: bool,
+}
+
+/// Reads `found`'s length and its trim, once.
+async fn get_ready(found: &mut Found) {
+    if !found.ready {
+        if let Err(error) = found.media.add_probe(false).await {
+            error!("{error:?}");
+        }
+        found.media.apply_saved_trim().await;
+        found.ready = true;
+    }
+}
+
+/// The clips under `paths`, in `order`: each folder's video files, a video
+/// file itself, or an assembled program. Commercials and idents are marked,
+/// as the playout marks them. With `probe`, each video's length is read now.
+async fn collect(
     config: &PlayoutConfig,
-    manager: &ChannelManager,
-    template: Template,
-) -> FolderSource {
-    let mut media_list = vec![];
-    let mut index: usize = 0;
-    let id = config.general.channel_id;
+    paths: &[PathBuf],
+    order: Order,
+    probe: bool,
+) -> Vec<Found> {
+    let storage = &config.channel.storage;
+    let mut commercials = CommercialFolders::new(&config.storage.path);
+    let mut idents = IdentFolders::new(&config.storage.path);
+    let mut found = vec![];
 
-    for source in template.sources {
-        let mut source_list = vec![];
-        let duration = (source.duration.hour() as f64 * 3600.0)
-            + (source.duration.minute() as f64 * 60.0)
-            + source.duration.second() as f64;
+    for path in paths {
+        debug!("Search files in <span class=\"log-addr\">{path:?}</span>");
+        let mut files = vec![];
 
-        debug!(target: Target::All.as_str(), channel = id; "Generating playlist block with <span class=\"log-number\">{duration:.2}</span> seconds length");
-
-        for path in source.paths {
-            debug!("Search files in <span class=\"log-addr\">{path:?}</span>");
-            let mut file_list = vec![];
+        if path.is_dir() {
             let mut entries = WalkDir::new(path);
 
             while let Some(Ok(entry)) = entries.next().await {
                 if entry.path().is_file() && include_file_extension(config, &entry.path()) {
-                    let file = entry.path().to_string_lossy().to_string();
-
-                    file_list.push(file);
+                    files.push(entry.path().to_string_lossy().to_string());
                 }
             }
 
-            if !source.shuffle {
-                file_list.string_sort_unstable(natural_lexical_cmp);
-            }
-
-            for entry in file_list {
-                let mut media = Media::new(0, &entry, true).await;
-                media.apply_saved_trim().await;
-                source_list.push(media);
-            }
+            files.string_sort_unstable(natural_lexical_cmp);
+        } else if path.is_file()
+            && (is_program(&path.to_string_lossy()) || include_file_extension(config, path))
+        {
+            files.push(path.to_string_lossy().to_string());
+        } else {
+            warn!(
+                target: Target::All.as_str(), channel = config.general.channel_id;
+                "Not a folder, video or program: <span class=\"log-addr\">{path:?}</span>"
+            );
         }
 
-        let mut timed_list = if source.shuffle {
-            let mut rng = rng();
-            source_list.shuffle(&mut rng);
+        for file in files {
+            let modified = fs::metadata(&file)
+                .await
+                .and_then(|metadata| metadata.modified())
+                .unwrap_or(SystemTime::UNIX_EPOCH);
+            let mut item = if is_program(&file) {
+                let mut entry = [Media {
+                    source: file.clone(),
+                    ..Media::default()
+                }];
+                refresh_entries(storage, &mut entry);
+                let [media] = entry;
 
-            random_list(source_list, duration)
+                Found {
+                    media,
+                    modified,
+                    ready: true,
+                }
+            } else {
+                Found {
+                    media: Media::new(0, &file, false).await,
+                    modified,
+                    ready: false,
+                }
+            };
+
+            item.media.ad = commercials.contains(&item.media.source);
+            item.media.mark_ident(&mut idents);
+
+            if probe {
+                get_ready(&mut item).await;
+            }
+
+            found.push(item);
+        }
+    }
+
+    match order {
+        Order::ByName => {}
+        Order::Shuffled => found.shuffle(&mut rng()),
+        Order::Newest => found.sort_by(|a, b| {
+            b.modified
+                .cmp(&a.modified)
+                .then_with(|| natural_lexical_cmp(&a.media.source, &b.media.source))
+        }),
+    }
+
+    found
+}
+
+/// The clips of a block, ready, in `order`.
+async fn block_clips(config: &PlayoutConfig, paths: &[PathBuf], order: Order) -> Vec<Media> {
+    collect(config, paths, order, true)
+        .await
+        .into_iter()
+        .map(|found| found.media)
+        .collect()
+}
+
+/// A block of a template: its length, its clips and the idents between them.
+struct Block {
+    duration: f64,
+    order: Order,
+    clips: Vec<Media>,
+    idents: Vec<Media>,
+}
+
+/// The blocks of `template`, with their clips read once for every day.
+async fn template_blocks(config: &PlayoutConfig, template: &Template) -> Vec<Block> {
+    let mut blocks = vec![];
+
+    for source in &template.sources {
+        let duration = (source.duration.hour() as f64 * 3600.0)
+            + (source.duration.minute() as f64 * 60.0)
+            + source.duration.second() as f64;
+        let order = Order::of(source.shuffle, source.newest);
+
+        debug!(target: Target::All.as_str(), channel = config.general.channel_id; "Generating playlist block with <span class=\"log-number\">{duration:.2}</span> seconds length");
+
+        blocks.push(Block {
+            duration,
+            order,
+            clips: block_clips(config, &source.paths, order).await,
+            idents: block_clips(config, &source.idents, Order::ByName).await,
+        });
+    }
+
+    blocks
+}
+
+/// One day of `blocks`, each filled up to its length and the rest with the
+/// filler.
+async fn day_from_blocks(
+    config: &PlayoutConfig,
+    manager: &ChannelManager,
+    blocks: &[Block],
+) -> Vec<Media> {
+    let mut media_list = vec![];
+
+    for block in blocks {
+        let mut idents = Idents::new(block.idents.clone());
+        let mut timed_list = if block.order == Order::Shuffled {
+            let mut clips = block.clips.clone();
+            clips.shuffle(&mut rng());
+            idents.list.shuffle(&mut rng());
+
+            random_with_idents(clips, &mut idents, block.duration)
         } else {
-            ordered_list(source_list, duration)
+            ordered_with_idents(block.clips.clone(), &mut idents, block.duration)
         };
 
         let total_length = sum_durations(&timed_list);
 
-        if duration > total_length {
-            let mut filler = filler_list(config, manager, duration - total_length).await;
+        if block.duration > total_length {
+            let mut filler = filler_list(config, manager, block.duration - total_length).await;
 
             timed_list.append(&mut filler);
         }
@@ -207,13 +447,46 @@ pub async fn generate_from_template(
         media_list.append(&mut timed_list);
     }
 
-    for item in &mut media_list {
+    for (index, item) in media_list.iter_mut().enumerate() {
         item.index = Some(index);
-
-        index += 1;
     }
 
-    FolderSource::from_list(manager, media_list).await
+    media_list
+}
+
+/// The clips of a day filled from folders, taken round after round as a
+/// folder source plays them: shuffled again every round, or in the same
+/// order. Each clip is read when first taken.
+struct Rounds {
+    clips: Vec<Found>,
+    index: usize,
+    shuffle: bool,
+}
+
+impl Rounds {
+    fn len(&self) -> usize {
+        self.clips.len()
+    }
+
+    async fn next(&mut self) -> Option<Media> {
+        if self.clips.is_empty() {
+            return None;
+        }
+
+        if self.index == self.clips.len() {
+            if self.shuffle {
+                self.clips.shuffle(&mut rng());
+            }
+
+            self.index = 0;
+        }
+
+        let found = &mut self.clips[self.index];
+        get_ready(found).await;
+        self.index += 1;
+
+        Some(found.media.clone())
+    }
 }
 
 /// Ends `program` exactly at `total_length` seconds with `next`, cut short,
@@ -227,17 +500,33 @@ fn close_the_day(program: &mut Vec<Media>, mut next: Media, total_length: f64) {
     }
 }
 
+/// [`close_the_day`], with `next`'s ident before it when the ident and at
+/// least a second of `next` still fit.
+fn close_the_day_after_ident(
+    program: &mut Vec<Media>,
+    idents: &mut Idents,
+    next: Media,
+    total_length: f64,
+) {
+    let left = total_length - sum_durations(program);
+
+    if let Some(ident) = idents.before(&next)
+        && left - ident.length() >= 1.0
+    {
+        idents.lead(program, ident);
+    }
+
+    close_the_day(program, next, total_length);
+}
+
 /// Generate playlists. With `write`, each one is saved unless the day already
 /// has a playlist; without, they are only returned (a draft to review).
 pub async fn playlist_generator(
     manager: &ChannelManager,
-    shuffle_override: Option<bool>,
+    request: GenerateRequest,
     write: bool,
 ) -> Result<Vec<JsonPlaylist>, Error> {
-    let mut config = manager.config.read().await.clone();
-    if let Some(shuffle) = shuffle_override {
-        config.storage.shuffle = shuffle;
-    }
+    let config = manager.config.read().await.clone();
     let id = config.general.channel_id;
     let channel_name = manager.channel.lock().await.name.clone();
 
@@ -253,8 +542,7 @@ pub async fn playlist_generator(
     };
     let playlist_root = &config.channel.playlists;
     let mut playlists = vec![];
-    let mut date_range = vec![];
-    let mut from_template = false;
+    let mut date_range = request.dates.clone();
 
     if !playlist_root.is_dir() {
         error!(
@@ -264,24 +552,46 @@ pub async fn playlist_generator(
         );
     }
 
-    if let Some(range) = config.general.generate.clone() {
-        date_range = range;
-    }
-
     if date_range.contains(&"-".to_string()) && date_range.len() == 3 {
         date_range = get_date_range(id, &date_range);
     }
 
-    // gives an iterator with infinit length
-    let mut folder_iter = if let Some(template) = &config.general.template {
-        from_template = true;
-
-        generate_from_template(&config, manager, template.clone()).await
-    } else {
-        FolderSource::new(&config, manager.clone()).await
+    // The template's clips, or the folders' clips with the idents between
+    // the programmes; read once for all the days.
+    let blocks = match &request.template {
+        Some(template) => Some(template_blocks(&config, template).await),
+        None => None,
     };
+    let mut rounds = None;
+    let mut idents = Idents::default();
 
-    let list_length = manager.current_list.lock().await.len();
+    if blocks.is_none() {
+        let paths = if request.paths.is_empty() {
+            vec![config.channel.storage.clone()]
+        } else {
+            request.paths.clone()
+        };
+        debug!(channel = id; "generate: {date_range:?}, paths: {paths:?}");
+        let order = Order::of(request.shuffle, request.newest);
+        let clips = collect(&config, &paths, order, false).await;
+
+        if clips.is_empty() {
+            error!(channel = id;
+                "no playable files found under: <span class=\"log-addr\">{paths:?}</span>"
+            );
+        }
+
+        rounds = Some(Rounds {
+            clips,
+            index: 0,
+            shuffle: order == Order::Shuffled,
+        });
+        idents = Idents::new(block_clips(&config, &request.idents, Order::ByName).await);
+
+        if request.shuffle && !request.newest {
+            idents.list.shuffle(&mut rng());
+        }
+    }
 
     for date in date_range {
         let playlist_file = &playlist_file_path(playlist_root, &date).ok_or_else(|| {
@@ -290,8 +600,6 @@ pub async fn playlist_generator(
                 format!("Invalid playlist date: {date}"),
             )
         })?;
-        let mut length = 0.0;
-        let mut round = 0;
 
         if write && let Some(playlist_path) = playlist_file.parent() {
             fs::create_dir_all(playlist_path).await?;
@@ -323,58 +631,11 @@ pub async fn playlist_generator(
             program: vec![],
         };
 
-        if from_template {
-            let media_list = manager.current_list.lock().await;
-            playlist.program = media_list.to_vec();
-        } else {
-            while let Some(item) = folder_iter.next().await {
-                let duration = item.length();
-
-                // A file without a length (unreadable) is left out; it counts
-                // as a miss, so a folder of such files still ends the day.
-                if !plays(&item) {
-                    if list_length == 0 || round >= list_length.saturating_sub(1) {
-                        break;
-                    }
-                    round += 1;
-                    continue;
-                }
-
-                if total_length >= length + duration {
-                    playlist.program.push(item);
-
-                    length += duration;
-                } else if round >= list_length.saturating_sub(1) {
-                    break;
-                } else {
-                    round += 1;
-                }
-            }
-
-            let list_duration = sum_durations(&playlist.program);
-
-            if config.playlist.length_sec.unwrap() > list_duration {
-                let time_left = config.playlist.length_sec.unwrap() - list_duration;
-                let mut fillers = filler_list(&config, manager, time_left).await;
-
-                playlist.program.append(&mut fillers);
-            }
-
-            // Still short (no filler, and the next clip is longer than what
-            // is left): the next clip closes the day, cut at its end, so
-            // the day is full and the playout does not start the next one
-            // early.
-            if !playlist.program.is_empty() {
-                for _ in 0..=list_length {
-                    let Some(item) = folder_iter.next().await else {
-                        break;
-                    };
-                    if plays(&item) {
-                        close_the_day(&mut playlist.program, item, total_length);
-                        break;
-                    }
-                }
-            }
+        if let Some(blocks) = &blocks {
+            playlist.program = day_from_blocks(&config, manager, blocks).await;
+        } else if let Some(rounds) = rounds.as_mut() {
+            playlist.program =
+                day_from_folders(&config, manager, rounds, &mut idents, total_length).await;
         }
 
         if write {
@@ -388,8 +649,75 @@ pub async fn playlist_generator(
     Ok(playlists)
 }
 
+/// One day filled from folders: their clips in turn, the next ident before
+/// each programme, then the filler; without filler, the next clip closes the
+/// day, cut at its end.
+async fn day_from_folders(
+    config: &PlayoutConfig,
+    manager: &ChannelManager,
+    rounds: &mut Rounds,
+    idents: &mut Idents,
+    total_length: f64,
+) -> Vec<Media> {
+    let list_length = rounds.len();
+    let mut program = vec![];
+    let mut length = 0.0;
+    let mut round = 0;
+
+    while let Some(item) = rounds.next().await {
+        // A file without a length (unreadable) is left out; it counts as a
+        // miss, so a folder of such files still ends the day.
+        if !plays(&item) {
+            if list_length == 0 || round >= list_length.saturating_sub(1) {
+                break;
+            }
+            round += 1;
+            continue;
+        }
+
+        let ident = idents.before(&item);
+        let duration = Idents::with_ident(&ident, &item);
+
+        if total_length >= length + duration {
+            idents.push(&mut program, ident, item);
+            length += duration;
+        } else if round >= list_length.saturating_sub(1) {
+            break;
+        } else {
+            round += 1;
+        }
+    }
+
+    let list_duration = sum_durations(&program);
+
+    if total_length > list_duration {
+        let mut fillers = filler_list(config, manager, total_length - list_duration).await;
+
+        program.append(&mut fillers);
+    }
+
+    // Still short (no filler, and the next clip is longer than what is
+    // left): the next clip closes the day, cut at its end, so the day is
+    // full and the playout does not start the next one early.
+    if !program.is_empty() {
+        for _ in 0..=list_length {
+            let Some(item) = rounds.next().await else {
+                break;
+            };
+            if plays(&item) {
+                close_the_day_after_ident(&mut program, idents, item, total_length);
+                break;
+            }
+        }
+    }
+
+    program
+}
+
 #[cfg(test)]
 mod tests {
+    use std::path::Path;
+
     use super::*;
 
     fn clips() -> Vec<Media> {
@@ -462,6 +790,195 @@ mod tests {
             "duration is {duration}"
         );
         assert!(list.windows(2).all(|pair| pair[0] != pair[1]));
+    }
+
+    fn ident(source: &str, duration: f64) -> Media {
+        Media {
+            source: source.to_string(),
+            duration,
+            out: duration,
+            ident: true,
+            ..Media::default()
+        }
+    }
+
+    /// Each programme with the ident before it, as `(ident, programme)`;
+    /// a clip without one has `None`.
+    fn pairs(list: &[Media]) -> Vec<(Option<String>, String)> {
+        let mut pairs = vec![];
+        let mut ident = None;
+
+        for clip in list {
+            if clip.ident {
+                ident = Some(clip.source.clone());
+            } else {
+                pairs.push((ident.take(), clip.source.clone()));
+            }
+        }
+
+        pairs
+    }
+
+    #[test]
+    fn an_ident_goes_before_each_programme_in_turn() {
+        let mut programmes = clips();
+        programmes[3].ad = true;
+        let mut idents = Idents::new(vec![ident("open", 5.0), ident("promo", 10.0)]);
+        let list = ordered_with_idents(programmes, &mut idents, 175.0);
+
+        assert_eq!(
+            pairs(&list),
+            [
+                (Some("open".to_string()), "first".to_string()),
+                (Some("promo".to_string()), "second".to_string()),
+                (Some("open".to_string()), "third".to_string()),
+                // A commercial is not a programme: no ident before it.
+                (None, "advertisement".to_string()),
+                (Some("promo".to_string()), "first".to_string()),
+            ]
+        );
+        // The idents count toward the block's length.
+        assert_eq!(
+            sum_durations(&list),
+            5.0 + 30.0 + 10.0 + 30.0 + 5.0 + 30.0 + 25.0 + 10.0 + 30.0
+        );
+
+        // Shuffled, every programme still has its ident.
+        let mut idents = Idents::new(vec![ident("open", 5.0)]);
+        let list = random_with_idents(clips(), &mut idents, 400.0);
+        assert!(!list.is_empty());
+        assert!(
+            pairs(&list)
+                .iter()
+                .all(|(ident, _)| ident.as_deref() == Some("open"))
+        );
+        assert!(sum_durations(&list) <= 400.0);
+
+        // An ident never goes before another ident, nor counts as a programme.
+        let mut idents = Idents::new(vec![ident("open", 5.0)]);
+        let list = ordered_with_idents(vec![ident("promo", 10.0)], &mut idents, 30.0);
+        assert!(list.iter().all(|clip| clip.source == "promo"));
+    }
+
+    #[test]
+    fn the_day_closes_with_the_ident_and_the_cut_programme() {
+        let next = clips().remove(0);
+
+        // The ident fits: it goes first, the programme is cut after it.
+        let mut program = clips();
+        let total = sum_durations(&program) + 20.0;
+        let mut idents = Idents::new(vec![ident("open", 5.0)]);
+        close_the_day_after_ident(&mut program, &mut idents, next.clone(), total);
+        let end: Vec<(&str, f64)> = program[program.len() - 2..]
+            .iter()
+            .map(|clip| (clip.source.as_str(), clip.length()))
+            .collect();
+        assert_eq!(end, [("open", 5.0), ("first", 15.0)]);
+        assert_eq!(sum_durations(&program), total);
+
+        // Too little left for the ident and a second of the programme.
+        let mut program = clips();
+        let total = sum_durations(&program) + 5.5;
+        let mut idents = Idents::new(vec![ident("open", 5.0)]);
+        close_the_day_after_ident(&mut program, &mut idents, next, total);
+        assert_eq!(program.last().unwrap().source, "first");
+        assert_eq!(program.last().unwrap().length(), 5.5);
+        assert_eq!(sum_durations(&program), total);
+    }
+
+    /// A storage with two videos and a program, in a scratch folder.
+    struct Scratch(PathBuf);
+
+    impl Scratch {
+        fn new() -> Self {
+            let root =
+                std::env::temp_dir().join(format!("noar-generator-{}", uuid::Uuid::new_v4()));
+            std::fs::create_dir_all(root.join("Shows")).unwrap();
+            let day = std::time::Duration::from_secs(86400);
+            for (name, age) in [
+                ("Episode 2.mp4", 3),
+                ("Episode 10.mp4", 2),
+                ("Episode 1.mp4", 1),
+            ] {
+                let file = std::fs::File::create(root.join("Shows").join(name)).unwrap();
+                file.set_modified(SystemTime::now() - day * age).unwrap();
+            }
+            std::fs::write(
+                root.join("News.program"),
+                r#"{"title": "News", "segments": [
+                    {"kind": "block", "source": "Shows/Episode 1.mp4", "in": 0.0, "out": 600.0}
+                ]}"#,
+            )
+            .unwrap();
+
+            Self(root)
+        }
+
+        fn config(&self) -> PlayoutConfig {
+            let mut config = PlayoutConfig::default();
+            config.channel.storage = self.0.clone();
+            config.storage.path = self.0.clone();
+            config.storage.extensions = vec!["mp4".to_string()];
+            config
+        }
+    }
+
+    impl Drop for Scratch {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+
+    fn names(found: &[Found]) -> Vec<String> {
+        found
+            .iter()
+            .map(|found| {
+                Path::new(&found.media.source)
+                    .file_name()
+                    .unwrap()
+                    .to_string_lossy()
+                    .to_string()
+            })
+            .collect()
+    }
+
+    #[tokio::test]
+    async fn folders_files_and_programs_in_name_or_newest_order() {
+        let scratch = Scratch::new();
+        let config = scratch.config();
+        let shows = scratch.0.join("Shows");
+
+        // By name, with the numbers in order.
+        let found = collect(&config, std::slice::from_ref(&shows), Order::ByName, false).await;
+        assert_eq!(
+            names(&found),
+            ["Episode 1.mp4", "Episode 2.mp4", "Episode 10.mp4"]
+        );
+
+        // The newest first.
+        let found = collect(&config, std::slice::from_ref(&shows), Order::Newest, false).await;
+        assert_eq!(
+            names(&found),
+            ["Episode 1.mp4", "Episode 10.mp4", "Episode 2.mp4"]
+        );
+
+        // A file and a program instead of a folder, in the order picked; the
+        // program comes with its length and title. Anything else is left out.
+        let found = collect(
+            &config,
+            &[
+                shows.join("Episode 10.mp4"),
+                scratch.0.join("News.program"),
+                scratch.0.join("missing.mp4"),
+            ],
+            Order::ByName,
+            false,
+        )
+        .await;
+        assert_eq!(names(&found), ["Episode 10.mp4", "News.program"]);
+        assert!(found[1].ready);
+        assert_eq!(found[1].media.length(), 600.0);
+        assert_eq!(found[1].media.title.as_deref(), Some("News"));
     }
 
     #[test]

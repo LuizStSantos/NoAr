@@ -95,9 +95,10 @@ async fn test_generate_playlist_from_folder() {
     config.storage.filler_path = current_path.join("storage/media_filler");
     config.playlist.length_sec = Some(86400.0);
 
+    let request = GenerateRequest::from_config(&config);
     manager.update_config(config).await;
 
-    let playlist = generate_playlist(manager, None, true).await;
+    let playlist = generate_playlist(manager, request, true).await;
     let path_1 = current_path.join("playlists/2023/09/2023-09-11.json");
 
     assert!(playlist.is_ok());
@@ -130,12 +131,14 @@ async fn test_generate_playlist_from_template() {
                 duration: NaiveTime::from_hms_opt(12, 0, 0).unwrap(),
                 shuffle: false,
                 paths: vec![current_path.join("storage")],
+                ..Source::default()
             },
             Source {
                 start: NaiveTime::from_hms_opt(12, 0, 0).unwrap(),
                 duration: NaiveTime::from_hms_opt(12, 0, 0).unwrap(),
                 shuffle: true,
                 paths: vec![current_path.join("storage")],
+                ..Source::default()
             },
         ],
     });
@@ -145,9 +148,10 @@ async fn test_generate_playlist_from_template() {
     config.playlist.length_sec = Some(86400.0);
     config.channel.playlists = current_path.join("playlists");
 
+    let request = GenerateRequest::from_config(&config);
     manager.update_config(config).await;
 
-    let playlist = generate_playlist(manager, None, true).await;
+    let playlist = generate_playlist(manager, request, true).await;
 
     let path_1 = current_path.join("playlists/2023/09/2023-09-12.json");
 
@@ -163,4 +167,86 @@ async fn test_generate_playlist_from_template() {
     );
 
     fs::remove_file(path_1).expect("Delete test playlist");
+}
+
+/// Generating, even a draft for another day, leaves the channel on air as
+/// it is: its list, its place in it and its configuration. It used to
+/// replace them, and the playout aired dummies from then on.
+#[tokio::test]
+async fn generating_leaves_the_channel_on_air_alone() {
+    let (mut config, manager) = prepare_config().await;
+
+    let current_path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../../tests_assets")
+        .canonicalize()
+        .unwrap();
+
+    config.processing.mode = Playlist;
+    config.storage.filler = "storage/media_filler".into();
+    config.storage.filler_path = current_path.join("storage/media_filler");
+    config.playlist.length_sec = Some(3600.0);
+    manager.update_config(config.clone()).await;
+
+    let on_air: Vec<Media> = ["on-air/a.mp4", "on-air/b.mp4", "on-air/c.mp4"]
+        .into_iter()
+        .map(|source| Media {
+            source: source.to_string(),
+            duration: 60.0,
+            out: 60.0,
+            ..Media::default()
+        })
+        .collect();
+    *manager.current_list.lock().await = on_air.clone();
+    manager
+        .current_index
+        .store(2, std::sync::atomic::Ordering::SeqCst);
+
+    let folder = GenerateRequest {
+        dates: vec!["2023-09-13".to_string()],
+        paths: vec![current_path.join("storage/media_mix")],
+        idents: vec![current_path.join("storage/media_mix/short_video.mp4")],
+        newest: true,
+        ..GenerateRequest::default()
+    };
+    let template = GenerateRequest {
+        dates: vec!["2023-09-13".to_string()],
+        template: Some(Template {
+            sources: vec![Source {
+                start: NaiveTime::from_hms_opt(0, 0, 0).unwrap(),
+                duration: NaiveTime::from_hms_opt(1, 0, 0).unwrap(),
+                shuffle: true,
+                paths: vec![current_path.join("storage/media_mix")],
+                idents: vec![current_path.join("storage/media_mix/short_video.mp4")],
+                ..Source::default()
+            }],
+        }),
+        ..GenerateRequest::default()
+    };
+
+    for request in [folder, template] {
+        let draft = generate_playlist(manager.clone(), request, false)
+            .await
+            .expect("a draft");
+
+        assert!(!draft.program.is_empty());
+        assert_eq!(*manager.current_list.lock().await, on_air);
+        assert_eq!(
+            manager
+                .current_index
+                .load(std::sync::atomic::Ordering::SeqCst),
+            2
+        );
+
+        let after = manager.config.read().await;
+        assert!(after.general.generate.is_none());
+        assert!(after.general.template.is_none());
+        assert!(after.storage.paths.is_empty());
+    }
+
+    // A draft writes nothing.
+    assert!(
+        !current_path
+            .join("playlists/2023/09/2023-09-13.json")
+            .exists()
+    );
 }
