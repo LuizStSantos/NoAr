@@ -11,6 +11,8 @@ one is tagged.
 
 ## [Unreleased]
 
+## [3.14.0] - 2026-12-26
+
 ### Fixed
 
 - **Generating a playlist took the channel off its playlist.** Pressing
@@ -1836,7 +1838,8 @@ adds and changes.
   on air no longer airs in its old form.
 - The playout keeps running when a scheduled live starts or stops.
 
-[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.13.0...HEAD
+[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.14.0...HEAD
+[3.14.0]: https://github.com/LuizStSantos/NoAr/compare/v3.13.0...v3.14.0
 [3.13.0]: https://github.com/LuizStSantos/NoAr/compare/v3.12.0...v3.13.0
 [3.12.0]: https://github.com/LuizStSantos/NoAr/compare/v3.11.2...v3.12.0
 [3.11.2]: https://github.com/LuizStSantos/NoAr/compare/v3.11.1...v3.11.2
