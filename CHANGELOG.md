@@ -11,6 +11,27 @@ one is tagged.
 
 ## [Unreleased]
 
+## [3.14.1] - 2026-12-26
+
+### Fixed
+
+- **Generate left out the programs in a folder.** A folder picked in
+  Generate gave only its videos: an assembled program (`.program`) in it was
+  skipped, and the videos it uses as blocks aired one by one, without its
+  breaks. A folder now gives its programs, and leaves out the videos they use
+  as blocks. A video picked by itself still airs.
+- **An open folder could not be picked in Generate.** The storage picker
+  added a folder, of idents or of programmes, only through the **+** next to
+  it; once the folder was open, there was no way to add it. An open folder
+  now has an **Add the whole folder** button at its top.
+
+### Changed
+
+- **Pick folders lists the files too.** In Generate, an open folder shows
+  its videos and its assembled programs next to its subfolders, each with
+  its own box: a day can take one program or one video of a folder without
+  the rest of it.
+
 ## [3.14.0] - 2026-12-26
 
 ### Fixed
@@ -1838,7 +1859,8 @@ adds and changes.
   on air no longer airs in its old form.
 - The playout keeps running when a scheduled live starts or stops.
 
-[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.14.0...HEAD
+[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.14.1...HEAD
+[3.14.1]: https://github.com/LuizStSantos/NoAr/compare/v3.14.0...v3.14.1
 [3.14.0]: https://github.com/LuizStSantos/NoAr/compare/v3.13.0...v3.14.0
 [3.13.0]: https://github.com/LuizStSantos/NoAr/compare/v3.12.0...v3.13.0
 [3.12.0]: https://github.com/LuizStSantos/NoAr/compare/v3.11.2...v3.12.0

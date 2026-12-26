@@ -95,6 +95,17 @@ impl ProgramFile {
             .collect()
     }
 
+    /// The files of its blocks: the programme itself, without its breaks.
+    pub fn block_files(&self, storage: &Path) -> Vec<PathBuf> {
+        self.segments
+            .iter()
+            .filter_map(|segment| match segment {
+                Segment::Block { clip } => Some(absolute(storage, &clip.source)),
+                Segment::Break { .. } | Segment::Live { .. } => None,
+            })
+            .collect()
+    }
+
     /// How long it airs, breaks included.
     pub fn duration(&self) -> f64 {
         self.clips().iter().map(|(clip, _)| clip.length()).sum()

@@ -225,6 +225,17 @@ watch(i, () => open(''))
             </template>
         </nav>
 
+        <button
+            v-if="props.pickFolders && crumbs.length && !loading && !error"
+            type="button"
+            class="self-start border border-dashed border-accent/50 text-accent-text rounded-md px-2.5 min-h-8 text-[13px] bg-transparent cursor-pointer"
+            @click="emit('folder', source)"
+        >
+            <i class="bi bi-plus-lg me-1" aria-hidden="true" />{{
+                t('schedule.addFolder', { name: crumbs[crumbs.length - 1] })
+            }}
+        </button>
+
         <div v-if="loading" class="py-4 flex justify-center">
             <span class="loading loading-spinner loading-sm" />
         </div>

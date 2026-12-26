@@ -5,7 +5,12 @@
 /// The generator takes the files from storage, which are set in config, or
 /// from the folders, files and programs of a request. It builds its lists on
 /// its own: the channel on air keeps its list and its place in it.
-use std::{io::Error, path::PathBuf, time::SystemTime};
+use std::{
+    collections::HashSet,
+    io::Error,
+    path::{Path, PathBuf},
+    time::SystemTime,
+};
 
 use async_walkdir::WalkDir;
 use chrono::Timelike;
@@ -24,7 +29,7 @@ use crate::{
         },
     },
     utils::{
-        assembled::{is_program, refresh_entries},
+        assembled::{is_program, read_program, refresh_entries},
         commercial::{CommercialFolders, IdentFolders},
         config::{PlayoutConfig, Template},
         logging::Target,
@@ -286,9 +291,64 @@ async fn get_ready(found: &mut Found) {
     }
 }
 
-/// The clips under `paths`, in `order`: each folder's video files, a video
-/// file itself, or an assembled program. Commercials and idents are marked,
-/// as the playout marks them. With `probe`, each video's length is read now.
+/// A video or an assembled program.
+fn is_clip(config: &PlayoutConfig, path: &Path) -> bool {
+    is_program(&path.to_string_lossy()) || include_file_extension(config, path)
+}
+
+/// The files under `paths`, each folder's by name, and whether they were
+/// found in a folder (and not picked one by one).
+async fn files_under(config: &PlayoutConfig, paths: &[PathBuf]) -> Vec<(String, bool)> {
+    let mut found = vec![];
+
+    for path in paths {
+        debug!("Search files in <span class=\"log-addr\">{path:?}</span>");
+
+        if path.is_dir() {
+            let mut files = vec![];
+            let mut entries = WalkDir::new(path);
+
+            while let Some(Ok(entry)) = entries.next().await {
+                if entry.path().is_file() && is_clip(config, &entry.path()) {
+                    files.push(entry.path().to_string_lossy().to_string());
+                }
+            }
+
+            files.string_sort_unstable(natural_lexical_cmp);
+            found.extend(files.into_iter().map(|file| (file, true)));
+        } else if path.is_file() && is_clip(config, path) {
+            found.push((path.to_string_lossy().to_string(), false));
+        } else {
+            warn!(
+                target: Target::All.as_str(), channel = config.general.channel_id;
+                "Not a folder, video or program: <span class=\"log-addr\">{path:?}</span>"
+            );
+        }
+    }
+
+    found
+}
+
+/// The block files of the programs among `files`: in a folder, a programme
+/// airs through its program, with its breaks, and not block by block.
+async fn program_blocks(storage: &Path, files: &[(String, bool)]) -> HashSet<PathBuf> {
+    let mut blocks = HashSet::new();
+
+    for (file, _) in files.iter().filter(|(file, _)| is_program(file)) {
+        match read_program(Path::new(file)).await {
+            Ok(program) => blocks.extend(program.block_files(storage)),
+            Err(error) => warn!("Program <span class=\"log-addr\">{file}</span>: {error}"),
+        }
+    }
+
+    blocks
+}
+
+/// The clips under `paths`, in `order`: each folder's videos and programs, a
+/// video file itself, or an assembled program. A video a program of the same
+/// folders airs as a block stays out, unless it was picked by itself.
+/// Commercials and idents are marked, as the playout marks them. With
+/// `probe`, each video's length is read now.
 async fn collect(
     config: &PlayoutConfig,
     paths: &[PathBuf],
@@ -299,67 +359,47 @@ async fn collect(
     let mut commercials = CommercialFolders::new(&config.storage.path);
     let mut idents = IdentFolders::new(&config.storage.path);
     let mut found = vec![];
+    let files = files_under(config, paths).await;
+    let blocks = program_blocks(storage, &files).await;
 
-    for path in paths {
-        debug!("Search files in <span class=\"log-addr\">{path:?}</span>");
-        let mut files = vec![];
+    for (file, in_folder) in files {
+        if in_folder && !is_program(&file) && blocks.contains(Path::new(&file)) {
+            continue;
+        }
 
-        if path.is_dir() {
-            let mut entries = WalkDir::new(path);
+        let modified = fs::metadata(&file)
+            .await
+            .and_then(|metadata| metadata.modified())
+            .unwrap_or(SystemTime::UNIX_EPOCH);
+        let mut item = if is_program(&file) {
+            let mut entry = [Media {
+                source: file.clone(),
+                ..Media::default()
+            }];
+            refresh_entries(storage, &mut entry);
+            let [media] = entry;
 
-            while let Some(Ok(entry)) = entries.next().await {
-                if entry.path().is_file() && include_file_extension(config, &entry.path()) {
-                    files.push(entry.path().to_string_lossy().to_string());
-                }
+            Found {
+                media,
+                modified,
+                ready: true,
             }
-
-            files.string_sort_unstable(natural_lexical_cmp);
-        } else if path.is_file()
-            && (is_program(&path.to_string_lossy()) || include_file_extension(config, path))
-        {
-            files.push(path.to_string_lossy().to_string());
         } else {
-            warn!(
-                target: Target::All.as_str(), channel = config.general.channel_id;
-                "Not a folder, video or program: <span class=\"log-addr\">{path:?}</span>"
-            );
-        }
-
-        for file in files {
-            let modified = fs::metadata(&file)
-                .await
-                .and_then(|metadata| metadata.modified())
-                .unwrap_or(SystemTime::UNIX_EPOCH);
-            let mut item = if is_program(&file) {
-                let mut entry = [Media {
-                    source: file.clone(),
-                    ..Media::default()
-                }];
-                refresh_entries(storage, &mut entry);
-                let [media] = entry;
-
-                Found {
-                    media,
-                    modified,
-                    ready: true,
-                }
-            } else {
-                Found {
-                    media: Media::new(0, &file, false).await,
-                    modified,
-                    ready: false,
-                }
-            };
-
-            item.media.ad = commercials.contains(&item.media.source);
-            item.media.mark_ident(&mut idents);
-
-            if probe {
-                get_ready(&mut item).await;
+            Found {
+                media: Media::new(0, &file, false).await,
+                modified,
+                ready: false,
             }
+        };
 
-            found.push(item);
+        item.media.ad = commercials.contains(&item.media.source);
+        item.media.mark_ident(&mut idents);
+
+        if probe {
+            get_ready(&mut item).await;
         }
+
+        found.push(item);
     }
 
     match order {
@@ -979,6 +1019,57 @@ mod tests {
         assert!(found[1].ready);
         assert_eq!(found[1].media.length(), 600.0);
         assert_eq!(found[1].media.title.as_deref(), Some("News"));
+    }
+
+    #[tokio::test]
+    async fn a_folder_airs_its_programs_and_not_their_blocks() {
+        let scratch = Scratch::new();
+        let config = scratch.config();
+        let shows = scratch.0.join("Shows");
+
+        // The program's folder: the program, and the videos it does not use.
+        let found = collect(
+            &config,
+            std::slice::from_ref(&scratch.0),
+            Order::ByName,
+            false,
+        )
+        .await;
+        assert_eq!(
+            names(&found),
+            ["News.program", "Episode 2.mp4", "Episode 10.mp4"]
+        );
+
+        // The same with the program and the blocks' folder picked apart.
+        let found = collect(
+            &config,
+            &[scratch.0.join("News.program"), shows.clone()],
+            Order::ByName,
+            false,
+        )
+        .await;
+        assert_eq!(
+            names(&found),
+            ["News.program", "Episode 2.mp4", "Episode 10.mp4"]
+        );
+
+        // A block picked by itself stays.
+        let found = collect(
+            &config,
+            &[scratch.0.clone(), shows.join("Episode 1.mp4")],
+            Order::ByName,
+            false,
+        )
+        .await;
+        assert_eq!(
+            names(&found),
+            [
+                "News.program",
+                "Episode 2.mp4",
+                "Episode 10.mp4",
+                "Episode 1.mp4"
+            ]
+        );
     }
 
     #[test]
