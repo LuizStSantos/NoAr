@@ -221,7 +221,7 @@ export default {
         logoMarks: {
             insert: 'Ident or promo',
             insertHint:
-                "Airs inside the program before it: the player and the guide keep that program's name instead of listing this video.",
+                "Airs inside the program before it: the player and the guide keep that program's name instead of listing this video. It plays without the logo.",
             title: 'Trim, graphics and breaks in this video',
             open: 'Trim, graphics and breaks in this video: {name}',
             badge: 'marks',
@@ -309,16 +309,16 @@ export default {
         },
         ident: {
             badge: 'idents',
-            badgeHint: 'Idents folder: out of the guide, with the logo and no SCTE-35',
+            badgeHint: 'Idents folder: out of the guide, without the logo and no SCTE-35',
             kicker: 'Idents folder',
             switch: 'Idents',
             intro: 'Everything in this folder and its subfolders is an ident or promo, wherever you use it:',
             guide: 'It is not in the guide: its time goes to the programme before it, or to the one after it when it opens the day.',
-            logo: 'The logo stays on air.',
+            logo: 'The logo goes off while it plays and fades back in when it ends.',
             scte35: 'It never sends an SCTE-35 break.',
             marker: 'marked by the hidden file {file} inside the folder',
             inherited: 'Part of the idents folder {folder}',
-            inheritedHint: 'Everything here is an ident or promo: out of the guide, with the logo and no SCTE-35.',
+            inheritedHint: 'Everything here is an ident or promo: out of the guide, without the logo and no SCTE-35.',
             open: 'Open {folder}',
             mark: 'Mark as an idents folder',
             marked: 'Folder marked as idents',

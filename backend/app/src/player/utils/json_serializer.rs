@@ -15,7 +15,10 @@ use crate::{
             time_from_header,
         },
     },
-    utils::{commercial::CommercialFolders, config::DUMMY_LEN},
+    utils::{
+        commercial::{CommercialFolders, IdentFolders},
+        config::DUMMY_LEN,
+    },
 };
 
 /// This is our main playlist object, it holds all necessary information for the current day.
@@ -110,6 +113,7 @@ pub fn set_defaults(config: &PlayoutConfig, playlist: &mut JsonPlaylist) {
     let mut start_sec = playlist.start_sec.unwrap();
     let mut length = 0.0;
     let mut commercials = CommercialFolders::new(&config.storage.path);
+    let mut idents = IdentFolders::new(&config.storage.path);
     // Assembled programs air as their blocks and breaks, as they are now;
     // each clip keeps the entry it came from.
     for (entry, item) in playlist.program.iter_mut().enumerate() {
@@ -147,6 +151,8 @@ pub fn set_defaults(config: &PlayoutConfig, playlist: &mut JsonPlaylist) {
 
         // Clips from a commercials folder play as commercials, marked or not.
         item.ad = item.ad || commercials.contains(&item.source);
+        // Idents air without the logo too, but open no break.
+        item.mark_ident(&mut idents);
 
         let dur = item.out - item.seek;
         start_sec += dur;
@@ -317,6 +323,77 @@ mod tests {
         assert_eq!(entries[0].out, 600.0);
         // An unreadable live keeps its slot.
         assert_eq!(entries[1].source, "Lives/Gone/signal.live");
+
+        std::fs::remove_dir_all(storage).unwrap();
+    }
+
+    #[test]
+    fn idents_air_without_the_logo_but_open_no_break() {
+        use crate::utils::{
+            commercial::{COMMERCIAL_MARKER, IDENT_MARKER},
+            logo_marks::marks_path,
+        };
+
+        let storage = std::env::temp_dir().join(format!("noar-ident-logo-{}", std::process::id()));
+        for folder in ["Vinhetas/Dia", "Comerciais", "Shows"] {
+            std::fs::create_dir_all(storage.join(folder)).unwrap();
+        }
+        std::fs::write(storage.join("Vinhetas").join(IDENT_MARKER), "").unwrap();
+        std::fs::write(storage.join("Comerciais").join(COMMERCIAL_MARKER), "").unwrap();
+        std::fs::write(
+            marks_path(&storage.join("Shows/promo.mp4")),
+            r#"{"insert": true}"#,
+        )
+        .unwrap();
+        let clip = |source: &str| Media {
+            source: source.to_string(),
+            out: 10.0,
+            duration: 10.0,
+            ..Media::default()
+        };
+        let mut config = PlayoutConfig::default();
+        config.storage.path = storage.clone();
+        let mut playlist = JsonPlaylist {
+            start_sec: Some(0.0),
+            program: vec![
+                clip("Vinhetas/Dia/open.mp4"),
+                clip("Shows/episode.mp4"),
+                clip("Shows/promo.mp4"),
+                clip("Comerciais/spot.mp4"),
+                Media {
+                    marks: Some(crate::utils::logo_marks::LogoMarks {
+                        insert: true,
+                        ..Default::default()
+                    }),
+                    ..clip("Shows/marked-here.mp4")
+                },
+                clip("srt://10.0.0.5:9000"),
+            ],
+            ..JsonPlaylist::new("2026-12-26".to_string(), 0.0)
+        };
+
+        set_defaults(&config, &mut playlist);
+
+        let flags: Vec<_> = playlist
+            .program
+            .iter()
+            .map(|media| (media.ident, media.ad, media.logo_off()))
+            .collect();
+        assert_eq!(
+            flags,
+            [
+                // An idents folder and its subfolders.
+                (true, false, true),
+                (false, false, false),
+                // The video's own mark.
+                (true, false, true),
+                // A commercial stays a commercial.
+                (false, true, true),
+                // The playlist entry's mark.
+                (true, false, true),
+                (false, false, false),
+            ]
+        );
 
         std::fs::remove_dir_all(storage).unwrap();
     }

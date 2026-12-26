@@ -20,6 +20,7 @@ import LiveCard from '@/components/storage/LiveCard.vue'
 import LogoMarksEditor from '@/components/storage/LogoMarksEditor.vue'
 import LiveEditor from '@/components/storage/LiveEditor.vue'
 import ProgramEditor from '@/components/storage/ProgramEditor.vue'
+import ProgramPreview from '@/components/player/ProgramPreview.vue'
 import SheetCard from '@/components/storage/SheetCard.vue'
 import SheetEditor from '@/components/storage/SheetEditor.vue'
 import StorageFileDialogs from '@/components/storage/StorageFileDialogs.vue'
@@ -112,7 +113,8 @@ const {
     downloadFile,
 } = useStorageFileActions({ channelId, current, selected, folders: () => mediaStore.folderTree.folders, refresh })
 
-const preview = ref<{ name: string; options: any; failed: boolean } | null>(null)
+/** `program`: an assembled program, watched clip by clip. */
+const preview = ref<{ name: string; options: any; failed: boolean; program?: string } | null>(null)
 
 useHead({ title: computed(() => t('storage.title')) })
 
@@ -776,6 +778,12 @@ function openLogoMarks(row: Row, kind: 'trim' | 'graphics' = 'graphics') {
 }
 
 async function openPreview(row: Row) {
+    if (isProgram(row.file)) {
+        preview.value = { name: row.name, options: null, failed: false, program: storageJoin(current.value, row.name) }
+
+        return
+    }
+
     const path = `/${storageJoin(current.value, row.name)}`
 
     try {
@@ -1462,7 +1470,8 @@ const uploadAccept = computed(() =>
             :modal-action="() => (preview = null)"
             :hide-buttons="true"
         >
-            <div v-if="preview" class="w-5xl max-w-full flex flex-col gap-3">
+            <ProgramPreview v-if="preview?.program" :channel-id="channelId" :source="preview.program" />
+            <div v-else-if="preview" class="w-5xl max-w-full flex flex-col gap-3">
                 <div class="w-full aspect-video bg-black rounded-field overflow-hidden">
                     <VideoPlayer
                         reference="previewPlayer"

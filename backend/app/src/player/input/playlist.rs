@@ -336,17 +336,18 @@ impl CurrentProgram {
         };
     }
 
-    // Check if last and/or next clip is a advertisement.
+    // Whether the clip before and the clip after air without the logo:
+    // commercials and idents.
     async fn last_next_ad(&mut self, node: &mut Media) {
         let index = self.manager.current_index.load(Ordering::SeqCst);
         let list = self.manager.current_list.lock().await;
         let length = list.len();
 
-        if index + 1 < length && list[index + 1].ad {
+        if index + 1 < length && list[index + 1].logo_off() {
             node.next_ad = true;
         }
 
-        if index > 0 && index < length && list[index - 1].ad {
+        if index > 0 && index < length && list[index - 1].logo_off() {
             node.last_ad = true;
         }
     }

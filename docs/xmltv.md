@@ -181,7 +181,9 @@ to that image. Image replacements from the API or a clip's marks do not change i
   parts of a news show). Episodes with their own `.nfo` stay separate.
 - Ads (`"ad": true` in the playlist), clips from a
   [commercials folder](commercials.md) and the configured filler are not
-  listed: their time is added to the program they interrupt.
+  listed: their time is added to the program they interrupt. A filler clip
+  marked as an ident, such as an ident chosen as the filler, counts as an
+  ident, not a break.
 - Idents and promos are marked by hand, per video or per folder:
   - per video: in *Storage*, open the video's marks (trim, logo, breaks and
     L-shape) and tick **Ident or promo**. It is saved in the video's
@@ -195,8 +197,8 @@ to that image. Image replacements from the API or a clip's marks do not change i
   A marked clip is not listed; its time goes to the program before it, and
   the Player keeps that program's name while it airs. An ident with no
   program before it, such as the one that opens the day, joins the program
-  after it: that program starts with the ident. Unlike a commercial, an
-  ident keeps the logo and never sends an SCTE-35 break. Clips that are not
+  after it: that program starts with the ident. Like a commercial, an
+  ident plays without the logo; unlike one, it never sends an SCTE-35 break. Clips that are not
   marked are programs of their own, whatever their length.
 - Without an `.nfo`, the title comes from the playlist item title or the file
   name.

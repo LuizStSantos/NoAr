@@ -124,6 +124,8 @@ and L-shape transitions still suppress the logo.
 - **Commercials**: clips marked as commercials in the playlist, and everything
   in a [commercials folder](commercials.md), play without the logo. It fades
   back in on the next clip.
+- **Idents and promos**: videos marked **Ident or promo**, and everything in an
+  [idents folder](commercials.md#idents-folders), play without the logo too.
 - **During an L-shape**: the logo goes off before the picture shrinks and
   comes back after it grew back.
 - **At times inside a video**: mark it in the video's graphics (below).

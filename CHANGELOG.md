@@ -11,6 +11,29 @@ one is tagged.
 
 ## [Unreleased]
 
+## [3.13.0] - 2026-12-26
+
+### Changed
+
+- **Idents play without the logo.** Videos marked **Ident or promo**, and
+  everything in an idents folder, take the channel logo off while they play,
+  like commercials. The logo fades out before them and back in on the next
+  clip that is neither an ident nor a commercial. They still send no SCTE-35
+  break and stay out of the guide
+  ([docs](docs/commercials.md#idents-folders)).
+
+### Fixed
+
+- **An ident used as the filler showed as a break.** When the filler setting
+  named an ident, or the folder of one, that ident was tagged "break" in the
+  Player wherever the playlist had it, such as after a `.program`. An ident
+  mark, per video or by folder, now wins over the filler rule in the Player
+  and the guide ([docs](docs/xmltv.md)).
+- **Storage plays an assembled program.** The play button of a `.program` in
+  Storage opened the video player, which cannot play it. It now plays the
+  program clip by clip, as the Player's preview does
+  ([docs](docs/programs.md#using-it)).
+
 ## [3.12.0] - 2026-12-26
 
 ### Added
@@ -1774,7 +1797,8 @@ adds and changes.
   on air no longer airs in its old form.
 - The playout keeps running when a scheduled live starts or stops.
 
-[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.12.0...HEAD
+[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.13.0...HEAD
+[3.13.0]: https://github.com/LuizStSantos/NoAr/compare/v3.12.0...v3.13.0
 [3.12.0]: https://github.com/LuizStSantos/NoAr/compare/v3.11.2...v3.12.0
 [3.11.2]: https://github.com/LuizStSantos/NoAr/compare/v3.11.1...v3.11.2
 [3.11.1]: https://github.com/LuizStSantos/NoAr/compare/v3.11.0...v3.11.1

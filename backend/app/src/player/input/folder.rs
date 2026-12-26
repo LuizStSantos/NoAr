@@ -11,7 +11,10 @@ use crate::{
         controller::ChannelManager,
         utils::{Media, include_file_extension, time_in_seconds},
     },
-    utils::{commercial::CommercialFolders, config::PlayoutConfig},
+    utils::{
+        commercial::{CommercialFolders, IdentFolders},
+        config::PlayoutConfig,
+    },
 };
 
 /// Folder Sources
@@ -44,6 +47,7 @@ impl FolderSource {
         }
 
         let mut commercials = CommercialFolders::new(&config.storage.path);
+        let mut idents = IdentFolders::new(&config.storage.path);
 
         for path in &path_list {
             if !path.is_dir() {
@@ -56,6 +60,7 @@ impl FolderSource {
                 if entry.path().is_file() && include_file_extension(config, &entry.path()) {
                     let mut media = Media::new(0, &entry.path().to_string_lossy(), false).await;
                     media.ad = commercials.contains(&media.source);
+                    media.mark_ident(&mut idents);
                     media_list.push(media);
                 }
             }

@@ -642,7 +642,8 @@ async fn play_loop(
         } else {
             1.0
         };
-        let is_ad = node.ad;
+        // Commercials and idents air without the logo.
+        let logo_off = node.logo_off();
         // An entry marked while building the playlist keeps its own marks;
         // other entries use the video's, from the storage.
         let mut timer = switch.take().unwrap_or_else(SwitchTimer::start);
@@ -675,11 +676,11 @@ async fn play_loop(
                 (!node.audio.is_empty()).then(|| node.audio.clone()),
                 subtitle_media_path(config, &node.source),
                 LogoFade {
-                    fade_in: !is_ad && node.last_ad,
-                    fade_out: !is_ad && node.next_ad,
+                    fade_in: !logo_off && node.last_ad,
+                    fade_out: !logo_off && node.next_ad,
                     // Commercials keep the logo off even without a programme
                     // fading it out before them (a playlist that opens on one).
-                    hidden: is_ad,
+                    hidden: logo_off,
                     ..LogoFade::default()
                 },
                 playout_rate,

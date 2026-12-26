@@ -295,6 +295,53 @@ async fn clip_programmes_group_like_the_guide() {
 }
 
 #[tokio::test]
+async fn a_filler_clip_marked_as_an_ident_is_an_ident_not_a_break() {
+    let storage = TempDir::new();
+
+    storage.file(
+        "Jornal/tvshow.nfo",
+        "<tvshow><title>Jornal</title></tvshow>",
+    );
+    let block = storage.file("Jornal/bloco1.mp4", "");
+    storage.file("Vinhetas/.vinheta", "");
+    let ident = storage.file("Vinhetas/Pass00.mp4", "");
+    let other = storage.file("Vinhetas/Pass01.mp4", "");
+    let filler = storage.file("Espera/tela.mp4", "");
+    let film = storage.file("Filmes/longa.mp4", "");
+
+    // The filler is one of the idents, as ffplayout setups often have it.
+    let mut config = PlayoutConfig::default();
+    config.channel.storage = storage.0.clone();
+    config.storage.filler = "Vinhetas/Pass00.mp4".to_string();
+    config.storage.filler_path = ident.clone();
+
+    let query = |path: &std::path::Path| ClipQuery {
+        source: path.to_string_lossy().to_string(),
+        title: None,
+        ad: false,
+        length: 30.0,
+    };
+    let programmes = clip_programmes(
+        &config,
+        vec![query(&block), query(&ident), query(&film), query(&other)],
+    )
+    .await;
+    let roles: Vec<(bool, bool)> = programmes.iter().map(|p| (p.is_break, p.insert)).collect();
+
+    assert_eq!(
+        roles,
+        [(false, false), (false, true), (false, false), (false, true)]
+    );
+
+    // A filler that is not marked stays a break.
+    config.storage.filler = "Espera".to_string();
+    config.storage.filler_path = filler.parent().unwrap().to_path_buf();
+    let programmes = clip_programmes(&config, vec![query(&block), query(&filler)]).await;
+
+    assert!(programmes[1].is_break && !programmes[1].insert);
+}
+
+#[tokio::test]
 async fn the_guide_uses_its_own_logo_when_one_is_set() {
     let storage = TempDir::new();
     let on_air = storage.file("00-assets/logo-negativa.png", "");
