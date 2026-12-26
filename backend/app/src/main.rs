@@ -40,6 +40,7 @@ use noar::{
         channels::initialize_channels,
         config::get_config,
         errors::ProcessError,
+        generator::GenerateRequest,
         logging::{Target, init_logging, log_middleware},
         mail::{self, MailQueue},
         playlist::generate_playlist,
@@ -258,7 +259,8 @@ async fn async_main() -> Result<(), ProcessError> {
                 manager.foreground_start(index).await?;
             } else if ARGS.generate.is_some() {
                 // Run a simple playlist generator and save it to disk.
-                generate_playlist(manager, None, true).await?;
+                let request = GenerateRequest::from_config(&config);
+                generate_playlist(manager, request, true).await?;
             } else if ARGS.validate {
                 let mut playlist_path = config.channel.playlists.clone();
                 let start_sec = config.playlist.start_sec.unwrap_or_default();

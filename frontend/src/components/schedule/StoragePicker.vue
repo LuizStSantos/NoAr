@@ -22,6 +22,8 @@ const props = defineProps({
     addable: { type: Boolean, default: false },
     /** List assembled programs (`.program`) too, for the scheduler. */
     programs: { type: Boolean, default: false },
+    /** A folder can be picked as a whole too, with its own add button. */
+    pickFolders: { type: Boolean, default: false },
 })
 
 const emit = defineEmits<{
@@ -29,6 +31,8 @@ const emit = defineEmits<{
     pick: [item: { path: string; name: string; duration: number; commercial: boolean }]
     /** A live's folder was chosen, to schedule the live. */
     live: [folder: string]
+    /** A folder was picked as a whole (with `pickFolders`). */
+    folder: [path: string]
 }>()
 
 const { t } = useI18n()
@@ -227,9 +231,9 @@ watch(i, () => open(''))
         <p v-else-if="error" class="m-0 text-error">{{ error }}</p>
 
         <ul v-else class="m-0 p-0 list-none flex flex-col gap-0.5 overflow-auto">
-            <li v-for="folder in shownFolders" :key="`d-${folder}`">
+            <li v-for="folder in shownFolders" :key="`d-${folder}`" class="flex items-center gap-1">
                 <button
-                    class="w-full flex items-center gap-2.5 px-2.5 min-h-10 rounded-lg bg-transparent border-0 text-inherit hover:bg-raised text-left cursor-pointer"
+                    class="flex-1 min-w-0 flex items-center gap-2.5 px-2.5 min-h-10 rounded-lg bg-transparent border-0 text-inherit hover:bg-raised text-left cursor-pointer"
                     :aria-label="isLive(folder) ? t('schedule.scheduleLiveNamed', { name: folder }) : undefined"
                     @click="openFolder(folder)"
                 >
@@ -251,6 +255,15 @@ watch(i, () => open(''))
                         :class="isLive(folder) ? 'bi-plus-lg' : 'bi-chevron-right'"
                         aria-hidden="true"
                     />
+                </button>
+                <button
+                    v-if="props.pickFolders && !isLive(folder)"
+                    class="btn-icon min-w-8 min-h-8"
+                    :aria-label="t('schedule.addFolder', { name: folder })"
+                    :title="t('schedule.addFolder', { name: folder })"
+                    @click="emit('folder', joinPath(source, folder))"
+                >
+                    <i class="bi bi-plus-lg" aria-hidden="true" />
                 </button>
             </li>
             <li

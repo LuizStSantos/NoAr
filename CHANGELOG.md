@@ -11,7 +11,24 @@ one is tagged.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Generating a playlist took the channel off its playlist.** Pressing
+  **Generate** in the Player, even for a draft of another day, replaced the
+  list the channel was airing: from the next clip on it aired the filler (or
+  a black dummy without one) until the playlist was saved again or the
+  channel restarted. Generating now builds its own list and leaves what is on
+  air, and the channel's settings, as they are.
+
 ### Added
+
+- **Idents before each programme, the newest files, and single files in
+  Generate.** The playlist generator puts an ident before every programme of
+  the day or of a block, taking turns among the idents picked. It can order
+  the clips **Newest first**, so a short block airs the latest episodes, and
+  takes single videos and assembled programs (`.program`) besides folders. It
+  opens with the setup used last, so the next day is generated the same way.
+  See [Playlist generation](docs/playlist_gen.md).
 
 - **A wider library.** In the Player and the Scheduler, drag the library's
   right edge to widen it when file names are too long to read, or focus the
@@ -19,6 +36,12 @@ one is tagged.
   double click on the edge gives the default width back. On narrow screens,
   where the library takes the whole row, nothing changes. See
   [Scheduler](docs/scheduler.md).
+
+### Changed
+
+- **Generate's "By name" order counts numbers** (Episode 2 before Episode
+  10), and **Pick folders** follows the folders in the order picked, as the
+  blocks already did.
 
 ### Documentation
 

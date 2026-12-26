@@ -3,19 +3,30 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import dayjs from 'dayjs'
 
-import FolderTree from '@/components/storage/FolderTree.vue'
+import SourceChips from '@/components/player/SourceChips.vue'
+import StoragePicker from '@/components/schedule/StoragePicker.vue'
 import { authFetch } from '@/composables/authFetch'
 import { useDialogFocus } from '@/composables/dialogFocus'
+import {
+    GENERATOR_ORDERS,
+    orderFlags,
+    readSetup,
+    saveSetup,
+    type GeneratorBlock,
+    type GeneratorOrder,
+} from '@/composables/generator'
 import { playlistOperations } from '@/composables/helper'
 import { clockShort, totalLength } from '@/composables/player'
-import { baseName, listFolders, storageJoin } from '@/composables/storage'
+import { listFolders, storageJoin } from '@/composables/storage'
 import { useConfig } from '@/stores/config'
 import { useIndex } from '@/stores/index'
 import { usePlaylist } from '@/stores/playlist'
 
 /**
- * Builds a day from storage folders, or from blocks of folders at set times.
- * The result goes into the playlist as unsaved changes to review and save.
+ * Builds a day from storage folders, files and programs, or from blocks of
+ * them at set times, with an ident before each programme if asked. The
+ * result goes into the playlist as unsaved changes to review and save. The
+ * setup is kept, so the next day starts from it.
  */
 const props = defineProps<{ close: () => void }>()
 
@@ -25,14 +36,15 @@ const indexStore = useIndex()
 const playlistStore = usePlaylist()
 const { processPlaylist } = playlistOperations()
 
-interface Block {
+interface Block extends GeneratorBlock {
     id: number
-    /** `HH:MM:SS` */
-    start: string
-    /** `HH:MM:SS` */
-    duration: string
-    shuffle: boolean
-    paths: string[]
+}
+
+/** Where the storage picker adds: a block's (or the day's) clips or idents. */
+interface PickerTarget {
+    /** A block's id; null for the day in folders mode. */
+    block: number | null
+    list: 'paths' | 'idents'
 }
 
 const mode = ref<'folders' | 'blocks'>('folders')
@@ -48,13 +60,16 @@ const movieFolders = ref<string[]>([])
 const loadingFolders = ref(false)
 const chosen = ref<string[]>([])
 const wholeStorage = ref(false)
-const shuffle = ref(true)
+const order = ref<GeneratorOrder>('shuffled')
+const idents = ref<string[]>([])
 const fill = ref<'replace' | 'complete'>('replace')
 
 // Blocks mode
 let nextId = 1
 const blocks = ref<Block[]>([newBlock(dayStart.value)])
-const pickerFor = ref<number | null>(null)
+const picker = ref<PickerTarget | null>(null)
+/** The dialog opened with the setup kept from the last time. */
+const restored = ref(false)
 
 const generating = ref(false)
 
@@ -101,7 +116,7 @@ function normalizeClock(value: string, maxHours: number): string {
 }
 
 function newBlock(start: number, duration = 7200): Block {
-    return { id: nextId++, start: toClock(start), duration: toClock(duration), shuffle: false, paths: [] }
+    return { id: nextId++, start: toClock(start), duration: toClock(duration), order: 'name', paths: [], idents: [] }
 }
 
 /** Seconds after the day start, so blocks after midnight sort after the evening. */
@@ -189,6 +204,42 @@ function toggleFolder(path: string) {
     chosen.value = chosen.value.includes(path) ? chosen.value.filter((item) => item !== path) : [...chosen.value, path]
 }
 
+function isPicking(block: number | null, list: PickerTarget['list']): boolean {
+    return picker.value?.block === block && picker.value?.list === list
+}
+
+function togglePicker(block: number | null, list: PickerTarget['list']) {
+    picker.value = isPicking(block, list) ? null : { block, list }
+}
+
+/** The list the picker adds to. */
+function pickerList(target: PickerTarget): string[] | undefined {
+    if (target.block === null) {
+        return target.list === 'paths' ? chosen.value : idents.value
+    }
+
+    const block = blocks.value.find((item) => item.id === target.block)
+
+    return block ? block[target.list] : undefined
+}
+
+/** Adds a folder, file or program picked in the storage; the picker stays open for more. */
+function pick(path: string) {
+    const list = picker.value && pickerList(picker.value)
+
+    if (path && list && !list.includes(path)) {
+        list.push(path)
+    }
+}
+
+function removeFrom(list: string[], path: string) {
+    const index = list.indexOf(path)
+
+    if (index >= 0) {
+        list.splice(index, 1)
+    }
+}
+
 function addBlock() {
     const end = coverage.value.end
 
@@ -199,12 +250,48 @@ function removeBlock(id: number) {
     blocks.value = blocks.value.filter((block) => block.id !== id)
 }
 
-function addPath(block: Block, path: string) {
-    if (path && !block.paths.includes(path)) {
-        block.paths.push(path)
+function keepSetup() {
+    saveSetup(channelId.value, {
+        mode: mode.value,
+        folders: { paths: chosen.value, whole: wholeStorage.value, order: order.value, idents: idents.value },
+        blocks: blocks.value.map((block) => ({
+            start: block.start,
+            duration: block.duration,
+            order: block.order,
+            paths: block.paths,
+            idents: block.idents,
+        })),
+    })
+}
+
+function restoreSetup() {
+    const kept = readSetup(channelId.value)
+
+    if (!kept) {
+        return
     }
 
-    pickerFor.value = null
+    mode.value = kept.mode
+    chosen.value = kept.folders.paths
+    wholeStorage.value = kept.folders.whole
+    order.value = kept.folders.order
+    idents.value = kept.folders.idents
+
+    if (kept.blocks.length) {
+        blocks.value = kept.blocks.map((block) => ({ id: nextId++, ...block }))
+    }
+
+    restored.value = true
+}
+
+function startOver() {
+    chosen.value = []
+    wholeStorage.value = false
+    order.value = 'shuffled'
+    idents.value = []
+    blocks.value = [newBlock(dayStart.value)]
+    picker.value = null
+    restored.value = false
 }
 
 async function generate() {
@@ -213,7 +300,7 @@ async function generate() {
     const body: Record<string, unknown> = { draft: true }
 
     if (mode.value === 'folders') {
-        body.shuffle = shuffle.value
+        Object.assign(body, orderFlags(order.value), { idents: idents.value })
 
         if (!wholeStorage.value) {
             body.paths = chosen.value
@@ -225,8 +312,9 @@ async function generate() {
                 .map((block) => ({
                     start: block.start,
                     duration: block.duration,
-                    shuffle: block.shuffle,
+                    ...orderFlags(block.order),
                     paths: block.paths,
+                    idents: block.idents,
                 })),
         }
     }
@@ -261,6 +349,7 @@ async function generate() {
             playlistStore.playlist = generated
         }
 
+        keepSetup()
         playlistStore.touch()
         playlistStore.scrollToItem = true
         indexStore.msgAlert('success', t('generator.done'), 3)
@@ -276,8 +365,8 @@ const dialog = ref<HTMLElement>()
 
 useDialogFocus(dialog, {
     onEscape: () => {
-        if (pickerFor.value !== null) {
-            pickerFor.value = null
+        if (picker.value !== null) {
+            picker.value = null
         } else {
             props.close()
         }
@@ -292,6 +381,7 @@ watch(missing, (value) => {
 
 onMounted(() => {
     document.body.style.overflow = 'hidden'
+    restoreSetup()
     browse('')
 })
 
@@ -350,6 +440,16 @@ onBeforeUnmount(() => {
                         {{ option === 'folders' ? t('generator.folders') : t('generator.blocks') }}
                     </button>
                 </div>
+                <p v-if="restored" class="m-0 mt-2 flex flex-wrap items-center gap-x-2 text-[13px] text-muted">
+                    <i class="bi bi-arrow-repeat" aria-hidden="true" />{{ t('generator.restored') }}
+                    <button
+                        type="button"
+                        class="bg-transparent border-0 p-0 text-accent-text underline cursor-pointer"
+                        @click="startOver"
+                    >
+                        {{ t('generator.startOver') }}
+                    </button>
+                </p>
             </div>
 
             <div v-if="mode === 'folders'" class="px-5 py-4 flex flex-col gap-3.5">
@@ -416,23 +516,32 @@ onBeforeUnmount(() => {
                     </li>
                 </ul>
 
-                <div v-if="chosen.length && !wholeStorage" class="flex flex-wrap gap-1.5">
-                    <span
-                        v-for="path in chosen"
-                        :key="path"
-                        class="inline-flex items-center gap-1 bg-base-300 rounded-md ps-2 text-[13px]"
-                        :title="path"
-                    >
-                        {{ baseName(path) }}
-                        <button
-                            type="button"
-                            class="btn-icon min-w-6 min-h-6 text-muted"
-                            :aria-label="t('generator.removeFolder', { name: baseName(path) })"
-                            @click="toggleFolder(path)"
-                        >
-                            <i class="bi bi-x" aria-hidden="true" />
+                <SourceChips
+                    v-if="!wholeStorage"
+                    :paths="chosen"
+                    :add-label="t('generator.addFiles')"
+                    :expanded="isPicking(null, 'paths')"
+                    @remove="(path) => removeFrom(chosen, path)"
+                    @add="togglePicker(null, 'paths')"
+                />
+                <div
+                    v-if="isPicking(null, 'paths') && !wholeStorage"
+                    class="col-span-full border border-line rounded-lg bg-base-200 p-2 max-h-72 flex flex-col gap-1.5 overflow-hidden"
+                >
+                    <div class="flex items-center gap-2">
+                        <p class="m-0 flex-1 text-xs text-muted">{{ t('generator.pickHint') }}</p>
+                        <button type="button" class="btn-quiet min-h-8 px-2.5 text-[13px]" @click="picker = null">
+                            {{ t('generator.pickDone') }}
                         </button>
-                    </span>
+                    </div>
+                    <StoragePicker
+                        class="min-h-0 overflow-hidden"
+                        :programs="true"
+                        pick-folders
+                        hide-lives
+                        @pick="(item) => pick(item.path)"
+                        @folder="pick"
+                    />
                 </div>
 
                 <label class="flex items-center gap-2.5 text-[13px] cursor-pointer">
@@ -449,13 +558,13 @@ onBeforeUnmount(() => {
                         class="border border-line-strong rounded-[10px] px-3 pt-1.5 pb-2.5 m-0 flex flex-col gap-1"
                     >
                         <legend class="text-xs text-muted px-1">{{ t('generator.order') }}</legend>
-                        <label class="flex items-center gap-2.5 min-h-8.5 cursor-pointer">
-                            <input v-model="shuffle" type="radio" :value="false" class="radio radio-xs radio-accent" />
-                            {{ t('generator.inOrder') }}
-                        </label>
-                        <label class="flex items-center gap-2.5 min-h-8.5 cursor-pointer">
-                            <input v-model="shuffle" type="radio" :value="true" class="radio radio-xs radio-accent" />
-                            {{ t('generator.shuffled') }}
+                        <label
+                            v-for="option in GENERATOR_ORDERS"
+                            :key="option"
+                            class="flex items-center gap-2.5 min-h-8.5 cursor-pointer"
+                        >
+                            <input v-model="order" type="radio" :value="option" class="radio radio-xs radio-accent" />
+                            {{ t(`generator.orders.${option}`) }}
                         </label>
                     </fieldset>
                     <fieldset
@@ -480,6 +589,37 @@ onBeforeUnmount(() => {
                             {{ t('generator.complete', { length: totalLength(missing) }) }}
                         </label>
                     </fieldset>
+                </div>
+
+                <div class="field-label">
+                    {{ t('generator.idents') }}
+                    <SourceChips
+                        :paths="idents"
+                        :add-label="t('generator.addIdent')"
+                        :expanded="isPicking(null, 'idents')"
+                        @remove="(path) => removeFrom(idents, path)"
+                        @add="togglePicker(null, 'idents')"
+                    />
+                    <span class="text-xs text-muted font-normal">{{ t('generator.identsHint') }}</span>
+                </div>
+                <div
+                    v-if="isPicking(null, 'idents')"
+                    class="col-span-full border border-line rounded-lg bg-base-200 p-2 max-h-72 flex flex-col gap-1.5 overflow-hidden"
+                >
+                    <div class="flex items-center gap-2">
+                        <p class="m-0 flex-1 text-xs text-muted">{{ t('generator.pickIdentHint') }}</p>
+                        <button type="button" class="btn-quiet min-h-8 px-2.5 text-[13px]" @click="picker = null">
+                            {{ t('generator.pickDone') }}
+                        </button>
+                    </div>
+                    <StoragePicker
+                        class="min-h-0 overflow-hidden"
+                        :programs="false"
+                        pick-folders
+                        hide-lives
+                        @pick="(item) => pick(item.path)"
+                        @folder="pick"
+                    />
                 </div>
             </div>
 
@@ -512,7 +652,7 @@ onBeforeUnmount(() => {
                     <li
                         v-for="block in blocks"
                         :key="block.id"
-                        class="relative border border-line-strong rounded-[10px] p-3 grid gap-2.5 grid-cols-2 sm:grid-cols-[100px_100px_minmax(0,1fr)_auto_auto] items-end"
+                        class="relative border border-line-strong rounded-[10px] p-3 grid gap-2.5 grid-cols-2 sm:grid-cols-[100px_100px_minmax(0,1fr)_150px_auto] items-end"
                     >
                         <label class="field-label">
                             {{ t('generator.start') }}
@@ -538,40 +678,21 @@ onBeforeUnmount(() => {
                         </label>
                         <div class="field-label col-span-2 sm:col-span-1">
                             {{ t('generator.blockFolders') }}
-                            <div class="flex flex-wrap gap-1.5 items-center min-h-10">
-                                <span
-                                    v-for="path in block.paths"
-                                    :key="path"
-                                    class="inline-flex items-center gap-1 bg-base-300 text-base-content rounded-md ps-2 text-[13px]"
-                                    :title="path"
-                                >
-                                    {{ baseName(path) }}
-                                    <button
-                                        type="button"
-                                        class="btn-icon min-w-6 min-h-6 text-muted"
-                                        :aria-label="t('generator.removeFolder', { name: baseName(path) })"
-                                        @click="block.paths = block.paths.filter((item) => item !== path)"
-                                    >
-                                        <i class="bi bi-x" aria-hidden="true" />
-                                    </button>
-                                </span>
-                                <button
-                                    type="button"
-                                    class="border border-dashed border-accent/50 text-accent-text rounded-md px-2 min-h-8 text-[13px] bg-transparent cursor-pointer"
-                                    :aria-expanded="pickerFor === block.id"
-                                    @click="pickerFor = pickerFor === block.id ? null : block.id"
-                                >
-                                    + {{ t('generator.addFolder') }}
-                                </button>
-                            </div>
-                        </div>
-                        <label class="flex items-center gap-2 min-h-10 text-[13px] cursor-pointer">
-                            <input
-                                v-model="block.shuffle"
-                                type="checkbox"
-                                class="checkbox checkbox-sm checkbox-accent rounded-[4px]"
+                            <SourceChips
+                                :paths="block.paths"
+                                :add-label="t('generator.addSource')"
+                                :expanded="isPicking(block.id, 'paths')"
+                                @remove="(path) => removeFrom(block.paths, path)"
+                                @add="togglePicker(block.id, 'paths')"
                             />
-                            {{ t('generator.shuffledShort') }}
+                        </div>
+                        <label class="field-label">
+                            {{ t('generator.order') }}
+                            <select v-model="block.order" class="field-input px-2">
+                                <option v-for="option in GENERATOR_ORDERS" :key="option" :value="option">
+                                    {{ t(`generator.orders.${option}`) }}
+                                </option>
+                            </select>
                         </label>
                         <button
                             type="button"
@@ -583,19 +704,61 @@ onBeforeUnmount(() => {
                         </button>
 
                         <div
-                            v-if="pickerFor === block.id"
-                            class="col-span-full border border-line rounded-lg bg-base-200 p-1.5 max-h-60 overflow-y-auto"
+                            v-if="isPicking(block.id, 'paths')"
+                            class="col-span-full border border-line rounded-lg bg-base-200 p-2 max-h-72 flex flex-col gap-1.5 overflow-hidden"
                         >
-                            <p class="m-0 px-2 pb-1 text-xs text-muted">{{ t('generator.pickHint') }}</p>
-                            <ul class="m-0 p-0">
-                                <FolderTree
-                                    :channel-id="channelId"
-                                    path=""
-                                    :label="t('storage.root')"
-                                    current=""
-                                    @open="(path) => addPath(block, path)"
-                                />
-                            </ul>
+                            <div class="flex items-center gap-2">
+                                <p class="m-0 flex-1 text-xs text-muted">{{ t('generator.pickHint') }}</p>
+                                <button
+                                    type="button"
+                                    class="btn-quiet min-h-8 px-2.5 text-[13px]"
+                                    @click="picker = null"
+                                >
+                                    {{ t('generator.pickDone') }}
+                                </button>
+                            </div>
+                            <StoragePicker
+                                class="min-h-0 overflow-hidden"
+                                :programs="true"
+                                pick-folders
+                                hide-lives
+                                @pick="(item) => pick(item.path)"
+                                @folder="pick"
+                            />
+                        </div>
+
+                        <div class="field-label col-span-full">
+                            {{ t('generator.idents') }}
+                            <SourceChips
+                                :paths="block.idents"
+                                :add-label="t('generator.addIdent')"
+                                :expanded="isPicking(block.id, 'idents')"
+                                @remove="(path) => removeFrom(block.idents, path)"
+                                @add="togglePicker(block.id, 'idents')"
+                            />
+                        </div>
+                        <div
+                            v-if="isPicking(block.id, 'idents')"
+                            class="col-span-full border border-line rounded-lg bg-base-200 p-2 max-h-72 flex flex-col gap-1.5 overflow-hidden"
+                        >
+                            <div class="flex items-center gap-2">
+                                <p class="m-0 flex-1 text-xs text-muted">{{ t('generator.pickIdentHint') }}</p>
+                                <button
+                                    type="button"
+                                    class="btn-quiet min-h-8 px-2.5 text-[13px]"
+                                    @click="picker = null"
+                                >
+                                    {{ t('generator.pickDone') }}
+                                </button>
+                            </div>
+                            <StoragePicker
+                                class="min-h-0 overflow-hidden"
+                                :programs="false"
+                                pick-folders
+                                hide-lives
+                                @pick="(item) => pick(item.path)"
+                                @folder="pick"
+                            />
                         </div>
                     </li>
                 </ol>

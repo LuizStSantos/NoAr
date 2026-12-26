@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "97195bd3f972a1e58346647ce93fcafd707ba8682eb99d2228fd04bd3c46e9bc",
+      "sha256": "c3c56ebcfee859b97c05a6c9abf6cd4865f291bbf96680b10a2fd1154bda8d20",
       "language": "Markdown",
-      "bytes": 96597,
+      "bytes": 97726,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -2181,9 +2181,9 @@
       ]
     },
     "backend/app/src/api/routes/mod.rs": {
-      "sha256": "e4be1941613f90792b7878bb654368324c71a16f602b593062934811420e9a8d",
+      "sha256": "0eb8e1dff8e01676e26172059bd60aae75a3a7994c07ebd7ec4cfbf8398fb7ea",
       "language": "Rust",
-      "bytes": 12974,
+      "bytes": 13170,
       "symbols": [
         {
           "name": "activity",
@@ -2331,62 +2331,62 @@
         },
         {
           "name": "FileObj",
-          "line": 308
-        },
-        {
-          "name": "LogReq",
           "line": 314
         },
         {
+          "name": "LogReq",
+          "line": 320
+        },
+        {
           "name": "ImportObj",
-          "line": 327
+          "line": 333
         },
         {
           "name": "tests",
-          "line": 335
-        },
-        {
-          "name": "parses_closed_open_and_suffix_ranges_and_ignores_unsupported_headers",
           "line": 341
         },
         {
+          "name": "parses_closed_open_and_suffix_ranges_and_ignores_unsupported_headers",
+          "line": 347
+        },
+        {
           "name": "streams_exact_range_bytes_headers_and_empty_responses",
-          "line": 364
+          "line": 370
         }
       ]
     },
     "backend/app/src/api/routes/playlist.rs": {
-      "sha256": "8b0321f0b58dbdacde4310f324d502df4d80e5ee7976cec6b51cd5455626cf0a",
+      "sha256": "40b1848fac193b39f88f750d26d471b37575e70ba3771523e5d74a381da574b8",
       "language": "Rust",
-      "bytes": 8782,
+      "bytes": 8836,
       "symbols": [
         {
           "name": "get_playlist",
-          "line": 33
+          "line": 37
         },
         {
           "name": "playlist_programs",
-          "line": 69
+          "line": 73
         },
         {
           "name": "save_playlist",
-          "line": 100
+          "line": 104
         },
         {
           "name": "gen_playlist",
-          "line": 158
+          "line": 162
         },
         {
           "name": "del_playlist",
-          "line": 213
+          "line": 209
         },
         {
           "name": "EpisodesQuery",
-          "line": 240
+          "line": 236
         },
         {
           "name": "get_program_episodes",
-          "line": 259
+          "line": 255
         }
       ]
     },
@@ -6095,33 +6095,33 @@
       ]
     },
     "backend/app/src/main.rs": {
-      "sha256": "405d3329a6ebe53de10f6028db787756416112a596d6355eb35c10b3793c3541",
+      "sha256": "0391c8c4fb4c8df12fea6c9cee3cce6a95afe1fd9722a1d14036cb4d2f813dac",
       "language": "Rust",
-      "bytes": 12254,
+      "bytes": 12362,
       "symbols": [
         {
           "name": "env_parse_or",
-          "line": 56
+          "line": 57
         },
         {
           "name": "main",
-          "line": 69
+          "line": 70
         },
         {
           "name": "log_panics",
-          "line": 100
+          "line": 101
         },
         {
           "name": "run_async_main",
-          "line": 124
+          "line": 125
         },
         {
           "name": "async_main",
-          "line": 136
+          "line": 137
         },
         {
           "name": "shutdown_signal",
-          "line": 326
+          "line": 328
         }
       ]
     },
@@ -6765,9 +6765,9 @@
       ]
     },
     "backend/app/src/player/input/folder.rs": {
-      "sha256": "d00528a85c090c89d77394ad31ff9d7974a6421495983fda93046ea33b25670f",
+      "sha256": "6182aaea447cb75c076024f820c11b86b5eae161271ff8c31aa5c3f8b6d87a09",
       "language": "Rust",
-      "bytes": 5478,
+      "bytes": 5203,
       "symbols": [
         {
           "name": "FolderSource",
@@ -6782,24 +6782,20 @@
           "line": 31
         },
         {
-          "name": "from_list",
+          "name": "shuffle",
           "line": 99
         },
         {
-          "name": "shuffle",
-          "line": 109
-        },
-        {
           "name": "sort",
-          "line": 120
+          "line": 110
         },
         {
           "name": "FolderSource",
-          "line": 132
+          "line": 122
         },
         {
           "name": "next",
-          "line": 133
+          "line": 123
         }
       ]
     },
@@ -8826,9 +8822,9 @@
       ]
     },
     "backend/app/src/utils/config.rs": {
-      "sha256": "7972c14da6cecc0db147d111f293924dfe4b8e4764f74527e375ecc38b105125",
+      "sha256": "36f940c95037eb367d487e1b1b4777d94d9e1a1652b81197ce79a2a0e27f6c2a",
       "language": "Rust",
-      "bytes": 44325,
+      "bytes": 44811,
       "symbols": [
         {
           "name": "extra_output",
@@ -8884,379 +8880,379 @@
         },
         {
           "name": "Source",
-          "line": 86
+          "line": 87
         },
         {
           "name": "PlayoutConfig",
-          "line": 100
+          "line": 111
         },
         {
           "name": "Channel",
-          "line": 134
-        },
-        {
-          "name": "Channel",
-          "line": 144
-        },
-        {
-          "name": "new",
           "line": 145
         },
         {
-          "name": "General",
-          "line": 159
-        },
-        {
-          "name": "General",
-          "line": 181
+          "name": "Channel",
+          "line": 155
         },
         {
           "name": "new",
-          "line": 182
+          "line": 156
         },
         {
-          "name": "Mail",
-          "line": 197
+          "name": "General",
+          "line": 170
         },
         {
-          "name": "Mail",
-          "line": 222
+          "name": "General",
+          "line": 192
         },
         {
           "name": "new",
-          "line": 223
+          "line": 193
+        },
+        {
+          "name": "Mail",
+          "line": 208
+        },
+        {
+          "name": "Mail",
+          "line": 233
+        },
+        {
+          "name": "new",
+          "line": 234
         },
         {
           "name": "Default",
-          "line": 239
+          "line": 250
         },
         {
           "name": "default",
-          "line": 240
+          "line": 251
         },
         {
           "name": "NotificationLevel",
-          "line": 259
+          "line": 270
         },
         {
           "name": "fmt",
-          "line": 267
-        },
-        {
-          "name": "fmt",
-          "line": 268
-        },
-        {
-          "name": "NotificationLevel",
           "line": 278
         },
         {
-          "name": "new",
+          "name": "fmt",
           "line": 279
         },
         {
-          "name": "accepts",
-          "line": 295
-        },
-        {
-          "name": "Notification",
-          "line": 307
-        },
-        {
-          "name": "Notification",
-          "line": 321
+          "name": "NotificationLevel",
+          "line": 289
         },
         {
           "name": "new",
-          "line": 322
+          "line": 290
+        },
+        {
+          "name": "accepts",
+          "line": 306
+        },
+        {
+          "name": "Notification",
+          "line": 318
+        },
+        {
+          "name": "Notification",
+          "line": 332
+        },
+        {
+          "name": "new",
+          "line": 333
         },
         {
           "name": "Default",
-          "line": 334
+          "line": 345
         },
         {
           "name": "default",
-          "line": 335
+          "line": 346
         },
         {
           "name": "notification_level_tests",
-          "line": 348
+          "line": 359
         },
         {
           "name": "fatal_notifications_only_accept_fatal_records",
-          "line": 354
+          "line": 365
         },
         {
           "name": "error_notifications_include_fatal_and_regular_errors",
-          "line": 360
+          "line": 371
         },
         {
           "name": "info_notifications_exclude_debug_and_trace_records",
-          "line": 367
+          "line": 378
         },
         {
           "name": "unknown_notification_level_falls_back_to_fatal",
-          "line": 374
+          "line": 385
         },
         {
           "name": "the_media_log_level_is_read_under_its_old_name_too",
-          "line": 379
+          "line": 390
         },
         {
           "name": "Logging",
-          "line": 409
+          "line": 420
         },
         {
           "name": "LoggingFields",
-          "line": 425
+          "line": 436
         },
         {
           "name": "From",
-          "line": 438
+          "line": 449
         },
         {
           "name": "from",
-          "line": 439
+          "line": 450
         },
         {
           "name": "Logging",
-          "line": 456
+          "line": 467
         },
         {
           "name": "new",
-          "line": 457
+          "line": 468
         },
         {
           "name": "Processing",
-          "line": 476
+          "line": 487
         },
         {
           "name": "SceneLogo",
-          "line": 543
+          "line": 554
         },
         {
           "name": "SceneLShape",
-          "line": 558
+          "line": 569
         },
         {
           "name": "GraphicsScene",
-          "line": 568
+          "line": 579
         },
         {
           "name": "GraphicsScene",
-          "line": 593
+          "line": 604
         },
         {
           "name": "slug",
-          "line": 596
+          "line": 607
         },
         {
           "name": "GraphicsScene",
-          "line": 601
+          "line": 612
         },
         {
           "name": "check",
-          "line": 603
+          "line": 614
         },
         {
           "name": "slug",
-          "line": 642
+          "line": 653
         },
         {
           "name": "default_lshape_scale",
-          "line": 656
+          "line": 667
         },
         {
           "name": "default_lshape_corner",
-          "line": 660
+          "line": 671
         },
         {
           "name": "LogoTransition",
-          "line": 668
+          "line": 679
         },
         {
           "name": "LogoTransition",
-          "line": 674
+          "line": 685
         },
         {
           "name": "new",
-          "line": 675
+          "line": 686
         },
         {
           "name": "engine",
-          "line": 682
+          "line": 693
         },
         {
           "name": "fmt",
-          "line": 690
+          "line": 701
         },
         {
           "name": "fmt",
-          "line": 691
+          "line": 702
         },
         {
           "name": "default_vtt_name",
-          "line": 699
+          "line": 710
         },
         {
           "name": "default_vtt_language",
-          "line": 703
+          "line": 714
         },
         {
           "name": "Processing",
-          "line": 707
+          "line": 718
         },
         {
           "name": "new",
-          "line": 708
+          "line": 719
         },
         {
           "name": "check_graphics_scenes",
-          "line": 737
+          "line": 748
         },
         {
           "name": "lshape_config",
-          "line": 763
+          "line": 774
         },
         {
           "name": "logo_transitions",
-          "line": 796
+          "line": 807
         },
         {
           "name": "hls_subtitle",
-          "line": 815
+          "line": 826
         },
         {
           "name": "Audio",
-          "line": 832
+          "line": 843
         },
         {
           "name": "Audio",
-          "line": 862
+          "line": 873
         },
         {
           "name": "new",
-          "line": 863
+          "line": 874
         },
         {
           "name": "Playlist",
-          "line": 898
+          "line": 909
         },
         {
           "name": "Playlist",
-          "line": 910
+          "line": 921
         },
         {
           "name": "new",
-          "line": 911
+          "line": 922
         },
         {
           "name": "Storage",
-          "line": 924
+          "line": 935
         },
         {
           "name": "Storage",
-          "line": 945
+          "line": 956
         },
         {
           "name": "new",
-          "line": 946
+          "line": 957
         },
         {
           "name": "Task",
-          "line": 966
+          "line": 977
         },
         {
           "name": "Task",
-          "line": 971
+          "line": 982
         },
         {
           "name": "new",
-          "line": 972
+          "line": 983
         },
         {
           "name": "Scte35",
-          "line": 985
+          "line": 996
         },
         {
           "name": "Default",
-          "line": 1000
+          "line": 1011
         },
         {
           "name": "default",
-          "line": 1001
+          "line": 1012
         },
         {
           "name": "Scte35",
-          "line": 1013
+          "line": 1024
         },
         {
           "name": "new",
-          "line": 1014
-        },
-        {
-          "name": "engine_config",
           "line": 1025
         },
         {
+          "name": "engine_config",
+          "line": 1036
+        },
+        {
           "name": "validate",
-          "line": 1032
+          "line": 1043
         },
         {
           "name": "signals",
-          "line": 1054
+          "line": 1065
         },
         {
           "name": "string_to_log_level",
-          "line": 1059
-        },
-        {
-          "name": "PlayoutConfig",
-          "line": 1069
-        },
-        {
-          "name": "new",
           "line": 1070
         },
         {
+          "name": "PlayoutConfig",
+          "line": 1080
+        },
+        {
+          "name": "new",
+          "line": 1081
+        },
+        {
           "name": "dump",
-          "line": 1167
+          "line": 1178
         },
         {
           "name": "import",
-          "line": 1176
+          "line": 1187
         },
         {
           "name": "get_config",
-          "line": 1194
+          "line": 1205
         },
         {
           "name": "external_live_source_tests",
-          "line": 1294
-        },
-        {
-          "name": "configuration_api_has_no_input_server_settings",
-          "line": 1298
-        },
-        {
-          "name": "legacy_input_server_payload_cannot_restore_listener_settings",
           "line": 1305
         },
         {
+          "name": "configuration_api_has_no_input_server_settings",
+          "line": 1309
+        },
+        {
+          "name": "legacy_input_server_payload_cannot_restore_listener_settings",
+          "line": 1316
+        },
+        {
           "name": "graphics_scene_tests",
-          "line": 1322
-        },
-        {
-          "name": "scene",
-          "line": 1325
-        },
-        {
-          "name": "a_scene_is_called_by_its_name_in_lower_case_with_dashes",
           "line": 1333
         },
         {
+          "name": "scene",
+          "line": 1336
+        },
+        {
+          "name": "a_scene_is_called_by_its_name_in_lower_case_with_dashes",
+          "line": 1344
+        },
+        {
           "name": "scenes_need_unique_names_and_valid_values",
-          "line": 1340
+          "line": 1351
         }
       ]
     },
@@ -10221,61 +10217,221 @@
       ]
     },
     "backend/app/src/utils/generator.rs": {
-      "sha256": "a325660c0e6bc3f3615385470f156288abcfc3c70484b71d0ae1279ca73f4ee4",
+      "sha256": "c41611021423a55a78ab1f5f142302af8185855cc304f18a85d13ebbafaf708d",
       "language": "Rust",
-      "bytes": 15147,
+      "bytes": 31691,
       "symbols": [
         {
+          "name": "GenerateRequest",
+          "line": 37
+        },
+        {
+          "name": "GenerateRequest",
+          "line": 52
+        },
+        {
+          "name": "from_config",
+          "line": 54
+        },
+        {
+          "name": "Order",
+          "line": 68
+        },
+        {
+          "name": "Order",
+          "line": 76
+        },
+        {
+          "name": "of",
+          "line": 77
+        },
+        {
           "name": "plays",
-          "line": 35
+          "line": 90
+        },
+        {
+          "name": "is_programme",
+          "line": 95
+        },
+        {
+          "name": "Idents",
+          "line": 101
+        },
+        {
+          "name": "Idents",
+          "line": 106
+        },
+        {
+          "name": "new",
+          "line": 107
+        },
+        {
+          "name": "before",
+          "line": 115
+        },
+        {
+          "name": "with_ident",
+          "line": 124
+        },
+        {
+          "name": "lead",
+          "line": 129
+        },
+        {
+          "name": "push",
+          "line": 135
         },
         {
           "name": "random_list",
-          "line": 39
+          "line": 144
+        },
+        {
+          "name": "random_with_idents",
+          "line": 148
         },
         {
           "name": "ordered_list",
-          "line": 78
+          "line": 189
+        },
+        {
+          "name": "ordered_with_idents",
+          "line": 193
         },
         {
           "name": "filler_list",
-          "line": 110
+          "line": 230
         },
         {
-          "name": "generate_from_template",
-          "line": 149
+          "name": "Found",
+          "line": 270
+        },
+        {
+          "name": "get_ready",
+          "line": 279
+        },
+        {
+          "name": "collect",
+          "line": 292
+        },
+        {
+          "name": "block_clips",
+          "line": 379
+        },
+        {
+          "name": "Block",
+          "line": 388
+        },
+        {
+          "name": "template_blocks",
+          "line": 396
+        },
+        {
+          "name": "day_from_blocks",
+          "line": 420
+        },
+        {
+          "name": "Rounds",
+          "line": 460
+        },
+        {
+          "name": "Rounds",
+          "line": 466
+        },
+        {
+          "name": "len",
+          "line": 467
+        },
+        {
+          "name": "next",
+          "line": 471
         },
         {
           "name": "close_the_day",
-          "line": 221
+          "line": 494
+        },
+        {
+          "name": "close_the_day_after_ident",
+          "line": 505
         },
         {
           "name": "playlist_generator",
-          "line": 232
+          "line": 524
+        },
+        {
+          "name": "day_from_folders",
+          "line": 655
         },
         {
           "name": "tests",
-          "line": 392
+          "line": 718
         },
         {
           "name": "clips",
-          "line": 395
+          "line": 723
         },
         {
           "name": "a_day_shorter_than_its_length_ends_with_a_cut_clip",
-          "line": 413
+          "line": 741
         },
         {
           "name": "empty_or_lengthless_sources_give_an_empty_list",
-          "line": 432
+          "line": 760
         },
         {
           "name": "random_list_stays_within_the_requested_duration",
-          "line": 456
+          "line": 784
+        },
+        {
+          "name": "ident",
+          "line": 795
+        },
+        {
+          "name": "pairs",
+          "line": 807
+        },
+        {
+          "name": "an_ident_goes_before_each_programme_in_turn",
+          "line": 823
+        },
+        {
+          "name": "the_day_closes_with_the_ident_and_the_cut_programme",
+          "line": 864
+        },
+        {
+          "name": "Scratch",
+          "line": 890
+        },
+        {
+          "name": "Scratch",
+          "line": 892
+        },
+        {
+          "name": "new",
+          "line": 893
+        },
+        {
+          "name": "config",
+          "line": 917
+        },
+        {
+          "name": "Drop",
+          "line": 926
+        },
+        {
+          "name": "drop",
+          "line": 927
+        },
+        {
+          "name": "names",
+          "line": 932
+        },
+        {
+          "name": "folders_files_and_programs_in_name_or_newest_order",
+          "line": 946
         },
         {
           "name": "ordered_list_fills_the_duration_in_source_order",
-          "line": 468
+          "line": 985
         }
       ]
     },
@@ -11094,69 +11250,73 @@
       ]
     },
     "backend/app/src/utils/playlist.rs": {
-      "sha256": "a7d4bb6d3d0c423d6ddf69d74d3a0f56e61160b7de535a389fe8f73538f9378d",
+      "sha256": "de8142e4679e9df0406b8b19d07d36e8ca19b17bc69a7e5498eb1619f70ab96c",
       "language": "Rust",
-      "bytes": 7901,
+      "bytes": 8028,
       "symbols": [
         {
           "name": "read_playlist",
-          "line": 14
+          "line": 20
         },
         {
           "name": "write_playlist",
-          "line": 48
+          "line": 54
         },
         {
           "name": "generate_playlist",
-          "line": 101
+          "line": 110
+        },
+        {
+          "name": "inside_storage",
+          "line": 142
         },
         {
           "name": "delete_playlist",
-          "line": 149
+          "line": 152
         },
         {
           "name": "tests",
-          "line": 167
+          "line": 170
         },
         {
           "name": "Scratch",
-          "line": 173
-        },
-        {
-          "name": "Scratch",
-          "line": 175
-        },
-        {
-          "name": "new",
           "line": 176
         },
         {
+          "name": "Scratch",
+          "line": 178
+        },
+        {
+          "name": "new",
+          "line": 179
+        },
+        {
           "name": "config",
-          "line": 184
+          "line": 187
         },
         {
           "name": "sentinel",
-          "line": 191
+          "line": 194
         },
         {
           "name": "Drop",
-          "line": 196
+          "line": 199
         },
         {
           "name": "drop",
-          "line": 197
+          "line": 200
         },
         {
           "name": "write_playlist_rejects_dates_that_are_not_dates",
-          "line": 212
+          "line": 215
         },
         {
           "name": "delete_playlist_rejects_dates_that_are_not_dates",
-          "line": 234
+          "line": 237
         },
         {
           "name": "write_playlist_stores_a_dated_playlist_under_year_and_month",
-          "line": 251
+          "line": 254
         }
       ]
     },
@@ -13342,17 +13502,21 @@
       ]
     },
     "backend/app/tests/api/playlists.rs": {
-      "sha256": "d926de95c5b30c2fda2a630aab7c28c7e27fd644ffc83107eb9f404604a0102c",
+      "sha256": "70f9d099e903711473b18d78f2627cbd8f0c8563800e93214f93eeaac2493c47",
       "language": "Rust",
-      "bytes": 4829,
+      "bytes": 8350,
       "symbols": [
         {
           "name": "a_generated_draft_is_returned_without_being_saved",
           "line": 5
         },
         {
-          "name": "the_next_episode_follows_the_last_one_that_aired",
+          "name": "a_draft_takes_files_programs_and_idents_from_the_storage",
           "line": 68
+        },
+        {
+          "name": "the_next_episode_follows_the_last_one_that_aired",
+          "line": 176
         }
       ]
     },
@@ -13708,9 +13872,9 @@
       ]
     },
     "backend/app/tests/playlist_generation.rs": {
-      "sha256": "82119f58c91c78ff2ceee9b746acefb30cf8d6860f0100c94d2aa45650868867",
+      "sha256": "37823538bd962ade9d1a7989fa32090318a614a8e8a3f5c4872008b4ae4dddd0",
       "language": "Rust",
-      "bytes": 5238,
+      "bytes": 8271,
       "symbols": [
         {
           "name": "prepare_config",
@@ -13726,7 +13890,11 @@
         },
         {
           "name": "test_generate_playlist_from_template",
-          "line": 117
+          "line": 118
+        },
+        {
+          "name": "generating_leaves_the_channel_on_air_alone",
+          "line": 176
         }
       ]
     },
@@ -24468,9 +24636,9 @@
       "symbols": []
     },
     "docs/playlist_gen.md": {
-      "sha256": "11cffc6c8529262f0da56200cdbd2b66abcc5b3053859e1ad312208c775a531e",
+      "sha256": "33b2b050f489062176667417ec17bc8652ebb986f3a49c5f6d52dfad379e86b8",
       "language": "Markdown",
-      "bytes": 2235,
+      "bytes": 4302,
       "symbols": []
     },
     "docs/programs.md": {
@@ -28171,237 +28339,289 @@
       ]
     },
     "frontend/src/components/player/PlaylistGenerator.vue": {
-      "sha256": "efd2901e262622c46d1737b568bd71c77dd82546578881a6227701ff31e4a3d1",
+      "sha256": "71e4f9079a1040f89b6af1cf5b245ec291311634248775801168908a3a3c38f6",
       "language": "Vue",
-      "bytes": 28982,
+      "bytes": 35126,
       "symbols": [
         {
           "name": "props",
-          "line": 20
+          "line": 31
         },
         {
           "name": "configStore",
-          "line": 23
+          "line": 34
         },
         {
           "name": "indexStore",
-          "line": 24
+          "line": 35
         },
         {
           "name": "playlistStore",
-          "line": 25
+          "line": 36
         },
         {
           "name": "mode",
-          "line": 38
-        },
-        {
-          "name": "channelId",
-          "line": 39
-        },
-        {
-          "name": "dayStart",
-          "line": 40
-        },
-        {
-          "name": "dayLength",
-          "line": 41
-        },
-        {
-          "name": "browsePath",
-          "line": 44
-        },
-        {
-          "name": "folders",
-          "line": 45
-        },
-        {
-          "name": "sheetFolders",
-          "line": 46
-        },
-        {
-          "name": "movieFolders",
-          "line": 47
-        },
-        {
-          "name": "loadingFolders",
-          "line": 48
-        },
-        {
-          "name": "chosen",
-          "line": 49
-        },
-        {
-          "name": "wholeStorage",
           "line": 50
         },
         {
-          "name": "shuffle",
+          "name": "channelId",
           "line": 51
         },
         {
-          "name": "fill",
+          "name": "dayStart",
           "line": 52
         },
         {
-          "name": "nextId",
-          "line": 55
+          "name": "dayLength",
+          "line": 53
         },
         {
-          "name": "blocks",
+          "name": "browsePath",
           "line": 56
         },
         {
-          "name": "pickerFor",
+          "name": "folders",
           "line": 57
         },
         {
-          "name": "generating",
+          "name": "sheetFolders",
+          "line": 58
+        },
+        {
+          "name": "movieFolders",
           "line": 59
         },
         {
-          "name": "dayLabel",
+          "name": "loadingFolders",
+          "line": 60
+        },
+        {
+          "name": "chosen",
           "line": 61
         },
         {
-          "name": "label",
+          "name": "wholeStorage",
           "line": 62
         },
         {
-          "name": "currentLength",
+          "name": "order",
+          "line": 63
+        },
+        {
+          "name": "idents",
+          "line": 64
+        },
+        {
+          "name": "fill",
+          "line": 65
+        },
+        {
+          "name": "nextId",
           "line": 68
         },
         {
-          "name": "missing",
+          "name": "blocks",
           "line": 69
         },
         {
-          "name": "crumbs",
+          "name": "picker",
           "line": 70
         },
         {
+          "name": "restored",
+          "line": 72
+        },
+        {
+          "name": "generating",
+          "line": 74
+        },
+        {
+          "name": "dayLabel",
+          "line": 76
+        },
+        {
+          "name": "label",
+          "line": 77
+        },
+        {
+          "name": "currentLength",
+          "line": 83
+        },
+        {
+          "name": "missing",
+          "line": 84
+        },
+        {
+          "name": "crumbs",
+          "line": 85
+        },
+        {
           "name": "parts",
-          "line": 71
-        },
-        {
-          "name": "toClock",
-          "line": 79
-        },
-        {
-          "name": "value",
-          "line": 80
-        },
-        {
-          "name": "pad",
-          "line": 81
-        },
-        {
-          "name": "toSeconds",
           "line": 86
         },
         {
-          "name": "normalizeClock",
-          "line": 93
+          "name": "toClock",
+          "line": 94
+        },
+        {
+          "name": "value",
+          "line": 95
         },
         {
           "name": "pad",
-          "line": 98
+          "line": 96
         },
         {
-          "name": "newBlock",
-          "line": 103
+          "name": "toSeconds",
+          "line": 101
         },
         {
-          "name": "offsetOf",
+          "name": "normalizeClock",
           "line": 108
         },
         {
-          "name": "coverage",
-          "line": 112
-        },
-        {
-          "name": "spans",
+          "name": "pad",
           "line": 113
         },
         {
-          "name": "gaps",
-          "line": 116
-        },
-        {
-          "name": "overlaps",
-          "line": 117
-        },
-        {
-          "name": "reached",
+          "name": "newBlock",
           "line": 118
         },
         {
+          "name": "offsetOf",
+          "line": 123
+        },
+        {
+          "name": "coverage",
+          "line": 127
+        },
+        {
+          "name": "spans",
+          "line": 128
+        },
+        {
+          "name": "gaps",
+          "line": 131
+        },
+        {
+          "name": "overlaps",
+          "line": 132
+        },
+        {
+          "name": "reached",
+          "line": 133
+        },
+        {
           "name": "percent",
-          "line": 134
+          "line": 149
         },
         {
           "name": "ticks",
-          "line": 155
+          "line": 170
         },
         {
           "name": "canGenerate",
-          "line": 159
+          "line": 174
         },
         {
           "name": "browse",
-          "line": 171
+          "line": 186
         },
         {
           "name": "listing",
-          "line": 175
+          "line": 190
         },
         {
           "name": "toggleFolder",
-          "line": 188
+          "line": 203
         },
         {
-          "name": "addBlock",
-          "line": 192
+          "name": "isPicking",
+          "line": 207
         },
         {
-          "name": "end",
-          "line": 193
+          "name": "togglePicker",
+          "line": 211
         },
         {
-          "name": "removeBlock",
-          "line": 198
+          "name": "pickerList",
+          "line": 216
         },
         {
-          "name": "addPath",
-          "line": 202
+          "name": "block",
+          "line": 221
         },
         {
-          "name": "generate",
-          "line": 210
+          "name": "pick",
+          "line": 227
         },
         {
-          "name": "body",
-          "line": 213
+          "name": "list",
+          "line": 228
         },
         {
-          "name": "response",
+          "name": "removeFrom",
           "line": 235
         },
         {
-          "name": "generated",
+          "name": "index",
+          "line": 236
+        },
+        {
+          "name": "addBlock",
           "line": 243
         },
         {
+          "name": "end",
+          "line": 244
+        },
+        {
+          "name": "removeBlock",
+          "line": 249
+        },
+        {
+          "name": "keepSetup",
+          "line": 253
+        },
+        {
+          "name": "restoreSetup",
+          "line": 267
+        },
+        {
+          "name": "kept",
+          "line": 268
+        },
+        {
+          "name": "startOver",
+          "line": 287
+        },
+        {
+          "name": "generate",
+          "line": 297
+        },
+        {
+          "name": "body",
+          "line": 300
+        },
+        {
+          "name": "response",
+          "line": 323
+        },
+        {
+          "name": "generated",
+          "line": 331
+        },
+        {
           "name": "added",
-          "line": 246
+          "line": 334
         },
         {
           "name": "length",
-          "line": 247
+          "line": 335
         },
         {
           "name": "dialog",
-          "line": 275
+          "line": 364
         }
       ]
     },
@@ -29182,6 +29402,21 @@
         {
           "name": "share",
           "line": 199
+        }
+      ]
+    },
+    "frontend/src/components/player/SourceChips.vue": {
+      "sha256": "8710650c5e0b7e9633c824a3726846ac1bf45b7cb4dcb5676e1565f09aca33e9",
+      "language": "Vue",
+      "bytes": 1778,
+      "symbols": [
+        {
+          "name": "emit",
+          "line": 18
+        },
+        {
+          "name": "icons",
+          "line": 22
         }
       ]
     },
@@ -30435,9 +30670,9 @@
       ]
     },
     "frontend/src/components/schedule/StoragePicker.vue": {
-      "sha256": "57af91febbc95b1c62143214702548b91a5d52cf5f0eb6b99ea6d1b31404c6ca",
+      "sha256": "440a6c1b5d9218fd6b60dd1e67ecdca23f74cb5d798948b47aec83ed90f6e0e4",
       "language": "Vue",
-      "bytes": 12142,
+      "bytes": 12869,
       "symbols": [
         {
           "name": "props",
@@ -30445,135 +30680,135 @@
         },
         {
           "name": "emit",
-          "line": 27
+          "line": 29
         },
         {
           "name": "authStore",
-          "line": 36
+          "line": 40
         },
         {
           "name": "configStore",
-          "line": 37
+          "line": 41
         },
         {
           "name": "source",
-          "line": 53
-        },
-        {
-          "name": "folders",
-          "line": 54
-        },
-        {
-          "name": "sheetFolders",
-          "line": 55
-        },
-        {
-          "name": "movieFolders",
-          "line": 56
-        },
-        {
-          "name": "liveFolders",
           "line": 57
         },
         {
-          "name": "commercialFolders",
+          "name": "folders",
           "line": 58
         },
         {
-          "name": "inCommercials",
+          "name": "sheetFolders",
+          "line": 59
+        },
+        {
+          "name": "movieFolders",
           "line": 60
         },
         {
-          "name": "files",
+          "name": "liveFolders",
           "line": 61
         },
         {
-          "name": "guide",
-          "line": 63
+          "name": "commercialFolders",
+          "line": 62
         },
         {
-          "name": "search",
+          "name": "inCommercials",
           "line": 64
         },
         {
-          "name": "loading",
+          "name": "files",
           "line": 65
         },
         {
-          "name": "error",
-          "line": 66
+          "name": "guide",
+          "line": 67
         },
         {
-          "name": "crumbs",
+          "name": "search",
           "line": 68
         },
         {
-          "name": "shownFiles",
+          "name": "loading",
           "line": 69
         },
         {
+          "name": "error",
+          "line": 70
+        },
+        {
+          "name": "crumbs",
+          "line": 72
+        },
+        {
+          "name": "shownFiles",
+          "line": 73
+        },
+        {
           "name": "shownFolders",
-          "line": 79
+          "line": 83
         },
         {
           "name": "isLive",
-          "line": 87
+          "line": 91
         },
         {
           "name": "isLives",
-          "line": 92
-        },
-        {
-          "name": "openFolder",
           "line": 96
         },
         {
-          "name": "joinPath",
-          "line": 104
+          "name": "openFolder",
+          "line": 100
         },
         {
-          "name": "open",
+          "name": "joinPath",
           "line": 108
         },
         {
+          "name": "open",
+          "line": 112
+        },
+        {
           "name": "id",
-          "line": 109
+          "line": 113
         },
         {
           "name": "data",
-          "line": 119
+          "line": 123
         },
         {
           "name": "loadGuide",
-          "line": 142
+          "line": 146
         },
         {
           "name": "storage",
-          "line": 143
+          "line": 147
         },
         {
           "name": "clips",
-          "line": 144
+          "line": 148
         },
         {
           "name": "folder",
-          "line": 145
+          "line": 149
         },
         {
           "name": "found",
-          "line": 154
+          "line": 158
         },
         {
           "name": "item",
-          "line": 169
-        },
-        {
-          "name": "dragStart",
           "line": 173
         },
         {
+          "name": "dragStart",
+          "line": 177
+        },
+        {
           "name": "payload",
-          "line": 174
+          "line": 178
         }
       ]
     },
@@ -34898,6 +35133,12 @@
         }
       ]
     },
+    "frontend/src/composables/__tests__/generator.spec.ts": {
+      "sha256": "079eb2437afdd7fd1805e36539e6e7e6c60e88f7d53a297c185e308c7f8c905d",
+      "language": "TypeScript",
+      "bytes": 3052,
+      "symbols": []
+    },
     "frontend/src/composables/__tests__/logLines.spec.ts": {
       "sha256": "8d0bee8d68dfcbd718236fe418a2adf87cbe270c5aad9d553a53723f1ebc214b",
       "language": "TypeScript",
@@ -35237,6 +35478,61 @@
         {
           "name": "downloadStorageFile",
           "line": 31
+        }
+      ]
+    },
+    "frontend/src/composables/generator.ts": {
+      "sha256": "9bb25330f74ad8ec4f4966d804dc9413a3574b16996da607a2acb7e14ad93b80",
+      "language": "TypeScript",
+      "bytes": 3700,
+      "symbols": [
+        {
+          "name": "GeneratorOrder",
+          "line": 2
+        },
+        {
+          "name": "GeneratorBlock",
+          "line": 7
+        },
+        {
+          "name": "GeneratorSetup",
+          "line": 20
+        },
+        {
+          "name": "orderFlags",
+          "line": 27
+        },
+        {
+          "name": "sourceKind",
+          "line": 32
+        },
+        {
+          "name": "strings",
+          "line": 44
+        },
+        {
+          "name": "order",
+          "line": 48
+        },
+        {
+          "name": "clock",
+          "line": 52
+        },
+        {
+          "name": "parseSetup",
+          "line": 57
+        },
+        {
+          "name": "setupKey",
+          "line": 90
+        },
+        {
+          "name": "readSetup",
+          "line": 94
+        },
+        {
+          "name": "saveSetup",
+          "line": 102
         }
       ]
     },
@@ -36966,15 +37262,15 @@
       "symbols": []
     },
     "frontend/src/locales/en-US.ts": {
-      "sha256": "15ac880484f5dde2bb2a04dac1fd110b4db3352f9ecbc572083366fb8a4bb385",
+      "sha256": "9acc491f78bca3f9c17eb691372b670553be14b4aaa602d7baf3a01d96689f03",
       "language": "TypeScript",
-      "bytes": 137918,
+      "bytes": 138487,
       "symbols": []
     },
     "frontend/src/locales/pt-BR.ts": {
-      "sha256": "5a89c0872bca127639a4ae46eb78f658c3df7f865230d43ea13096afe1cb7577",
+      "sha256": "563fee891713ad6e4d6800073083ca05a55e0f35c87f38422acbbab0606b4e21",
       "language": "TypeScript",
-      "bytes": 143826,
+      "bytes": 144463,
       "symbols": []
     },
     "frontend/src/main.ts": {

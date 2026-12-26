@@ -82,14 +82,25 @@ pub struct Template {
     pub sources: Vec<Source>,
 }
 
+/// A block of a generated day.
 #[derive(Clone, Debug, Default, Deserialize, Serialize, TS)]
 pub struct Source {
     #[ts(type = "string")]
     pub start: NaiveTime,
     #[ts(type = "string")]
     pub duration: NaiveTime,
+    #[serde(default)]
     pub shuffle: bool,
+    /// The newest files first (by their modification time); wins over
+    /// `shuffle`.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub newest: bool,
+    /// Folders, video files or assembled programs (`.program`).
     pub paths: Vec<PathBuf>,
+    /// Idents (folders or files), one before each programme of the block,
+    /// taken in turn.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub idents: Vec<PathBuf>,
 }
 
 /// Channel Config

@@ -96,16 +96,6 @@ impl FolderSource {
         }
     }
 
-    pub async fn from_list(manager: &ChannelManager, list: Vec<Media>) -> Self {
-        *manager.current_list.lock().await = list;
-
-        Self {
-            manager: manager.clone(),
-            current_node: Media::default(),
-            shuffle: false,
-        }
-    }
-
     async fn shuffle(&mut self) {
         let mut nodes = self.manager.current_list.lock().await;
         let mut rng = SmallRng::from_rng(&mut rand::rng());
