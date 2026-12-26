@@ -15,9 +15,10 @@ import {
     type GeneratorBlock,
     type GeneratorOrder,
 } from '@/composables/generator'
-import { playlistOperations } from '@/composables/helper'
+import { playlistOperations, stringFormatter } from '@/composables/helper'
 import { clockShort, totalLength } from '@/composables/player'
-import { listFolders, storageJoin } from '@/composables/storage'
+import { formatLength } from '@/composables/schedule'
+import { listFolders, storageJoin, type StorageFile } from '@/composables/storage'
 import { useConfig } from '@/stores/config'
 import { useIndex } from '@/stores/index'
 import { usePlaylist } from '@/stores/playlist'
@@ -35,6 +36,7 @@ const configStore = useConfig()
 const indexStore = useIndex()
 const playlistStore = usePlaylist()
 const { processPlaylist } = playlistOperations()
+const { mediaType } = stringFormatter()
 
 interface Block extends GeneratorBlock {
     id: number
@@ -58,6 +60,11 @@ const folders = ref<string[]>([])
 const sheetFolders = ref<string[]>([])
 const movieFolders = ref<string[]>([])
 const loadingFolders = ref(false)
+/** The open folder's videos and programs, to pick one by one. */
+const files = ref<StorageFile[]>([])
+const shownFiles = computed(() =>
+    files.value.filter((file) => file.program || ['video', 'audio'].includes(mediaType(file.name) ?? '')),
+)
 const chosen = ref<string[]>([])
 const wholeStorage = ref(false)
 const order = ref<GeneratorOrder>('shuffled')
@@ -187,10 +194,11 @@ async function browse(path: string) {
     loadingFolders.value = true
 
     try {
-        const listing = await listFolders(channelId.value, path)
+        const listing = await listFolders(channelId.value, path, true)
 
         browsePath.value = path
         folders.value = listing.folders
+        files.value = listing.files
         sheetFolders.value = listing.sheetFolders
         movieFolders.value = listing.movieFolders
     } catch (e) {
@@ -200,7 +208,7 @@ async function browse(path: string) {
     }
 }
 
-function toggleFolder(path: string) {
+function toggleChosen(path: string) {
     chosen.value = chosen.value.includes(path) ? chosen.value.filter((item) => item !== path) : [...chosen.value, path]
 }
 
@@ -493,7 +501,7 @@ onBeforeUnmount(() => {
                             class="checkbox checkbox-sm checkbox-accent rounded-[4px]"
                             :checked="chosen.includes(storageJoin(browsePath, folder))"
                             :aria-label="folder"
-                            @change="toggleFolder(storageJoin(browsePath, folder))"
+                            @change="toggleChosen(storageJoin(browsePath, folder))"
                         />
                         <span class="flex-1 min-w-0 truncate">{{ folder }}</span>
                         <span
@@ -511,7 +519,31 @@ onBeforeUnmount(() => {
                             <i class="bi bi-chevron-right text-xs" aria-hidden="true" />
                         </button>
                     </li>
-                    <li v-if="!loadingFolders && !folders.length" class="px-3 py-4 text-muted text-[13px]">
+                    <li v-for="file in shownFiles" :key="`f-${file.name}`">
+                        <label
+                            class="flex items-center gap-2.5 px-2 min-h-11 rounded-lg cursor-pointer"
+                            :class="chosen.includes(storageJoin(browsePath, file.name)) ? 'bg-accent-soft' : ''"
+                        >
+                            <input
+                                type="checkbox"
+                                class="checkbox checkbox-sm checkbox-accent rounded-[4px]"
+                                :checked="chosen.includes(storageJoin(browsePath, file.name))"
+                                :aria-label="file.name"
+                                @change="toggleChosen(storageJoin(browsePath, file.name))"
+                            />
+                            <i
+                                class="bi text-muted"
+                                :class="file.program ? 'bi-collection-play' : 'bi-film'"
+                                aria-hidden="true"
+                            />
+                            <span class="flex-1 min-w-0 truncate" :title="file.name">{{ file.name }}</span>
+                            <span class="font-mono text-xs text-muted">{{ formatLength(file.duration) }}</span>
+                        </label>
+                    </li>
+                    <li
+                        v-if="!loadingFolders && !folders.length && !shownFiles.length"
+                        class="px-3 py-4 text-muted text-[13px]"
+                    >
                         {{ t('generator.noFolders') }}
                     </li>
                 </ul>

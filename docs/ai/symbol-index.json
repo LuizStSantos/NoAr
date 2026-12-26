@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "aa354fe71d19d839157b3a67eeb5420b56595f9f1016e69a15ac6a4ea7924640",
+      "sha256": "55fbf7a5af6eea2334b9747f55dbd9e79cbc62b27ab7fa949c19cd218de64a51",
       "language": "Markdown",
-      "bytes": 98467,
+      "bytes": 98722,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -24656,9 +24656,9 @@
       "symbols": []
     },
     "docs/playlist_gen.md": {
-      "sha256": "c35ab00baab3f51d16e58d2eb7d6ebf93abc5fb7a2a99f156f505e814a0ca3c2",
+      "sha256": "32d332a8411459e6fcc123f2d442b9927f2a4bdfcea60cffe1958c5d7f4c259b",
       "language": "Markdown",
-      "bytes": 4633,
+      "bytes": 4743,
       "symbols": []
     },
     "docs/programs.md": {
@@ -28359,289 +28359,297 @@
       ]
     },
     "frontend/src/components/player/PlaylistGenerator.vue": {
-      "sha256": "71e4f9079a1040f89b6af1cf5b245ec291311634248775801168908a3a3c38f6",
+      "sha256": "5c8f7b9b54b7be5095a780e1f109ceb244ac07233455d5c27af52621158b2774",
       "language": "Vue",
-      "bytes": 35126,
+      "bytes": 36964,
       "symbols": [
         {
           "name": "props",
-          "line": 31
+          "line": 32
         },
         {
           "name": "configStore",
-          "line": 34
-        },
-        {
-          "name": "indexStore",
           "line": 35
         },
         {
-          "name": "playlistStore",
+          "name": "indexStore",
           "line": 36
         },
         {
+          "name": "playlistStore",
+          "line": 37
+        },
+        {
           "name": "mode",
-          "line": 50
-        },
-        {
-          "name": "channelId",
-          "line": 51
-        },
-        {
-          "name": "dayStart",
           "line": 52
         },
         {
-          "name": "dayLength",
+          "name": "channelId",
           "line": 53
         },
         {
+          "name": "dayStart",
+          "line": 54
+        },
+        {
+          "name": "dayLength",
+          "line": 55
+        },
+        {
           "name": "browsePath",
-          "line": 56
-        },
-        {
-          "name": "folders",
-          "line": 57
-        },
-        {
-          "name": "sheetFolders",
           "line": 58
         },
         {
-          "name": "movieFolders",
+          "name": "folders",
           "line": 59
         },
         {
-          "name": "loadingFolders",
+          "name": "sheetFolders",
           "line": 60
         },
         {
-          "name": "chosen",
+          "name": "movieFolders",
           "line": 61
         },
         {
-          "name": "wholeStorage",
+          "name": "loadingFolders",
           "line": 62
         },
         {
-          "name": "order",
-          "line": 63
-        },
-        {
-          "name": "idents",
+          "name": "files",
           "line": 64
         },
         {
-          "name": "fill",
+          "name": "shownFiles",
           "line": 65
         },
         {
-          "name": "nextId",
+          "name": "chosen",
           "line": 68
         },
         {
-          "name": "blocks",
+          "name": "wholeStorage",
           "line": 69
         },
         {
-          "name": "picker",
+          "name": "order",
           "line": 70
         },
         {
-          "name": "restored",
+          "name": "idents",
+          "line": 71
+        },
+        {
+          "name": "fill",
           "line": 72
         },
         {
-          "name": "generating",
-          "line": 74
+          "name": "nextId",
+          "line": 75
         },
         {
-          "name": "dayLabel",
+          "name": "blocks",
           "line": 76
         },
         {
-          "name": "label",
+          "name": "picker",
           "line": 77
         },
         {
-          "name": "currentLength",
+          "name": "restored",
+          "line": 79
+        },
+        {
+          "name": "generating",
+          "line": 81
+        },
+        {
+          "name": "dayLabel",
           "line": 83
         },
         {
-          "name": "missing",
+          "name": "label",
           "line": 84
         },
         {
+          "name": "currentLength",
+          "line": 90
+        },
+        {
+          "name": "missing",
+          "line": 91
+        },
+        {
           "name": "crumbs",
-          "line": 85
+          "line": 92
         },
         {
           "name": "parts",
-          "line": 86
+          "line": 93
         },
         {
           "name": "toClock",
-          "line": 94
-        },
-        {
-          "name": "value",
-          "line": 95
-        },
-        {
-          "name": "pad",
-          "line": 96
-        },
-        {
-          "name": "toSeconds",
           "line": 101
         },
         {
-          "name": "normalizeClock",
-          "line": 108
+          "name": "value",
+          "line": 102
         },
         {
           "name": "pad",
-          "line": 113
+          "line": 103
+        },
+        {
+          "name": "toSeconds",
+          "line": 108
+        },
+        {
+          "name": "normalizeClock",
+          "line": 115
+        },
+        {
+          "name": "pad",
+          "line": 120
         },
         {
           "name": "newBlock",
-          "line": 118
+          "line": 125
         },
         {
           "name": "offsetOf",
-          "line": 123
+          "line": 130
         },
         {
           "name": "coverage",
-          "line": 127
+          "line": 134
         },
         {
           "name": "spans",
-          "line": 128
+          "line": 135
         },
         {
           "name": "gaps",
-          "line": 131
+          "line": 138
         },
         {
           "name": "overlaps",
-          "line": 132
+          "line": 139
         },
         {
           "name": "reached",
-          "line": 133
+          "line": 140
         },
         {
           "name": "percent",
-          "line": 149
+          "line": 156
         },
         {
           "name": "ticks",
-          "line": 170
+          "line": 177
         },
         {
           "name": "canGenerate",
-          "line": 174
+          "line": 181
         },
         {
           "name": "browse",
-          "line": 186
+          "line": 193
         },
         {
           "name": "listing",
-          "line": 190
+          "line": 197
         },
         {
-          "name": "toggleFolder",
-          "line": 203
-        },
-        {
-          "name": "isPicking",
-          "line": 207
-        },
-        {
-          "name": "togglePicker",
+          "name": "toggleChosen",
           "line": 211
         },
         {
+          "name": "isPicking",
+          "line": 215
+        },
+        {
+          "name": "togglePicker",
+          "line": 219
+        },
+        {
           "name": "pickerList",
-          "line": 216
+          "line": 224
         },
         {
           "name": "block",
-          "line": 221
+          "line": 229
         },
         {
           "name": "pick",
-          "line": 227
-        },
-        {
-          "name": "list",
-          "line": 228
-        },
-        {
-          "name": "removeFrom",
           "line": 235
         },
         {
-          "name": "index",
+          "name": "list",
           "line": 236
         },
         {
-          "name": "addBlock",
+          "name": "removeFrom",
           "line": 243
         },
         {
-          "name": "end",
+          "name": "index",
           "line": 244
         },
         {
+          "name": "addBlock",
+          "line": 251
+        },
+        {
+          "name": "end",
+          "line": 252
+        },
+        {
           "name": "removeBlock",
-          "line": 249
+          "line": 257
         },
         {
           "name": "keepSetup",
-          "line": 253
+          "line": 261
         },
         {
           "name": "restoreSetup",
-          "line": 267
+          "line": 275
         },
         {
           "name": "kept",
-          "line": 268
+          "line": 276
         },
         {
           "name": "startOver",
-          "line": 287
+          "line": 295
         },
         {
           "name": "generate",
-          "line": 297
+          "line": 305
         },
         {
           "name": "body",
-          "line": 300
+          "line": 308
         },
         {
           "name": "response",
-          "line": 323
-        },
-        {
-          "name": "generated",
           "line": 331
         },
         {
+          "name": "generated",
+          "line": 339
+        },
+        {
           "name": "added",
-          "line": 334
+          "line": 342
         },
         {
           "name": "length",
-          "line": 335
+          "line": 343
         },
         {
           "name": "dialog",
-          "line": 364
+          "line": 372
         }
       ]
     },
@@ -36978,9 +36986,9 @@
       ]
     },
     "frontend/src/composables/storage.ts": {
-      "sha256": "5950adc8a9fd1827bcc863ad14e6015edff3df56f56bb55c11571a72e34ee5a3",
+      "sha256": "e0ac88b42e0d447c49cfb6ba3c174e915c3ada0044f7bc4926d8c076515733b2",
       "language": "TypeScript",
-      "bytes": 10267,
+      "bytes": 10594,
       "symbols": [
         {
           "name": "storageJoin",
@@ -36991,92 +36999,96 @@
           "line": 20
         },
         {
+          "name": "StorageFile",
+          "line": 25
+        },
+        {
           "name": "FolderListing",
-          "line": 24
+          "line": 31
         },
         {
           "name": "listFolders",
-          "line": 38
+          "line": 47
         },
         {
           "name": "GuideEntry",
-          "line": 63
+          "line": 74
         },
         {
           "name": "guideEntries",
-          "line": 69
+          "line": 80
         },
         {
           "name": "guidePoster",
-          "line": 84
+          "line": 95
         },
         {
           "name": "LogoSpan",
-          "line": 97
+          "line": 108
         },
         {
           "name": "GraphicsCue",
-          "line": 103
+          "line": 114
         },
         {
           "name": "VideoMarks",
-          "line": 111
+          "line": 122
         },
         {
           "name": "completeMarks",
-          "line": 123
+          "line": 134
         },
         {
           "name": "readLogoMarks",
-          "line": 133
+          "line": 144
         },
         {
           "name": "saveLogoMarks",
-          "line": 143
+          "line": 154
         },
         {
           "name": "readSheet",
-          "line": 153
+          "line": 164
         },
         {
           "name": "saveSheet",
-          "line": 161
+          "line": 172
         },
         {
           "name": "uploadArtwork",
-          "line": 173
+          "line": 184
         },
         {
           "name": "removeArtwork",
-          "line": 183
+          "line": 194
         },
         {
           "name": "photoKey",
-          "line": 210
+          "line": 221
         },
         {
           "name": "uploadPhoto",
-          "line": 224
+          "line": 235
         },
         {
           "name": "markCommercial",
-          "line": 265
+          "line": 276
         },
         {
           "name": "markIdentFolder",
-          "line": 274
+          "line": 285
         },
         {
           "name": "commercialPaths",
-          "line": 283
+          "line": 294
         },
         {
           "name": "imageUrl",
-          "line": 298
+          "line": 309
         },
         {
           "name": "emptyFields",
-          "line": 303
+          "line": 314
         }
       ]
     },
@@ -37282,15 +37294,15 @@
       "symbols": []
     },
     "frontend/src/locales/en-US.ts": {
-      "sha256": "94ab41b35224b735224f040a8a10cb890fc8572f0d6209c35b176b449a7629bc",
+      "sha256": "db4798e91145b8734af5c477d0e5b073fa53f5ca6171b6cf6ea296e6ada7b4bd",
       "language": "TypeScript",
-      "bytes": 138519,
+      "bytes": 138528,
       "symbols": []
     },
     "frontend/src/locales/pt-BR.ts": {
-      "sha256": "610270f869ad02723df79bd64b83ecbf6a9b7a394a05a17cd0620a988995ac74",
+      "sha256": "a15d836e18c0c6c64b33256a0e8e605771f1da359ea43302f50b0e1e8e77a765",
       "language": "TypeScript",
-      "bytes": 144518,
+      "bytes": 144529,
       "symbols": []
     },
     "frontend/src/main.ts": {

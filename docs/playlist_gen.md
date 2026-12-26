@@ -4,9 +4,10 @@
 **Generate**, in the playlist of the **Player**, fills the day open in the
 playlist, as a draft you review before saving:
 
-- **Pick folders** fills the whole day from the folders you tick, or from the
-  whole storage. **File or program** adds single videos and assembled
-  programs (`.program`) too.
+- **Pick folders** fills the whole day from what you tick, or from the whole
+  storage. An open folder lists its subfolders, its videos and its assembled
+  programs (`.program`): tick a whole folder, or single files in it.
+  **File or program** adds them through the storage picker too.
 - **Build by time** fills the day block by block: each block has its start,
   its length and its own folders, videos and programs.
 

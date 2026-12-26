@@ -614,7 +614,7 @@ export default {
         folders: 'Pick folders',
         blocks: 'Build by time',
         chosen: '{count} picked | {count} picked',
-        noFolders: 'No folders here.',
+        noFolders: 'No folders or files here.',
         removeFolder: 'Remove {name}',
         wholeStorage: 'Use the whole storage',
         order: 'Order',

@@ -23,6 +23,13 @@ one is tagged.
   it; once the folder was open, there was no way to add it. An open folder
   now has an **Add the whole folder** button at its top.
 
+### Changed
+
+- **Pick folders lists the files too.** In Generate, an open folder shows
+  its videos and its assembled programs next to its subfolders, each with
+  its own box: a day can take one program or one video of a folder without
+  the rest of it.
+
 ## [3.14.0] - 2026-12-26
 
 ### Fixed

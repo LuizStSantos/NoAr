@@ -614,7 +614,7 @@ export default {
         folders: 'Escolher pastas',
         blocks: 'Montar por horário',
         chosen: '{count} escolhido | {count} escolhidos',
-        noFolders: 'Nenhuma pasta aqui.',
+        noFolders: 'Nenhuma pasta ou arquivo aqui.',
         removeFolder: 'Tirar {name}',
         wholeStorage: 'Usar o armazenamento inteiro',
         order: 'Ordem',

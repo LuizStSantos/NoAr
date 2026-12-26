@@ -21,6 +21,13 @@ export function baseName(path: string): string {
     return path.split('/').filter(Boolean).pop() ?? ''
 }
 
+/** A file of a storage folder; `program` marks an assembled program. */
+export interface StorageFile {
+    name: string
+    duration: number
+    program?: boolean
+}
+
 export interface FolderListing {
     folders: string[]
     /** Subfolders with a program sheet; `movieFolders` are the films among them. */
@@ -32,10 +39,12 @@ export interface FolderListing {
     commercialFolders: string[]
     /** Subfolders marked as idents folders. */
     identFolders: string[]
+    /** The folder's files, when asked for. */
+    files: StorageFile[]
 }
 
 /** The subfolders of a storage folder, for the folder tree. */
-export async function listFolders(channelId: number, path: string): Promise<FolderListing> {
+export async function listFolders(channelId: number, path: string, withFiles = false): Promise<FolderListing> {
     const data = await authFetch<{
         folders?: string[]
         sheet_folders?: string[]
@@ -43,10 +52,11 @@ export async function listFolders(channelId: number, path: string): Promise<Fold
         live_folders?: string[]
         commercial_folders?: string[]
         ident_folders?: string[]
+        files?: StorageFile[]
     }>(`/api/file/${channelId}/browse`, {
         method: 'POST',
         headers: JSON_HEADERS,
-        body: JSON.stringify({ source: `/${path}`, folders_only: true }),
+        body: JSON.stringify({ source: `/${path}`, folders_only: !withFiles }),
     })
 
     return {
@@ -56,6 +66,7 @@ export async function listFolders(channelId: number, path: string): Promise<Fold
         liveFolders: data.live_folders ?? [],
         commercialFolders: data.commercial_folders ?? [],
         identFolders: data.ident_folders ?? [],
+        files: data.files ?? [],
     }
 }
 
