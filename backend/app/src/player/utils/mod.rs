@@ -29,9 +29,10 @@ use crate::{
         ProcessUnit::{self, *},
     },
     utils::{
+        commercial::IdentFolders,
         config::{OutputMode::*, PlayoutConfig},
         errors::ProcessError,
-        logo_marks::read_marks,
+        logo_marks::{read_marks, read_marks_sync},
         time_machine::time_now,
     },
 };
@@ -341,11 +342,20 @@ pub struct Media {
     #[serde(skip_serializing, skip_deserializing)]
     pub probe_audio: Option<MediaProbe>,
 
+    /// The clip before airs without the channel logo: a commercial or an
+    /// ident. This clip fades the logo back in.
     #[serde(skip_serializing, skip_deserializing)]
     pub last_ad: bool,
 
+    /// The clip after airs without the channel logo: a commercial or an
+    /// ident. This clip fades the logo out.
     #[serde(skip_serializing, skip_deserializing)]
     pub next_ad: bool,
+
+    /// An ident or promo, marked on the video or by an idents folder. It
+    /// airs without the channel logo, like a commercial, but opens no break.
+    #[serde(default, skip_serializing, skip_deserializing)]
+    pub ident: bool,
 
     #[serde(default, skip_serializing, skip_deserializing)]
     pub skip: bool,
@@ -409,12 +419,30 @@ impl Media {
             probe_audio: None,
             last_ad: false,
             next_ad: false,
+            ident: false,
             skip: false,
             is_placeholder: false,
             replaces: None,
             planned: None,
             unit: Decoder,
         }
+    }
+
+    /// Whether the channel logo stays off while the clip airs: commercials
+    /// and idents.
+    pub fn logo_off(&self) -> bool {
+        self.ad || self.ident
+    }
+
+    /// Marks the clip an ident when its entry, its video or its folder says
+    /// so. A commercial stays a commercial.
+    pub fn mark_ident(&mut self, idents: &mut IdentFolders) {
+        self.ident = !self.ad
+            && !self.source.is_empty()
+            && !is_remote(&self.source)
+            && (self.marks.as_ref().is_some_and(|marks| marks.insert)
+                || idents.contains(&self.source)
+                || read_marks_sync(Path::new(&self.source)).insert);
     }
 
     /// How long the clip plays: from `in` to `out`.
@@ -532,6 +560,7 @@ impl Default for Media {
             probe_audio: None,
             last_ad: false,
             next_ad: false,
+            ident: false,
             skip: false,
             is_placeholder: false,
             replaces: None,

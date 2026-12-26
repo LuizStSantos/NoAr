@@ -363,12 +363,10 @@ pub async fn clip_programmes(config: &PlayoutConfig, clips: Vec<ClipQuery>) -> V
 
     for query in clips {
         let commercial = commercials.contains(&query.source);
-        let is_break = query.ad
-            || commercial
-            || filler
-                .as_deref()
-                .is_some_and(|filler| Path::new(&query.source).clean().starts_with(filler));
         let clip = library.lookup(&query.source).await;
+        // A filler clip marked as an ident is an ident, not a break.
+        let is_break =
+            query.ad || commercial || (!clip.insert && in_filler(&query.source, filler.as_deref()));
         let playlist_title = query
             .title
             .map(|title| title.trim().to_string())
@@ -498,12 +496,19 @@ async fn group_programmes(config: &PlayoutConfig, slots: Vec<Slot>) -> Vec<Progr
     let mut entries = Vec::with_capacity(slots.len());
 
     for slot in slots {
-        if is_break(&slot, filler.as_deref()) {
+        if slot.ad {
             entries.push((slot, None));
             continue;
         }
 
         let clip = library.lookup(&slot.source).await;
+
+        // The filler in the playlist is a break, unless it is marked as an
+        // ident; a scheduled event never is.
+        if !slot.scheduled && !clip.insert && in_filler(&slot.source, filler.as_deref()) {
+            entries.push((slot, None));
+            continue;
+        }
         // A scheduled event's own title only stands in when no `.nfo`
         // describes what it plays.
         let playlist_title = slot
@@ -693,10 +698,9 @@ pub(crate) fn filler_path(config: &PlayoutConfig) -> Option<PathBuf> {
         .then_some(filler)
 }
 
-fn is_break(slot: &Slot, filler: Option<&Path>) -> bool {
-    slot.ad
-        || (!slot.scheduled
-            && filler.is_some_and(|filler| Path::new(&slot.source).clean().starts_with(filler)))
+/// Whether `source` is the filler or a clip in its folder.
+fn in_filler(source: &str, filler: Option<&Path>) -> bool {
+    filler.is_some_and(|filler| Path::new(source).clean().starts_with(filler))
 }
 
 /// Place scheduled events on the timeline the way the player airs them: at

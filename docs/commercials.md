@@ -59,13 +59,14 @@ folder is renamed or moved. The storage root itself cannot be marked.
 
 ## Idents folders
 
-An idents folder keeps its clips out of the guide like a commercials folder,
-but nothing else changes on air. Every video in it and its subfolders is an
-ident or promo, as if its marks had **Ident or promo** ticked:
+An idents folder keeps its clips out of the guide and takes the logo off like
+a commercials folder, but opens no break. Every video in it and its subfolders
+is an ident or promo, as if its marks had **Ident or promo** ticked:
 
 - it is not listed in the [XMLTV guide](xmltv.md): its time goes to the
   programme before it, or to the one after it when it opens the day;
-- the logo stays on air;
+- the logo goes off while it plays and fades back in on the next clip that is
+  neither an ident nor a commercial;
 - it never sends an SCTE-35 break, and it is not an ad in the playlist.
 
 In **Storage**, open the folder and choose **Mark as an idents folder**. The

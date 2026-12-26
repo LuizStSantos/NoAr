@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "6d2fd9d56b469d0d304755e286eb2833447ec1126db385d0ce055fd5e0337f8b",
+      "sha256": "9f7cc0beff99682f5a7a2b7dba455eead92b709542552e0953ba2455387022e6",
       "language": "Markdown",
-      "bytes": 94738,
+      "bytes": 95739,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -6765,41 +6765,41 @@
       ]
     },
     "backend/app/src/player/input/folder.rs": {
-      "sha256": "eab92801a27fe69fe1c23e349ccc5774f74917985457c0551e461726c83afb7c",
+      "sha256": "d00528a85c090c89d77394ad31ff9d7974a6421495983fda93046ea33b25670f",
       "language": "Rust",
-      "bytes": 5322,
+      "bytes": 5478,
       "symbols": [
         {
           "name": "FolderSource",
-          "line": 21
+          "line": 24
         },
         {
           "name": "FolderSource",
-          "line": 27
+          "line": 30
         },
         {
           "name": "new",
-          "line": 28
+          "line": 31
         },
         {
           "name": "from_list",
-          "line": 94
+          "line": 99
         },
         {
           "name": "shuffle",
-          "line": 104
+          "line": 109
         },
         {
           "name": "sort",
-          "line": 115
+          "line": 120
         },
         {
           "name": "FolderSource",
-          "line": 127
+          "line": 132
         },
         {
           "name": "next",
-          "line": 128
+          "line": 133
         }
       ]
     },
@@ -6835,9 +6835,9 @@
       ]
     },
     "backend/app/src/player/input/playlist.rs": {
-      "sha256": "775ef67e2dcb7a785a1caee7c1d97a23dbb98ca3e79e7ed5727990df5d958d47",
+      "sha256": "beead71abefc728ed945141648ac25fa305373505c6a0512f322dcf6eb522a79",
       "language": "Rust",
-      "bytes": 39290,
+      "bytes": 39351,
       "symbols": [
         {
           "name": "next_playlist_date",
@@ -6889,135 +6889,135 @@
         },
         {
           "name": "last_next_ad",
-          "line": 340
+          "line": 341
         },
         {
           "name": "get_current_time",
-          "line": 356
+          "line": 357
         },
         {
           "name": "get_current_clip",
-          "line": 367
+          "line": 368
         },
         {
           "name": "init_clip",
-          "line": 409
+          "line": 410
         },
         {
           "name": "fill_end",
-          "line": 450
+          "line": 451
         },
         {
           "name": "recalculate_begin",
-          "line": 472
+          "line": 473
         },
         {
           "name": "handle_list_init",
-          "line": 503
+          "line": 504
         },
         {
           "name": "handle_list_end",
-          "line": 516
+          "line": 517
         },
         {
           "name": "timed_source",
-          "line": 542
+          "line": 543
         },
         {
           "name": "gen_source",
-          "line": 619
+          "line": 620
         },
         {
           "name": "CurrentProgram",
-          "line": 799
-        },
-        {
-          "name": "handle_playlist_init",
           "line": 800
         },
         {
+          "name": "handle_playlist_init",
+          "line": 801
+        },
+        {
           "name": "next",
-          "line": 833
+          "line": 834
         },
         {
           "name": "apply_init_seek",
-          "line": 906
+          "line": 907
         },
         {
           "name": "tests",
-          "line": 918
+          "line": 919
         },
         {
           "name": "a_start_in_the_last_moments_of_the_day_reads_the_day_about_to_begin",
-          "line": 931
+          "line": 932
         },
         {
           "name": "a_start_with_a_clip_left_to_air_reads_the_ending_day",
-          "line": 947
+          "line": 948
         },
         {
           "name": "a_start_right_after_the_day_start_reads_the_day_that_began",
-          "line": 957
+          "line": 958
         },
         {
           "name": "a_day_is_over_once_the_clock_is_in_a_later_one",
-          "line": 967
+          "line": 968
         },
         {
           "name": "the_last_moments_before_midnight_read_tomorrow",
-          "line": 976
+          "line": 977
         },
         {
           "name": "media",
-          "line": 983
+          "line": 984
         },
         {
           "name": "placeholder_never_exceeds_its_natural_duration",
-          "line": 993
+          "line": 994
         },
         {
           "name": "placeholder_can_be_trimmed_to_a_shorter_missing_slot",
-          "line": 998
+          "line": 999
         },
         {
           "name": "missing_playlist_uses_one_natural_placeholder_duration",
-          "line": 1003
+          "line": 1004
         },
         {
           "name": "starting_midway_through_image_keeps_it_at_first_frame",
-          "line": 1008
+          "line": 1009
         },
         {
           "name": "starting_midway_through_live_source_does_not_seek_it",
-          "line": 1023
+          "line": 1024
         },
         {
           "name": "starting_midway_keeps_the_planned_clip_for_the_status",
-          "line": 1035
+          "line": 1036
         },
         {
           "name": "last_clip_is_trimmed_to_the_remaining_playlist_time",
-          "line": 1048
+          "line": 1049
         },
         {
           "name": "last_clip_preserves_its_seek_offset_when_trimmed",
-          "line": 1061
+          "line": 1062
         },
         {
           "name": "last_clip_is_not_trimmed_within_duration_tolerance",
-          "line": 1074
+          "line": 1075
         },
         {
           "name": "last_clip_can_use_its_available_duration_to_fill_the_remaining_time",
-          "line": 1081
+          "line": 1082
         },
         {
           "name": "last_clip_is_not_adjusted_for_one_second_or_less",
-          "line": 1094
+          "line": 1095
         },
         {
           "name": "last_clip_reports_when_it_cannot_fill_the_remaining_time",
-          "line": 1101
+          "line": 1102
         }
       ]
     },
@@ -7080,9 +7080,9 @@
       ]
     },
     "backend/app/src/player/output/playout.rs": {
-      "sha256": "6ec77e8494201f3f02fae19ae40f9b78abae21a2bf7b637461ffbcad421ee622",
+      "sha256": "7ac8c1c9be3883fc3069aa78d137cce966daae446f036b274d7f8a68ff49793f",
       "language": "Rust",
-      "bytes": 53242,
+      "bytes": 53318,
       "symbols": [
         {
           "name": "channel_logo",
@@ -7162,155 +7162,155 @@
         },
         {
           "name": "playlist_breaks",
-          "line": 773
+          "line": 774
         },
         {
           "name": "next_source",
-          "line": 840
+          "line": 841
         },
         {
           "name": "preload_later",
-          "line": 851
+          "line": 852
         },
         {
           "name": "hls_playout_rate",
-          "line": 860
+          "line": 861
         },
         {
           "name": "hls_rate_correction",
-          "line": 888
+          "line": 889
         },
         {
           "name": "open_playout",
-          "line": 911
+          "line": 912
         },
         {
           "name": "open_desktop_playout",
-          "line": 969
+          "line": 970
         },
         {
           "name": "open_desktop_playout",
-          "line": 979
+          "line": 980
         },
         {
           "name": "engine_output_config",
-          "line": 989
+          "line": 990
         },
         {
           "name": "recording_config",
-          "line": 1071
+          "line": 1072
         },
         {
           "name": "disable_incompatible_recording",
-          "line": 1154
+          "line": 1155
         },
         {
           "name": "desktop_control_callback",
-          "line": 1165
+          "line": 1166
         },
         {
           "name": "validate_supported_config",
-          "line": 1191
+          "line": 1192
         },
         {
           "name": "subtitle_media_path",
-          "line": 1203
+          "line": 1204
         },
         {
           "name": "output_url",
-          "line": 1221
+          "line": 1222
         },
         {
           "name": "hls_playlist_path",
-          "line": 1232
+          "line": 1233
         },
         {
           "name": "play_plain",
-          "line": 1248
+          "line": 1249
         },
         {
           "name": "play_plain_from",
-          "line": 1259
+          "line": 1260
         },
         {
           "name": "playout_duration",
-          "line": 1288
+          "line": 1289
         },
         {
           "name": "engine_error",
-          "line": 1293
+          "line": 1294
         },
         {
           "name": "request_shutdown",
-          "line": 1297
+          "line": 1298
         },
         {
           "name": "tests",
-          "line": 1302
+          "line": 1303
         },
         {
           "name": "switch_timer_names_each_step_in_order",
-          "line": 1312
+          "line": 1313
         },
         {
           "name": "recording_test_config",
-          "line": 1326
+          "line": 1327
         },
         {
           "name": "startup_graphics_wait_for_authored_edits_and_do_not_resurrect_deleted_models",
-          "line": 1346
+          "line": 1347
         },
         {
           "name": "full_placeholder_keeps_explicit_duration",
-          "line": 1408
+          "line": 1409
         },
         {
           "name": "shorter_placeholder_slot_is_trimmed",
-          "line": 1420
+          "line": 1421
         },
         {
           "name": "regular_clip_keeps_loop_duration",
-          "line": 1432
+          "line": 1433
         },
         {
           "name": "hls_rate_correction_slows_down_when_playout_is_early",
-          "line": 1443
+          "line": 1444
         },
         {
           "name": "hls_rate_correction_speeds_up_when_playout_is_late",
-          "line": 1448
+          "line": 1449
         },
         {
           "name": "hls_rate_correction_ignores_tiny_delta",
-          "line": 1453
+          "line": 1454
         },
         {
           "name": "hls_rate_correction_is_clamped",
-          "line": 1458
+          "line": 1459
         },
         {
           "name": "hls_rate_correction_ignores_delta_larger_than_clip",
-          "line": 1464
+          "line": 1465
         },
         {
           "name": "desktop_stop_requests_process_shutdown",
-          "line": 1470
+          "line": 1471
         },
         {
           "name": "desktop_override_disables_stream_copy_recording",
-          "line": 1479
+          "line": 1480
         },
         {
           "name": "desktop_override_disables_hls_variant_recording",
-          "line": 1486
+          "line": 1487
         },
         {
           "name": "desktop_override_keeps_dedicated_recording_encode",
-          "line": 1493
+          "line": 1494
         },
         {
           "name": "inactive_copy_source_disables_recording",
-          "line": 1501
+          "line": 1502
         }
       ]
     },
@@ -7763,61 +7763,65 @@
       ]
     },
     "backend/app/src/player/utils/json_serializer.rs": {
-      "sha256": "1faaa320bae4211f7998fe9dfa19f723aa71774517f584d06e4a527253891016",
+      "sha256": "62731f65a12129726010f0829dcfe30005dcb08d392e234aebf5a71a16cea19d",
       "language": "Rust",
-      "bytes": 12258,
+      "bytes": 14957,
       "symbols": [
         {
           "name": "JsonPlaylist",
-          "line": 23
+          "line": 26
         },
         {
           "name": "JsonPlaylist",
-          "line": 43
+          "line": 46
         },
         {
           "name": "new",
-          "line": 44
+          "line": 47
         },
         {
           "name": "PartialEq",
-          "line": 64
+          "line": 67
         },
         {
           "name": "eq",
-          "line": 65
+          "line": 68
         },
         {
           "name": "Eq",
-          "line": 70
+          "line": 73
         },
         {
           "name": "default_channel",
-          "line": 72
+          "line": 75
         },
         {
           "name": "resolve_lives",
-          "line": 80
+          "line": 83
         },
         {
           "name": "set_defaults",
-          "line": 109
+          "line": 112
         },
         {
           "name": "read_json",
-          "line": 161
+          "line": 167
         },
         {
           "name": "tests",
-          "line": 280
+          "line": 286
         },
         {
           "name": "lives_air_at_their_current_address_under_their_title",
-          "line": 284
+          "line": 290
+        },
+        {
+          "name": "idents_air_without_the_logo_but_open_no_break",
+          "line": 331
         },
         {
           "name": "clips_of_a_program_count_as_their_playlist_entry",
-          "line": 325
+          "line": 402
         }
       ]
     },
@@ -7873,9 +7877,9 @@
       ]
     },
     "backend/app/src/player/utils/mod.rs": {
-      "sha256": "319093d90b279731cac7f478040771827279ec12cd1b626113406ed112331080",
+      "sha256": "3a1e54f28262e7a2bc6aa8bc157ee58f83ceaa1c531c749d4e842ee29e34a9f0",
       "language": "Rust",
-      "bytes": 41685,
+      "bytes": 42923,
       "symbols": [
         {
           "name": "import",
@@ -7891,275 +7895,283 @@
         },
         {
           "name": "MediaProbe",
-          "line": 40
-        },
-        {
-          "name": "SilenceDetection",
           "line": 41
         },
         {
+          "name": "SilenceDetection",
+          "line": 42
+        },
+        {
           "name": "is_live_source",
-          "line": 51
+          "line": 52
         },
         {
           "name": "normalize_live_source_timing",
-          "line": 59
+          "line": 60
         },
         {
           "name": "is_image_source",
-          "line": 73
+          "line": 74
         },
         {
           "name": "probe_media",
-          "line": 97
+          "line": 98
         },
         {
           "name": "detect_audio_silence",
-          "line": 102
+          "line": 103
         },
         {
           "name": "get_media_map",
-          "line": 133
+          "line": 134
         },
         {
           "name": "output_link_map",
-          "line": 154
+          "line": 155
         },
         {
           "name": "seconds_since",
-          "line": 185
+          "line": 186
         },
         {
           "name": "get_data_map",
-          "line": 195
+          "line": 196
         },
         {
           "name": "Media",
-          "line": 290
+          "line": 291
         },
         {
           "name": "Media",
-          "line": 370
+          "line": 380
         },
         {
           "name": "new",
-          "line": 371
+          "line": 381
+        },
+        {
+          "name": "logo_off",
+          "line": 433
+        },
+        {
+          "name": "mark_ident",
+          "line": 439
         },
         {
           "name": "length",
-          "line": 421
+          "line": 449
         },
         {
           "name": "apply_saved_trim",
-          "line": 427
+          "line": 455
         },
         {
           "name": "add_probe",
-          "line": 454
+          "line": 482
         },
         {
           "name": "Default",
-          "line": 515
+          "line": 543
         },
         {
           "name": "default",
-          "line": 516
-        },
-        {
-          "name": "PartialEq",
           "line": 544
         },
         {
+          "name": "PartialEq",
+          "line": 573
+        },
+        {
           "name": "eq",
-          "line": 545
+          "line": 574
         },
         {
           "name": "Eq",
-          "line": 558
+          "line": 587
         },
         {
           "name": "null_string",
-          "line": 560
+          "line": 589
         },
         {
           "name": "deserialize_ad",
-          "line": 567
+          "line": 596
         },
         {
           "name": "is_false",
-          "line": 581
+          "line": 610
         },
         {
           "name": "is_empty_string",
-          "line": 586
+          "line": 615
         },
         {
           "name": "playlist_file_path",
-          "line": 595
+          "line": 624
         },
         {
           "name": "json_reader",
-          "line": 605
+          "line": 634
         },
         {
           "name": "json_writer",
-          "line": 619
+          "line": 648
         },
         {
           "name": "time_in_seconds",
-          "line": 644
+          "line": 673
         },
         {
           "name": "get_date",
-          "line": 655
+          "line": 684
         },
         {
           "name": "time_from_header",
-          "line": 687
+          "line": 716
         },
         {
           "name": "modified_time",
-          "line": 700
+          "line": 729
         },
         {
           "name": "time_to_sec",
-          "line": 726
-        },
-        {
-          "name": "sec_to_time",
-          "line": 737
-        },
-        {
-          "name": "file_extension",
-          "line": 749
-        },
-        {
-          "name": "is_close",
           "line": 755
         },
         {
+          "name": "sec_to_time",
+          "line": 766
+        },
+        {
+          "name": "file_extension",
+          "line": 778
+        },
+        {
+          "name": "is_close",
+          "line": 784
+        },
+        {
           "name": "sum_durations",
-          "line": 760
+          "line": 789
         },
         {
           "name": "get_delta",
-          "line": 768
+          "line": 797
         },
         {
           "name": "is_remote",
-          "line": 803
+          "line": 832
         },
         {
           "name": "include_file_extension",
-          "line": 813
+          "line": 842
         },
         {
           "name": "get_date_range",
-          "line": 856
+          "line": 885
         },
         {
           "name": "custom_format",
-          "line": 889
+          "line": 918
         },
         {
           "name": "tests",
-          "line": 962
+          "line": 991
         },
         {
           "name": "an_entry_keeps_marks_of_its_own",
-          "line": 965
+          "line": 994
         },
         {
           "name": "a_clip_after_midnight_of_a_playlist_still_on_air_counts_from_its_begin",
-          "line": 997
+          "line": 1026
         },
         {
           "name": "a_clip_or_event_that_runs_over_midnight_counts_on",
-          "line": 1008
+          "line": 1037
         },
         {
           "name": "the_time_into_a_clip_of_the_same_day_is_unchanged",
-          "line": 1014
+          "line": 1043
         },
         {
           "name": "get_date_yesterday_before_the_playlist_start",
-          "line": 1021
+          "line": 1050
         },
         {
           "name": "get_date_tomorrow_near_midnight",
-          "line": 1031
+          "line": 1060
         },
         {
           "name": "delta_tracks_a_clip_across_midnight",
-          "line": 1041
+          "line": 1070
         },
         {
           "name": "segments_of_the_extra_hls_outputs_are_not_media_to_play",
-          "line": 1054
+          "line": 1083
         },
         {
           "name": "images_receive_a_default_playout_duration",
-          "line": 1087
+          "line": 1116
         },
         {
           "name": "live_sources_receive_a_bounded_default_without_probing",
-          "line": 1095
+          "line": 1124
         },
         {
           "name": "live_sources_ignore_playlist_seek_and_keep_explicit_out",
-          "line": 1104
+          "line": 1133
         },
         {
           "name": "rist_sources_are_treated_as_remote_urls",
-          "line": 1120
+          "line": 1149
         },
         {
           "name": "add_probe_checks_external_audio_when_main_probe_is_cached",
-          "line": 1125
+          "line": 1154
         },
         {
           "name": "legacy_advertisement_category_is_serialized_as_ad",
-          "line": 1139
+          "line": 1168
         },
         {
           "name": "non_advertisement_legacy_category_is_not_an_ad",
-          "line": 1157
+          "line": 1186
         },
         {
           "name": "custom_format_keeps_escaped_braces_without_args",
-          "line": 1175
+          "line": 1204
         },
         {
           "name": "custom_format_replaces_automatic_placeholders",
-          "line": 1180
+          "line": 1209
         },
         {
           "name": "custom_format_replaces_indexed_placeholders",
-          "line": 1185
+          "line": 1214
         },
         {
           "name": "custom_format_keeps_out_of_range_placeholders",
-          "line": 1194
+          "line": 1223
         },
         {
           "name": "playlist_file_path_builds_year_month_and_date",
-          "line": 1200
+          "line": 1229
         },
         {
           "name": "playlist_file_path_rejects_anything_but_a_date",
-          "line": 1208
+          "line": 1237
         },
         {
           "name": "a_last_modified_header_that_is_not_a_date_is_no_date",
-          "line": 1226
+          "line": 1255
         },
         {
           "name": "custom_format_keeps_invalid_or_unclosed_placeholders",
-          "line": 1239
+          "line": 1268
         },
         {
           "name": "a_video_plays_its_saved_trim_unless_the_clip_sets_its_own",
-          "line": 1246
+          "line": 1275
         }
       ]
     },
@@ -12443,9 +12455,9 @@
       ]
     },
     "backend/app/src/utils/xmltv/mod.rs": {
-      "sha256": "feb70577cb8be8f39e92c4416a98fb0624ede0a371a8beeacf69ea71561999fa",
+      "sha256": "83551c6509f6a9a12bdff7079b1d69323c95c24ba7abd92a015d9c2928f06947",
       "language": "Rust",
-      "bytes": 27503,
+      "bytes": 27759,
       "symbols": [
         {
           "name": "document",
@@ -12537,67 +12549,67 @@
         },
         {
           "name": "collect_slots",
-          "line": 416
+          "line": 414
         },
         {
           "name": "cut_at",
-          "line": 483
+          "line": 481
         },
         {
           "name": "group_programmes",
-          "line": 494
+          "line": 492
         },
         {
           "name": "GuideEntry",
-          "line": 602
-        },
-        {
-          "name": "place_alone",
           "line": 607
         },
         {
+          "name": "place_alone",
+          "line": 612
+        },
+        {
           "name": "is_contiguous",
-          "line": 631
+          "line": 636
         },
         {
           "name": "PlannedSlot",
-          "line": 638
+          "line": 643
         },
         {
           "name": "planned_slots",
-          "line": 653
+          "line": 658
         },
         {
           "name": "filler_path",
-          "line": 688
+          "line": 693
         },
         {
-          "name": "is_break",
-          "line": 696
+          "name": "in_filler",
+          "line": 702
         },
         {
           "name": "apply_schedule",
-          "line": 705
+          "line": 709
         },
         {
           "name": "cover",
-          "line": 754
+          "line": 758
         },
         {
           "name": "delay",
-          "line": 780
+          "line": 784
         },
         {
           "name": "channel_icon",
-          "line": 817
+          "line": 821
         },
         {
           "name": "title_from_file_name",
-          "line": 840
+          "line": 844
         },
         {
           "name": "tests",
-          "line": 855
+          "line": 859
         }
       ]
     },
@@ -13004,9 +13016,9 @@
       ]
     },
     "backend/app/src/utils/xmltv/tests.rs": {
-      "sha256": "2304091b41a8e9b97a345f9c225ee42e524906d8e3da2b7216663880b7135f39",
+      "sha256": "d2d36666f407f9e53f3c2da56e0827098efaa7fb073d77b69ef7e707afcdf3b3",
       "language": "Rust",
-      "bytes": 25189,
+      "bytes": 26871,
       "symbols": [
         {
           "name": "TempDir",
@@ -13053,76 +13065,80 @@
           "line": 250
         },
         {
-          "name": "the_guide_uses_its_own_logo_when_one_is_set",
+          "name": "a_filler_clip_marked_as_an_ident_is_an_ident_not_a_break",
           "line": 298
         },
         {
+          "name": "the_guide_uses_its_own_logo_when_one_is_set",
+          "line": 345
+        },
+        {
           "name": "guide_requires_an_initialized_playlist_start",
-          "line": 317
+          "line": 364
         },
         {
           "name": "next_playlist_cuts_the_previous_one",
-          "line": 336
+          "line": 383
         },
         {
           "name": "formats_episode_numbers_dates_and_ratings",
-          "line": 352
+          "line": 399
         },
         {
           "name": "builds_safe_image_urls_and_text",
-          "line": 386
+          "line": 433
         },
         {
           "name": "playlist_slot",
-          "line": 410
+          "line": 457
         },
         {
           "name": "scheduled",
-          "line": 423
+          "line": 470
         },
         {
           "name": "timeline",
-          "line": 445
+          "line": 492
         },
         {
           "name": "three_clips",
-          "line": 458
+          "line": 505
         },
         {
           "name": "row",
-          "line": 469
+          "line": 516
         },
         {
           "name": "waiting_events_start_after_the_clip_and_delay_the_rest",
-          "line": 474
+          "line": 521
         },
         {
           "name": "interrupting_events_split_the_clip_and_resume_it",
-          "line": 496
+          "line": 543
         },
         {
           "name": "lives_on_the_clock_cover_the_programme",
-          "line": 518
+          "line": 565
         },
         {
           "name": "delays_stop_at_the_end_of_the_playlist_day",
-          "line": 537
+          "line": 584
         },
         {
           "name": "clips_marked_as_idents_are_inserts_of_the_programme",
-          "line": 554
+          "line": 601
         },
         {
           "name": "insert_runs_follow_the_marks_and_skip_breaks",
-          "line": 606
+          "line": 653
         },
         {
           "name": "guide_folds_marked_idents_into_the_programme_they_interrupt",
-          "line": 647
+          "line": 694
         },
         {
           "name": "guide_starts_the_first_programme_with_the_ident_that_opens_the_day",
-          "line": 704
+          "line": 751
         }
       ]
     },
@@ -24362,9 +24378,9 @@
       "symbols": []
     },
     "docs/commercials.md": {
-      "sha256": "6f0872bd50de4e14f1454f3e4048d324224847cf92617f9458911cd11a7168bb",
+      "sha256": "e7ef96fff27df73c94fe97517ee0b8dbdd491cd161a2426a622690d2e9ba63fc",
       "language": "Markdown",
-      "bytes": 4065,
+      "bytes": 4165,
       "symbols": []
     },
     "docs/developer.md": {
@@ -24422,9 +24438,9 @@
       "symbols": []
     },
     "docs/logo.md": {
-      "sha256": "2a4b80a16ef3b78a602d044fa36e0df53a35ac1638c89e88238937a3224bd94c",
+      "sha256": "ead7d9e48509d0165ccf614db8cd8ff34d5643b1edd6eced84aef9d1bafd281c",
       "language": "Markdown",
-      "bytes": 12428,
+      "bytes": 12585,
       "symbols": []
     },
     "docs/maintenance.md": {
@@ -24530,9 +24546,9 @@
       "symbols": []
     },
     "docs/xmltv.md": {
-      "sha256": "8f1063b213d0002955673ae3a63ef7e48f7c9c84efaa9070ff40778a4c23c976",
+      "sha256": "8740ddb71e775981fdf2a9c9c88e5ee3dadc7db21e3df87433718fc481c6029c",
       "language": "Markdown",
-      "bytes": 9263,
+      "bytes": 9391,
       "symbols": []
     },
     "frontend/README.md": {
@@ -36814,15 +36830,15 @@
       "symbols": []
     },
     "frontend/src/locales/en-US.ts": {
-      "sha256": "3b51f2774d28b14d6053176388ad3060f18fef3d5355cf714767ff5cddb563e6",
+      "sha256": "4c09eb0741340a85690e65350b7786d0f1d2ae0b36f234ef8ab9ef841fa5ae60",
       "language": "TypeScript",
-      "bytes": 137661,
+      "bytes": 137736,
       "symbols": []
     },
     "frontend/src/locales/pt-BR.ts": {
-      "sha256": "d87a038ab4b060f8fb33b87dca8b455c5a4649d1f70b2ff56b1827b7a2768a63",
+      "sha256": "cfb0cb8290a9330c50db0c94792463bab753f613595818268457ed3543e646a6",
       "language": "TypeScript",
-      "bytes": 143546,
+      "bytes": 143608,
       "symbols": []
     },
     "frontend/src/main.ts": {
@@ -38404,597 +38420,597 @@
       ]
     },
     "frontend/src/views/MediaView.vue": {
-      "sha256": "f5b87a319a23a96c3be95613a547a656bde0a055506acd9eef28d881f2ea819e",
+      "sha256": "2227863ccee2b112501455506ffd75c0c96cc0a9eff2c8ae173cc3e64120c12c",
       "language": "Vue",
-      "bytes": 67247,
+      "bytes": 67679,
       "symbols": [
         {
           "name": "configStore",
-          "line": 52
-        },
-        {
-          "name": "indexStore",
           "line": 53
         },
         {
-          "name": "mediaStore",
+          "name": "indexStore",
           "line": 54
         },
         {
-          "name": "route",
+          "name": "mediaStore",
           "line": 55
         },
         {
-          "name": "router",
+          "name": "route",
           "line": 56
         },
         {
-          "name": "scheduleStore",
+          "name": "router",
           "line": 57
         },
         {
+          "name": "scheduleStore",
+          "line": 58
+        },
+        {
           "name": "uploads",
-          "line": 59
+          "line": 60
         },
         {
           "name": "DRAG_TYPE",
-          "line": 61
-        },
-        {
-          "name": "IMAGE_TYPES",
           "line": 62
         },
         {
-          "name": "channelId",
-          "line": 64
+          "name": "IMAGE_TYPES",
+          "line": 63
         },
         {
-          "name": "authStore",
+          "name": "channelId",
           "line": 65
         },
         {
-          "name": "current",
+          "name": "authStore",
           "line": 66
         },
         {
-          "name": "crumbs",
+          "name": "current",
           "line": 67
         },
         {
-          "name": "parts",
+          "name": "crumbs",
           "line": 68
         },
         {
+          "name": "parts",
+          "line": 69
+        },
+        {
           "name": "FILE_VIEWS",
-          "line": 76
+          "line": 77
         },
         {
           "name": "view",
-          "line": 78
-        },
-        {
-          "name": "filter",
           "line": 79
         },
         {
-          "name": "selected",
+          "name": "filter",
           "line": 80
         },
         {
-          "name": "sheet",
+          "name": "selected",
           "line": 81
         },
         {
-          "name": "editorPath",
+          "name": "sheet",
           "line": 82
         },
         {
-          "name": "logoMarksPath",
-          "line": 84
+          "name": "editorPath",
+          "line": 83
         },
         {
-          "name": "logoMarksLength",
+          "name": "logoMarksPath",
           "line": 85
         },
         {
-          "name": "logoMarksKind",
-          "line": 87
+          "name": "logoMarksLength",
+          "line": 86
         },
         {
-          "name": "treeVersion",
+          "name": "logoMarksKind",
           "line": 88
         },
         {
-          "name": "disk",
+          "name": "treeVersion",
           "line": 89
         },
         {
-          "name": "dropActive",
+          "name": "disk",
           "line": 90
         },
         {
-          "name": "uploadInput",
+          "name": "dropActive",
           "line": 91
         },
         {
+          "name": "uploadInput",
+          "line": 92
+        },
+        {
           "name": "preview",
-          "line": 115
+          "line": 117
         },
         {
           "name": "readSetting",
-          "line": 119
+          "line": 121
         },
         {
           "name": "writeSetting",
-          "line": 127
+          "line": 129
         },
         {
           "name": "initialView",
-          "line": 135
+          "line": 137
         },
         {
           "name": "saved",
-          "line": 136
+          "line": 138
         },
         {
           "name": "rows",
-          "line": 146
-        },
-        {
-          "name": "needle",
-          "line": 147
-        },
-        {
-          "name": "folders",
           "line": 148
         },
         {
-          "name": "files",
+          "name": "needle",
           "line": 149
         },
         {
+          "name": "folders",
+          "line": 150
+        },
+        {
+          "name": "files",
+          "line": 151
+        },
+        {
           "name": "isVideo",
-          "line": 166
+          "line": 168
         },
         {
           "name": "isProgram",
-          "line": 171
+          "line": 173
         },
         {
           "name": "isImage",
-          "line": 175
+          "line": 177
         },
         {
           "name": "videos",
-          "line": 179
-        },
-        {
-          "name": "images",
-          "line": 180
-        },
-        {
-          "name": "shownImages",
           "line": 181
         },
         {
-          "name": "needle",
+          "name": "images",
           "line": 182
         },
         {
-          "name": "viewerBusy",
-          "line": 194
+          "name": "shownImages",
+          "line": 183
         },
         {
-          "name": "imagesSummary",
+          "name": "needle",
+          "line": 184
+        },
+        {
+          "name": "viewerBusy",
           "line": 196
         },
         {
+          "name": "imagesSummary",
+          "line": 198
+        },
+        {
           "name": "bytes",
-          "line": 197
+          "line": 199
         },
         {
           "name": "artworkOwner",
-          "line": 207
+          "line": 209
         },
         {
           "name": "artworkHere",
-          "line": 216
+          "line": 218
         },
         {
           "name": "parts",
-          "line": 221
+          "line": 223
         },
         {
           "name": "name",
-          "line": 222
+          "line": 224
         },
         {
           "name": "posterHere",
-          "line": 227
+          "line": 229
         },
         {
           "name": "backdropHere",
-          "line": 228
+          "line": 230
         },
         {
           "name": "useAsArtwork",
-          "line": 231
-        },
-        {
-          "name": "file",
-          "line": 232
-        },
-        {
-          "name": "url",
           "line": 233
         },
         {
-          "name": "response",
-          "line": 242
-        },
-        {
-          "name": "blob",
-          "line": 248
-        },
-        {
-          "name": "guide",
-          "line": 258
-        },
-        {
-          "name": "folderSheet",
-          "line": 260
-        },
-        {
-          "name": "loadGuide",
-          "line": 268
-        },
-        {
-          "name": "storage",
-          "line": 269
-        },
-        {
-          "name": "files",
-          "line": 270
-        },
-        {
-          "name": "found",
-          "line": 278
-        },
-        {
-          "name": "summary",
-          "line": 289
-        },
-        {
-          "name": "seconds",
-          "line": 290
-        },
-        {
-          "name": "allSelected",
-          "line": 294
-        },
-        {
-          "name": "sheetFolders",
-          "line": 297
-        },
-        {
-          "name": "liveFolders",
-          "line": 298
-        },
-        {
-          "name": "commercialFolders",
-          "line": 299
-        },
-        {
-          "name": "commercialOf",
-          "line": 301
-        },
-        {
-          "name": "commercialBusy",
-          "line": 302
-        },
-        {
-          "name": "identFolders",
-          "line": 303
-        },
-        {
-          "name": "identOf",
-          "line": 305
-        },
-        {
-          "name": "setCommercial",
-          "line": 307
-        },
-        {
-          "name": "setIdentFolder",
-          "line": 326
-        },
-        {
-          "name": "liveFile",
-          "line": 343
-        },
-        {
-          "name": "isLiveFolder",
-          "line": 344
-        },
-        {
-          "name": "currentLive",
-          "line": 345
-        },
-        {
           "name": "file",
-          "line": 346
-        },
-        {
-          "name": "path",
-          "line": 352
-        },
-        {
-          "name": "liveEditor",
-          "line": 356
-        },
-        {
-          "name": "programEditor",
-          "line": 358
-        },
-        {
-          "name": "liveTests",
-          "line": 359
-        },
-        {
-          "name": "liveTesting",
-          "line": 360
-        },
-        {
-          "name": "liveNext",
-          "line": 362
-        },
-        {
-          "name": "path",
-          "line": 363
-        },
-        {
-          "name": "active",
-          "line": 369
-        },
-        {
-          "name": "next",
-          "line": 375
-        },
-        {
-          "name": "loadLiveInfo",
-          "line": 393
-        },
-        {
-          "name": "testLive",
-          "line": 400
-        },
-        {
-          "name": "live",
-          "line": 401
-        },
-        {
-          "name": "result",
-          "line": 410
-        },
-        {
-          "name": "scheduleLive",
-          "line": 424
-        },
-        {
-          "name": "liveSaved",
-          "line": 430
-        },
-        {
-          "name": "folder",
-          "line": 439
-        },
-        {
-          "name": "liveRole",
-          "line": 451
-        },
-        {
-          "name": "lower",
-          "line": 452
-        },
-        {
-          "name": "movieFolders",
-          "line": 472
-        },
-        {
-          "name": "clock",
-          "line": 474
-        },
-        {
-          "name": "total",
-          "line": 475
-        },
-        {
-          "name": "hours",
-          "line": 476
-        },
-        {
-          "name": "minutes",
-          "line": 477
-        },
-        {
-          "name": "rest",
-          "line": 478
-        },
-        {
-          "name": "modifiedLabel",
-          "line": 483
-        },
-        {
-          "name": "extension",
-          "line": 491
-        },
-        {
-          "name": "fileIcon",
-          "line": 495
-        },
-        {
-          "name": "ext",
-          "line": 500
-        },
-        {
-          "name": "canPreview",
-          "line": 517
-        },
-        {
-          "name": "load",
-          "line": 521
-        },
-        {
-          "name": "conversions",
-          "line": 529
-        },
-        {
-          "name": "conversionOf",
-          "line": 531
-        },
-        {
-          "name": "conversionLabel",
-          "line": 535
-        },
-        {
-          "name": "refresh",
-          "line": 557
-        },
-        {
-          "name": "loadSheet",
-          "line": 564
-        },
-        {
-          "name": "path",
-          "line": 565
-        },
-        {
-          "name": "next",
-          "line": 573
-        },
-        {
-          "name": "loadDisk",
-          "line": 583
-        },
-        {
-          "name": "stat",
-          "line": 589
-        },
-        {
-          "name": "linked",
-          "line": 600
-        },
-        {
-          "name": "toggle",
-          "line": 633
-        },
-        {
-          "name": "toggleAll",
-          "line": 639
-        },
-        {
-          "name": "dragRow",
-          "line": 644
-        },
-        {
-          "name": "names",
-          "line": 645
-        },
-        {
-          "name": "droppedNames",
-          "line": 655
-        },
-        {
-          "name": "dropOnFolder",
-          "line": 663
-        },
-        {
-          "name": "files",
-          "line": 664
-        },
-        {
-          "name": "names",
-          "line": 673
-        },
-        {
-          "name": "dropOnRow",
-          "line": 681
-        },
-        {
-          "name": "allowFolderDrop",
-          "line": 690
-        },
-        {
-          "name": "types",
-          "line": 691
-        },
-        {
-          "name": "onDragOverFiles",
-          "line": 699
-        },
-        {
-          "name": "onDropFiles",
-          "line": 706
-        },
-        {
-          "name": "files",
-          "line": 709
-        },
-        {
-          "name": "onPickFiles",
-          "line": 716
-        },
-        {
-          "name": "input",
-          "line": 717
-        },
-        {
-          "name": "upload",
-          "line": 725
-        },
-        {
-          "name": "existing",
-          "line": 726
-        },
-        {
-          "name": "fresh",
-          "line": 727
-        },
-        {
-          "name": "uploadNfo",
-          "line": 748
-        },
-        {
-          "name": "cardArtwork",
-          "line": 753
-        },
-        {
-          "name": "onSheetSaved",
-          "line": 763
-        },
-        {
-          "name": "openLogoMarks",
-          "line": 772
-        },
-        {
-          "name": "openPreview",
-          "line": 778
-        },
-        {
-          "name": "path",
-          "line": 779
+          "line": 234
         },
         {
           "name": "url",
-          "line": 782
+          "line": 235
+        },
+        {
+          "name": "response",
+          "line": 244
+        },
+        {
+          "name": "blob",
+          "line": 250
+        },
+        {
+          "name": "guide",
+          "line": 260
+        },
+        {
+          "name": "folderSheet",
+          "line": 262
+        },
+        {
+          "name": "loadGuide",
+          "line": 270
+        },
+        {
+          "name": "storage",
+          "line": 271
+        },
+        {
+          "name": "files",
+          "line": 272
+        },
+        {
+          "name": "found",
+          "line": 280
+        },
+        {
+          "name": "summary",
+          "line": 291
+        },
+        {
+          "name": "seconds",
+          "line": 292
+        },
+        {
+          "name": "allSelected",
+          "line": 296
+        },
+        {
+          "name": "sheetFolders",
+          "line": 299
+        },
+        {
+          "name": "liveFolders",
+          "line": 300
+        },
+        {
+          "name": "commercialFolders",
+          "line": 301
+        },
+        {
+          "name": "commercialOf",
+          "line": 303
+        },
+        {
+          "name": "commercialBusy",
+          "line": 304
+        },
+        {
+          "name": "identFolders",
+          "line": 305
+        },
+        {
+          "name": "identOf",
+          "line": 307
+        },
+        {
+          "name": "setCommercial",
+          "line": 309
+        },
+        {
+          "name": "setIdentFolder",
+          "line": 328
+        },
+        {
+          "name": "liveFile",
+          "line": 345
+        },
+        {
+          "name": "isLiveFolder",
+          "line": 346
+        },
+        {
+          "name": "currentLive",
+          "line": 347
+        },
+        {
+          "name": "file",
+          "line": 348
+        },
+        {
+          "name": "path",
+          "line": 354
+        },
+        {
+          "name": "liveEditor",
+          "line": 358
+        },
+        {
+          "name": "programEditor",
+          "line": 360
+        },
+        {
+          "name": "liveTests",
+          "line": 361
+        },
+        {
+          "name": "liveTesting",
+          "line": 362
+        },
+        {
+          "name": "liveNext",
+          "line": 364
+        },
+        {
+          "name": "path",
+          "line": 365
+        },
+        {
+          "name": "active",
+          "line": 371
+        },
+        {
+          "name": "next",
+          "line": 377
+        },
+        {
+          "name": "loadLiveInfo",
+          "line": 395
+        },
+        {
+          "name": "testLive",
+          "line": 402
+        },
+        {
+          "name": "live",
+          "line": 403
+        },
+        {
+          "name": "result",
+          "line": 412
+        },
+        {
+          "name": "scheduleLive",
+          "line": 426
+        },
+        {
+          "name": "liveSaved",
+          "line": 432
+        },
+        {
+          "name": "folder",
+          "line": 441
+        },
+        {
+          "name": "liveRole",
+          "line": 453
+        },
+        {
+          "name": "lower",
+          "line": 454
+        },
+        {
+          "name": "movieFolders",
+          "line": 474
+        },
+        {
+          "name": "clock",
+          "line": 476
+        },
+        {
+          "name": "total",
+          "line": 477
+        },
+        {
+          "name": "hours",
+          "line": 478
+        },
+        {
+          "name": "minutes",
+          "line": 479
+        },
+        {
+          "name": "rest",
+          "line": 480
+        },
+        {
+          "name": "modifiedLabel",
+          "line": 485
+        },
+        {
+          "name": "extension",
+          "line": 493
+        },
+        {
+          "name": "fileIcon",
+          "line": 497
         },
         {
           "name": "ext",
-          "line": 783
+          "line": 502
+        },
+        {
+          "name": "canPreview",
+          "line": 519
+        },
+        {
+          "name": "load",
+          "line": 523
+        },
+        {
+          "name": "conversions",
+          "line": 531
+        },
+        {
+          "name": "conversionOf",
+          "line": 533
+        },
+        {
+          "name": "conversionLabel",
+          "line": 537
+        },
+        {
+          "name": "refresh",
+          "line": 559
+        },
+        {
+          "name": "loadSheet",
+          "line": 566
+        },
+        {
+          "name": "path",
+          "line": 567
+        },
+        {
+          "name": "next",
+          "line": 575
+        },
+        {
+          "name": "loadDisk",
+          "line": 585
+        },
+        {
+          "name": "stat",
+          "line": 591
+        },
+        {
+          "name": "linked",
+          "line": 602
+        },
+        {
+          "name": "toggle",
+          "line": 635
+        },
+        {
+          "name": "toggleAll",
+          "line": 641
+        },
+        {
+          "name": "dragRow",
+          "line": 646
+        },
+        {
+          "name": "names",
+          "line": 647
+        },
+        {
+          "name": "droppedNames",
+          "line": 657
+        },
+        {
+          "name": "dropOnFolder",
+          "line": 665
+        },
+        {
+          "name": "files",
+          "line": 666
+        },
+        {
+          "name": "names",
+          "line": 675
+        },
+        {
+          "name": "dropOnRow",
+          "line": 683
+        },
+        {
+          "name": "allowFolderDrop",
+          "line": 692
+        },
+        {
+          "name": "types",
+          "line": 693
+        },
+        {
+          "name": "onDragOverFiles",
+          "line": 701
+        },
+        {
+          "name": "onDropFiles",
+          "line": 708
+        },
+        {
+          "name": "files",
+          "line": 711
+        },
+        {
+          "name": "onPickFiles",
+          "line": 718
+        },
+        {
+          "name": "input",
+          "line": 719
+        },
+        {
+          "name": "upload",
+          "line": 727
+        },
+        {
+          "name": "existing",
+          "line": 728
+        },
+        {
+          "name": "fresh",
+          "line": 729
+        },
+        {
+          "name": "uploadNfo",
+          "line": 750
+        },
+        {
+          "name": "cardArtwork",
+          "line": 755
+        },
+        {
+          "name": "onSheetSaved",
+          "line": 765
+        },
+        {
+          "name": "openLogoMarks",
+          "line": 774
+        },
+        {
+          "name": "openPreview",
+          "line": 780
+        },
+        {
+          "name": "path",
+          "line": 787
+        },
+        {
+          "name": "url",
+          "line": 790
+        },
+        {
+          "name": "ext",
+          "line": 791
         },
         {
           "name": "uploadAccept",
-          "line": 809
+          "line": 817
         }
       ]
     },

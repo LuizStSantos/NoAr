@@ -221,7 +221,7 @@ export default {
         logoMarks: {
             insert: 'Vinheta ou chamada',
             insertHint:
-                'Entra dentro do programa anterior: o player e o guia mantêm o nome desse programa em vez de listar este vídeo.',
+                'Entra dentro do programa anterior: o player e o guia mantêm o nome desse programa em vez de listar este vídeo. Toca sem o logo.',
             title: 'Corte, grafismo e breaks neste vídeo',
             open: 'Corte, grafismo e breaks neste vídeo: {name}',
             badge: 'marcações',
@@ -309,16 +309,16 @@ export default {
         },
         ident: {
             badge: 'vinhetas',
-            badgeHint: 'Pasta de vinhetas: fica fora do guia, com o logo e sem SCTE-35',
+            badgeHint: 'Pasta de vinhetas: fica fora do guia, sem o logo e sem SCTE-35',
             kicker: 'Pasta de vinhetas',
             switch: 'Vinhetas',
             intro: 'Tudo o que estiver nesta pasta e nas subpastas entra como vinheta ou chamada, onde quer que você use:',
             guide: 'Não aparece no guia: o tempo dela fica com o programa anterior, ou com o seguinte quando abre o dia.',
-            logo: 'O logo continua no ar.',
+            logo: 'O logo sai enquanto ela toca e volta, com o fade, quando ela acaba.',
             scte35: 'Nunca dispara um break SCTE-35.',
             marker: 'marcada com o arquivo oculto {file} dentro da pasta',
             inherited: 'Faz parte da pasta de vinhetas {folder}',
-            inheritedHint: 'Tudo aqui é vinheta ou chamada: fora do guia, com o logo e sem SCTE-35.',
+            inheritedHint: 'Tudo aqui é vinheta ou chamada: fora do guia, sem o logo e sem SCTE-35.',
             open: 'Abrir {folder}',
             mark: 'Marcar como pasta de vinhetas',
             marked: 'Pasta marcada como vinhetas',
