@@ -11,6 +11,13 @@ one is tagged.
 
 ## [Unreleased]
 
+### Documentation
+
+- [Docker › NVIDIA encoding and decoding](docs/docker.md#nvidia-encoding-and-decoding-nvenc-nvdec)
+  says that an NVIDIA card given to the container also decodes the clips,
+  with nothing to set: GStreamer's NVIDIA decoders rank above the software
+  ones. It shows how to check it, and records a first test on an NVIDIA T400.
+
 ## [3.13.0] - 2026-12-26
 
 ### Changed

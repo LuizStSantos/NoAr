@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "e3bb38e03d2a317179edba34ea408594880329b7c64e26cb80687b0075d5fa5b",
+      "sha256": "b830c8935c9895f7fbbdcbf681c8db7dc7ec4e35a399ced367558256986b7381",
       "language": "Markdown",
-      "bytes": 95838,
+      "bytes": 96186,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -24312,9 +24312,9 @@
       ]
     },
     "docker-compose.yml": {
-      "sha256": "f37a80bce47eb35604ec2b52c8a1f7ab7a54777f4f3a0cf467f8d80b90f7e469",
+      "sha256": "279a75bc2e8a56f1097b40cd55272805e9cc4b98b65d205f2f65227195757637",
       "language": "YAML",
-      "bytes": 3949,
+      "bytes": 3981,
       "symbols": []
     },
     "docker/gstreamer/build.sh": {
@@ -24390,9 +24390,9 @@
       "symbols": []
     },
     "docs/docker.md": {
-      "sha256": "3bbb6b6123922adf208692fe5115acb6fb9ec671251b7abbdf6a9dd289d3d4b0",
+      "sha256": "5bd6c49b6e8dde247db686051ccf08ae86c102c6286d1758d0b94fffb555d02e",
       "language": "Markdown",
-      "bytes": 22410,
+      "bytes": 23383,
       "symbols": []
     },
     "docs/external_tasks.md": {
