@@ -36,6 +36,8 @@ const props = defineProps<{
      * and leaves the video's marks in the storage as they are.
      */
     entry?: { marks: VideoMarks | null; from: number; to: number }
+    /** The idents folder the video lies in, which makes it an ident whatever its marks say. */
+    identFolder?: string | null
 }>()
 
 const emit = defineEmits<{ close: []; saved: [marks: VideoMarks] }>()
@@ -519,7 +521,19 @@ onBeforeUnmount(() => {
 
                 <!-- Idents and promos air inside the program before them: a mark of the video, not of a playlist entry. -->
                 <label
-                    v-if="!entry"
+                    v-if="!entry && identFolder"
+                    class="flex items-start gap-2.5 rounded-field border border-line-strong px-3 py-2"
+                >
+                    <input type="checkbox" class="checkbox checkbox-sm checkbox-accent mt-0.5" checked disabled />
+                    <span class="flex flex-col gap-0.5 text-sm">
+                        <span class="font-medium">{{ t('storage.logoMarks.insert') }}</span>
+                        <span class="text-xs text-muted">{{
+                            t('storage.ident.fromFolder', { folder: baseName(identFolder) })
+                        }}</span>
+                    </span>
+                </label>
+                <label
+                    v-else-if="!entry"
                     class="flex items-start gap-2.5 rounded-field border border-line-strong px-3 py-2 cursor-pointer"
                 >
                     <input v-model="marks.insert" type="checkbox" class="checkbox checkbox-sm checkbox-accent mt-0.5" />

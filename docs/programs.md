@@ -29,7 +29,16 @@ live in a playlist; it connects when its turn comes.
 ## Using it
 
 - **Playlist** (in the Player): drag the program from the library like a clip. It shows as
-  one entry with its title and total length.
+  one entry with its title and total length. Its **parts** button lists each
+  block, break and live with the time it airs; the program on air opens it by
+  itself and marks the part on air.
+- **Watching it**: the preview button of the entry (or of the file in the
+  library) plays the program's clips one after the other, each for the part it
+  airs. Its bar is split into the blocks and breaks: click one, or a part in
+  the list, to watch from there. A live part has no preview.
+- **On air**: the Player's bar is split the same way, with the part on air,
+  its time left and the part after it, so the operator knows which block or
+  commercial break is airing.
 - **Scheduler**: pick it as the clip of a media event.
 - **Guide (XMLTV)**: one programme with the title, breaks included.
 - **As-run log**: every block and commercial on its own line.

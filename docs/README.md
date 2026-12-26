@@ -25,9 +25,9 @@ Portuguese and English; menus are named here in English.
 - **[Assembled programs](programs.md)**: a program delivered in blocks
   assembled once, with commercial breaks between the blocks, then dragged into
   playlists or scheduled as one item.
-- **[Commercials folders](commercials.md)**: clips that play as commercials
-  everywhere, out of the guide and without the logo, and breaks inside a
-  video.
+- **[Commercials and idents folders](commercials.md)**: clips that play as
+  commercials everywhere, out of the guide and without the logo; idents and
+  promos kept out of the guide; and breaks inside a video.
 - **[Videos from a URL](remote_source.md)**: playlist entries that point to a
   remote file or stream.
 

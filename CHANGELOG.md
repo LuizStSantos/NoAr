@@ -11,6 +11,27 @@ one is tagged.
 
 ## [Unreleased]
 
+### Added
+
+- **Idents folders.** In Storage, a folder can be marked as an idents folder
+  (the hidden file `.vinheta`). Every video in it and its subfolders is an
+  ident or promo, as if its marks said so: it stays out of the guide, keeps
+  the logo and sends no SCTE-35 break. New `PUT /api/file/{id}/ident`;
+  browse lists `ident_folders` and `ident`
+  ([docs](docs/commercials.md#idents-folders)).
+- **Assembled programs in the Player.** A `.program` on air splits the Player's
+  bar into its blocks and breaks and names the part on air, its time left and
+  the part after it. Its playlist entry lists the parts with the time each
+  airs, and its preview plays the program clip by clip, with the parts on the
+  bar to jump between them ([docs](docs/programs.md#using-it)).
+
+### Fixed
+
+- **The ident that opens the day.** An ident or promo with no programme
+  before it now joins the programme after it, in the guide and in the
+  Player, which shows it with the "ident" tag. Before, it was a programme of
+  its own.
+
 ## [3.11.2] - 2026-12-23
 
 ### Fixed

@@ -56,25 +56,27 @@ function clipQuery(item: PlaylistItem) {
     }
 }
 
-/** Group consecutive clips into the programs the guide shows. */
-function groupClips(items: PlaylistItem[], entryAt: (index: number, item: PlaylistItem) => ClipProgramme) {
+/**
+ * Group consecutive clips into the programs the guide shows. Breaks and inserts
+ * belong to the program they interrupt; those before the first program, such
+ * as the ident that opens the day, open the program after them.
+ */
+export function groupClips(
+    items: PlaylistItem[],
+    entryAt: (index: number, item: PlaylistItem) => ClipProgramme,
+): ProgrammeGroup[] {
     const list: ProgrammeGroup[] = []
+    let lead: { index: number; item: PlaylistItem; entry: ClipProgramme }[] = []
 
-    items.forEach((item, index) => {
-        const entry = entryAt(index, item)
-        const end = (item.begin ?? 0) + (item.out - item.in)
-        const last = list[list.length - 1]
+    function extend(group: ProgrammeGroup, index: number, item: PlaylistItem, entry: ClipProgramme) {
+        group.last = index
+        group.end = (item.begin ?? 0) + (item.out - item.in)
+        group.breaks += entry.is_break ? 1 : 0
+        group.inserts += entry.insert && !entry.is_break ? 1 : 0
+    }
 
-        // Breaks and inserts belong to the program they interrupt.
-        if (last && (entry.is_break || entry.insert || entry.key === last.key)) {
-            last.last = index
-            last.end = end
-            last.breaks += entry.is_break ? 1 : 0
-            last.inserts += entry.insert && !entry.is_break ? 1 : 0
-            return
-        }
-
-        list.push({
+    function open(index: number, item: PlaylistItem, entry: ClipProgramme): ProgrammeGroup {
+        const group: ProgrammeGroup = {
             id: item.uid,
             key: entry.key,
             title: entry.title,
@@ -82,11 +84,54 @@ function groupClips(items: PlaylistItem[], entryAt: (index: number, item: Playli
             first: index,
             last: index,
             start: item.begin ?? 0,
-            end,
+            end: (item.begin ?? 0) + (item.out - item.in),
             inserts: 0,
             breaks: 0,
-        })
+        }
+
+        list.push(group)
+
+        return group
+    }
+
+    items.forEach((item, index) => {
+        const entry = entryAt(index, item)
+        const last = list[list.length - 1]
+        const joins = entry.is_break || entry.insert
+
+        if (last && (joins || entry.key === last.key)) {
+            extend(last, index, item, entry)
+            return
+        }
+
+        if (!last && joins) {
+            lead.push({ index, item, entry })
+            return
+        }
+
+        const group = open(index, item, entry)
+        const first = lead[0]
+
+        if (first) {
+            group.id = first.item.uid
+            group.first = first.index
+            group.start = first.item.begin ?? 0
+            group.breaks += lead.filter(({ entry }) => entry.is_break).length
+            group.inserts += lead.filter(({ entry }) => entry.insert && !entry.is_break).length
+            lead = []
+        }
     })
+
+    // No program after them: the first one stands alone and the rest join it.
+    for (const { index, item, entry } of lead) {
+        const last = list[list.length - 1]
+
+        if (last) {
+            extend(last, index, item, entry)
+        } else {
+            open(index, item, entry)
+        }
+    }
 
     return list
 }

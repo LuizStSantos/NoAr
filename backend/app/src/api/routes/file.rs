@@ -30,7 +30,7 @@ use crate::{
     file::{MoveObject, PathObject, UploadStatus, UploadStatusQuery, norm_abs_path},
     player::utils::import::import_file,
     utils::{
-        commercial::set_commercial,
+        commercial::{set_commercial, set_ident_folder},
         errors::ServiceError,
         logo_marks::{LogoMarks, read_marks, write_marks},
         xmltv::sheet::{
@@ -637,6 +637,37 @@ pub async fn mark_commercial(
     let (storage, _) = storage_target(&state, id, &user, &details, &request.path).await?;
 
     set_commercial(&storage, &request.path, request.commercial).await?;
+
+    Ok(StatusCode::NO_CONTENT)
+}
+
+#[derive(Debug, Deserialize)]
+pub struct IdentFolderRequest {
+    /// Storage folder, relative to the storage.
+    path: String,
+    ident: bool,
+}
+
+/// **Mark an idents folder**
+///
+/// Everything in an idents folder and its subfolders is an ident or promo,
+/// as if its marks said so: the guide adds its time to the programme before
+/// it, the logo stays and no SCTE-35 break is signalled.
+///
+/// ```BASH
+/// curl -X PUT http://127.0.0.1:8787/api/file/1/ident -H 'Content-Type: application/json'
+/// -d '{"path": "Vinhetas", "ident": true}' -H 'Authorization: Bearer <TOKEN>'
+/// ```
+pub async fn mark_ident_folder(
+    State(state): State<AppState>,
+    Path(id): Path<i32>,
+    user: AuthUser,
+    details: AuthDetails<Role>,
+    Json(request): Json<IdentFolderRequest>,
+) -> Result<StatusCode, ServiceError> {
+    let (storage, _) = storage_target(&state, id, &user, &details, &request.path).await?;
+
+    set_ident_folder(&storage, &request.path, request.ident).await?;
 
     Ok(StatusCode::NO_CONTENT)
 }

@@ -35,6 +35,7 @@ import {
     LIVES_FOLDER,
     guideEntries,
     markCommercial,
+    markIdentFolder,
     readSheet,
     storageJoin,
     type GuideEntry,
@@ -299,6 +300,9 @@ const commercialFolders = computed(() => mediaStore.folderTree.commercial_folder
 /** The commercials folder the open folder lies in (itself or a parent). */
 const commercialOf = computed(() => (current.value ? (mediaStore.folderTree.commercial ?? null) : null))
 const commercialBusy = ref(false)
+const identFolders = computed(() => mediaStore.folderTree.ident_folders ?? [])
+/** The idents folder the open folder lies in (itself or a parent). */
+const identOf = computed(() => (current.value ? (mediaStore.folderTree.ident ?? null) : null))
 
 async function setCommercial(path: string, commercial: boolean) {
     commercialBusy.value = true
@@ -310,6 +314,21 @@ async function setCommercial(path: string, commercial: boolean) {
             commercial ? t('storage.commercial.marked') : t('storage.commercial.unmarked'),
             2,
         )
+        treeVersion.value++
+        await refresh()
+    } catch (e) {
+        failed(e)
+    } finally {
+        commercialBusy.value = false
+    }
+}
+
+async function setIdentFolder(path: string, ident: boolean) {
+    commercialBusy.value = true
+
+    try {
+        await markIdentFolder(channelId.value, path, ident)
+        indexStore.msgAlert('success', ident ? t('storage.ident.marked') : t('storage.ident.unmarked'), 2)
         treeVersion.value++
         await refresh()
     } catch (e) {
@@ -904,6 +923,16 @@ const uploadAccept = computed(() =>
                     @unmark="commercialOf && setCommercial(commercialOf, false)"
                     @open="load"
                 />
+                <CommercialCard
+                    v-else-if="identOf"
+                    role="ident"
+                    :folder="current"
+                    :marked="identOf"
+                    :summary="summary"
+                    :busy="commercialBusy"
+                    @unmark="identOf && setIdentFolder(identOf, false)"
+                    @open="load"
+                />
                 <SheetCard
                     v-else-if="current && sheet"
                     :channel-id="channelId"
@@ -916,6 +945,7 @@ const uploadAccept = computed(() =>
                     @upload-nfo="uploadNfo"
                     @open-folder="load"
                     @mark-commercial="setCommercial(current, true)"
+                    @mark-ident="setIdentFolder(current, true)"
                 />
 
                 <section
@@ -1071,6 +1101,7 @@ const uploadAccept = computed(() =>
                                                 :live="liveFolders.includes(row.name)"
                                                 :lives="!current && row.name === LIVES_FOLDER"
                                                 :commercial="commercialFolders.includes(row.name)"
+                                                :ident="identFolders.includes(row.name)"
                                             />
                                         </button>
                                         <span
@@ -1223,6 +1254,17 @@ const uploadAccept = computed(() =>
                                                 {{ t('onair.commercialTag') }}
                                             </span>
                                             <span class="text-muted">{{ t('storage.commercial.notInGuide') }}</span>
+                                        </span>
+                                        <span
+                                            v-else-if="identOf && row.file && isVideo(row.file)"
+                                            class="inline-flex items-center gap-2 whitespace-nowrap"
+                                        >
+                                            <span
+                                                class="text-[11px] text-after-clip border border-after-clip/40 rounded px-1.5"
+                                            >
+                                                {{ t('onair.insertTag') }}
+                                            </span>
+                                            <span class="text-muted">{{ t('storage.ident.notInGuide') }}</span>
                                         </span>
                                         <span
                                             v-else-if="row.file && guide[row.name]?.title"
@@ -1441,6 +1483,7 @@ const uploadAccept = computed(() =>
             :path="logoMarksPath"
             :length="logoMarksLength"
             :initial-kind="logoMarksKind"
+            :ident-folder="identOf"
             @close="logoMarksPath = null"
             @saved="refresh"
         />

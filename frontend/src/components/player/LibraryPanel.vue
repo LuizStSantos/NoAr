@@ -35,6 +35,7 @@ interface BrowseResult {
     movie_folders?: string[]
     live_folders?: string[]
     commercial_folders?: string[]
+    ident_folders?: string[]
     files: LibraryEntry[]
 }
 
@@ -55,6 +56,7 @@ const sheetFolders = ref<string[]>([])
 const movieFolders = ref<string[]>([])
 const liveFolders = ref<string[]>([])
 const commercialFolders = ref<string[]>([])
+const identFolders = ref<string[]>([])
 const creating = ref(false)
 const newFolder = ref('')
 const files = ref<LibraryEntry[]>([])
@@ -115,6 +117,7 @@ async function open(path: string) {
         movieFolders.value = data.movie_folders ?? []
         liveFolders.value = data.live_folders ?? []
         commercialFolders.value = data.commercial_folders ?? []
+        identFolders.value = data.ident_folders ?? []
         files.value = data.files ?? []
         search.value = ''
     } catch (err) {
@@ -278,6 +281,12 @@ watch(i, () => open(''))
                         class="text-[11px] text-after-clip border border-after-clip/50 rounded-md px-1.5 leading-4"
                     >
                         {{ t('storage.commercial.badge') }}
+                    </span>
+                    <span
+                        v-else-if="identFolders.includes(folder)"
+                        class="text-[11px] text-after-clip border border-after-clip/40 rounded-md px-1.5 leading-4"
+                    >
+                        {{ t('storage.ident.badge') }}
                     </span>
                     <span
                         v-else-if="liveFolders.includes(folder)"

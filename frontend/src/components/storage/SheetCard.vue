@@ -19,6 +19,7 @@ const emit = defineEmits<{
     uploadNfo: [file: File]
     openFolder: [path: string]
     markCommercial: []
+    markIdent: []
 }>()
 
 const { t } = useI18n()
@@ -190,6 +191,9 @@ function picked(event: Event, done: (file: File) => void) {
                 </button>
                 <button type="button" class="btn-quiet border-after-clip/50" @click="emit('markCommercial')">
                     <i class="bi bi-megaphone text-after-clip" aria-hidden="true" />{{ t('storage.commercial.mark') }}
+                </button>
+                <button type="button" class="btn-quiet border-after-clip/40" @click="emit('markIdent')">
+                    <i class="bi bi-stars text-after-clip" aria-hidden="true" />{{ t('storage.ident.mark') }}
                 </button>
             </div>
         </div>

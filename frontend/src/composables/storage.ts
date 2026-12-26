@@ -30,6 +30,8 @@ export interface FolderListing {
     liveFolders: string[]
     /** Subfolders marked as commercials folders. */
     commercialFolders: string[]
+    /** Subfolders marked as idents folders. */
+    identFolders: string[]
 }
 
 /** The subfolders of a storage folder, for the folder tree. */
@@ -40,6 +42,7 @@ export async function listFolders(channelId: number, path: string): Promise<Fold
         movie_folders?: string[]
         live_folders?: string[]
         commercial_folders?: string[]
+        ident_folders?: string[]
     }>(`/api/file/${channelId}/browse`, {
         method: 'POST',
         headers: JSON_HEADERS,
@@ -52,6 +55,7 @@ export async function listFolders(channelId: number, path: string): Promise<Fold
         movieFolders: data.movie_folders ?? [],
         liveFolders: data.live_folders ?? [],
         commercialFolders: data.commercial_folders ?? [],
+        identFolders: data.ident_folders ?? [],
     }
 }
 
@@ -263,6 +267,15 @@ export async function markCommercial(channelId: number, path: string, commercial
         method: 'PUT',
         headers: JSON_HEADERS,
         body: JSON.stringify({ path, commercial }),
+    })
+}
+
+/** Mark a storage folder as an idents folder, or take the mark away. */
+export async function markIdentFolder(channelId: number, path: string, ident: boolean): Promise<void> {
+    await authFetch(`/api/file/${channelId}/ident`, {
+        method: 'PUT',
+        headers: JSON_HEADERS,
+        body: JSON.stringify({ path, ident }),
     })
 }
 

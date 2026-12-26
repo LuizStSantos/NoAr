@@ -304,18 +304,31 @@ struct RunClip {
 
 /// Which clips are inserts: clips their sheet marks as an ident or promo,
 /// after a programme with another key. Breaks do not start or end a
-/// programme; a marked clip with no programme before it stands alone.
+/// programme. Marked clips with no programme before them, such as the
+/// ident that opens the day, join the first programme after them; with no
+/// programme after them either, they stand alone.
 fn insert_runs(clips: &[RunClip]) -> Vec<bool> {
+    // Whether a programme of its own, a clip neither a break nor marked,
+    // comes after each clip.
+    let mut programme_after = vec![false; clips.len()];
+    let mut seen = false;
+
+    for (index, clip) in clips.iter().enumerate().rev() {
+        programme_after[index] = seen;
+        seen |= !clip.is_break && !clip.insert;
+    }
+
     let mut programme: Option<&str> = None;
 
     clips
         .iter()
-        .map(|clip| {
+        .zip(programme_after)
+        .map(|(clip, programme_after)| {
             if clip.is_break {
                 return false;
             }
 
-            let is_insert = clip.insert && programme.is_some_and(|key| key != clip.key);
+            let is_insert = clip.insert && programme.map_or(programme_after, |key| key != clip.key);
 
             if !is_insert {
                 programme = Some(&clip.key);
@@ -519,13 +532,81 @@ async fn group_programmes(config: &PlayoutConfig, slots: Vec<Slot>) -> Vec<Progr
         })
         .collect();
     let inserts = insert_runs(&runs);
+    // Breaks and inserts with no programme just before them, such as the
+    // ident that opens the day: they wait for the programme right after them.
+    let mut lead: Vec<GuideEntry> = vec![];
 
     for ((slot, entry), insert) in entries.into_iter().zip(inserts) {
         // Breaks and inserts extend the programme they interrupt.
         let extends = entry.is_none() || insert;
 
-        if extends
-            && let Some(previous) = programmes.last_mut()
+        if extends {
+            match (lead.last(), programmes.last_mut()) {
+                (None, Some(previous)) if is_contiguous(previous.stop, slot.start) => {
+                    previous.stop = slot.stop;
+                }
+                (Some((last, _)), _) if !is_contiguous(last.stop, slot.start) => {
+                    place_alone(&mut programmes, std::mem::take(&mut lead));
+                    lead.push((slot, entry));
+                }
+                _ => lead.push((slot, entry)),
+            }
+
+            continue;
+        }
+
+        let Some((clip, playlist_title)) = entry else {
+            continue;
+        };
+        let lead_start = match lead.first() {
+            Some((first, _))
+                if lead
+                    .last()
+                    .is_some_and(|(last, _)| is_contiguous(last.stop, slot.start)) =>
+            {
+                Some(first.start)
+            }
+            _ => None,
+        };
+
+        if lead_start.is_some() {
+            lead.clear();
+        } else {
+            place_alone(&mut programmes, std::mem::take(&mut lead));
+
+            if let Some(previous) = programmes.last_mut()
+                && is_contiguous(previous.stop, slot.start)
+                && previous.is_same_programme(&clip, &playlist_title)
+            {
+                previous.stop = slot.stop;
+                continue;
+            }
+        }
+
+        programmes.push(Programme {
+            start: lead_start.unwrap_or(slot.start),
+            stop: slot.stop,
+            source: slot.source,
+            playlist_title,
+            clip,
+            scheduled: slot.scheduled,
+        });
+    }
+
+    place_alone(&mut programmes, lead);
+
+    programmes
+}
+
+/// A slot of the guide and, unless it is a break, what it plays.
+type GuideEntry = (Slot, Option<(ClipMetadata, Option<String>)>);
+
+/// Breaks and inserts that found no programme after them, the way they air
+/// with none before them either: the first insert is a programme of its own
+/// and what follows it extends it; breaks before it are left out.
+fn place_alone(programmes: &mut Vec<Programme>, entries: Vec<GuideEntry>) {
+    for (slot, entry) in entries {
+        if let Some(previous) = programmes.last_mut()
             && is_contiguous(previous.stop, slot.start)
         {
             previous.stop = slot.stop;
@@ -536,14 +617,6 @@ async fn group_programmes(config: &PlayoutConfig, slots: Vec<Slot>) -> Vec<Progr
             continue;
         };
 
-        if let Some(previous) = programmes.last_mut()
-            && is_contiguous(previous.stop, slot.start)
-            && previous.is_same_programme(&clip, &playlist_title)
-        {
-            previous.stop = slot.stop;
-            continue;
-        }
-
         programmes.push(Programme {
             start: slot.start,
             stop: slot.stop,
@@ -553,8 +626,6 @@ async fn group_programmes(config: &PlayoutConfig, slots: Vec<Slot>) -> Vec<Progr
             scheduled: slot.scheduled,
         });
     }
-
-    programmes
 }
 
 fn is_contiguous(previous_stop: NaiveDateTime, next_start: NaiveDateTime) -> bool {

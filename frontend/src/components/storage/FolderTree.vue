@@ -22,13 +22,15 @@ const props = withDefaults(
         live?: boolean
         /** The folder is a commercials folder. */
         commercial?: boolean
+        /** The folder is an idents folder. */
+        ident?: boolean
         /** Storage path of the folder shown in the page. */
         current: string
         /** Bumped by the page after changes, so open folders reload. */
         version?: number
         depth?: number
     }>(),
-    { hasSheet: false, movie: false, live: false, commercial: false, version: 0, depth: 0 },
+    { hasSheet: false, movie: false, live: false, commercial: false, ident: false, version: 0, depth: 0 },
 )
 
 const emit = defineEmits<{
@@ -46,6 +48,7 @@ const sheetFolders = ref<string[]>([])
 const movieFolders = ref<string[]>([])
 const liveFolders = ref<string[]>([])
 const commercialFolders = ref<string[]>([])
+const identFolders = ref<string[]>([])
 const dragOver = ref(false)
 /** The version this folder last loaded at; passed down so subfolders reload
  * after it, and a removed subfolder disappears instead of reloading. */
@@ -68,6 +71,7 @@ async function load() {
         movieFolders.value = listing.movieFolders
         liveFolders.value = listing.liveFolders
         commercialFolders.value = listing.commercialFolders
+        identFolders.value = listing.identFolders
         loaded.value = true
         loadedVersion.value = props.version
     } catch {
@@ -161,6 +165,7 @@ function onDrop(event: DragEvent) {
                     :live="live"
                     :lives="path === LIVES_FOLDER"
                     :commercial="commercial"
+                    :ident="ident"
                 />
             </button>
         </div>
@@ -175,6 +180,7 @@ function onDrop(event: DragEvent) {
                 :movie="movieFolders.includes(folder)"
                 :live="liveFolders.includes(folder)"
                 :commercial="commercialFolders.includes(folder)"
+                :ident="identFolders.includes(folder)"
                 :current="current"
                 :version="loadedVersion"
                 :depth="depth + 1"

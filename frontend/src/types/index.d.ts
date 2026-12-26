@@ -277,6 +277,10 @@ declare global {
         commercial_folders?: string[]
         /** The commercials folder the browsed folder lies in (itself or a parent). */
         commercial?: string | null
+        /** Subfolders marked as idents folders. */
+        ident_folders?: string[]
+        /** The idents folder the browsed folder lies in (itself or a parent). */
+        ident?: string | null
         files: FileObject[]
     }
 

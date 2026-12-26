@@ -1,4 +1,4 @@
-**Commercials folders**
+**Commercials and idents folders**
 ================
 
 Mark a folder as a commercials folder and everything in it, subfolders
@@ -57,10 +57,30 @@ its card removes the mark.
 The mark is the hidden file `.comercial` inside the folder, so it stays when the
 folder is renamed or moved. The storage root itself cannot be marked.
 
+## Idents folders
+
+An idents folder keeps its clips out of the guide like a commercials folder,
+but nothing else changes on air. Every video in it and its subfolders is an
+ident or promo, as if its marks had **Ident or promo** ticked:
+
+- it is not listed in the [XMLTV guide](xmltv.md): its time goes to the
+  programme before it, or to the one after it when it opens the day;
+- the logo stays on air;
+- it never sends an SCTE-35 break, and it is not an ad in the playlist.
+
+In **Storage**, open the folder and choose **Mark as an idents folder**. The
+folder gets an "idents" tag in the folder tree and in the Player's library,
+and the switch on its card removes the mark. The mark is the hidden file
+`.vinheta` inside the folder. The storage root itself cannot be marked.
+
+To leave one video out of the guide without moving it, tick **Ident or
+promo** in its marks instead.
+
 ## API
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
 | `PUT` | `/api/file/{id}/commercial` | Mark or unmark a folder: `{"path": "Breaks", "commercial": true}` |
-| `POST` | `/api/file/{id}/browse` | Lists `commercial_folders` among the subfolders, and `commercial`, the commercials folder the browsed folder lies in |
-| `POST` | `/api/playlist/{id}/programs` | Tells, per clip, whether it is a `commercial` |
+| `PUT` | `/api/file/{id}/ident` | Mark or unmark an idents folder: `{"path": "Vinhetas", "ident": true}` |
+| `POST` | `/api/file/{id}/browse` | Lists `commercial_folders` and `ident_folders` among the subfolders, and `commercial` and `ident`, the marked folders the browsed folder lies in |
+| `POST` | `/api/playlist/{id}/programs` | Tells, per clip, whether it is a `commercial` or an `insert` (ident or promo) |

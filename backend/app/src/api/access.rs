@@ -71,6 +71,7 @@ pub fn required_areas(method: &Method, path: &str) -> &'static [Area] {
         | "/file/{id}/upload"
         | "/file/{id}/sheet"
         | "/file/{id}/commercial"
+        | "/file/{id}/ident"
         | "/file/{id}/artwork"
         | "/file/{id}/artwork/remove"
         | "/file/{id}/photo"

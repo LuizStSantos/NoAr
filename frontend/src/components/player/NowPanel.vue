@@ -6,6 +6,7 @@ import BreakStrip from '@/components/player/BreakStrip.vue'
 import { useOnAir } from '@/composables/onAir'
 import { useAudioMeter } from '@/composables/audioMeter'
 import { clockShort, lengthLabel } from '@/composables/player'
+import { type ProgramPart, partAt, partName as namePart, useProgramParts } from '@/composables/programParts'
 import { fileStem, formatLength, splitDateTime } from '@/composables/schedule'
 import { useAuth } from '@/stores/auth'
 import { useConfig } from '@/stores/config'
@@ -61,6 +62,31 @@ const dateLabel = computed(() => {
 })
 
 const progress = computed(() => (clipLength.value > 0 ? (clipPosition.value / clipLength.value) * 100 : 0))
+
+/** An assembled program on air: its blocks and breaks on the bar, and the one airing. */
+const { parts } = useProgramParts(computed(() => playlistStore.playlist[onAirIndex.value]?.source))
+const partIndex = computed(() => partAt(parts.value, clipPosition.value))
+const currentPart = computed(() => parts.value[partIndex.value])
+const nextPart = computed(() => parts.value[partIndex.value + 1])
+const partRemaining = computed(() =>
+    currentPart.value ? Math.max(0, currentPart.value.start + currentPart.value.length - clipPosition.value) : 0,
+)
+
+function partName(part: ProgramPart): string {
+    return namePart(t, parts.value, part)
+}
+
+function partFilled(part: ProgramPart): number {
+    if (part.length <= 0) {
+        return clipPosition.value >= part.start ? 100 : 0
+    }
+
+    return Math.min(100, Math.max(0, ((clipPosition.value - part.start) / part.length) * 100))
+}
+
+const PART_TRACK = { block: 'bg-base-300', break: 'bg-after-clip/25', live: 'bg-live/25' }
+const PART_FILL = { block: 'bg-accent', break: 'bg-after-clip', live: 'bg-live' }
+const PART_TEXT = { block: 'text-accent-text', break: 'text-after-clip', live: 'text-live' }
 
 const nextIn = computed(() => (nextGroup.value ? Math.max(0, nextGroup.value.start - listNow.value) : 0))
 
@@ -241,7 +267,41 @@ async function backToProgramme() {
                         −{{ lengthLabel(clipRemaining) }}
                     </span>
                 </div>
-                <div class="h-2 rounded bg-base-300 overflow-hidden">
+                <div
+                    v-if="currentPart"
+                    class="flex flex-wrap justify-between items-baseline gap-x-3 gap-y-0.5 text-[13px]"
+                >
+                    <span class="font-medium" :class="PART_TEXT[currentPart.kind]">
+                        {{ partName(currentPart) }}
+                        <span class="font-mono text-muted tabular">−{{ lengthLabel(partRemaining) }}</span>
+                    </span>
+                    <span v-if="nextPart" class="text-muted text-xs">
+                        {{ t('onair.part.next', { part: partName(nextPart) }) }}
+                    </span>
+                </div>
+                <!-- A program's blocks and breaks side by side, each as long as it airs. -->
+                <div
+                    v-if="parts.length"
+                    class="h-2 flex gap-px rounded overflow-hidden"
+                    role="img"
+                    :aria-label="parts.map(partName).join(', ')"
+                >
+                    <div
+                        v-for="(part, index) in parts"
+                        :key="index"
+                        class="h-full min-w-[3px] basis-0"
+                        :class="PART_TRACK[part.kind]"
+                        :style="{ flexGrow: Math.max(part.length, 1) }"
+                        :title="`${partName(part)} · ${lengthLabel(part.length)}`"
+                    >
+                        <div
+                            class="h-full transition-[width] duration-1000 ease-linear"
+                            :class="PART_FILL[part.kind]"
+                            :style="{ width: `${partFilled(part)}%` }"
+                        />
+                    </div>
+                </div>
+                <div v-else class="h-2 rounded bg-base-300 overflow-hidden">
                     <div
                         class="h-full bg-accent transition-[width] duration-1000 ease-linear"
                         :style="{ width: `${progress}%` }"

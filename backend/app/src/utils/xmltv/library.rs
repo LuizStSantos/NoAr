@@ -28,6 +28,7 @@ use path_clean::PathClean;
 use tokio::fs;
 
 use super::nfo::{Credit, Nfo, NfoKind, decode_nfo_bytes, parse_nfo};
+use crate::utils::commercial::IdentFolders;
 
 /// Image types that can be used as artwork and served by the XMLTV image route.
 pub const IMAGE_EXTENSIONS: [&str; 5] = ["jpg", "jpeg", "png", "webp", "gif"];
@@ -88,7 +89,8 @@ pub struct ClipMetadata {
     /// The people of the program and of the clip, each once, in the order
     /// of the XMLTV DTD.
     pub credits: Vec<GuideCredit>,
-    /// The clip's marks (`<name>.marks.json`) make it an ident or promo.
+    /// The clip's marks (`<name>.marks.json`), or an idents folder it lies
+    /// in, make it an ident or promo.
     pub insert: bool,
 }
 
@@ -262,6 +264,7 @@ pub struct NfoLibrary {
     storage: PathBuf,
     listings: HashMap<PathBuf, Arc<Listing>>,
     nfos: HashMap<PathBuf, Option<Arc<Nfo>>>,
+    idents: IdentFolders,
 }
 
 impl NfoLibrary {
@@ -270,6 +273,7 @@ impl NfoLibrary {
             storage: storage.clean(),
             listings: HashMap::new(),
             nfos: HashMap::new(),
+            idents: IdentFolders::new(storage),
         }
     }
 
@@ -296,7 +300,8 @@ impl NfoLibrary {
         };
         let program = self.program_nfo(&dir).await;
         let mut metadata = ClipMetadata::bare(clip.clone());
-        metadata.insert = crate::utils::logo_marks::read_marks(&clip).await.insert;
+        metadata.insert = crate::utils::logo_marks::read_marks(&clip).await.insert
+            || self.idents.contains(&clip.to_string_lossy());
 
         match program {
             Some(program) => {
