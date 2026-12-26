@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 
-/** What a folder is for: commercials, a live, or a series or film with a sheet. */
+/** What a folder is for: commercials, idents, a live, or a series or film with a sheet. */
 withDefaults(
     defineProps<{
         hasSheet?: boolean
@@ -11,8 +11,9 @@ withDefaults(
         /** The folder that holds the lives, one subfolder each. */
         lives?: boolean
         commercial?: boolean
+        ident?: boolean
     }>(),
-    { hasSheet: false, movie: false, live: false, lives: false, commercial: false },
+    { hasSheet: false, movie: false, live: false, lives: false, commercial: false, ident: false },
 )
 
 const { t } = useI18n()
@@ -25,6 +26,13 @@ const { t } = useI18n()
         :title="t('storage.commercial.badgeHint')"
     >
         {{ t('storage.commercial.badge') }}
+    </span>
+    <span
+        v-else-if="ident"
+        class="text-[11px] text-after-clip border border-after-clip/40 rounded-md px-1.5 leading-4"
+        :title="t('storage.ident.badgeHint')"
+    >
+        {{ t('storage.ident.badge') }}
     </span>
     <span
         v-else-if="live || lives"

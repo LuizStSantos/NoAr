@@ -36,6 +36,13 @@ pub struct PathObject {
     /// relative to the storage.
     #[serde(default)]
     commercial: Option<String>,
+    /// Subfolders marked as idents folders.
+    #[serde(default)]
+    ident_folders: Option<Vec<String>>,
+    /// The idents folder the browsed folder lies in (itself or a parent),
+    /// relative to the storage.
+    #[serde(default)]
+    ident: Option<String>,
     files: Option<Vec<VideoFile>>,
     #[serde(default)]
     pub folders_only: bool,
@@ -58,6 +65,8 @@ impl PathObject {
             live_folders: Some(vec![]),
             commercial_folders: Some(vec![]),
             commercial: None,
+            ident_folders: Some(vec![]),
+            ident: None,
             files: Some(vec![]),
             folders_only: false,
             all_files: false,

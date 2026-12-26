@@ -30,7 +30,7 @@ use crate::file::{
 };
 use crate::player::utils::{Media, file_extension, include_file_extension, probe_media};
 use crate::utils::{
-    commercial::{COMMERCIAL_MARKER, CommercialFolders},
+    commercial::{COMMERCIAL_MARKER, CommercialFolders, IDENT_MARKER, IdentFolders},
     config::PlayoutConfig,
     errors::ServiceError,
     logo_marks::{self, read_marks},
@@ -245,6 +245,7 @@ impl LocalStorage {
         let mut movie_folders = vec![];
         let mut live_folders = vec![];
         let mut commercial_folders = vec![];
+        let mut ident_folders = vec![];
 
         for folder in &folders {
             match program_sheet_kind(&path.join(folder)).await {
@@ -266,11 +267,27 @@ impl LocalStorage {
             {
                 commercial_folders.push(folder.clone());
             }
+
+            if fs::try_exists(path.join(folder).join(IDENT_MARKER))
+                .await
+                .unwrap_or(false)
+            {
+                ident_folders.push(folder.clone());
+            }
         }
 
         let root = self.root.read().await.clone();
         let commercial = CommercialFolders::new(&root)
             .folder_of(&path.join(COMMERCIAL_MARKER).to_string_lossy())
+            .and_then(|folder| {
+                folder
+                    .strip_prefix(&root)
+                    .ok()
+                    .map(|relative| relative.to_string_lossy().to_string())
+            });
+
+        let ident = IdentFolders::new(&root)
+            .folder_of(&path.join(IDENT_MARKER).to_string_lossy())
             .and_then(|folder| {
                 folder
                     .strip_prefix(&root)
@@ -284,6 +301,8 @@ impl LocalStorage {
         obj.live_folders = Some(live_folders);
         obj.commercial_folders = Some(commercial_folders);
         obj.commercial = commercial;
+        obj.ident_folders = Some(ident_folders);
+        obj.ident = ident;
         obj.files = Some(media_files);
 
         Ok(obj)

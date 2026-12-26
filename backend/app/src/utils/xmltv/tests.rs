@@ -592,11 +592,12 @@ async fn clips_marked_as_idents_are_inserts_of_the_programme() {
     .await;
     let inserts: Vec<bool> = programmes.iter().map(|p| p.insert).collect();
 
-    // Nothing before the first ident to extend; short clips that are not
-    // marked are programmes of their own, whatever their length.
+    // The first ident, with nothing before it, joins the news after it;
+    // short clips that are not marked are programmes of their own, whatever
+    // their length.
     assert_eq!(
         inserts,
-        [false, false, true, true, false, false, true, false, false]
+        [true, false, true, true, false, false, true, false, false]
     );
     assert_eq!(programmes[8].title, "tuca");
 }
@@ -628,8 +629,17 @@ fn insert_runs_follow_the_marks_and_skip_breaks() {
             clip("ident", true, false),
             clip("song", false, false),
         ]),
-        [false, false, false, false],
-        "a marked clip with nothing before it, or after itself, stands alone"
+        [true, false, true, false],
+        "marked clips with nothing before them join the programme after them"
+    );
+    assert_eq!(
+        insert_runs(&[
+            clip("ident", true, false),
+            clip("", false, true),
+            clip("ident", true, false),
+        ]),
+        [false, false, false],
+        "marked clips with no programme before or after them stand alone"
     );
 }
 
@@ -687,5 +697,60 @@ async fn guide_folds_marked_idents_into_the_programme_they_interrupt() {
     // second one before the film.
     assert!(xml.contains(&format!(
         "<programme start=\"{day}000000 -0300\" stop=\"{day}002010 -0300\""
+    )));
+}
+
+#[tokio::test]
+async fn guide_starts_the_first_programme_with_the_ident_that_opens_the_day() {
+    let storage = TempDir::new();
+    let playlists = TempDir::new();
+    let timezone = Tz::America__Sao_Paulo;
+    let today = time_now(&Some(timezone)).date_naive();
+
+    storage.file(
+        "Jornal/tvshow.nfo",
+        "<tvshow><title>Jornal</title></tvshow>",
+    );
+    let block = storage.file("Jornal/bloco1.mp4", "");
+    let ident = storage.file("00-assets/vinheta.mp4", "");
+    storage.file("00-assets/vinheta.marks.json", r#"{"insert": true}"#);
+    let film = storage.file("Filmes/longa.mp4", "");
+    let playlist = serde_json::json!({
+        "date": today.format("%Y-%m-%d").to_string(),
+        "program": [
+            clip(&ident, 57.0),
+            clip(&block, 3543.0),
+            clip(&ident, 10.0),
+            clip(&film, 5400.0),
+        ]
+    });
+    playlists.file(
+        &today.format("%Y/%m/%Y-%m-%d.json").to_string(),
+        &playlist.to_string(),
+    );
+
+    let mut config = PlayoutConfig::default();
+    config.channel.storage = storage.0.clone();
+    config.channel.playlists = playlists.0.clone();
+    config.channel.timezone = Some(timezone);
+    config.playlist.start_sec = Some(0.0);
+    let channel = XmltvChannel {
+        id: "canal".to_string(),
+        name: "Canal".to_string(),
+    };
+    let options = XmltvOptions {
+        days: 1,
+        lang: None,
+        image_base_url: String::new(),
+    };
+
+    let xml = build_xmltv(&config, &channel, &[], &options).await.unwrap();
+    let day = today.format("%Y%m%d").to_string();
+
+    // The opening ident is not a programme: the news starts with it and runs
+    // until the film, the second ident included.
+    assert_eq!(texts_of(&xml, "title"), ["Jornal", "longa"]);
+    assert!(xml.contains(&format!(
+        "<programme start=\"{day}000000 -0300\" stop=\"{day}010010 -0300\""
     )));
 }

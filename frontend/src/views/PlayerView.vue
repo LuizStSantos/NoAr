@@ -12,6 +12,7 @@ import NowPanel from '@/components/player/NowPanel.vue'
 import PlaylistGenerator from '@/components/player/PlaylistGenerator.vue'
 import PlaylistLocked from '@/components/player/PlaylistLocked.vue'
 import PlaylistPanel from '@/components/player/PlaylistPanel.vue'
+import ProgramPreview from '@/components/player/ProgramPreview.vue'
 import TransportBar from '@/components/player/TransportBar.vue'
 import GenericModal from '@/components/utils/GenericModal.vue'
 import VideoPlayer from '@/components/utils/VideoPlayer.vue'
@@ -39,7 +40,13 @@ const playlistPanel = ref<InstanceType<typeof PlaylistPanel>>()
 const showGenerator = ref(false)
 /** A program folder being added, from the library (+) or dropped at an index. */
 const program = ref<{ folder: string; dropIndex: number | null } | null>(null)
-const preview = ref<{ name: string; url: string; options: Record<string, unknown> | null } | null>(null)
+const preview = ref<{
+    name: string
+    url: string
+    options: Record<string, unknown> | null
+    /** An assembled program, watched clip by clip. */
+    program?: string
+} | null>(null)
 
 let statusTimer: ReturnType<typeof setInterval> | undefined
 let dayTimer: ReturnType<typeof setInterval> | undefined
@@ -123,6 +130,12 @@ function accessPath(source: string): string {
 async function openPreview(source: string) {
     const name = fileName(source)
     let url = source
+
+    if (/\.program$/i.test(source)) {
+        preview.value = { name, url: '', options: null, program: source }
+
+        return
+    }
 
     if (!isRemoteSource(source)) {
         try {
@@ -233,7 +246,12 @@ async function openPreview(source: string) {
             hide-buttons
             :modal-action="() => (preview = null)"
         >
-            <div v-if="preview" class="w-5xl max-w-full aspect-video bg-black rounded-field overflow-hidden">
+            <ProgramPreview
+                v-if="preview?.program"
+                :channel-id="configStore.channels[configStore.i]?.id"
+                :source="preview.program"
+            />
+            <div v-else-if="preview" class="w-5xl max-w-full aspect-video bg-black rounded-field overflow-hidden">
                 <VideoPlayer v-if="preview.options" reference="previewPlayer" :options="preview.options" />
                 <img v-else :src="preview.url" class="w-full h-full object-contain" :alt="preview.name" />
             </div>

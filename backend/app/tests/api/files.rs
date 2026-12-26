@@ -464,6 +464,103 @@ async fn a_folder_marked_as_commercials_makes_its_clips_breaks() {
 
 #[tokio::test]
 #[serial]
+async fn a_folder_marked_as_idents_keeps_its_clips_out_of_the_guide_without_breaks() {
+    let fixture = security_fixture().await;
+    let storage = fixture.root.join("storage");
+    tokio::fs::create_dir_all(storage.join("Vinhetas/Dia"))
+        .await
+        .unwrap();
+    tokio::fs::create_dir_all(storage.join("Jornal"))
+        .await
+        .unwrap();
+    tokio::fs::write(storage.join("Vinhetas/Dia/pass01.mp4"), b"")
+        .await
+        .unwrap();
+    tokio::fs::write(storage.join("Jornal/bloco1.mp4"), b"")
+        .await
+        .unwrap();
+    let token = access_token(&fixture.state, 1).await;
+    let call = |method: &'static str, uri: &'static str, body: serde_json::Value| {
+        let app = fixture.app.clone();
+        let token = token.clone();
+
+        async move {
+            let response = app
+                .oneshot(json_request(method, uri, Some(&token), body))
+                .await
+                .unwrap();
+            let status = response.status();
+            let bytes = to_bytes(response.into_body(), 1 << 20).await.unwrap();
+
+            (
+                status,
+                serde_json::from_slice::<serde_json::Value>(&bytes).unwrap_or_default(),
+            )
+        }
+    };
+
+    let (status, _) = call(
+        "PUT",
+        "/api/file/1/ident",
+        json!({"path": "Vinhetas", "ident": true}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+    assert!(storage.join("Vinhetas/.vinheta").is_file());
+
+    let (_, root) = call(
+        "POST",
+        "/api/file/1/browse",
+        json!({"source": "/", "folders_only": true}),
+    )
+    .await;
+    assert_eq!(root["ident_folders"], json!(["Vinhetas"]));
+    assert_eq!(root["commercial_folders"], json!([]));
+
+    let (_, day) = call(
+        "POST",
+        "/api/file/1/browse",
+        json!({"source": "/Vinhetas/Dia"}),
+    )
+    .await;
+    assert_eq!(day["ident"], "Vinhetas");
+
+    let show = storage.join("Jornal/bloco1.mp4");
+    let ident = storage.join("Vinhetas/Dia/pass01.mp4");
+    let (status, programmes) = call(
+        "POST",
+        "/api/playlist/1/programs",
+        json!([
+            {"source": show.to_string_lossy(), "ad": false, "length": 600.0},
+            {"source": ident.to_string_lossy(), "ad": false, "length": 30.0}
+        ]),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{programmes}");
+    assert_eq!(programmes[1]["insert"], true);
+    assert_eq!(programmes[1]["is_break"], false);
+    assert_eq!(programmes[1]["commercial"], false);
+
+    let (status, _) = call(
+        "PUT",
+        "/api/file/1/ident",
+        json!({"path": "Vinhetas", "ident": false}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+    assert!(!storage.join("Vinhetas/.vinheta").exists());
+
+    let (status, _) = call(
+        "PUT",
+        "/api/file/1/ident",
+        json!({"path": "../outside", "ident": true}),
+    )
+    .await;
+    assert!(status.is_client_error(), "{status}");
+}
+
+#[tokio::test]
+#[serial]
 async fn a_file_is_refused_to_a_token_from_before_its_user_changed() {
     let fixture = security_fixture().await;
     tokio::fs::write(fixture.root.join("storage/video.mp4"), b"0123456789")

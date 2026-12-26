@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "2f043497b88b58e13e396de6bf76c49e08106aacc8b9942fcdeda9a5ac2ac1d1",
+      "sha256": "6d2fd9d56b469d0d304755e286eb2833447ec1126db385d0ce055fd5e0337f8b",
       "language": "Markdown",
-      "bytes": 93336,
+      "bytes": 94738,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -1017,7 +1017,7 @@
       "symbols": []
     },
     "Cargo.toml": {
-      "sha256": "a79500c37cc86220f0b6bd7f2bdbe38e97be0e3673e45f3e7690835ddd44a2cc",
+      "sha256": "847fbb24e5bdecf6e3c364de63d0f891086b80f744f6616cddbe3a5ae4bdab82",
       "language": "TOML",
       "bytes": 1224,
       "symbols": []
@@ -1269,9 +1269,9 @@
       ]
     },
     "backend/app/src/api/access.rs": {
-      "sha256": "6f45ee7d2046109defe5572da463e3ef51f0a1be504543fb3abc45de1df99ac1",
+      "sha256": "6671349f4b43358688fd88f0aecb1e81bfd60eb26b5c2bdd50db4a5d3436c154",
       "language": "Rust",
-      "bytes": 8973,
+      "bytes": 9002,
       "symbols": [
         {
           "name": "required_areas",
@@ -1279,42 +1279,42 @@
         },
         {
           "name": "allowed",
-          "line": 89
+          "line": 90
         },
         {
           "name": "saved_account",
-          "line": 97
+          "line": 98
         },
         {
           "name": "account_guard",
-          "line": 119
+          "line": 120
         },
         {
           "name": "renew",
-          "line": 170
+          "line": 171
         },
         {
           "name": "tests",
-          "line": 179
+          "line": 180
         },
         {
           "name": "pages_that_change_the_channel_need_their_area",
-          "line": 183
+          "line": 184
         },
         {
           "name": "the_report_and_log_need_their_area_and_other_reads_do_not",
-          "line": 227
+          "line": 228
         },
         {
           "name": "every_area_by_default_and_one_matching_area_is_enough",
-          "line": 242
+          "line": 243
         }
       ]
     },
     "backend/app/src/api/activity.rs": {
-      "sha256": "40019f6c716def99da8939ef415826ab7d6e3402099dfffdec49d5dd99f06d91",
+      "sha256": "4c3cdef3a030383dbb89d50ce5b4b7e4b1e5874c9d1d53c64e91cc5181172cf5",
       "language": "Rust",
-      "bytes": 17244,
+      "bytes": 17300,
       "symbols": [
         {
           "name": "action_of",
@@ -1322,35 +1322,35 @@
         },
         {
           "name": "activity_layer",
-          "line": 165
+          "line": 166
         },
         {
           "name": "reads_body",
-          "line": 298
+          "line": 299
         },
         {
           "name": "channel_of",
-          "line": 312
+          "line": 313
         },
         {
           "name": "target_of",
-          "line": 325
+          "line": 326
         },
         {
           "name": "shorten",
-          "line": 362
+          "line": 363
         },
         {
           "name": "tests",
-          "line": 370
+          "line": 371
         },
         {
           "name": "changes_are_named_and_reads_are_not_recorded",
-          "line": 376
+          "line": 377
         },
         {
           "name": "the_channel_and_what_was_changed_come_from_the_path_and_body",
-          "line": 411
+          "line": 412
         }
       ]
     },
@@ -1628,9 +1628,9 @@
       ]
     },
     "backend/app/src/api/path.rs": {
-      "sha256": "bec7cc2615bc99c62b31a84472c6e64705e4436d1c196afcd1e804345cb1fc3d",
+      "sha256": "ec9ac37ad97b32421b4868ffc71000e7dc13ef5a28f8a1409d03102172869a05",
       "language": "Rust",
-      "bytes": 11525,
+      "bytes": 11592,
       "symbols": [
         {
           "name": "auth_routes",
@@ -1716,9 +1716,9 @@
       ]
     },
     "backend/app/src/api/routes/file.rs": {
-      "sha256": "a1e0800ce89816e48ed5729d5d357b05bb3792a7a2355ff76c957000f89247cc",
+      "sha256": "0a753e30c2488bec72fa757b1446ed300d20f4c16577e57467b9d9d34764f46d",
       "language": "Rust",
-      "bytes": 22704,
+      "bytes": 23737,
       "symbols": [
         {
           "name": "FileQuery",
@@ -1825,20 +1825,28 @@
           "line": 630
         },
         {
+          "name": "IdentFolderRequest",
+          "line": 645
+        },
+        {
+          "name": "mark_ident_folder",
+          "line": 661
+        },
+        {
           "name": "upload_artwork",
-          "line": 653
+          "line": 684
         },
         {
           "name": "upload_photo",
-          "line": 679
+          "line": 710
         },
         {
           "name": "image_field",
-          "line": 696
+          "line": 727
         },
         {
           "name": "delete_artwork",
-          "line": 719
+          "line": 750
         }
       ]
     },
@@ -4537,9 +4545,9 @@
       ]
     },
     "backend/app/src/file/local.rs": {
-      "sha256": "f18cf5f336ab81b8debeb3bc552b3d8d41ba8eecd025a97cde4c9e76632e7473",
+      "sha256": "faacf7c744c32e2513e2d46b07921c88946610118637830e00d7b40f587efa4d",
       "language": "Rust",
-      "bytes": 31126,
+      "bytes": 31804,
       "symbols": [
         {
           "name": "LocalStorage",
@@ -4563,94 +4571,94 @@
         },
         {
           "name": "mkdir",
-          "line": 292
+          "line": 311
         },
         {
           "name": "rename",
-          "line": 307
+          "line": 326
         },
         {
           "name": "remove",
-          "line": 353
+          "line": 372
         },
         {
           "name": "upload_output_file",
-          "line": 394
+          "line": 413
         },
         {
           "name": "upload_status",
-          "line": 412
+          "line": 431
         },
         {
           "name": "upload",
-          "line": 428
+          "line": 447
         },
         {
           "name": "watchman",
-          "line": 479
+          "line": 498
         },
         {
           "name": "stop_watch",
-          "line": 499
+          "line": 518
         },
         {
           "name": "fill_filler_list",
-          "line": 505
+          "line": 524
         },
         {
           "name": "copy_assets",
-          "line": 573
+          "line": 592
         },
         {
           "name": "holds_live",
-          "line": 648
+          "line": 667
         },
         {
           "name": "is_other_media_type",
-          "line": 671
+          "line": 690
         },
         {
           "name": "rename_only",
-          "line": 691
+          "line": 710
         },
         {
           "name": "copy_and_delete",
-          "line": 716
+          "line": 735
         },
         {
           "name": "tests",
-          "line": 747
+          "line": 766
         },
         {
           "name": "renames_directory_within_storage",
-          "line": 751
+          "line": 770
         },
         {
           "name": "browse_marks_the_folders_of_lives",
-          "line": 774
+          "line": 793
         },
         {
           "name": "video_and_audio_types_are_told_from_other_files",
-          "line": 806
+          "line": 825
         },
         {
           "name": "files_put_straight_into_the_folder_are_never_silently_left_out",
-          "line": 833
+          "line": 852
         },
         {
           "name": "listing",
-          "line": 853
+          "line": 872
         },
         {
           "name": "storage_creation_returns_error_instead_of_panicking",
-          "line": 883
+          "line": 902
         }
       ]
     },
     "backend/app/src/file/mod.rs": {
-      "sha256": "3e5efe946aeb53561fef7807f5ea6a6dd54ca022ea7668dbd1bb57978ec4e406",
+      "sha256": "d057ffb8d378870299063fff8607af572de2c75f0656348367f931e3d6b64590",
       "language": "Rust",
-      "bytes": 9365,
+      "bytes": 9695,
       "symbols": [
         {
           "name": "local",
@@ -4674,55 +4682,55 @@
         },
         {
           "name": "PathObject",
-          "line": 49
+          "line": 56
         },
         {
           "name": "new",
-          "line": 50
+          "line": 57
         },
         {
           "name": "MoveObject",
-          "line": 70
+          "line": 79
         },
         {
           "name": "VideoFile",
-          "line": 76
+          "line": 85
         },
         {
           "name": "default_asset_path",
-          "line": 117
+          "line": 126
         },
         {
           "name": "default_true",
-          "line": 130
+          "line": 139
         },
         {
           "name": "init_storage",
-          "line": 134
+          "line": 143
         },
         {
           "name": "norm_abs_path",
-          "line": 151
+          "line": 160
         },
         {
           "name": "ensure_path_within_root",
-          "line": 197
+          "line": 206
         },
         {
           "name": "tests",
-          "line": 216
+          "line": 225
         },
         {
           "name": "normalized_paths_preserve_virtual_roots_and_use_component_boundaries",
-          "line": 220
+          "line": 229
         },
         {
           "name": "normalized_paths_reject_parent_traversal",
-          "line": 242
+          "line": 251
         },
         {
           "name": "containment_checks_symlinks_for_existing_files_and_new_targets",
-          "line": 261
+          "line": 270
         }
       ]
     },
@@ -8691,69 +8699,117 @@
       ]
     },
     "backend/app/src/utils/commercial.rs": {
-      "sha256": "487960c6893b335f9b498d01e7bc9f6159ea11bcc55e25d92c652f17ee93584f",
+      "sha256": "e303e6af3eab9933924e8951418ea949ae6e9f31aa9231d584e38339eee4286d",
       "language": "Rust",
-      "bytes": 5282,
+      "bytes": 8755,
       "symbols": [
         {
-          "name": "CommercialFolders",
-          "line": 25
+          "name": "MarkedFolders",
+          "line": 37
         },
         {
-          "name": "CommercialFolders",
-          "line": 30
+          "name": "MarkedFolders",
+          "line": 43
         },
         {
           "name": "new",
-          "line": 31
-        },
-        {
-          "name": "contains",
-          "line": 40
+          "line": 44
         },
         {
           "name": "folder_of",
-          "line": 45
+          "line": 53
         },
         {
           "name": "marked",
-          "line": 62
+          "line": 70
         },
         {
-          "name": "is_commercial",
-          "line": 84
+          "name": "CommercialFolders",
+          "line": 92
         },
         {
-          "name": "set_commercial",
-          "line": 90
-        },
-        {
-          "name": "tests",
-          "line": 119
-        },
-        {
-          "name": "TempStorage",
-          "line": 122
-        },
-        {
-          "name": "TempStorage",
-          "line": 124
+          "name": "CommercialFolders",
+          "line": 94
         },
         {
           "name": "new",
-          "line": 125
+          "line": 95
         },
         {
-          "name": "Drop",
-          "line": 138
+          "name": "contains",
+          "line": 101
         },
         {
-          "name": "drop",
+          "name": "folder_of",
+          "line": 106
+        },
+        {
+          "name": "IdentFolders",
+          "line": 113
+        },
+        {
+          "name": "IdentFolders",
+          "line": 115
+        },
+        {
+          "name": "new",
+          "line": 116
+        },
+        {
+          "name": "contains",
+          "line": 122
+        },
+        {
+          "name": "folder_of",
+          "line": 127
+        },
+        {
+          "name": "is_commercial",
+          "line": 133
+        },
+        {
+          "name": "set_marker",
           "line": 139
         },
         {
+          "name": "set_commercial",
+          "line": 172
+        },
+        {
+          "name": "set_ident_folder",
+          "line": 190
+        },
+        {
+          "name": "tests",
+          "line": 207
+        },
+        {
+          "name": "TempStorage",
+          "line": 210
+        },
+        {
+          "name": "TempStorage",
+          "line": 212
+        },
+        {
+          "name": "new",
+          "line": 213
+        },
+        {
+          "name": "Drop",
+          "line": 226
+        },
+        {
+          "name": "drop",
+          "line": 227
+        },
+        {
           "name": "clips_in_a_marked_folder_and_its_subfolders_are_commercials",
-          "line": 145
+          "line": 233
+        },
+        {
+          "name": "clips_in_an_idents_folder_and_its_subfolders_are_idents",
+          "line": 265
         }
       ]
     },
@@ -12216,180 +12272,180 @@
       ]
     },
     "backend/app/src/utils/xmltv/library.rs": {
-      "sha256": "1a4d42ae2e67de269a562e195be00e337f0b2809763dde20114a3fa716bc9db0",
+      "sha256": "c84853bfc79d31edad011623f34ef892a6cfcf0a22fce73688de87d445ebc849",
       "language": "Rust",
-      "bytes": 22996,
+      "bytes": 23216,
       "symbols": [
         {
           "name": "Image",
-          "line": 55
+          "line": 56
         },
         {
           "name": "Artwork",
-          "line": 63
+          "line": 64
         },
         {
           "name": "GuideCredit",
-          "line": 72
+          "line": 73
         },
         {
           "name": "ClipMetadata",
-          "line": 79
+          "line": 80
         },
         {
           "name": "ClipMetadata",
-          "line": 95
+          "line": 97
         },
         {
           "name": "bare",
-          "line": 96
+          "line": 98
         },
         {
           "name": "Listing",
-          "line": 111
+          "line": 113
         },
         {
           "name": "Listing",
-          "line": 116
-        },
-        {
-          "name": "names",
           "line": 118
         },
         {
+          "name": "names",
+          "line": 120
+        },
+        {
           "name": "find",
-          "line": 122
+          "line": 124
         },
         {
           "name": "find_image",
-          "line": 126
+          "line": 128
         },
         {
           "name": "find_any_image",
-          "line": 132
+          "line": 134
         },
         {
           "name": "program_nfo",
-          "line": 138
+          "line": 140
         },
         {
           "name": "read_listing",
-          "line": 171
+          "line": 173
         },
         {
           "name": "program_title",
-          "line": 189
+          "line": 191
         },
         {
           "name": "photo_stem",
-          "line": 199
+          "line": 201
         },
         {
           "name": "photo_key",
-          "line": 215
+          "line": 217
         },
         {
           "name": "photo_index",
-          "line": 221
+          "line": 223
         },
         {
           "name": "has_image_extension",
-          "line": 243
+          "line": 245
         },
         {
           "name": "ProgramNfo",
-          "line": 253
+          "line": 255
         },
         {
           "name": "NfoLibrary",
-          "line": 261
+          "line": 263
         },
         {
           "name": "NfoLibrary",
-          "line": 267
+          "line": 270
         },
         {
           "name": "new",
-          "line": 268
+          "line": 271
         },
         {
           "name": "lookup",
-          "line": 276
+          "line": 280
         },
         {
           "name": "storage_path",
-          "line": 392
+          "line": 397
         },
         {
           "name": "program_nfo",
-          "line": 407
+          "line": 412
         },
         {
           "name": "listing",
-          "line": 429
+          "line": 434
         },
         {
           "name": "nfo",
-          "line": 440
+          "line": 445
         },
         {
           "name": "guide_credits",
-          "line": 461
+          "line": 466
         },
         {
           "name": "resolve_thumb",
-          "line": 501
+          "line": 506
         },
         {
           "name": "tests",
-          "line": 519
-        },
-        {
-          "name": "TempStorage",
-          "line": 522
-        },
-        {
-          "name": "TempStorage",
           "line": 524
         },
         {
+          "name": "TempStorage",
+          "line": 527
+        },
+        {
+          "name": "TempStorage",
+          "line": 529
+        },
+        {
           "name": "new",
-          "line": 525
+          "line": 530
         },
         {
           "name": "file",
-          "line": 532
+          "line": 537
         },
         {
           "name": "Drop",
-          "line": 541
+          "line": 546
         },
         {
           "name": "drop",
-          "line": 542
+          "line": 547
         },
         {
           "name": "program_folder_nfo_applies_to_clips_in_season_subfolders",
-          "line": 548
+          "line": 553
         },
         {
           "name": "clip_nfo_becomes_the_program_without_a_program_folder",
-          "line": 598
+          "line": 603
         },
         {
           "name": "ignores_remote_sources_files_outside_storage_and_unsafe_thumbs",
-          "line": 630
+          "line": 635
         },
         {
           "name": "program_nfo_prefers_known_names_and_skips_clip_nfos",
-          "line": 650
+          "line": 655
         }
       ]
     },
     "backend/app/src/utils/xmltv/mod.rs": {
-      "sha256": "8050ac4991c2555f2744d524e7561e3fabfa8ead08135fbccc2434a8c373221c",
+      "sha256": "feb70577cb8be8f39e92c4416a98fb0624ede0a371a8beeacf69ea71561999fa",
       "language": "Rust",
-      "bytes": 24907,
+      "bytes": 27503,
       "symbols": [
         {
           "name": "document",
@@ -12469,71 +12525,79 @@
         },
         {
           "name": "insert_runs",
-          "line": 308
+          "line": 310
         },
         {
           "name": "programme_key",
-          "line": 330
+          "line": 343
         },
         {
           "name": "clip_programmes",
-          "line": 344
+          "line": 357
         },
         {
           "name": "collect_slots",
-          "line": 403
+          "line": 416
         },
         {
           "name": "cut_at",
-          "line": 470
+          "line": 483
         },
         {
           "name": "group_programmes",
-          "line": 481
+          "line": 494
+        },
+        {
+          "name": "GuideEntry",
+          "line": 602
+        },
+        {
+          "name": "place_alone",
+          "line": 607
         },
         {
           "name": "is_contiguous",
-          "line": 560
+          "line": 631
         },
         {
           "name": "PlannedSlot",
-          "line": 567
+          "line": 638
         },
         {
           "name": "planned_slots",
-          "line": 582
+          "line": 653
         },
         {
           "name": "filler_path",
-          "line": 617
+          "line": 688
         },
         {
           "name": "is_break",
-          "line": 625
+          "line": 696
         },
         {
           "name": "apply_schedule",
-          "line": 634
+          "line": 705
         },
         {
           "name": "cover",
-          "line": 683
+          "line": 754
         },
         {
           "name": "delay",
-          "line": 709
+          "line": 780
         },
         {
           "name": "channel_icon",
-          "line": 746
+          "line": 817
         },
         {
           "name": "title_from_file_name",
-          "line": 769
+          "line": 840
         },
         {
           "name": "tests",
-          "line": 784
+          "line": 855
         }
       ]
     },
@@ -12940,9 +13004,9 @@
       ]
     },
     "backend/app/src/utils/xmltv/tests.rs": {
-      "sha256": "8c0d150f879545ef3ba8c33862e1619f31bacaab38d5cd36b01dd95762a057f4",
+      "sha256": "2304091b41a8e9b97a345f9c225ee42e524906d8e3da2b7216663880b7135f39",
       "language": "Rust",
-      "bytes": 22993,
+      "bytes": 25189,
       "symbols": [
         {
           "name": "TempDir",
@@ -13050,11 +13114,15 @@
         },
         {
           "name": "insert_runs_follow_the_marks_and_skip_breaks",
-          "line": 605
+          "line": 606
         },
         {
           "name": "guide_folds_marked_idents_into_the_programme_they_interrupt",
-          "line": 637
+          "line": 647
+        },
+        {
+          "name": "guide_starts_the_first_programme_with_the_ident_that_opens_the_day",
+          "line": 704
         }
       ]
     },
@@ -13120,9 +13188,9 @@
       ]
     },
     "backend/app/tests/api/files.rs": {
-      "sha256": "875bd920eed87a8bff93726c375469b1355d9e7eb077bcb9b7add85604848a18",
+      "sha256": "3e866bb96d0035470b67f4751deeefe141a366d6abed87d0ff5564b13c0357e0",
       "language": "Rust",
-      "bytes": 16439,
+      "bytes": 19429,
       "symbols": [
         {
           "name": "file_routes_enforce_tokens_channels_and_exact_range_responses",
@@ -13141,8 +13209,12 @@
           "line": 381
         },
         {
-          "name": "a_file_is_refused_to_a_token_from_before_its_user_changed",
+          "name": "a_folder_marked_as_idents_keeps_its_clips_out_of_the_guide_without_breaks",
           "line": 467
+        },
+        {
+          "name": "a_file_is_refused_to_a_token_from_before_its_user_changed",
+          "line": 564
         }
       ]
     },
@@ -24236,9 +24308,9 @@
       "symbols": []
     },
     "docker/ndi/enable-ndi.sh": {
-      "sha256": "c226c8b32d03aa171412cdd66a29bed7bf6dc5f5b04981571e2e7c66d4776742",
+      "sha256": "6b5ddfb14a04489cf47d0bf62cb194afd29bc2d2193115aff0d9b84c9ffb164a",
       "language": "Shell",
-      "bytes": 9149,
+      "bytes": 10854,
       "symbols": []
     },
     "docker/runtime/entrypoint.sh": {
@@ -24266,9 +24338,9 @@
       "symbols": []
     },
     "docs/README.md": {
-      "sha256": "bf52f6075d7ab0dc3ad691f4b33c58ad7684eccdc586f8970a1ee36941e07026",
+      "sha256": "7d51e56843cf109232085eb7f56ece3ed28765a592558b5b7d105830d501ada3",
       "language": "Markdown",
-      "bytes": 4302,
+      "bytes": 4354,
       "symbols": []
     },
     "docs/ad_breaks.md": {
@@ -24278,9 +24350,9 @@
       "symbols": []
     },
     "docs/api.md": {
-      "sha256": "8f5729ed3d7ec4a2ce35017807f67ddb6696bfcbc0dac5763637ed148ed9a1b1",
+      "sha256": "99a98b4a041d730736381b50d2341446de1a676d954ec080795a5aed28a40841",
       "language": "Markdown",
-      "bytes": 84610,
+      "bytes": 84837,
       "symbols": []
     },
     "docs/closed_captions.md": {
@@ -24290,9 +24362,9 @@
       "symbols": []
     },
     "docs/commercials.md": {
-      "sha256": "6b93e727c460f61cc94d39c8431c66ca30df5bcf62026f29131928124def3460",
+      "sha256": "6f0872bd50de4e14f1454f3e4048d324224847cf92617f9458911cd11a7168bb",
       "language": "Markdown",
-      "bytes": 3010,
+      "bytes": 4065,
       "symbols": []
     },
     "docs/developer.md": {
@@ -24362,9 +24434,9 @@
       "symbols": []
     },
     "docs/ndi.md": {
-      "sha256": "d36541d0e62956a9fda98cc4a8a5dbaac570bb5921e67263dda2262c87dc0ba2",
+      "sha256": "7802ca14c8caacae5bab31bb46ce790fe7e291ff971f9f25acbe010c0df45834",
       "language": "Markdown",
-      "bytes": 6065,
+      "bytes": 6820,
       "symbols": []
     },
     "docs/notifications.md": {
@@ -24386,9 +24458,9 @@
       "symbols": []
     },
     "docs/programs.md": {
-      "sha256": "2d1e6e4632e4b2e229f04a952d4ea804b9250513baccbae524b84b245bfb0aef",
+      "sha256": "e0f8720b4a225e0abe9a0e740fb18819a12f911bbe2e5834e75f51bcfeec9d10",
       "language": "Markdown",
-      "bytes": 3570,
+      "bytes": 4189,
       "symbols": []
     },
     "docs/releasing.md": {
@@ -24458,9 +24530,9 @@
       "symbols": []
     },
     "docs/xmltv.md": {
-      "sha256": "6f417c15994a7e8305dfebf0eb990954683ac8c86977206ae631977ff9632d70",
+      "sha256": "8f1063b213d0002955673ae3a63ef7e48f7c9c84efaa9070ff40778a4c23c976",
       "language": "Markdown",
-      "bytes": 8714,
+      "bytes": 9263,
       "symbols": []
     },
     "frontend/README.md": {
@@ -27400,9 +27472,9 @@
       ]
     },
     "frontend/src/components/player/LibraryPanel.vue": {
-      "sha256": "1d3ca8ad1021ed78482e8702db1f83db7ac2d021819e217ac74c31ff490ec6db",
+      "sha256": "2247974986ffa63e34c45bf5a490733e81d41001a15d8ff92f36fa149cb1b425",
       "language": "Vue",
-      "bytes": 15254,
+      "bytes": 15689,
       "symbols": [
         {
           "name": "props",
@@ -27426,123 +27498,127 @@
         },
         {
           "name": "source",
-          "line": 52
-        },
-        {
-          "name": "folders",
           "line": 53
         },
         {
-          "name": "sheetFolders",
+          "name": "folders",
           "line": 54
         },
         {
-          "name": "movieFolders",
+          "name": "sheetFolders",
           "line": 55
         },
         {
-          "name": "liveFolders",
+          "name": "movieFolders",
           "line": 56
         },
         {
-          "name": "commercialFolders",
+          "name": "liveFolders",
           "line": 57
         },
         {
-          "name": "creating",
+          "name": "commercialFolders",
           "line": 58
         },
         {
-          "name": "newFolder",
+          "name": "identFolders",
           "line": 59
         },
         {
-          "name": "files",
+          "name": "creating",
           "line": 60
         },
         {
-          "name": "search",
+          "name": "newFolder",
           "line": 61
         },
         {
-          "name": "loading",
+          "name": "files",
           "line": 62
         },
         {
-          "name": "error",
+          "name": "search",
           "line": 63
         },
         {
-          "name": "crumbs",
+          "name": "loading",
+          "line": 64
+        },
+        {
+          "name": "error",
           "line": 65
         },
         {
-          "name": "needle",
-          "line": 66
-        },
-        {
-          "name": "shownFolders",
+          "name": "crumbs",
           "line": 67
         },
         {
-          "name": "shownFiles",
+          "name": "needle",
           "line": 68
         },
         {
+          "name": "shownFolders",
+          "line": 69
+        },
+        {
+          "name": "shownFiles",
+          "line": 70
+        },
+        {
           "name": "fileLength",
-          "line": 79
+          "line": 81
         },
         {
           "name": "joinPath",
-          "line": 85
+          "line": 87
         },
         {
           "name": "absolute",
-          "line": 89
+          "line": 91
         },
         {
           "name": "storage",
-          "line": 90
+          "line": 92
         },
         {
           "name": "open",
-          "line": 95
+          "line": 97
         },
         {
           "name": "id",
-          "line": 96
+          "line": 98
         },
         {
           "name": "data",
-          "line": 106
+          "line": 108
         },
         {
           "name": "file",
-          "line": 127
+          "line": 130
         },
         {
           "name": "dragStart",
-          "line": 131
+          "line": 134
         },
         {
           "name": "dragFolder",
-          "line": 140
+          "line": 143
         },
         {
           "name": "createFolder",
-          "line": 149
+          "line": 152
         },
         {
           "name": "name",
-          "line": 150
+          "line": 153
         },
         {
           "name": "id",
-          "line": 151
+          "line": 154
         },
         {
           "name": "iconOf",
-          "line": 178
+          "line": 181
         }
       ]
     },
@@ -27869,109 +27945,145 @@
       ]
     },
     "frontend/src/components/player/NowPanel.vue": {
-      "sha256": "aabdbacbf6ed235822ebe6a9fb28c5c098a5f646dd271f3ea345e3e2682af91f",
+      "sha256": "b0e702b175c85acc579cb316b64d172b14d7e8d881bf6ce4b86a07cce04911f5",
       "language": "Vue",
-      "bytes": 15654,
+      "bytes": 18645,
       "symbols": [
         {
           "name": "props",
-          "line": 17
+          "line": 18
         },
         {
           "name": "tileText",
-          "line": 20
-        },
-        {
-          "name": "tileTime",
           "line": 21
         },
         {
-          "name": "authStore",
-          "line": 24
+          "name": "tileTime",
+          "line": 22
         },
         {
-          "name": "configStore",
+          "name": "authStore",
           "line": 25
         },
         {
-          "name": "indexStore",
+          "name": "configStore",
           "line": 26
         },
         {
-          "name": "playlistStore",
+          "name": "indexStore",
           "line": 27
         },
         {
-          "name": "scheduleStore",
+          "name": "playlistStore",
           "line": 28
         },
         {
+          "name": "scheduleStore",
+          "line": 29
+        },
+        {
           "name": "canAct",
-          "line": 30
+          "line": 31
         },
         {
           "name": "stopping",
-          "line": 34
-        },
-        {
-          "name": "extending",
           "line": 35
         },
         {
+          "name": "extending",
+          "line": 36
+        },
+        {
           "name": "extendUntil",
-          "line": 37
+          "line": 38
         },
         {
           "name": "liveEnd",
-          "line": 40
+          "line": 41
         },
         {
           "name": "extend",
-          "line": 42
+          "line": 43
         },
         {
           "name": "dateLabel",
-          "line": 57
-        },
-        {
-          "name": "label",
           "line": 58
         },
         {
+          "name": "label",
+          "line": 59
+        },
+        {
           "name": "progress",
-          "line": 63
+          "line": 64
         },
         {
-          "name": "nextIn",
-          "line": 65
-        },
-        {
-          "name": "sync",
-          "line": 67
-        },
-        {
-          "name": "shift",
+          "name": "partIndex",
           "line": 68
         },
         {
-          "name": "active",
+          "name": "currentPart",
+          "line": 69
+        },
+        {
+          "name": "nextPart",
+          "line": 70
+        },
+        {
+          "name": "partRemaining",
+          "line": 71
+        },
+        {
+          "name": "partName",
+          "line": 75
+        },
+        {
+          "name": "partFilled",
           "line": 79
         },
         {
-          "name": "activeProgress",
-          "line": 80
-        },
-        {
-          "name": "nextEvent",
-          "line": 85
-        },
-        {
-          "name": "eventMode",
+          "name": "PART_TRACK",
           "line": 87
         },
         {
+          "name": "PART_FILL",
+          "line": 88
+        },
+        {
+          "name": "PART_TEXT",
+          "line": 89
+        },
+        {
+          "name": "nextIn",
+          "line": 91
+        },
+        {
+          "name": "sync",
+          "line": 93
+        },
+        {
+          "name": "shift",
+          "line": 94
+        },
+        {
+          "name": "active",
+          "line": 105
+        },
+        {
+          "name": "activeProgress",
+          "line": 106
+        },
+        {
+          "name": "nextEvent",
+          "line": 111
+        },
+        {
+          "name": "eventMode",
+          "line": 113
+        },
+        {
           "name": "backToProgramme",
-          "line": 101
+          "line": 127
         }
       ]
     },
@@ -28289,553 +28401,771 @@
       ]
     },
     "frontend/src/components/player/PlaylistPanel.vue": {
-      "sha256": "ce25fe31e3aa470ebe2edb8d97648436fea5b06a01467e9c3525161c53440572",
+      "sha256": "ef4c8faa7691b615344aeca2d01f3abbbf1bebf7093b57cc2acbca85078ccafa",
       "language": "Vue",
-      "bytes": 60589,
+      "bytes": 62693,
       "symbols": [
         {
           "name": "props",
-          "line": 42
+          "line": 43
         },
         {
           "name": "emit",
-          "line": 51
+          "line": 52
         },
         {
           "name": "configStore",
-          "line": 55
-        },
-        {
-          "name": "indexStore",
           "line": 56
         },
         {
-          "name": "playlistStore",
+          "name": "indexStore",
           "line": 57
         },
         {
-          "name": "programmes",
+          "name": "playlistStore",
           "line": 58
         },
         {
-          "name": "onAir",
+          "name": "programmes",
           "line": 59
         },
         {
-          "name": "tableScroller",
-          "line": 63
+          "name": "onAir",
+          "line": 60
         },
         {
-          "name": "narrowTable",
+          "name": "partsToggled",
+          "line": 64
+        },
+        {
+          "name": "isProgramFile",
           "line": 66
         },
         {
-          "name": "editing",
-          "line": 68
-        },
-        {
-          "name": "recent",
+          "name": "partsOpen",
           "line": 70
         },
         {
-          "name": "newRemote",
-          "line": 71
-        },
-        {
-          "name": "picker",
-          "line": 72
-        },
-        {
-          "name": "dropAt",
-          "line": 73
-        },
-        {
-          "name": "dragRow",
+          "name": "toggleParts",
           "line": 74
         },
         {
+          "name": "tableScroller",
+          "line": 79
+        },
+        {
+          "name": "narrowTable",
+          "line": 82
+        },
+        {
+          "name": "editing",
+          "line": 84
+        },
+        {
+          "name": "recent",
+          "line": 86
+        },
+        {
+          "name": "newRemote",
+          "line": 87
+        },
+        {
+          "name": "picker",
+          "line": 88
+        },
+        {
+          "name": "dropAt",
+          "line": 89
+        },
+        {
+          "name": "dragRow",
+          "line": 90
+        },
+        {
           "name": "menuOpen",
-          "line": 75
+          "line": 91
         },
         {
           "name": "menu",
-          "line": 76
+          "line": 92
         },
         {
           "name": "dateInput",
-          "line": 77
+          "line": 93
         },
         {
           "name": "pendingDate",
-          "line": 96
+          "line": 112
         },
         {
           "name": "view",
-          "line": 99
+          "line": 115
         },
         {
           "name": "selected",
-          "line": 101
+          "line": 117
         },
         {
           "name": "anchorUid",
-          "line": 103
+          "line": 119
         },
         {
           "name": "moveTime",
-          "line": 104
+          "line": 120
         },
         {
           "name": "readSetting",
-          "line": 106
+          "line": 122
         },
         {
           "name": "channel",
-          "line": 126
-        },
-        {
-          "name": "storage",
-          "line": 127
-        },
-        {
-          "name": "infinite",
-          "line": 128
-        },
-        {
-          "name": "dayStart",
-          "line": 129
-        },
-        {
-          "name": "dateLabel",
-          "line": 131
-        },
-        {
-          "name": "shortDateLabel",
-          "line": 134
-        },
-        {
-          "name": "totalSeconds",
-          "line": 137
-        },
-        {
-          "name": "unsaved",
-          "line": 138
-        },
-        {
-          "name": "dayLength",
-          "line": 140
-        },
-        {
-          "name": "dayGap",
           "line": 142
         },
         {
-          "name": "listEnd",
+          "name": "storage",
+          "line": 143
+        },
+        {
+          "name": "infinite",
           "line": 144
         },
         {
-          "name": "last",
+          "name": "dayStart",
           "line": 145
         },
         {
-          "name": "listKey",
+          "name": "dateLabel",
+          "line": 147
+        },
+        {
+          "name": "shortDateLabel",
+          "line": 150
+        },
+        {
+          "name": "totalSeconds",
           "line": 153
         },
         {
-          "name": "load",
-          "line": 157
+          "name": "unsaved",
+          "line": 154
         },
         {
-          "name": "changeDate",
-          "line": 169
+          "name": "dayLength",
+          "line": 156
         },
         {
-          "name": "confirmDateChange",
-          "line": 183
+          "name": "dayGap",
+          "line": 158
         },
         {
-          "name": "date",
-          "line": 184
-        },
-        {
-          "name": "openDatePicker",
-          "line": 193
-        },
-        {
-          "name": "input",
-          "line": 194
-        },
-        {
-          "name": "scrollWhenOnAir",
-          "line": 209
-        },
-        {
-          "name": "scrollToOnAir",
-          "line": 211
-        },
-        {
-          "name": "index",
-          "line": 217
-        },
-        {
-          "name": "uid",
-          "line": 224
-        },
-        {
-          "name": "date",
-          "line": 232
-        },
-        {
-          "name": "channelSwitchConfirmed",
-          "line": 244
-        },
-        {
-          "name": "unregisterNavigationGuard",
-          "line": 245
-        },
-        {
-          "name": "target",
-          "line": 246
-        },
-        {
-          "name": "jumpTo",
-          "line": 321
-        },
-        {
-          "name": "selectedIndices",
-          "line": 330
-        },
-        {
-          "name": "selectionIsBreak",
-          "line": 335
-        },
-        {
-          "name": "toggleSelect",
-          "line": 337
-        },
-        {
-          "name": "items",
-          "line": 338
-        },
-        {
-          "name": "anchor",
-          "line": 339
-        },
-        {
-          "name": "index",
-          "line": 340
-        },
-        {
-          "name": "range",
-          "line": 344
-        },
-        {
-          "name": "takeSelected",
-          "line": 357
-        },
-        {
-          "name": "taken",
-          "line": 358
-        },
-        {
-          "name": "shiftSelection",
-          "line": 366
-        },
-        {
-          "name": "indices",
-          "line": 367
-        },
-        {
-          "name": "first",
-          "line": 373
+          "name": "listEnd",
+          "line": 160
         },
         {
           "name": "last",
-          "line": 374
+          "line": 161
         },
         {
-          "name": "neighbour",
-          "line": 380
+          "name": "listKey",
+          "line": 169
         },
         {
-          "name": "taken",
-          "line": 381
+          "name": "load",
+          "line": 173
         },
         {
-          "name": "at",
-          "line": 382
+          "name": "changeDate",
+          "line": 185
         },
         {
-          "name": "duplicateSelection",
-          "line": 388
+          "name": "confirmDateChange",
+          "line": 199
         },
         {
-          "name": "indices",
-          "line": 389
+          "name": "date",
+          "line": 200
         },
         {
-          "name": "copies",
-          "line": 391
+          "name": "openDatePicker",
+          "line": 209
         },
         {
-          "name": "toggleBreakSelection",
-          "line": 403
+          "name": "input",
+          "line": 210
         },
         {
-          "name": "value",
-          "line": 404
+          "name": "scrollWhenOnAir",
+          "line": 225
         },
         {
-          "name": "item",
-          "line": 407
-        },
-        {
-          "name": "removeSelection",
-          "line": 417
-        },
-        {
-          "name": "count",
-          "line": 418
-        },
-        {
-          "name": "moveSelectionTo",
-          "line": 429
-        },
-        {
-          "name": "taken",
-          "line": 430
-        },
-        {
-          "name": "undo",
-          "line": 446
-        },
-        {
-          "name": "redo",
-          "line": 451
-        },
-        {
-          "name": "target",
-          "line": 457
-        },
-        {
-          "name": "typing",
-          "line": 458
-        },
-        {
-          "name": "key",
-          "line": 474
-        },
-        {
-          "name": "command",
-          "line": 475
-        },
-        {
-          "name": "openMoveTime",
-          "line": 494
-        },
-        {
-          "name": "first",
-          "line": 495
-        },
-        {
-          "name": "moveToTime",
-          "line": 501
-        },
-        {
-          "name": "value",
-          "line": 502
-        },
-        {
-          "name": "target",
-          "line": 511
-        },
-        {
-          "name": "taken",
-          "line": 517
-        },
-        {
-          "name": "at",
-          "line": 518
-        },
-        {
-          "name": "markAdded",
-          "line": 528
-        },
-        {
-          "name": "itemFromFile",
-          "line": 532
-        },
-        {
-          "name": "insertAt",
-          "line": 543
-        },
-        {
-          "name": "placeIndex",
-          "line": 549
-        },
-        {
-          "name": "addFiles",
-          "line": 566
+          "name": "scrollToOnAir",
+          "line": 227
         },
         {
           "name": "index",
-          "line": 567
-        },
-        {
-          "name": "addFile",
-          "line": 591
-        },
-        {
-          "name": "place",
-          "line": 592
-        },
-        {
-          "name": "index",
-          "line": 593
-        },
-        {
-          "name": "item",
-          "line": 594
-        },
-        {
-          "name": "removeItem",
-          "line": 613
-        },
-        {
-          "name": "startEdit",
-          "line": 618
-        },
-        {
-          "name": "applyEdit",
-          "line": 623
-        },
-        {
-          "name": "index",
-          "line": 628
-        },
-        {
-          "name": "items",
-          "line": 631
-        },
-        {
-          "name": "addRemote",
-          "line": 641
-        },
-        {
-          "name": "applyRemote",
-          "line": 647
-        },
-        {
-          "name": "split",
-          "line": 653
-        },
-        {
-          "name": "length",
-          "line": 658
-        },
-        {
-          "name": "pick",
-          "line": 668
-        },
-        {
-          "name": "target",
-          "line": 669
-        },
-        {
-          "name": "absolute",
-          "line": 670
-        },
-        {
-          "name": "hasPayload",
-          "line": 687
-        },
-        {
-          "name": "types",
-          "line": 688
-        },
-        {
-          "name": "rowDragStart",
-          "line": 693
-        },
-        {
-          "name": "uids",
-          "line": 694
-        },
-        {
-          "name": "dragOverRow",
-          "line": 704
-        },
-        {
-          "name": "target",
-          "line": 711
-        },
-        {
-          "name": "rect",
-          "line": 712
-        },
-        {
-          "name": "dragOverEnd",
-          "line": 721
-        },
-        {
-          "name": "dragEnd",
-          "line": 730
-        },
-        {
-          "name": "drop",
-          "line": 735
-        },
-        {
-          "name": "index",
-          "line": 736
-        },
-        {
-          "name": "media",
-          "line": 737
-        },
-        {
-          "name": "folder",
-          "line": 738
+          "line": 233
         },
         {
           "name": "uid",
-          "line": 739
+          "line": 240
         },
         {
-          "name": "uids",
-          "line": 759
+          "name": "date",
+          "line": 248
         },
         {
-          "name": "items",
-          "line": 767
+          "name": "channelSwitchConfirmed",
+          "line": 260
         },
         {
-          "name": "moving",
-          "line": 768
+          "name": "unregisterNavigationGuard",
+          "line": 261
         },
         {
           "name": "target",
-          "line": 769
+          "line": 262
         },
         {
-          "name": "rest",
-          "line": 776
+          "name": "jumpTo",
+          "line": 337
+        },
+        {
+          "name": "selectedIndices",
+          "line": 346
+        },
+        {
+          "name": "selectionIsBreak",
+          "line": 351
+        },
+        {
+          "name": "toggleSelect",
+          "line": 353
+        },
+        {
+          "name": "items",
+          "line": 354
+        },
+        {
+          "name": "anchor",
+          "line": 355
+        },
+        {
+          "name": "index",
+          "line": 356
+        },
+        {
+          "name": "range",
+          "line": 360
+        },
+        {
+          "name": "takeSelected",
+          "line": 373
+        },
+        {
+          "name": "taken",
+          "line": 374
+        },
+        {
+          "name": "shiftSelection",
+          "line": 382
+        },
+        {
+          "name": "indices",
+          "line": 383
+        },
+        {
+          "name": "first",
+          "line": 389
+        },
+        {
+          "name": "last",
+          "line": 390
+        },
+        {
+          "name": "neighbour",
+          "line": 396
+        },
+        {
+          "name": "taken",
+          "line": 397
         },
         {
           "name": "at",
-          "line": 777
+          "line": 398
         },
         {
-          "name": "dropClass",
+          "name": "duplicateSelection",
+          "line": 404
+        },
+        {
+          "name": "indices",
+          "line": 405
+        },
+        {
+          "name": "copies",
+          "line": 407
+        },
+        {
+          "name": "toggleBreakSelection",
+          "line": 419
+        },
+        {
+          "name": "value",
+          "line": 420
+        },
+        {
+          "name": "item",
+          "line": 423
+        },
+        {
+          "name": "removeSelection",
+          "line": 433
+        },
+        {
+          "name": "count",
+          "line": 434
+        },
+        {
+          "name": "moveSelectionTo",
+          "line": 445
+        },
+        {
+          "name": "taken",
+          "line": 446
+        },
+        {
+          "name": "undo",
+          "line": 462
+        },
+        {
+          "name": "redo",
+          "line": 467
+        },
+        {
+          "name": "target",
+          "line": 473
+        },
+        {
+          "name": "typing",
+          "line": 474
+        },
+        {
+          "name": "key",
+          "line": 490
+        },
+        {
+          "name": "command",
+          "line": 491
+        },
+        {
+          "name": "openMoveTime",
+          "line": 510
+        },
+        {
+          "name": "first",
+          "line": 511
+        },
+        {
+          "name": "moveToTime",
+          "line": 517
+        },
+        {
+          "name": "value",
+          "line": 518
+        },
+        {
+          "name": "target",
+          "line": 527
+        },
+        {
+          "name": "taken",
+          "line": 533
+        },
+        {
+          "name": "at",
+          "line": 534
+        },
+        {
+          "name": "markAdded",
+          "line": 544
+        },
+        {
+          "name": "itemFromFile",
+          "line": 548
+        },
+        {
+          "name": "insertAt",
+          "line": 559
+        },
+        {
+          "name": "placeIndex",
+          "line": 565
+        },
+        {
+          "name": "addFiles",
+          "line": 582
+        },
+        {
+          "name": "index",
+          "line": 583
+        },
+        {
+          "name": "addFile",
+          "line": 607
+        },
+        {
+          "name": "place",
+          "line": 608
+        },
+        {
+          "name": "index",
+          "line": 609
+        },
+        {
+          "name": "item",
+          "line": 610
+        },
+        {
+          "name": "removeItem",
+          "line": 629
+        },
+        {
+          "name": "startEdit",
+          "line": 634
+        },
+        {
+          "name": "applyEdit",
+          "line": 639
+        },
+        {
+          "name": "index",
+          "line": 644
+        },
+        {
+          "name": "items",
+          "line": 647
+        },
+        {
+          "name": "addRemote",
+          "line": 657
+        },
+        {
+          "name": "applyRemote",
+          "line": 663
+        },
+        {
+          "name": "split",
+          "line": 669
+        },
+        {
+          "name": "length",
+          "line": 674
+        },
+        {
+          "name": "pick",
+          "line": 684
+        },
+        {
+          "name": "target",
+          "line": 685
+        },
+        {
+          "name": "absolute",
+          "line": 686
+        },
+        {
+          "name": "hasPayload",
+          "line": 703
+        },
+        {
+          "name": "types",
+          "line": 704
+        },
+        {
+          "name": "rowDragStart",
+          "line": 709
+        },
+        {
+          "name": "uids",
+          "line": 710
+        },
+        {
+          "name": "dragOverRow",
+          "line": 720
+        },
+        {
+          "name": "target",
+          "line": 727
+        },
+        {
+          "name": "rect",
+          "line": 728
+        },
+        {
+          "name": "dragOverEnd",
+          "line": 737
+        },
+        {
+          "name": "dragEnd",
+          "line": 746
+        },
+        {
+          "name": "drop",
+          "line": 751
+        },
+        {
+          "name": "index",
+          "line": 752
+        },
+        {
+          "name": "media",
+          "line": 753
+        },
+        {
+          "name": "folder",
+          "line": 754
+        },
+        {
+          "name": "uid",
+          "line": 755
+        },
+        {
+          "name": "uids",
+          "line": 775
+        },
+        {
+          "name": "items",
+          "line": 783
+        },
+        {
+          "name": "moving",
+          "line": 784
+        },
+        {
+          "name": "target",
           "line": 785
         },
         {
+          "name": "rest",
+          "line": 792
+        },
+        {
+          "name": "at",
+          "line": 793
+        },
+        {
+          "name": "dropClass",
+          "line": 801
+        },
+        {
           "name": "focusLibrary",
-          "line": 797
+          "line": 813
         },
         {
           "name": "search",
-          "line": 798
+          "line": 814
+        }
+      ]
+    },
+    "frontend/src/components/player/ProgramPartsList.vue": {
+      "sha256": "a5efc641c176873c91f727b0628da8cbd2ce51f66aea5d013d170a7f71e68942",
+      "language": "Vue",
+      "bytes": 2430,
+      "symbols": [
+        {
+          "name": "props",
+          "line": 9
+        },
+        {
+          "name": "current",
+          "line": 21
+        },
+        {
+          "name": "PART_TEXT",
+          "line": 23
+        },
+        {
+          "name": "detail",
+          "line": 25
+        }
+      ]
+    },
+    "frontend/src/components/player/ProgramPreview.vue": {
+      "sha256": "0d6829c63ed262eaeec3d37bcc7f42378cb48a9726552a716898fa2ca8f16649",
+      "language": "Vue",
+      "bytes": 9881,
+      "symbols": [
+        {
+          "name": "props",
+          "line": 15
+        },
+        {
+          "name": "scheduleStore",
+          "line": 18
+        },
+        {
+          "name": "title",
+          "line": 31
+        },
+        {
+          "name": "parts",
+          "line": 32
+        },
+        {
+          "name": "clips",
+          "line": 33
+        },
+        {
+          "name": "failed",
+          "line": 34
+        },
+        {
+          "name": "loading",
+          "line": 35
+        },
+        {
+          "name": "index",
+          "line": 37
+        },
+        {
+          "name": "offset",
+          "line": 38
+        },
+        {
+          "name": "url",
+          "line": 39
+        },
+        {
+          "name": "video",
+          "line": 40
+        },
+        {
+          "name": "pendingSeek",
+          "line": 42
+        },
+        {
+          "name": "loads",
+          "line": 44
+        },
+        {
+          "name": "switching",
+          "line": 46
+        },
+        {
+          "name": "clip",
+          "line": 48
+        },
+        {
+          "name": "position",
+          "line": 49
+        },
+        {
+          "name": "total",
+          "line": 50
+        },
+        {
+          "name": "partIndex",
+          "line": 51
+        },
+        {
+          "name": "PART_TRACK",
+          "line": 53
+        },
+        {
+          "name": "PART_FILL",
+          "line": 54
+        },
+        {
+          "name": "PART_TEXT",
+          "line": 55
+        },
+        {
+          "name": "nameOf",
+          "line": 57
+        },
+        {
+          "name": "filled",
+          "line": 61
+        },
+        {
+          "name": "program",
+          "line": 71
+        },
+        {
+          "name": "start",
+          "line": 72
+        },
+        {
+          "name": "entry",
+          "line": 78
+        },
+        {
+          "name": "load",
+          "line": 99
+        },
+        {
+          "name": "item",
+          "line": 100
+        },
+        {
+          "name": "mine",
+          "line": 106
+        },
+        {
+          "name": "src",
+          "line": 119
+        },
+        {
+          "name": "loaded",
+          "line": 131
+        },
+        {
+          "name": "player",
+          "line": 132
+        },
+        {
+          "name": "timeUpdate",
+          "line": 144
+        },
+        {
+          "name": "player",
+          "line": 145
+        },
+        {
+          "name": "item",
+          "line": 146
+        },
+        {
+          "name": "next",
+          "line": 159
+        },
+        {
+          "name": "seek",
+          "line": 172
+        },
+        {
+          "name": "target",
+          "line": 173
+        },
+        {
+          "name": "item",
+          "line": 181
+        },
+        {
+          "name": "at",
+          "line": 187
+        },
+        {
+          "name": "seekInPart",
+          "line": 197
+        },
+        {
+          "name": "box",
+          "line": 198
+        },
+        {
+          "name": "share",
+          "line": 199
         }
       ]
     },
@@ -32422,9 +32752,9 @@
       ]
     },
     "frontend/src/components/storage/CommercialCard.vue": {
-      "sha256": "85ca02f4a6ef54d9fabd93821a5a40d8abc761a2e437bb8823584e5d146e9d66",
+      "sha256": "585c60b9bfd5e7c903077eec96a4d4a50562e02d3f1922ca6a8b56577c579b2f",
       "language": "Vue",
-      "bytes": 3545,
+      "bytes": 3896,
       "symbols": [
         {
           "name": "props",
@@ -32432,11 +32762,27 @@
         },
         {
           "name": "emit",
-          "line": 18
+          "line": 23
         },
         {
           "name": "own",
-          "line": 25
+          "line": 30
+        },
+        {
+          "name": "titleId",
+          "line": 31
+        },
+        {
+          "name": "icon",
+          "line": 32
+        },
+        {
+          "name": "points",
+          "line": 33
+        },
+        {
+          "name": "markerFile",
+          "line": 34
         }
       ]
     },
@@ -32588,15 +32934,15 @@
       ]
     },
     "frontend/src/components/storage/FolderBadge.vue": {
-      "sha256": "9561ef4a7f0ea6e4e448ada09ba93b06b29d59a6a566737a00574026ba791cfe",
+      "sha256": "428f5df6ddd397c8822320034fbed052eca0d0d6f0033a90dd807ae35330b4b7",
       "language": "Vue",
-      "bytes": 1367,
+      "bytes": 1652,
       "symbols": []
     },
     "frontend/src/components/storage/FolderTree.vue": {
-      "sha256": "82cb67b5c46d20b2a3b950e3e5391a4e7cc6a7bcb69f10039812f390b8ade265",
+      "sha256": "7aeb4e0bb4cc2c2377a1e9f95d1bb9f110775f69115bfb850f720c9e0cfde80e",
       "language": "Vue",
-      "bytes": 6039,
+      "bytes": 6303,
       "symbols": [
         {
           "name": "props",
@@ -32604,79 +32950,83 @@
         },
         {
           "name": "emit",
-          "line": 34
+          "line": 36
         },
         {
           "name": "open",
-          "line": 41
-        },
-        {
-          "name": "loaded",
-          "line": 42
-        },
-        {
-          "name": "loading",
           "line": 43
         },
         {
-          "name": "folders",
+          "name": "loaded",
           "line": 44
         },
         {
-          "name": "sheetFolders",
+          "name": "loading",
           "line": 45
         },
         {
-          "name": "movieFolders",
+          "name": "folders",
           "line": 46
         },
         {
-          "name": "liveFolders",
+          "name": "sheetFolders",
           "line": 47
         },
         {
-          "name": "commercialFolders",
+          "name": "movieFolders",
           "line": 48
         },
         {
-          "name": "dragOver",
+          "name": "liveFolders",
           "line": 49
         },
         {
-          "name": "loadedVersion",
+          "name": "commercialFolders",
+          "line": 50
+        },
+        {
+          "name": "identFolders",
+          "line": 51
+        },
+        {
+          "name": "dragOver",
           "line": 52
         },
         {
+          "name": "loadedVersion",
+          "line": 55
+        },
+        {
           "name": "isCurrent",
-          "line": 54
+          "line": 57
         },
         {
           "name": "isOnCurrentBranch",
-          "line": 56
+          "line": 59
         },
         {
           "name": "load",
-          "line": 60
+          "line": 63
         },
         {
           "name": "listing",
-          "line": 64
+          "line": 67
         },
         {
           "name": "toggle",
-          "line": 80
+          "line": 84
         },
         {
           "name": "onDragOver",
-          "line": 112
+          "line": 116
         },
         {
           "name": "types",
-          "line": 113
+          "line": 117
         },
         {
           "name": "onDrop",
-          "line": 122
+          "line": 126
         }
       ]
     },
@@ -33028,9 +33378,9 @@
       ]
     },
     "frontend/src/components/storage/LogoMarksEditor.vue": {
-      "sha256": "a93afa00d6586934047e33609b18895051a68ebf20ef56bc9e330c64c0530eb2",
+      "sha256": "85e78ea489fb57adbae973bd293a2fb4f30df314f3ebb2219acf6924164ec894",
       "language": "Vue",
-      "bytes": 47626,
+      "bytes": 48465,
       "symbols": [
         {
           "name": "props",
@@ -33038,375 +33388,375 @@
         },
         {
           "name": "emit",
-          "line": 41
+          "line": 43
         },
         {
           "name": "configStore",
-          "line": 44
+          "line": 46
         },
         {
           "name": "indexStore",
-          "line": 45
-        },
-        {
-          "name": "MAX_SPANS",
           "line": 47
         },
         {
+          "name": "MAX_SPANS",
+          "line": 49
+        },
+        {
           "name": "MARK_KINDS",
-          "line": 52
+          "line": 54
         },
         {
           "name": "LOOK",
-          "line": 55
+          "line": 57
         },
         {
           "name": "emptyMarks",
-          "line": 80
+          "line": 82
         },
         {
           "name": "marks",
-          "line": 89
+          "line": 91
         },
         {
           "name": "baseline",
-          "line": 90
-        },
-        {
-          "name": "kind",
           "line": 92
         },
         {
-          "name": "markKind",
+          "name": "kind",
           "line": 94
         },
         {
-          "name": "look",
-          "line": 95
+          "name": "markKind",
+          "line": 96
         },
         {
-          "name": "spans",
+          "name": "look",
           "line": 97
         },
         {
-          "name": "loading",
-          "line": 98
-        },
-        {
-          "name": "saving",
+          "name": "spans",
           "line": 99
         },
         {
-          "name": "videoUrl",
+          "name": "loading",
           "line": 100
         },
         {
-          "name": "videoFailed",
+          "name": "saving",
+          "line": 101
+        },
+        {
+          "name": "videoUrl",
           "line": 102
         },
         {
-          "name": "video",
-          "line": 103
-        },
-        {
-          "name": "position",
+          "name": "videoFailed",
           "line": 104
         },
         {
-          "name": "duration",
+          "name": "video",
           "line": 105
         },
         {
-          "name": "pendingFrom",
+          "name": "position",
+          "line": 106
+        },
+        {
+          "name": "duration",
           "line": 107
         },
         {
-          "name": "drafts",
+          "name": "pendingFrom",
           "line": 109
         },
         {
-          "name": "confirmClose",
-          "line": 110
+          "name": "drafts",
+          "line": 111
         },
         {
-          "name": "dirty",
+          "name": "confirmClose",
           "line": 112
         },
         {
-          "name": "sorted",
-          "line": 113
+          "name": "dirty",
+          "line": 114
         },
         {
-          "name": "sortedOf",
+          "name": "sorted",
           "line": 115
         },
         {
+          "name": "sortedOf",
+          "line": 117
+        },
+        {
           "name": "trimFrom",
-          "line": 120
+          "line": 122
         },
         {
           "name": "trimTo",
-          "line": 124
+          "line": 126
         },
         {
           "name": "trimInvalid",
-          "line": 128
+          "line": 130
         },
         {
           "name": "trim",
-          "line": 129
+          "line": 131
         },
         {
           "name": "normalized",
-          "line": 139
-        },
-        {
-          "name": "trim",
-          "line": 140
-        },
-        {
-          "name": "whole",
           "line": 141
         },
         {
+          "name": "trim",
+          "line": 142
+        },
+        {
+          "name": "whole",
+          "line": 143
+        },
+        {
           "name": "stopAt",
-          "line": 152
+          "line": 154
         },
         {
           "name": "playBetween",
-          "line": 155
+          "line": 157
         },
         {
           "name": "playTrim",
-          "line": 162
+          "line": 164
         },
         {
           "name": "playOut",
-          "line": 167
+          "line": 169
         },
         {
           "name": "AROUND",
-          "line": 172
+          "line": 174
         },
         {
           "name": "playSpan",
-          "line": 175
+          "line": 177
         },
         {
           "name": "watchedSpan",
-          "line": 186
+          "line": 188
         },
         {
           "name": "watchRow",
-          "line": 189
+          "line": 191
         },
         {
           "name": "span",
-          "line": 190
+          "line": 192
         },
         {
           "name": "watchedNumber",
-          "line": 199
-        },
-        {
-          "name": "timeUpdate",
           "line": 201
         },
         {
+          "name": "timeUpdate",
+          "line": 203
+        },
+        {
           "name": "trimText",
-          "line": 210
+          "line": 212
         },
         {
           "name": "setTrimText",
-          "line": 214
+          "line": 216
         },
         {
           "name": "seconds",
-          "line": 217
+          "line": 219
         },
         {
           "name": "selectedSpan",
-          "line": 229
+          "line": 231
         },
         {
           "name": "changeSpan",
-          "line": 232
+          "line": 234
         },
         {
           "name": "LANES",
-          "line": 239
+          "line": 241
         },
         {
           "name": "LANE_BAR",
-          "line": 240
+          "line": 242
         },
         {
           "name": "tabLabel",
-          "line": 246
+          "line": 248
         },
         {
           "name": "TAB_ICON",
-          "line": 254
+          "line": 256
         },
         {
           "name": "laneSpans",
-          "line": 261
-        },
-        {
-          "name": "trim",
           "line": 263
         },
         {
-          "name": "trimCutNow",
-          "line": 276
+          "name": "trim",
+          "line": 265
         },
         {
-          "name": "selectKind",
+          "name": "trimCutNow",
           "line": 278
         },
         {
+          "name": "selectKind",
+          "line": 280
+        },
+        {
           "name": "trimHere",
-          "line": 286
+          "line": 288
         },
         {
           "name": "seconds",
-          "line": 287
+          "line": 289
         },
         {
           "name": "settleTrim",
-          "line": 298
+          "line": 300
         },
         {
           "name": "clearTrim",
-          "line": 302
+          "line": 304
         },
         {
           "name": "inside",
-          "line": 307
+          "line": 309
         },
         {
           "name": "insideNow",
-          "line": 312
+          "line": 314
         },
         {
           "name": "label",
-          "line": 315
+          "line": 317
         },
         {
           "name": "scope",
-          "line": 316
+          "line": 318
         },
         {
           "name": "prerollLabel",
-          "line": 322
-        },
-        {
-          "name": "overlaps",
           "line": 324
         },
         {
+          "name": "overlaps",
+          "line": 326
+        },
+        {
           "name": "invalid",
-          "line": 327
+          "line": 329
         },
         {
           "name": "list",
-          "line": 331
+          "line": 333
         },
         {
           "name": "formatTime",
-          "line": 341
-        },
-        {
-          "name": "total",
-          "line": 342
-        },
-        {
-          "name": "h",
           "line": 343
         },
         {
-          "name": "m",
+          "name": "total",
           "line": 344
         },
         {
-          "name": "s",
+          "name": "h",
           "line": 345
         },
         {
+          "name": "m",
+          "line": 346
+        },
+        {
+          "name": "s",
+          "line": 347
+        },
+        {
           "name": "parseTime",
-          "line": 351
+          "line": 353
         },
         {
           "name": "parts",
-          "line": 352
+          "line": 354
         },
         {
           "name": "fieldText",
-          "line": 361
+          "line": 363
         },
         {
           "name": "setField",
-          "line": 365
+          "line": 367
         },
         {
           "name": "seconds",
-          "line": 368
+          "line": 370
         },
         {
           "name": "settleField",
-          "line": 375
+          "line": 377
         },
         {
           "name": "seek",
-          "line": 379
+          "line": 381
         },
         {
           "name": "markOff",
-          "line": 387
+          "line": 389
         },
         {
           "name": "markOn",
-          "line": 391
+          "line": 393
         },
         {
           "name": "remove",
-          "line": 401
+          "line": 403
         },
         {
           "name": "percent",
-          "line": 407
+          "line": 409
         },
         {
           "name": "previewUrl",
-          "line": 411
+          "line": 413
         },
         {
           "name": "load",
-          "line": 415
+          "line": 417
         },
         {
           "name": "loaded",
-          "line": 419
+          "line": 421
         },
         {
           "name": "frameSize",
-          "line": 439
+          "line": 441
         },
         {
           "name": "save",
-          "line": 444
+          "line": 446
         },
         {
           "name": "saved",
-          "line": 454
+          "line": 456
         },
         {
           "name": "requestClose",
-          "line": 468
+          "line": 470
         },
         {
           "name": "dialog",
-          "line": 476
+          "line": 478
         }
       ]
     },
@@ -33686,9 +34036,9 @@
       ]
     },
     "frontend/src/components/storage/SheetCard.vue": {
-      "sha256": "f811eb995e920bdb113e9760884eeb124c7e17bbaf307922b7acb511141c43a0",
+      "sha256": "60023adf4779d2e88a13c5514d07377090f9953f0019a658e210fe4e22552a99",
       "language": "Vue",
-      "bytes": 9289,
+      "bytes": 9548,
       "symbols": [
         {
           "name": "props",
@@ -33700,43 +34050,43 @@
         },
         {
           "name": "posterUrl",
-          "line": 26
-        },
-        {
-          "name": "posterInput",
           "line": 27
         },
         {
-          "name": "backdropInput",
+          "name": "posterInput",
           "line": 28
         },
         {
-          "name": "nfoInput",
+          "name": "backdropInput",
           "line": 29
         },
         {
-          "name": "hasSheet",
-          "line": 31
+          "name": "nfoInput",
+          "line": 30
         },
         {
-          "name": "fields",
+          "name": "hasSheet",
           "line": 32
         },
         {
-          "name": "title",
+          "name": "fields",
           "line": 33
         },
         {
-          "name": "picked",
-          "line": 51
+          "name": "title",
+          "line": 34
         },
         {
-          "name": "input",
+          "name": "picked",
           "line": 52
         },
         {
-          "name": "file",
+          "name": "input",
           "line": 53
+        },
+        {
+          "name": "file",
+          "line": 54
         }
       ]
     },
@@ -34453,6 +34803,17 @@
       "language": "TypeScript",
       "bytes": 1252,
       "symbols": []
+    },
+    "frontend/src/composables/__tests__/programParts.spec.ts": {
+      "sha256": "b58add2594dd7fe70edd63ce8d77e40727c160c04f862711e6256b0d79f84c37",
+      "language": "TypeScript",
+      "bytes": 1874,
+      "symbols": [
+        {
+          "name": "t",
+          "line": 47
+        }
+      ]
     },
     "frontend/src/composables/__tests__/schedule.spec.ts": {
       "sha256": "e1ea3aad64446727daa2b5f2ffe23321aff8d6025cdd937ddc977f457d9282fb",
@@ -35668,6 +36029,41 @@
         }
       ]
     },
+    "frontend/src/composables/programParts.ts": {
+      "sha256": "3a4aa943dc7630781edf33f233b851a250ebce09480cb51fce88fa75419b2cf7",
+      "language": "TypeScript",
+      "bytes": 3938,
+      "symbols": [
+        {
+          "name": "ProgramPart",
+          "line": 7
+        },
+        {
+          "name": "clipLength",
+          "line": 20
+        },
+        {
+          "name": "programParts",
+          "line": 25
+        },
+        {
+          "name": "partAt",
+          "line": 50
+        },
+        {
+          "name": "partName",
+          "line": 61
+        },
+        {
+          "name": "useProgramParts",
+          "line": 80
+        },
+        {
+          "name": "loading",
+          "line": 87
+        }
+      ]
+    },
     "frontend/src/composables/report.ts": {
       "sha256": "284c3d3c80d22da64a33b1065474ed3eb8c7c6343f9e67570b476b8b8427384a",
       "language": "TypeScript",
@@ -36114,9 +36510,9 @@
       ]
     },
     "frontend/src/composables/storage.ts": {
-      "sha256": "491bdb42344c5f971bcd00ac1af9191dd77d07d83a76c3ac4c871a37efc37b66",
+      "sha256": "5950adc8a9fd1827bcc863ad14e6015edff3df56f56bb55c11571a72e34ee5a3",
       "language": "TypeScript",
-      "bytes": 9769,
+      "bytes": 10267,
       "symbols": [
         {
           "name": "storageJoin",
@@ -36132,83 +36528,87 @@
         },
         {
           "name": "listFolders",
-          "line": 36
+          "line": 38
         },
         {
           "name": "GuideEntry",
-          "line": 59
+          "line": 63
         },
         {
           "name": "guideEntries",
-          "line": 65
+          "line": 69
         },
         {
           "name": "guidePoster",
-          "line": 80
+          "line": 84
         },
         {
           "name": "LogoSpan",
-          "line": 93
+          "line": 97
         },
         {
           "name": "GraphicsCue",
-          "line": 99
+          "line": 103
         },
         {
           "name": "VideoMarks",
-          "line": 107
+          "line": 111
         },
         {
           "name": "completeMarks",
-          "line": 119
+          "line": 123
         },
         {
           "name": "readLogoMarks",
-          "line": 129
+          "line": 133
         },
         {
           "name": "saveLogoMarks",
-          "line": 139
+          "line": 143
         },
         {
           "name": "readSheet",
-          "line": 149
+          "line": 153
         },
         {
           "name": "saveSheet",
-          "line": 157
+          "line": 161
         },
         {
           "name": "uploadArtwork",
-          "line": 169
+          "line": 173
         },
         {
           "name": "removeArtwork",
-          "line": 179
+          "line": 183
         },
         {
           "name": "photoKey",
-          "line": 206
+          "line": 210
         },
         {
           "name": "uploadPhoto",
-          "line": 220
+          "line": 224
         },
         {
           "name": "markCommercial",
-          "line": 261
+          "line": 265
+        },
+        {
+          "name": "markIdentFolder",
+          "line": 274
         },
         {
           "name": "commercialPaths",
-          "line": 270
+          "line": 283
         },
         {
           "name": "imageUrl",
-          "line": 285
+          "line": 298
         },
         {
           "name": "emptyFields",
-          "line": 290
+          "line": 303
         }
       ]
     },
@@ -36414,15 +36814,15 @@
       "symbols": []
     },
     "frontend/src/locales/en-US.ts": {
-      "sha256": "f4f4f50db50a14fbd7d85eceac5f02ed3602935ebdcf94a34e557f6a9b7121a9",
+      "sha256": "3b51f2774d28b14d6053176388ad3060f18fef3d5355cf714767ff5cddb563e6",
       "language": "TypeScript",
-      "bytes": 135843,
+      "bytes": 137661,
       "symbols": []
     },
     "frontend/src/locales/pt-BR.ts": {
-      "sha256": "bce2e0b8d85e42cb59375fc5dfcef0436522bcfb70322985e1463a33fa281fd1",
+      "sha256": "d87a038ab4b060f8fb33b87dca8b455c5a4649d1f70b2ff56b1827b7a2768a63",
       "language": "TypeScript",
-      "bytes": 141687,
+      "bytes": 143546,
       "symbols": []
     },
     "frontend/src/main.ts": {
@@ -36455,6 +36855,25 @@
         {
           "name": "listing",
           "line": 17
+        }
+      ]
+    },
+    "frontend/src/stores/__tests__/programmes.spec.ts": {
+      "sha256": "80f5285449c44c01aa06262adefc85fd93003205836dd9372a109c0bcccc6afd",
+      "language": "TypeScript",
+      "bytes": 2332,
+      "symbols": [
+        {
+          "name": "playlist",
+          "line": 9
+        },
+        {
+          "name": "entryOf",
+          "line": 22
+        },
+        {
+          "name": "summary",
+          "line": 35
         }
       ]
     },
@@ -36571,9 +36990,9 @@
       ]
     },
     "frontend/src/stores/programmes.ts": {
-      "sha256": "749defa1497cd7ea25a8e62cb462966b9c7b9364b548615e0dc1818cfcb48b19",
+      "sha256": "af77f943b602d35ba0ad6390791f06dc519fe32b698792b9fa6bb0d1b6afed93",
       "language": "TypeScript",
-      "bytes": 9504,
+      "bytes": 10917,
       "symbols": [
         {
           "name": "ProgrammeGroup",
@@ -36593,55 +37012,63 @@
         },
         {
           "name": "groupClips",
-          "line": 60
+          "line": 64
+        },
+        {
+          "name": "extend",
+          "line": 71
+        },
+        {
+          "name": "open",
+          "line": 78
         },
         {
           "name": "useProgrammes",
-          "line": 103
+          "line": 148
         },
         {
           "name": "signature",
-          "line": 107
+          "line": 152
         },
         {
           "name": "currentSignature",
-          "line": 118
+          "line": 163
         },
         {
           "name": "refresh",
-          "line": 125
+          "line": 170
         },
         {
           "name": "lookup",
-          "line": 151
+          "line": 196
         },
         {
           "name": "entryAt",
-          "line": 178
+          "line": 223
         },
         {
           "name": "loadOpening",
-          "line": 191
+          "line": 236
         },
         {
           "name": "named",
-          "line": 234
+          "line": 279
         },
         {
           "name": "openingOf",
-          "line": 248
+          "line": 293
         },
         {
           "name": "groupOf",
-          "line": 255
+          "line": 300
         },
         {
           "name": "roleOf",
-          "line": 260
+          "line": 305
         },
         {
           "name": "isCommercial",
-          "line": 277
+          "line": 322
         }
       ]
     },
@@ -36890,9 +37317,9 @@
       ]
     },
     "frontend/src/types/index.d.ts": {
-      "sha256": "986b590839bd8d3a8f6275db114f163a7d6453bef473bb3ee076f3c9cf6be081",
+      "sha256": "573a17ffd92b2e3e7175858ffb144ed6c18a64b7ad0f82930977c885e220ff6f",
       "language": "TypeScript",
-      "bytes": 13286,
+      "bytes": 13483,
       "symbols": [
         {
           "name": "JwtPayloadExt",
@@ -37012,91 +37439,91 @@
         },
         {
           "name": "SheetKind",
-          "line": 283
-        },
-        {
-          "name": "ArtworkKind",
-          "line": 284
-        },
-        {
-          "name": "CreditRole",
           "line": 287
         },
         {
+          "name": "ArtworkKind",
+          "line": 288
+        },
+        {
+          "name": "CreditRole",
+          "line": 291
+        },
+        {
           "name": "Credit",
-          "line": 300
+          "line": 304
         },
         {
           "name": "SheetFields",
-          "line": 311
+          "line": 315
         },
         {
           "name": "MediaSheet",
-          "line": 327
+          "line": 331
         },
         {
           "name": "FolderObject",
-          "line": 348
+          "line": 352
         },
         {
           "name": "SourceObject",
-          "line": 354
+          "line": 358
         },
         {
           "name": "TemplateItem",
-          "line": 359
+          "line": 363
         },
         {
           "name": "Template",
-          "line": 366
-        },
-        {
-          "name": "BodyObject",
           "line": 370
         },
         {
+          "name": "BodyObject",
+          "line": 374
+        },
+        {
           "name": "SystemStatistics",
-          "line": 376
+          "line": 380
         },
         {
           "name": "PlayoutStatus",
-          "line": 386
+          "line": 390
         },
         {
           "name": "PlayoutFailure",
-          "line": 405
+          "line": 409
         },
         {
           "name": "ExtraOutputStatus",
-          "line": 415
+          "line": 419
         },
         {
           "name": "OutputLinkStatus",
-          "line": 422
+          "line": 426
         },
         {
           "name": "ClipProgramme",
-          "line": 433
+          "line": 437
         },
         {
           "name": "AudioLevel",
-          "line": 444
+          "line": 448
         },
         {
           "name": "LiveLoudnessMetrics",
-          "line": 449
+          "line": 453
         },
         {
           "name": "SplitTime",
-          "line": 458
+          "line": 462
         },
         {
           "name": "Key",
-          "line": 464
+          "line": 468
         },
         {
           "name": "supportedValuesOf",
-          "line": 466
+          "line": 470
         }
       ]
     },
@@ -37977,720 +38404,732 @@
       ]
     },
     "frontend/src/views/MediaView.vue": {
-      "sha256": "52874a4085f10ab89dac3889f1a9f8453ad408b21ff2fe0dcda9153f538685e5",
+      "sha256": "f5b87a319a23a96c3be95613a547a656bde0a055506acd9eef28d881f2ea819e",
       "language": "Vue",
-      "bytes": 65187,
+      "bytes": 67247,
       "symbols": [
         {
           "name": "configStore",
-          "line": 51
-        },
-        {
-          "name": "indexStore",
           "line": 52
         },
         {
-          "name": "mediaStore",
+          "name": "indexStore",
           "line": 53
         },
         {
-          "name": "route",
+          "name": "mediaStore",
           "line": 54
         },
         {
-          "name": "router",
+          "name": "route",
           "line": 55
         },
         {
-          "name": "scheduleStore",
+          "name": "router",
           "line": 56
         },
         {
+          "name": "scheduleStore",
+          "line": 57
+        },
+        {
           "name": "uploads",
-          "line": 58
+          "line": 59
         },
         {
           "name": "DRAG_TYPE",
-          "line": 60
-        },
-        {
-          "name": "IMAGE_TYPES",
           "line": 61
         },
         {
-          "name": "channelId",
-          "line": 63
+          "name": "IMAGE_TYPES",
+          "line": 62
         },
         {
-          "name": "authStore",
+          "name": "channelId",
           "line": 64
         },
         {
-          "name": "current",
+          "name": "authStore",
           "line": 65
         },
         {
-          "name": "crumbs",
+          "name": "current",
           "line": 66
         },
         {
-          "name": "parts",
+          "name": "crumbs",
           "line": 67
         },
         {
+          "name": "parts",
+          "line": 68
+        },
+        {
           "name": "FILE_VIEWS",
-          "line": 75
+          "line": 76
         },
         {
           "name": "view",
-          "line": 77
-        },
-        {
-          "name": "filter",
           "line": 78
         },
         {
-          "name": "selected",
+          "name": "filter",
           "line": 79
         },
         {
-          "name": "sheet",
+          "name": "selected",
           "line": 80
         },
         {
-          "name": "editorPath",
+          "name": "sheet",
           "line": 81
         },
         {
-          "name": "logoMarksPath",
-          "line": 83
+          "name": "editorPath",
+          "line": 82
         },
         {
-          "name": "logoMarksLength",
+          "name": "logoMarksPath",
           "line": 84
         },
         {
-          "name": "logoMarksKind",
-          "line": 86
+          "name": "logoMarksLength",
+          "line": 85
         },
         {
-          "name": "treeVersion",
+          "name": "logoMarksKind",
           "line": 87
         },
         {
-          "name": "disk",
+          "name": "treeVersion",
           "line": 88
         },
         {
-          "name": "dropActive",
+          "name": "disk",
           "line": 89
         },
         {
-          "name": "uploadInput",
+          "name": "dropActive",
           "line": 90
         },
         {
+          "name": "uploadInput",
+          "line": 91
+        },
+        {
           "name": "preview",
-          "line": 114
+          "line": 115
         },
         {
           "name": "readSetting",
-          "line": 118
+          "line": 119
         },
         {
           "name": "writeSetting",
-          "line": 126
+          "line": 127
         },
         {
           "name": "initialView",
-          "line": 134
-        },
-        {
-          "name": "saved",
           "line": 135
         },
         {
-          "name": "rows",
-          "line": 145
+          "name": "saved",
+          "line": 136
         },
         {
-          "name": "needle",
+          "name": "rows",
           "line": 146
         },
         {
-          "name": "folders",
+          "name": "needle",
           "line": 147
         },
         {
-          "name": "files",
+          "name": "folders",
           "line": 148
         },
         {
+          "name": "files",
+          "line": 149
+        },
+        {
           "name": "isVideo",
-          "line": 165
+          "line": 166
         },
         {
           "name": "isProgram",
-          "line": 170
+          "line": 171
         },
         {
           "name": "isImage",
-          "line": 174
+          "line": 175
         },
         {
           "name": "videos",
-          "line": 178
-        },
-        {
-          "name": "images",
           "line": 179
         },
         {
-          "name": "shownImages",
+          "name": "images",
           "line": 180
         },
         {
-          "name": "needle",
+          "name": "shownImages",
           "line": 181
         },
         {
+          "name": "needle",
+          "line": 182
+        },
+        {
           "name": "viewerBusy",
-          "line": 193
+          "line": 194
         },
         {
           "name": "imagesSummary",
-          "line": 195
-        },
-        {
-          "name": "bytes",
           "line": 196
         },
         {
+          "name": "bytes",
+          "line": 197
+        },
+        {
           "name": "artworkOwner",
-          "line": 206
+          "line": 207
         },
         {
           "name": "artworkHere",
-          "line": 215
+          "line": 216
         },
         {
           "name": "parts",
-          "line": 220
-        },
-        {
-          "name": "name",
           "line": 221
         },
         {
-          "name": "posterHere",
-          "line": 226
+          "name": "name",
+          "line": 222
         },
         {
-          "name": "backdropHere",
+          "name": "posterHere",
           "line": 227
         },
         {
-          "name": "useAsArtwork",
-          "line": 230
+          "name": "backdropHere",
+          "line": 228
         },
         {
-          "name": "file",
+          "name": "useAsArtwork",
           "line": 231
         },
         {
-          "name": "url",
+          "name": "file",
           "line": 232
         },
         {
+          "name": "url",
+          "line": 233
+        },
+        {
           "name": "response",
-          "line": 241
+          "line": 242
         },
         {
           "name": "blob",
-          "line": 247
+          "line": 248
         },
         {
           "name": "guide",
-          "line": 257
+          "line": 258
         },
         {
           "name": "folderSheet",
-          "line": 259
+          "line": 260
         },
         {
           "name": "loadGuide",
-          "line": 267
-        },
-        {
-          "name": "storage",
           "line": 268
         },
         {
-          "name": "files",
+          "name": "storage",
           "line": 269
         },
         {
+          "name": "files",
+          "line": 270
+        },
+        {
           "name": "found",
-          "line": 277
+          "line": 278
         },
         {
           "name": "summary",
-          "line": 288
-        },
-        {
-          "name": "seconds",
           "line": 289
         },
         {
+          "name": "seconds",
+          "line": 290
+        },
+        {
           "name": "allSelected",
-          "line": 293
+          "line": 294
         },
         {
           "name": "sheetFolders",
-          "line": 296
-        },
-        {
-          "name": "liveFolders",
           "line": 297
         },
         {
-          "name": "commercialFolders",
+          "name": "liveFolders",
           "line": 298
         },
         {
-          "name": "commercialOf",
-          "line": 300
+          "name": "commercialFolders",
+          "line": 299
         },
         {
-          "name": "commercialBusy",
+          "name": "commercialOf",
           "line": 301
         },
         {
-          "name": "setCommercial",
+          "name": "commercialBusy",
+          "line": 302
+        },
+        {
+          "name": "identFolders",
           "line": 303
         },
         {
-          "name": "liveFile",
-          "line": 324
+          "name": "identOf",
+          "line": 305
         },
         {
-          "name": "isLiveFolder",
-          "line": 325
+          "name": "setCommercial",
+          "line": 307
         },
         {
-          "name": "currentLive",
+          "name": "setIdentFolder",
           "line": 326
         },
         {
-          "name": "file",
-          "line": 327
-        },
-        {
-          "name": "path",
-          "line": 333
-        },
-        {
-          "name": "liveEditor",
-          "line": 337
-        },
-        {
-          "name": "programEditor",
-          "line": 339
-        },
-        {
-          "name": "liveTests",
-          "line": 340
-        },
-        {
-          "name": "liveTesting",
-          "line": 341
-        },
-        {
-          "name": "liveNext",
+          "name": "liveFile",
           "line": 343
         },
         {
-          "name": "path",
+          "name": "isLiveFolder",
           "line": 344
         },
         {
-          "name": "active",
-          "line": 350
+          "name": "currentLive",
+          "line": 345
         },
         {
-          "name": "next",
+          "name": "file",
+          "line": 346
+        },
+        {
+          "name": "path",
+          "line": 352
+        },
+        {
+          "name": "liveEditor",
           "line": 356
         },
         {
-          "name": "loadLiveInfo",
-          "line": 374
+          "name": "programEditor",
+          "line": 358
         },
         {
-          "name": "testLive",
-          "line": 381
+          "name": "liveTests",
+          "line": 359
         },
         {
-          "name": "live",
-          "line": 382
+          "name": "liveTesting",
+          "line": 360
         },
         {
-          "name": "result",
-          "line": 391
-        },
-        {
-          "name": "scheduleLive",
-          "line": 405
-        },
-        {
-          "name": "liveSaved",
-          "line": 411
-        },
-        {
-          "name": "folder",
-          "line": 420
-        },
-        {
-          "name": "liveRole",
-          "line": 432
-        },
-        {
-          "name": "lower",
-          "line": 433
-        },
-        {
-          "name": "movieFolders",
-          "line": 453
-        },
-        {
-          "name": "clock",
-          "line": 455
-        },
-        {
-          "name": "total",
-          "line": 456
-        },
-        {
-          "name": "hours",
-          "line": 457
-        },
-        {
-          "name": "minutes",
-          "line": 458
-        },
-        {
-          "name": "rest",
-          "line": 459
-        },
-        {
-          "name": "modifiedLabel",
-          "line": 464
-        },
-        {
-          "name": "extension",
-          "line": 472
-        },
-        {
-          "name": "fileIcon",
-          "line": 476
-        },
-        {
-          "name": "ext",
-          "line": 481
-        },
-        {
-          "name": "canPreview",
-          "line": 498
-        },
-        {
-          "name": "load",
-          "line": 502
-        },
-        {
-          "name": "conversions",
-          "line": 510
-        },
-        {
-          "name": "conversionOf",
-          "line": 512
-        },
-        {
-          "name": "conversionLabel",
-          "line": 516
-        },
-        {
-          "name": "refresh",
-          "line": 538
-        },
-        {
-          "name": "loadSheet",
-          "line": 545
+          "name": "liveNext",
+          "line": 362
         },
         {
           "name": "path",
-          "line": 546
+          "line": 363
+        },
+        {
+          "name": "active",
+          "line": 369
         },
         {
           "name": "next",
-          "line": 554
+          "line": 375
         },
         {
-          "name": "loadDisk",
-          "line": 564
+          "name": "loadLiveInfo",
+          "line": 393
         },
         {
-          "name": "stat",
-          "line": 570
+          "name": "testLive",
+          "line": 400
         },
         {
-          "name": "linked",
-          "line": 581
+          "name": "live",
+          "line": 401
         },
         {
-          "name": "toggle",
-          "line": 614
+          "name": "result",
+          "line": 410
         },
         {
-          "name": "toggleAll",
-          "line": 620
+          "name": "scheduleLive",
+          "line": 424
         },
         {
-          "name": "dragRow",
-          "line": 625
+          "name": "liveSaved",
+          "line": 430
         },
         {
-          "name": "names",
-          "line": 626
+          "name": "folder",
+          "line": 439
         },
         {
-          "name": "droppedNames",
-          "line": 636
+          "name": "liveRole",
+          "line": 451
         },
         {
-          "name": "dropOnFolder",
-          "line": 644
+          "name": "lower",
+          "line": 452
         },
         {
-          "name": "files",
-          "line": 645
+          "name": "movieFolders",
+          "line": 472
         },
         {
-          "name": "names",
-          "line": 654
+          "name": "clock",
+          "line": 474
         },
         {
-          "name": "dropOnRow",
-          "line": 662
+          "name": "total",
+          "line": 475
         },
         {
-          "name": "allowFolderDrop",
-          "line": 671
+          "name": "hours",
+          "line": 476
         },
         {
-          "name": "types",
-          "line": 672
+          "name": "minutes",
+          "line": 477
         },
         {
-          "name": "onDragOverFiles",
-          "line": 680
+          "name": "rest",
+          "line": 478
         },
         {
-          "name": "onDropFiles",
-          "line": 687
+          "name": "modifiedLabel",
+          "line": 483
         },
         {
-          "name": "files",
-          "line": 690
+          "name": "extension",
+          "line": 491
         },
         {
-          "name": "onPickFiles",
-          "line": 697
-        },
-        {
-          "name": "input",
-          "line": 698
-        },
-        {
-          "name": "upload",
-          "line": 706
-        },
-        {
-          "name": "existing",
-          "line": 707
-        },
-        {
-          "name": "fresh",
-          "line": 708
-        },
-        {
-          "name": "uploadNfo",
-          "line": 729
-        },
-        {
-          "name": "cardArtwork",
-          "line": 734
-        },
-        {
-          "name": "onSheetSaved",
-          "line": 744
-        },
-        {
-          "name": "openLogoMarks",
-          "line": 753
-        },
-        {
-          "name": "openPreview",
-          "line": 759
-        },
-        {
-          "name": "path",
-          "line": 760
-        },
-        {
-          "name": "url",
-          "line": 763
+          "name": "fileIcon",
+          "line": 495
         },
         {
           "name": "ext",
-          "line": 764
+          "line": 500
+        },
+        {
+          "name": "canPreview",
+          "line": 517
+        },
+        {
+          "name": "load",
+          "line": 521
+        },
+        {
+          "name": "conversions",
+          "line": 529
+        },
+        {
+          "name": "conversionOf",
+          "line": 531
+        },
+        {
+          "name": "conversionLabel",
+          "line": 535
+        },
+        {
+          "name": "refresh",
+          "line": 557
+        },
+        {
+          "name": "loadSheet",
+          "line": 564
+        },
+        {
+          "name": "path",
+          "line": 565
+        },
+        {
+          "name": "next",
+          "line": 573
+        },
+        {
+          "name": "loadDisk",
+          "line": 583
+        },
+        {
+          "name": "stat",
+          "line": 589
+        },
+        {
+          "name": "linked",
+          "line": 600
+        },
+        {
+          "name": "toggle",
+          "line": 633
+        },
+        {
+          "name": "toggleAll",
+          "line": 639
+        },
+        {
+          "name": "dragRow",
+          "line": 644
+        },
+        {
+          "name": "names",
+          "line": 645
+        },
+        {
+          "name": "droppedNames",
+          "line": 655
+        },
+        {
+          "name": "dropOnFolder",
+          "line": 663
+        },
+        {
+          "name": "files",
+          "line": 664
+        },
+        {
+          "name": "names",
+          "line": 673
+        },
+        {
+          "name": "dropOnRow",
+          "line": 681
+        },
+        {
+          "name": "allowFolderDrop",
+          "line": 690
+        },
+        {
+          "name": "types",
+          "line": 691
+        },
+        {
+          "name": "onDragOverFiles",
+          "line": 699
+        },
+        {
+          "name": "onDropFiles",
+          "line": 706
+        },
+        {
+          "name": "files",
+          "line": 709
+        },
+        {
+          "name": "onPickFiles",
+          "line": 716
+        },
+        {
+          "name": "input",
+          "line": 717
+        },
+        {
+          "name": "upload",
+          "line": 725
+        },
+        {
+          "name": "existing",
+          "line": 726
+        },
+        {
+          "name": "fresh",
+          "line": 727
+        },
+        {
+          "name": "uploadNfo",
+          "line": 748
+        },
+        {
+          "name": "cardArtwork",
+          "line": 753
+        },
+        {
+          "name": "onSheetSaved",
+          "line": 763
+        },
+        {
+          "name": "openLogoMarks",
+          "line": 772
+        },
+        {
+          "name": "openPreview",
+          "line": 778
+        },
+        {
+          "name": "path",
+          "line": 779
+        },
+        {
+          "name": "url",
+          "line": 782
+        },
+        {
+          "name": "ext",
+          "line": 783
         },
         {
           "name": "uploadAccept",
-          "line": 790
+          "line": 809
         }
       ]
     },
     "frontend/src/views/PlayerView.vue": {
-      "sha256": "a95a3a40fc0f5073e95c1017379c3af6f2706c26205636ac064dfb2b1876d885",
+      "sha256": "a8227e0c74af4486ca860c505c929d71e0e0fde5201d372bfaa8214b328654d6",
       "language": "Vue",
-      "bytes": 12447,
+      "bytes": 12936,
       "symbols": [
         {
           "name": "authStore",
-          "line": 31
-        },
-        {
-          "name": "configStore",
           "line": 32
         },
         {
-          "name": "indexStore",
+          "name": "configStore",
           "line": 33
         },
         {
-          "name": "playlistStore",
+          "name": "indexStore",
           "line": 34
         },
         {
-          "name": "programmes",
+          "name": "playlistStore",
           "line": 35
         },
         {
-          "name": "scheduleStore",
+          "name": "programmes",
           "line": 36
         },
         {
-          "name": "playlistPanel",
-          "line": 38
+          "name": "scheduleStore",
+          "line": 37
         },
         {
-          "name": "showGenerator",
+          "name": "playlistPanel",
           "line": 39
         },
         {
-          "name": "program",
-          "line": 41
+          "name": "showGenerator",
+          "line": 40
         },
         {
-          "name": "preview",
+          "name": "program",
           "line": 42
         },
         {
+          "name": "preview",
+          "line": 43
+        },
+        {
           "name": "statusTimer",
-          "line": 44
-        },
-        {
-          "name": "dayTimer",
-          "line": 45
-        },
-        {
-          "name": "playlistMode",
           "line": 51
         },
         {
+          "name": "dayTimer",
+          "line": 52
+        },
+        {
+          "name": "playlistMode",
+          "line": 58
+        },
+        {
           "name": "withList",
-          "line": 59
+          "line": 66
         },
         {
           "name": "canEditList",
-          "line": 61
+          "line": 68
         },
         {
           "name": "canControl",
-          "line": 63
+          "line": 70
         },
         {
           "name": "listShown",
-          "line": 64
-        },
-        {
-          "name": "refreshProgrammes",
-          "line": 67
-        },
-        {
-          "name": "loadStatus",
           "line": 71
         },
         {
+          "name": "refreshProgrammes",
+          "line": 74
+        },
+        {
+          "name": "loadStatus",
+          "line": 78
+        },
+        {
           "name": "loadDay",
-          "line": 79
+          "line": 86
         },
         {
           "name": "addFile",
-          "line": 102
+          "line": 109
         },
         {
           "name": "addProgram",
-          "line": 106
+          "line": 113
         },
         {
           "name": "openGenerator",
-          "line": 111
-        },
-        {
-          "name": "accessPath",
-          "line": 116
-        },
-        {
-          "name": "storage",
-          "line": 117
-        },
-        {
-          "name": "parent",
           "line": 118
         },
         {
-          "name": "openPreview",
+          "name": "accessPath",
           "line": 123
         },
         {
-          "name": "name",
+          "name": "storage",
           "line": 124
         },
         {
-          "name": "url",
+          "name": "parent",
           "line": 125
         },
         {
+          "name": "openPreview",
+          "line": 130
+        },
+        {
+          "name": "name",
+          "line": 131
+        },
+        {
+          "name": "url",
+          "line": 132
+        },
+        {
           "name": "kind",
-          "line": 136
+          "line": 149
         },
         {
           "name": "extension",
-          "line": 137
+          "line": 150
         },
         {
           "name": "type",
-          "line": 138
+          "line": 151
         }
       ]
     },
@@ -39590,13 +40029,13 @@
       "symbols": []
     },
     "package-lock.json": {
-      "sha256": "23035697f9f3385747ba6947615323bb4cff69fefbd7d37f36e914dba390e288",
+      "sha256": "624b7395e8cea37b292574a15c8749441bb5eb25e44fd0d1e86a8343b1a66192",
       "language": "JSON",
       "bytes": 227306,
       "symbols": []
     },
     "package.json": {
-      "sha256": "8b4ee6678c104c92961d6da43f9131e35b0e50d223f9bf4338ea554a32691984",
+      "sha256": "f8680a98044bb12b5326150b48584a75646e34da31bd9395dd178e56b444ea9a",
       "language": "JSON",
       "bytes": 1582,
       "symbols": []

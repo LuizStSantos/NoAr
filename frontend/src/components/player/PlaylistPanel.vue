@@ -10,6 +10,7 @@ import { cloneDeep } from 'es-toolkit/object'
 import { onClickOutside, useElementSize, useEventListener } from '@vueuse/core'
 
 import ClipEditor from '@/components/player/ClipEditor.vue'
+import ProgramPartsList from '@/components/player/ProgramPartsList.vue'
 import StoragePicker from '@/components/schedule/StoragePicker.vue'
 import GenericModal from '@/components/utils/GenericModal.vue'
 import { registerEditorNavigationGuard } from '@/composables/editorNavigation'
@@ -58,6 +59,21 @@ const playlistStore = usePlaylist()
 const programmes = useProgrammes()
 const onAir = useOnAir()
 const { onAirDate, onAirIndex } = onAir
+
+/** Assembled programs whose parts are open or closed by hand; the one on air opens by itself. */
+const partsToggled = ref(new Map<string, boolean>())
+
+function isProgramFile(item: PlaylistItem): boolean {
+    return /\.program$/i.test(item.source)
+}
+
+function partsOpen(index: number, item: PlaylistItem): boolean {
+    return partsToggled.value.get(item.uid) ?? index === onAirIndex.value
+}
+
+function toggleParts(index: number, item: PlaylistItem) {
+    partsToggled.value.set(item.uid, !partsOpen(index, item))
+}
 
 /** The list's scroller: on a phone the table is wider and scrolls sideways. */
 const tableScroller = ref<HTMLElement>()
@@ -1284,7 +1300,29 @@ defineExpose({ addFile, addFiles })
                                     <span v-if="row.item.overtime" class="text-error text-xs flex-none">{{
                                         t('onair.overtime')
                                     }}</span>
+                                    <button
+                                        v-if="isProgramFile(row.item)"
+                                        type="button"
+                                        class="text-[11px] text-muted border border-line-strong rounded px-1.5 flex-none inline-flex items-center gap-1 cursor-pointer bg-transparent"
+                                        :aria-expanded="partsOpen(row.index, row.item)"
+                                        @click="toggleParts(row.index, row.item)"
+                                    >
+                                        {{ t('onair.part.toggle') }}
+                                        <i
+                                            class="bi"
+                                            :class="
+                                                partsOpen(row.index, row.item) ? 'bi-chevron-up' : 'bi-chevron-down'
+                                            "
+                                            aria-hidden="true"
+                                        />
+                                    </button>
                                 </span>
+                                <ProgramPartsList
+                                    v-if="isProgramFile(row.item) && partsOpen(row.index, row.item)"
+                                    :source="row.item.source"
+                                    :begin="row.item.begin ?? 0"
+                                    :position="row.index === onAirIndex ? playlistStore.elapsedSec : null"
+                                />
                             </td>
                             <td class="px-2 py-1.5 font-mono">{{ lengthLabel(row.item.out - row.item.in) }}</td>
                             <td

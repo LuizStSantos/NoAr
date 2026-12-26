@@ -23,6 +23,10 @@
 #   --dns ADDRESS      A DNS server for NoAr; repeat for more (up to 3).
 #                      Default: the servers of /etc/resolv.conf now, plus
 #                      1.1.1.1 as a fallback.
+#   --port PORT        The server port of NoAr's web interface. On the
+#                      server's network the ports of docker-compose.yml no
+#                      longer apply. Default: the one docker-compose.yml
+#                      publishes ("8788:8787" gives 8788), else 8787.
 #
 # Nothing in the NoAr image changes: the NDI elements are already in it and
 # NoAr enables NDI when it finds the runtime at start.
@@ -35,6 +39,7 @@ compose_file=docker-compose.override.yml
 write_compose=1
 install_runtime=1
 dns_servers=
+port=
 # Used when the server lists fewer than three DNS servers.
 FALLBACK_DNS=1.1.1.1
 
@@ -55,7 +60,8 @@ while [ $# -gt 0 ]; do
         --compose-only) install_runtime=0; shift ;;
         --no-compose) write_compose=0; shift ;;
         --dns) dns_servers="$dns_servers ${2:?--dns needs an address}"; shift 2 ;;
-        -h | --help) sed -n '2,28p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        --port) port=${2:?--port needs a port number}; shift 2 ;;
+        -h | --help) awk 'NR > 1 && !/^#/ { exit } NR > 1 { sub(/^# ?/, ""); print }' "$0"; exit 0 ;;
         *) fail "unknown option $1 (see --help)" ;;
     esac
 done
@@ -73,6 +79,23 @@ if [ "$write_compose" -eq 1 ] &&
     [ "$compose_file" = docker-compose.override.yml ] && [ ! -f docker-compose.yml ]; then
     fail "run it from the NoAr folder (the one with docker-compose.yml), or pass --no-compose"
 fi
+
+# The web interface: where docker-compose.yml publishes it, as NoAr listens
+# on the server's network itself.
+listen_host=0.0.0.0
+if [ -z "$port" ] && [ -f docker-compose.yml ]; then
+    published=$(sed -nE 's/^[[:space:]]*-[[:space:]]*"?(([0-9.]+):)?([0-9]+):8787"?[[:space:]]*(#.*)?$/\2 \3/p' docker-compose.yml |
+        head -n 1)
+    if [ -n "$published" ]; then
+        port=${published##* }
+        [ "${published% *}" = "$published" ] || [ -z "${published% *}" ] || listen_host=${published% *}
+    fi
+fi
+port=${port:-8787}
+case $port in
+    '' | *[!0-9]*) fail "--port takes a port number, such as 8788" ;;
+esac
+[ "$port" -ge 1 ] && [ "$port" -le 65535 ] || fail "--port takes a port from 1 to 65535"
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT HUP INT TERM
@@ -164,15 +187,26 @@ if [ "$write_compose" -eq 1 ]; then
     fi
     [ "$(printf '%s\n' $dns_servers | grep -c .)" -le 3 ] || fail "--dns takes up to 3 servers"
     dns_lines=$(printf '      - %s\n' $dns_servers)
+    # NoAr listens on 0.0.0.0:8787 unless told otherwise.
+    listen_lines=
+    if [ "$port" != 8787 ] || [ "$listen_host" != 0.0.0.0 ]; then
+        listen_lines=$(printf '    command: ["--listen", "%s:%s"]' "$listen_host" "$port")
+        health_line=$(printf '      NOAR_HEALTHCHECK_URL: http://127.0.0.1:%s/health' "$port")
+        [ "$listen_host" = 0.0.0.0 ] || [ "$listen_host" = 127.0.0.1 ] ||
+            health_line=$(printf '      NOAR_HEALTHCHECK_URL: http://%s:%s/health' "$listen_host" "$port")
+        listen_lines="$listen_lines
+    environment:
+$health_line"
+    fi
     cat >"$compose_file" <<EOF
 # Written by docker/ndi/enable-ndi.sh: NDI for NoAr (see docs/ndi.md).
 # NDI finds sources through mDNS, so NoAr uses the server's network; its web
-# interface stays on port 8787 of the server.
+# interface stays on port $port of the server.
 services:
   noar:
     network_mode: host
     ports: !reset []
-    environment:
+${listen_lines:-    environment:}
       NDI_RUNTIME_DIR_V6: $runtime_dir
       # On the server's network the updater's service name does not resolve.
       NOAR_UPDATER_URL: http://127.0.0.1:18080
@@ -203,7 +237,7 @@ say "Done"
 cat <<EOF
 Next:
   1. Allow in the firewall: 5353/UDP (mDNS) and 5959-5999/TCP (NDI)$(
-    [ "$write_compose" -eq 1 ] && printf ', and 8787/TCP (NoAr)')
+    [ "$write_compose" -eq 1 ] && printf ', and %s/TCP (NoAr)' "$port")
   2. Restart NoAr:   docker compose up -d$(
     [ "$compose_file" != docker-compose.override.yml ] && [ "$write_compose" -eq 1 ] &&
         printf '   (add -f %s to your usual -f files)' "$compose_file")

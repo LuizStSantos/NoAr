@@ -113,6 +113,7 @@ pub fn routes(state: &AppState) -> Router<AppState> {
                 )
                 .route("/file/{id}/sheet", post(get_sheet).put(update_sheet))
                 .route("/file/{id}/commercial", put(mark_commercial))
+                .route("/file/{id}/ident", put(mark_ident_folder))
                 .route("/file/{id}/conversions", get(get_conversions))
                 .route(
                     "/file/{id}/logo-marks",

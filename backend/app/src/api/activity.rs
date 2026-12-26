@@ -126,6 +126,7 @@ pub fn action_of(method: &Method, route: &str) -> Option<&'static str> {
         (_, "/api/file/{id}/upload") => "storage.upload",
         ("PUT", "/api/file/{id}/sheet") => "storage.sheet",
         (_, "/api/file/{id}/commercial") => "storage.commercial",
+        (_, "/api/file/{id}/ident") => "storage.ident",
         (_, "/api/file/{id}/artwork") => "storage.artwork",
         (_, "/api/file/{id}/artwork/remove") => "storage.artworkRemove",
         (_, "/api/file/{id}/photo") => "storage.photo",
