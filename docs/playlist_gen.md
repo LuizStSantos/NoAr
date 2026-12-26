@@ -19,8 +19,15 @@ picked by itself always airs.
 
 Each takes an **order**: **By name** (folder after folder, as picked; each
 folder's files by name, with Episode 2 before Episode 10), **Shuffled**, or
-**Newest first** (the files changed last come first, so a short block airs
-only the latest episodes).
+**Newest first** (every file, the ones changed last first).
+
+**Only the newest** (the star on a picked folder) takes from that folder just
+its newest video or program, the one sent or changed last, and leaves its
+older episodes out. Mark the folder of a show that gets a new episode each
+day: the day, in any order, airs that episode with the rest of what you
+picked. "Newest" goes by the file's modification time: a file sent through
+NoAr, or copied with plain `cp`, is as new as the copy, while `cp -p` and
+`rsync -a` keep the date it had before.
 
 **Idents before each programme** puts one ident before every programme of
 the day or the block: a video, or an assembled program. With several idents,
@@ -96,6 +103,8 @@ docker exec noar noar -g 2026-09-04 - 2026-09-10 --template /data/playlist_templ
 Each block can also set:
 
 - `"newest": true`: the newest files first (wins over `shuffle`);
+- `"latest": ["Shows/Basf"]`: folders that give only their newest video or
+  program; one not among `paths` is added after them;
 - `"idents": ["Idents/Day", "Idents/open.mp4"]`: idents, folders or files,
   one before each programme of the block, in turn.
 
@@ -113,12 +122,12 @@ curl -X POST http://127.0.0.1:8787/api/playlist/1/generate/2026-09-05
 ```
 
 Without a template, the body takes the day's `paths` (none for the whole
-storage), `shuffle`, `newest` and `idents`:
+storage), `shuffle`, `newest`, `latest` and `idents`:
 
 ```BASH
 curl -X POST http://127.0.0.1:8787/api/playlist/1/generate/2026-09-05
     -H 'Content-Type: application/json' -H 'Authorization: Bearer <TOKEN>'
-    --data '{"draft": true, "paths": ["Series/Kitchen Stories"], "newest": true, "idents": ["Idents"]}'
+    --data '{"draft": true, "shuffle": true, "paths": ["Documentaries", "Shows/Basf"], "latest": ["Shows/Basf"], "idents": ["Idents"]}'
 ```
 
 `"draft": true` only returns the playlist; without it, the day is saved

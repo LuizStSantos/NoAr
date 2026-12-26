@@ -615,6 +615,10 @@ export default {
         blocks: 'Build by time',
         chosen: '{count} picked | {count} picked',
         noFolders: 'No folders or files here.',
+        onlyNewest: 'newest',
+        onlyNewestOf: 'Only the newest of {name}',
+        onlyNewestHint:
+            'Only the newest video or program of this folder (the last one sent), for a new episode each day',
         removeFolder: 'Remove {name}',
         wholeStorage: 'Use the whole storage',
         order: 'Order',

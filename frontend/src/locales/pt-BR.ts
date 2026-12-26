@@ -615,6 +615,10 @@ export default {
         blocks: 'Montar por horário',
         chosen: '{count} escolhido | {count} escolhidos',
         noFolders: 'Nenhuma pasta ou arquivo aqui.',
+        onlyNewest: 'mais novo',
+        onlyNewestOf: 'Só o mais novo de {name}',
+        onlyNewestHint:
+            'Só o vídeo ou programa mais novo desta pasta (o último enviado), para o episódio novo de cada dia',
         removeFolder: 'Tirar {name}',
         wholeStorage: 'Usar o armazenamento inteiro',
         order: 'Ordem',

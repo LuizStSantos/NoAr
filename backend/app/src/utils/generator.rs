@@ -6,7 +6,8 @@
 /// from the folders, files and programs of a request. It builds its lists on
 /// its own: the channel on air keeps its list and its place in it.
 use std::{
-    collections::HashSet,
+    cmp::Ordering,
+    collections::{BTreeMap, HashSet},
     io::Error,
     path::{Path, PathBuf},
     time::SystemTime,
@@ -52,6 +53,9 @@ pub struct GenerateRequest {
     pub shuffle: bool,
     /// The newest files first; wins over `shuffle`.
     pub newest: bool,
+    /// Paths, among `paths` or besides them, that give only their newest
+    /// programme.
+    pub latest: Vec<PathBuf>,
 }
 
 impl GenerateRequest {
@@ -64,6 +68,7 @@ impl GenerateRequest {
             idents: vec![],
             shuffle: config.storage.shuffle,
             newest: false,
+            latest: vec![],
         }
     }
 }
@@ -274,6 +279,8 @@ pub async fn filler_list(
 /// A clip found for a day, with what it takes to order it.
 struct Found {
     media: Media,
+    /// The index of the path it was found under.
+    from: usize,
     /// When the file was last changed, for [`Order::Newest`].
     modified: SystemTime,
     /// Its length is known: probed, or read from its program file.
@@ -296,12 +303,20 @@ fn is_clip(config: &PlayoutConfig, path: &Path) -> bool {
     is_program(&path.to_string_lossy()) || include_file_extension(config, path)
 }
 
-/// The files under `paths`, each folder's by name, and whether they were
-/// found in a folder (and not picked one by one).
-async fn files_under(config: &PlayoutConfig, paths: &[PathBuf]) -> Vec<(String, bool)> {
+/// A file under a picked path.
+struct FileUnder {
+    file: String,
+    /// Found in a folder, and not picked by itself.
+    in_folder: bool,
+    /// The index of the picked path.
+    from: usize,
+}
+
+/// The files under `paths`, each folder's by name.
+async fn files_under(config: &PlayoutConfig, paths: &[PathBuf]) -> Vec<FileUnder> {
     let mut found = vec![];
 
-    for path in paths {
+    for (from, path) in paths.iter().enumerate() {
         debug!("Search files in <span class=\"log-addr\">{path:?}</span>");
 
         if path.is_dir() {
@@ -315,9 +330,17 @@ async fn files_under(config: &PlayoutConfig, paths: &[PathBuf]) -> Vec<(String, 
             }
 
             files.string_sort_unstable(natural_lexical_cmp);
-            found.extend(files.into_iter().map(|file| (file, true)));
+            found.extend(files.into_iter().map(|file| FileUnder {
+                file,
+                in_folder: true,
+                from,
+            }));
         } else if path.is_file() && is_clip(config, path) {
-            found.push((path.to_string_lossy().to_string(), false));
+            found.push(FileUnder {
+                file: path.to_string_lossy().to_string(),
+                in_folder: false,
+                from,
+            });
         } else {
             warn!(
                 target: Target::All.as_str(), channel = config.general.channel_id;
@@ -331,10 +354,14 @@ async fn files_under(config: &PlayoutConfig, paths: &[PathBuf]) -> Vec<(String, 
 
 /// The block files of the programs among `files`: in a folder, a programme
 /// airs through its program, with its breaks, and not block by block.
-async fn program_blocks(storage: &Path, files: &[(String, bool)]) -> HashSet<PathBuf> {
+async fn program_blocks(storage: &Path, files: &[FileUnder]) -> HashSet<PathBuf> {
     let mut blocks = HashSet::new();
 
-    for (file, _) in files.iter().filter(|(file, _)| is_program(file)) {
+    for file in files
+        .iter()
+        .map(|found| &found.file)
+        .filter(|file| is_program(file))
+    {
         match read_program(Path::new(file)).await {
             Ok(program) => blocks.extend(program.block_files(storage)),
             Err(error) => warn!("Program <span class=\"log-addr\">{file}</span>: {error}"),
@@ -344,25 +371,80 @@ async fn program_blocks(storage: &Path, files: &[(String, bool)]) -> HashSet<Pat
     blocks
 }
 
+/// Whether `a` is newer than `b`: a programme before a commercial or an
+/// ident, then the one changed last, then the last by name.
+fn newer(a: &Found, b: &Found) -> bool {
+    let rank = |found: &Found| (is_programme(&found.media), found.modified);
+
+    match rank(a).cmp(&rank(b)) {
+        Ordering::Equal => {
+            natural_lexical_cmp(&a.media.source, &b.media.source) == Ordering::Greater
+        }
+        other => other == Ordering::Greater,
+    }
+}
+
+/// `found`, with only the newest clip of each path whose index `only_newest`
+/// marks. The clips stay in their paths' order.
+fn newest_of(found: Vec<Found>, only_newest: &[bool]) -> Vec<Found> {
+    let mut kept: Vec<Found> = vec![];
+    // The place in `kept` of each marked path's newest clip.
+    let mut newest: BTreeMap<usize, usize> = BTreeMap::new();
+
+    for item in found {
+        if !only_newest.get(item.from).copied().unwrap_or(false) {
+            kept.push(item);
+            continue;
+        }
+
+        match newest.get(&item.from) {
+            Some(&place) if newer(&item, &kept[place]) => kept[place] = item,
+            Some(_) => {}
+            None => {
+                newest.insert(item.from, kept.len());
+                kept.push(item);
+            }
+        }
+    }
+
+    kept
+}
+
 /// The clips under `paths`, in `order`: each folder's videos and programs, a
 /// video file itself, or an assembled program. A video a program of the same
-/// folders airs as a block stays out, unless it was picked by itself.
-/// Commercials and idents are marked, as the playout marks them. With
-/// `probe`, each video's length is read now.
+/// folders airs as a block stays out, unless it was picked by itself. The
+/// `latest` paths, among `paths` or after them, give only their newest
+/// programme. Commercials and idents are marked, as the playout marks them.
+/// With `probe`, each video's length is read now.
 async fn collect(
     config: &PlayoutConfig,
     paths: &[PathBuf],
     order: Order,
+    latest: &[PathBuf],
     probe: bool,
 ) -> Vec<Found> {
     let storage = &config.channel.storage;
     let mut commercials = CommercialFolders::new(&config.storage.path);
     let mut idents = IdentFolders::new(&config.storage.path);
     let mut found = vec![];
-    let files = files_under(config, paths).await;
+    let mut paths = paths.to_vec();
+    paths.extend(
+        latest
+            .iter()
+            .filter(|path| !paths.contains(path))
+            .cloned()
+            .collect::<Vec<_>>(),
+    );
+    let only_newest: Vec<bool> = paths.iter().map(|path| latest.contains(path)).collect();
+    let files = files_under(config, &paths).await;
     let blocks = program_blocks(storage, &files).await;
 
-    for (file, in_folder) in files {
+    for FileUnder {
+        file,
+        in_folder,
+        from,
+    } in files
+    {
         if in_folder && !is_program(&file) && blocks.contains(Path::new(&file)) {
             continue;
         }
@@ -381,12 +463,14 @@ async fn collect(
 
             Found {
                 media,
+                from,
                 modified,
                 ready: true,
             }
         } else {
             Found {
                 media: Media::new(0, &file, false).await,
+                from,
                 modified,
                 ready: false,
             }
@@ -394,12 +478,17 @@ async fn collect(
 
         item.media.ad = commercials.contains(&item.media.source);
         item.media.mark_ident(&mut idents);
-
-        if probe {
-            get_ready(&mut item).await;
-        }
-
         found.push(item);
+    }
+
+    if only_newest.contains(&true) {
+        found = newest_of(found, &only_newest);
+    }
+
+    if probe {
+        for item in &mut found {
+            get_ready(item).await;
+        }
     }
 
     match order {
@@ -416,8 +505,13 @@ async fn collect(
 }
 
 /// The clips of a block, ready, in `order`.
-async fn block_clips(config: &PlayoutConfig, paths: &[PathBuf], order: Order) -> Vec<Media> {
-    collect(config, paths, order, true)
+async fn block_clips(
+    config: &PlayoutConfig,
+    paths: &[PathBuf],
+    order: Order,
+    latest: &[PathBuf],
+) -> Vec<Media> {
+    collect(config, paths, order, latest, true)
         .await
         .into_iter()
         .map(|found| found.media)
@@ -447,8 +541,8 @@ async fn template_blocks(config: &PlayoutConfig, template: &Template) -> Vec<Blo
         blocks.push(Block {
             duration,
             order,
-            clips: block_clips(config, &source.paths, order).await,
-            idents: block_clips(config, &source.idents, Order::ByName).await,
+            clips: block_clips(config, &source.paths, order, &source.latest).await,
+            idents: block_clips(config, &source.idents, Order::ByName, &[]).await,
         });
     }
 
@@ -496,7 +590,8 @@ async fn day_from_blocks(
 
 /// The clips of a day filled from folders, taken round after round as a
 /// folder source plays them: shuffled again every round, or in the same
-/// order. Each clip is read when first taken.
+/// order. A shuffled round never starts with the clip that ended the one
+/// before. Each clip is read when first taken.
 struct Rounds {
     clips: Vec<Found>,
     index: usize,
@@ -515,7 +610,15 @@ impl Rounds {
 
         if self.index == self.clips.len() {
             if self.shuffle {
+                let last = self.clips.last().map(|found| found.media.source.clone());
                 self.clips.shuffle(&mut rng());
+
+                if self.clips.len() > 1
+                    && self.clips.first().map(|found| &found.media.source) == last.as_ref()
+                {
+                    let end = self.clips.len() - 1;
+                    self.clips.swap(0, end);
+                }
             }
 
             self.index = 0;
@@ -526,6 +629,33 @@ impl Rounds {
         self.index += 1;
 
         Some(found.media.clone())
+    }
+
+    /// The next clip that plays, other than `last` when another one plays.
+    async fn next_unlike(&mut self, last: Option<&str>) -> Option<Media> {
+        let mut found = None;
+
+        for _ in 0..=self.len() {
+            let Some(item) = self.next().await else {
+                break;
+            };
+
+            if !plays(&item) {
+                continue;
+            }
+
+            let repeats = last == Some(item.source.as_str());
+
+            if found.is_none() || !repeats {
+                found = Some(item);
+            }
+
+            if !repeats {
+                break;
+            }
+        }
+
+        found
     }
 }
 
@@ -613,7 +743,7 @@ pub async fn playlist_generator(
         };
         debug!(channel = id; "generate: {date_range:?}, paths: {paths:?}");
         let order = Order::of(request.shuffle, request.newest);
-        let clips = collect(&config, &paths, order, false).await;
+        let clips = collect(&config, &paths, order, &request.latest, false).await;
 
         if clips.is_empty() {
             error!(channel = id;
@@ -626,7 +756,7 @@ pub async fn playlist_generator(
             index: 0,
             shuffle: order == Order::Shuffled,
         });
-        idents = Idents::new(block_clips(&config, &request.idents, Order::ByName).await);
+        idents = Idents::new(block_clips(&config, &request.idents, Order::ByName, &[]).await);
 
         if request.shuffle && !request.newest {
             idents.list.shuffle(&mut rng());
@@ -717,8 +847,14 @@ async fn day_from_folders(
 
         let ident = idents.before(&item);
         let duration = Idents::with_ident(&ident, &item);
+        // Once clips that do not fit are passed over, the next one can be
+        // the clip that just aired.
+        let repeats = list_length > 1
+            && program
+                .last()
+                .is_some_and(|last: &Media| last.source == item.source);
 
-        if total_length >= length + duration {
+        if !repeats && total_length >= length + duration {
             idents.push(&mut program, ident, item);
             length += duration;
         } else if round >= list_length.saturating_sub(1) {
@@ -738,16 +874,13 @@ async fn day_from_folders(
 
     // Still short (no filler, and the next clip is longer than what is
     // left): the next clip closes the day, cut at its end, so the day is
-    // full and the playout does not start the next one early.
+    // full and the playout does not start the next one early. It is not the
+    // clip that just aired, when another one plays.
     if !program.is_empty() {
-        for _ in 0..=list_length {
-            let Some(item) = rounds.next().await else {
-                break;
-            };
-            if plays(&item) {
-                close_the_day_after_ident(&mut program, idents, item, total_length);
-                break;
-            }
+        let last = program.last().map(|clip| clip.source.clone());
+
+        if let Some(item) = rounds.next_unlike(last.as_deref()).await {
+            close_the_day_after_ident(&mut program, idents, item, total_length);
         }
     }
 
@@ -989,14 +1122,28 @@ mod tests {
         let shows = scratch.0.join("Shows");
 
         // By name, with the numbers in order.
-        let found = collect(&config, std::slice::from_ref(&shows), Order::ByName, false).await;
+        let found = collect(
+            &config,
+            std::slice::from_ref(&shows),
+            Order::ByName,
+            &[],
+            false,
+        )
+        .await;
         assert_eq!(
             names(&found),
             ["Episode 1.mp4", "Episode 2.mp4", "Episode 10.mp4"]
         );
 
         // The newest first.
-        let found = collect(&config, std::slice::from_ref(&shows), Order::Newest, false).await;
+        let found = collect(
+            &config,
+            std::slice::from_ref(&shows),
+            Order::Newest,
+            &[],
+            false,
+        )
+        .await;
         assert_eq!(
             names(&found),
             ["Episode 1.mp4", "Episode 10.mp4", "Episode 2.mp4"]
@@ -1012,6 +1159,7 @@ mod tests {
                 scratch.0.join("missing.mp4"),
             ],
             Order::ByName,
+            &[],
             false,
         )
         .await;
@@ -1019,6 +1167,125 @@ mod tests {
         assert!(found[1].ready);
         assert_eq!(found[1].media.length(), 600.0);
         assert_eq!(found[1].media.title.as_deref(), Some("News"));
+    }
+
+    #[tokio::test]
+    async fn a_shuffled_round_does_not_repeat_the_last_clip() {
+        let mut rounds = Rounds {
+            clips: clips()
+                .into_iter()
+                .take(2)
+                .map(|media| Found {
+                    media,
+                    from: 0,
+                    modified: SystemTime::UNIX_EPOCH,
+                    ready: true,
+                })
+                .collect(),
+            index: 0,
+            shuffle: true,
+        };
+        let mut aired = vec![];
+
+        for _ in 0..200 {
+            aired.push(rounds.next().await.unwrap().source);
+        }
+
+        assert!(aired.windows(2).all(|pair| pair[0] != pair[1]), "{aired:?}");
+    }
+
+    #[tokio::test]
+    async fn the_clip_that_closes_the_day_is_not_the_one_that_just_aired() {
+        let rounds = |sources: &[(&str, f64)]| Rounds {
+            clips: sources
+                .iter()
+                .map(|(source, duration)| Found {
+                    media: Media {
+                        source: source.to_string(),
+                        duration: *duration,
+                        out: *duration,
+                        ..Media::default()
+                    },
+                    from: 0,
+                    modified: SystemTime::UNIX_EPOCH,
+                    ready: true,
+                })
+                .collect(),
+            index: 0,
+            shuffle: false,
+        };
+
+        // The next one would repeat: the one after it closes the day.
+        let mut two = rounds(&[("first", 30.0), ("second", 30.0)]);
+        let item = two.next_unlike(Some("first")).await.unwrap();
+        assert_eq!(item.source, "second");
+
+        // A clip that does not play is passed over.
+        let mut broken = rounds(&[("first", 30.0), ("unreadable", 0.0), ("third", 30.0)]);
+        let item = broken.next_unlike(Some("first")).await.unwrap();
+        assert_eq!(item.source, "third");
+
+        // With nothing else, the same clip closes it.
+        let mut one = rounds(&[("first", 30.0)]);
+        let item = one.next_unlike(Some("first")).await.unwrap();
+        assert_eq!(item.source, "first");
+    }
+
+    #[tokio::test]
+    async fn only_the_newest_of_the_paths_marked() {
+        let scratch = Scratch::new();
+        let config = scratch.config();
+        let shows = scratch.0.join("Shows");
+        let program = scratch.0.join("News.program");
+
+        // A marked folder gives the file changed last.
+        let found = collect(
+            &config,
+            std::slice::from_ref(&shows),
+            Order::ByName,
+            std::slice::from_ref(&shows),
+            false,
+        )
+        .await;
+        assert_eq!(names(&found), ["Episode 1.mp4"]);
+
+        // The others give all their clips, in the paths' order. The marked
+        // folder gives its program, saved last.
+        let found = collect(
+            &config,
+            &[scratch.0.clone(), shows.join("Episode 2.mp4")],
+            Order::ByName,
+            std::slice::from_ref(&scratch.0),
+            false,
+        )
+        .await;
+        assert_eq!(names(&found), ["News.program", "Episode 2.mp4"]);
+
+        // A program's block is not a folder's newest file, and a marked
+        // path that is not among the others comes after them.
+        let found = collect(
+            &config,
+            std::slice::from_ref(&program),
+            Order::ByName,
+            std::slice::from_ref(&shows),
+            false,
+        )
+        .await;
+        assert_eq!(names(&found), ["News.program", "Episode 10.mp4"]);
+
+        // Unmarked, the same folder gives every clip but the program's block.
+        let found = collect(
+            &config,
+            &[shows.clone(), scratch.0.clone()],
+            Order::ByName,
+            std::slice::from_ref(&scratch.0),
+            false,
+        )
+        .await;
+        assert_eq!(
+            names(&found),
+            ["Episode 2.mp4", "Episode 10.mp4", "News.program"]
+        );
     }
 
     #[tokio::test]
@@ -1032,6 +1299,7 @@ mod tests {
             &config,
             std::slice::from_ref(&scratch.0),
             Order::ByName,
+            &[],
             false,
         )
         .await;
@@ -1045,6 +1313,7 @@ mod tests {
             &config,
             &[scratch.0.join("News.program"), shows.clone()],
             Order::ByName,
+            &[],
             false,
         )
         .await;
@@ -1058,6 +1327,7 @@ mod tests {
             &config,
             &[scratch.0.clone(), shows.join("Episode 1.mp4")],
             Order::ByName,
+            &[],
             false,
         )
         .await;

@@ -11,6 +11,28 @@ one is tagged.
 
 ## [Unreleased]
 
+### Added
+
+- **Only the newest of a folder in Generate.** A folder picked in Generate,
+  for the day or for a block, has a star: marked, it gives only its newest
+  video or program (the one sent last) and leaves its older episodes out, so a
+  show with a new episode each day airs that episode, in any order, with the
+  rest. The API and templates take it as `latest`.
+
+### Fixed
+
+- **A shuffled day could air the same programme twice in a row.** Pick
+  folders, shuffled, mixes the clips again every round, and a round could
+  start with the clip that ended the one before; at the end of the day, the
+  clip that closes it could be the one that just aired. Neither happens now
+  while there is another clip to air.
+
+### Changed
+
+- **Newest first is described as what it does.** It puts every file in the
+  order they were changed, the newest first; it never left the older ones
+  out. The docs said a short block would air only the latest episodes.
+
 ## [3.14.1] - 2026-12-26
 
 ### Fixed
