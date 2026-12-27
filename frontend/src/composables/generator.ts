@@ -21,6 +21,8 @@ export interface GeneratorBlock {
 /** The dialog's last setup, opened again on the next day. */
 export interface GeneratorSetup {
     mode: 'folders' | 'blocks'
+    /** Shuffled, episodes of the same programme do not follow each other. */
+    apart: boolean
     folders: { paths: string[]; whole: boolean; order: GeneratorOrder; idents: string[]; latest: string[] }
     blocks: GeneratorBlock[]
 }
@@ -74,6 +76,7 @@ export function parseSetup(text: string | null): GeneratorSetup | null {
 
         return {
             mode: value?.mode === 'blocks' ? 'blocks' : 'folders',
+            apart: value?.apart !== false,
             folders: {
                 paths,
                 whole: folders.whole === true,

@@ -51,6 +51,8 @@ describe('parseSetup', () => {
 
         expect(setup).toEqual({
             mode: 'blocks',
+            // Kept apart unless turned off.
+            apart: true,
             // A newest-only folder no longer picked is dropped.
             folders: { paths: ['Kids'], whole: false, order: 'newest', idents: ['Vinhetas'], latest: ['Kids'] },
             blocks: [
@@ -89,6 +91,7 @@ describe('readSetup and saveSetup', () => {
     it('keeps the setup per channel', () => {
         const setup = {
             mode: 'folders' as const,
+            apart: false,
             folders: {
                 paths: ['Series/Kitchen Stories'],
                 whole: false,

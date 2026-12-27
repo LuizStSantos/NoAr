@@ -18,6 +18,12 @@ one is tagged.
   video or program (the one sent last) and leaves its older episodes out, so a
   show with a new episode each day airs that episode, in any order, with the
   rest. The API and templates take it as `latest`.
+- **Episodes of the same programme apart in Generate.** Shuffled, two
+  episodes of one programme no longer air one after the other, not even with
+  an ident between them (Basf 01, ident, Basf 02), while another programme can
+  air between them. A programme is the folder with its programme sheet, as the
+  guide finds it. It is on by default and can be turned off; with a single
+  programme the episodes still air. The API and templates take it as `apart`.
 
 ### Fixed
 
@@ -26,6 +32,11 @@ one is tagged.
   start with the clip that ended the one before; at the end of the day, the
   clip that closes it could be the one that just aired. Neither happens now
   while there is another clip to air.
+- **A day from folders could end early.** Each clip that could not be read,
+  or did not fit, counted towards ending the day, and the count was never
+  reset; a small folder with an unreadable file ended its day after a few
+  rounds and left the rest to the filler. Only a whole round of misses in a
+  row ends the day now.
 
 ### Changed
 

@@ -627,6 +627,10 @@ export default {
             shuffled: 'Aleatória',
             newest: 'Mais novos primeiro',
         },
+        apart: 'Não pôr episódios do mesmo programa em seguida',
+        apartHint:
+            'No aleatório, dois episódios do mesmo programa (a pasta com a ficha do programa) não vão ao ar um depois do outro, nem com vinheta no meio. Com um programa só, eles vão ao ar mesmo assim.',
+        apartBlocks: 'Nos blocos em ordem aleatória.',
         fill: 'O que fazer com a playlist do dia',
         replace: 'Substituir o dia inteiro',
         complete: 'Completar só o que falta ({length})',

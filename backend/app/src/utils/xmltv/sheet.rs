@@ -513,7 +513,7 @@ async fn inherited_program(storage: &Path, dir: &Path) -> Option<PathBuf> {
 
 /// `dir` or the nearest parent folder (inside the storage) with a program
 /// sheet: the program a clip in `dir` belongs to, as the guide finds it.
-async fn nearest_program(storage: &Path, dir: &Path) -> Option<PathBuf> {
+pub async fn nearest_program(storage: &Path, dir: &Path) -> Option<PathBuf> {
     let mut folder = dir.to_path_buf();
 
     while folder.starts_with(storage) && folder != storage {

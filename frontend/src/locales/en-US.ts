@@ -627,6 +627,10 @@ export default {
             shuffled: 'Shuffled',
             newest: 'Newest first',
         },
+        apart: 'Keep episodes of the same programme apart',
+        apartHint:
+            'Shuffled, two episodes of the same programme (the folder with its programme sheet) do not air one after the other, not even with an ident between them. With a single programme they still air.',
+        apartBlocks: 'In the shuffled blocks.',
         fill: 'What to do with the day',
         replace: 'Replace the whole day',
         complete: 'Only fill what is missing ({length})',

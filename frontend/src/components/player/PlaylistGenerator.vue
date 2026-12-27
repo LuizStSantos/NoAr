@@ -71,6 +71,8 @@ const order = ref<GeneratorOrder>('shuffled')
 const idents = ref<string[]>([])
 /** Picked folders that give only their newest. */
 const latest = ref<string[]>([])
+/** Shuffled, episodes of the same programme do not follow each other. */
+const apart = ref(true)
 const fill = ref<'replace' | 'complete'>('replace')
 
 // Blocks mode
@@ -288,6 +290,7 @@ function removeBlock(id: number) {
 function keepSetup() {
     saveSetup(channelId.value, {
         mode: mode.value,
+        apart: apart.value,
         folders: {
             paths: chosen.value,
             whole: wholeStorage.value,
@@ -314,6 +317,7 @@ function restoreSetup() {
     }
 
     mode.value = kept.mode
+    apart.value = kept.apart
     chosen.value = kept.folders.paths
     wholeStorage.value = kept.folders.whole
     order.value = kept.folders.order
@@ -333,6 +337,7 @@ function startOver() {
     order.value = 'shuffled'
     idents.value = []
     latest.value = []
+    apart.value = true
     blocks.value = [newBlock(dayStart.value)]
     picker.value = null
     restored.value = false
@@ -344,7 +349,7 @@ async function generate() {
     const body: Record<string, unknown> = { draft: true }
 
     if (mode.value === 'folders') {
-        Object.assign(body, orderFlags(order.value), { idents: idents.value })
+        Object.assign(body, orderFlags(order.value), { idents: idents.value, apart: apart.value })
 
         if (!wholeStorage.value) {
             body.paths = chosen.value
@@ -361,6 +366,7 @@ async function generate() {
                     paths: block.paths,
                     idents: block.idents,
                     latest: block.latest,
+                    apart: apart.value,
                 })),
         }
     }
@@ -638,6 +644,18 @@ onBeforeUnmount(() => {
                             <input v-model="order" type="radio" :value="option" class="radio radio-xs radio-accent" />
                             {{ t(`generator.orders.${option}`) }}
                         </label>
+                        <label
+                            v-if="order === 'shuffled'"
+                            class="flex items-start gap-2.5 min-h-8.5 cursor-pointer text-[13px] border-t border-line pt-2 mt-1"
+                            :title="t('generator.apartHint')"
+                        >
+                            <input
+                                v-model="apart"
+                                type="checkbox"
+                                class="checkbox checkbox-xs checkbox-accent mt-0.5"
+                            />
+                            {{ t('generator.apart') }}
+                        </label>
                     </fieldset>
                     <fieldset
                         class="border border-line-strong rounded-[10px] px-3 pt-1.5 pb-2.5 m-0 flex flex-col gap-1"
@@ -836,6 +854,18 @@ onBeforeUnmount(() => {
                         </div>
                     </li>
                 </ol>
+
+                <label
+                    v-if="blocks.some((block) => block.order === 'shuffled')"
+                    class="flex items-start gap-2.5 cursor-pointer text-[13px]"
+                    :title="t('generator.apartHint')"
+                >
+                    <input v-model="apart" type="checkbox" class="checkbox checkbox-xs checkbox-accent mt-0.5" />
+                    <span
+                        >{{ t('generator.apart') }}
+                        <span class="block text-xs text-muted">{{ t('generator.apartBlocks') }}</span></span
+                    >
+                </label>
 
                 <div class="flex flex-wrap items-center gap-2.5">
                     <button type="button" class="btn-quiet" :disabled="coverage.end >= dayLength" @click="addBlock">
