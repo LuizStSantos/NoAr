@@ -76,9 +76,16 @@ async fn a_draft_takes_files_programs_and_idents_from_the_storage() {
             .await
             .unwrap();
     }
-    for file in ["Shows/episode.mp4", "Idents/open.mp4"] {
+    for file in ["Shows/episode.mp4", "Shows/rerun.mp4", "Idents/open.mp4"] {
         tokio::fs::copy(&clip, storage.join(file)).await.unwrap();
     }
+    // An older episode: the newest of Shows is the program, saved after it.
+    std::fs::File::options()
+        .write(true)
+        .open(storage.join("Shows/rerun.mp4"))
+        .unwrap()
+        .set_modified(std::time::SystemTime::now() - std::time::Duration::from_secs(2 * 86400))
+        .unwrap();
     tokio::fs::write(
         storage.join("Shows/News.program"),
         json!({
@@ -158,12 +165,50 @@ async fn a_draft_takes_files_programs_and_idents_from_the_storage() {
         Some("open.mp4")
     );
 
-    // Idents are kept inside the storage too.
+    // The clips of Shows in a playlist, each once, by name.
+    let shows_clips = |playlist: &serde_json::Value| -> Vec<String> {
+        let mut clips: Vec<String> = playlist["program"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(|entry| entry["source"].as_str())
+            .filter(|source| source.contains("/Shows/"))
+            .map(|source| source.rsplit('/').next().unwrap().to_string())
+            .collect();
+        clips.sort();
+        clips.dedup();
+        clips
+    };
+
+    // Only the newest of a folder, in a block and for the day.
+    for body in [
+        json!({"draft": true, "template": { "sources": [{
+            "start": "00:00:00", "duration": "00:05:00", "shuffle": true,
+            "paths": ["Shows"], "latest": ["Shows"],
+        }]}}),
+        json!({"draft": true, "shuffle": true, "paths": ["Shows"], "latest": ["Shows"]}),
+    ] {
+        let (status, playlist) = generate(body).await;
+        assert_eq!(status, StatusCode::OK, "{playlist}");
+        assert_eq!(shows_clips(&playlist), ["News.program"]);
+    }
+
+    // Without it, the folder gives every clip but the program's block.
+    let (status, playlist) = generate(json!({"draft": true, "paths": ["Shows"]})).await;
+    assert_eq!(status, StatusCode::OK, "{playlist}");
+    assert_eq!(shows_clips(&playlist), ["News.program", "rerun.mp4"]);
+
+    // Idents and newest-only paths are kept inside the storage too.
     for body in [
         json!({"draft": true, "paths": ["Shows"], "idents": ["../outside"]}),
+        json!({"draft": true, "paths": ["Shows"], "latest": ["../outside"]}),
         json!({"draft": true, "template": { "sources": [{
             "start": "00:00:00", "duration": "00:05:00", "shuffle": false,
             "paths": ["Shows"], "idents": ["../outside"],
+        }]}}),
+        json!({"draft": true, "template": { "sources": [{
+            "start": "00:00:00", "duration": "00:05:00", "shuffle": false,
+            "paths": ["Shows"], "latest": ["../outside"],
         }]}}),
     ] {
         let (status, _) = generate(body).await;

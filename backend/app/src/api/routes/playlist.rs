@@ -192,6 +192,8 @@ pub async fn gen_playlist(
         idents: inside_storage(&storage_root, &as_paths(&obj.idents))?,
         shuffle: obj.shuffle,
         newest: obj.newest,
+        latest: inside_storage(&storage_root, &as_paths(&obj.latest))?,
+        apart: obj.apart,
     };
 
     match generate_playlist(manager, request, !obj.draft).await {

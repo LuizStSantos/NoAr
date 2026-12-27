@@ -69,6 +69,10 @@ const chosen = ref<string[]>([])
 const wholeStorage = ref(false)
 const order = ref<GeneratorOrder>('shuffled')
 const idents = ref<string[]>([])
+/** Picked folders that give only their newest. */
+const latest = ref<string[]>([])
+/** Shuffled, episodes of the same programme do not follow each other. */
+const apart = ref(true)
 const fill = ref<'replace' | 'complete'>('replace')
 
 // Blocks mode
@@ -123,7 +127,15 @@ function normalizeClock(value: string, maxHours: number): string {
 }
 
 function newBlock(start: number, duration = 7200): Block {
-    return { id: nextId++, start: toClock(start), duration: toClock(duration), order: 'name', paths: [], idents: [] }
+    return {
+        id: nextId++,
+        start: toClock(start),
+        duration: toClock(duration),
+        order: 'name',
+        paths: [],
+        idents: [],
+        latest: [],
+    }
 }
 
 /** Seconds after the day start, so blocks after midnight sort after the evening. */
@@ -209,6 +221,10 @@ async function browse(path: string) {
 }
 
 function toggleChosen(path: string) {
+    if (chosen.value.includes(path)) {
+        removeFrom(latest.value, path)
+    }
+
     chosen.value = chosen.value.includes(path) ? chosen.value.filter((item) => item !== path) : [...chosen.value, path]
 }
 
@@ -240,11 +256,24 @@ function pick(path: string) {
     }
 }
 
-function removeFrom(list: string[], path: string) {
+function removeFrom(list: string[], path: string, marks?: string[]) {
     const index = list.indexOf(path)
 
     if (index >= 0) {
         list.splice(index, 1)
+    }
+
+    if (marks) {
+        removeFrom(marks, path)
+    }
+}
+
+/** Marks a picked folder to give only its newest, or takes the mark off. */
+function toggleLatest(marks: string[], path: string) {
+    if (marks.includes(path)) {
+        removeFrom(marks, path)
+    } else {
+        marks.push(path)
     }
 }
 
@@ -261,13 +290,21 @@ function removeBlock(id: number) {
 function keepSetup() {
     saveSetup(channelId.value, {
         mode: mode.value,
-        folders: { paths: chosen.value, whole: wholeStorage.value, order: order.value, idents: idents.value },
+        apart: apart.value,
+        folders: {
+            paths: chosen.value,
+            whole: wholeStorage.value,
+            order: order.value,
+            idents: idents.value,
+            latest: latest.value,
+        },
         blocks: blocks.value.map((block) => ({
             start: block.start,
             duration: block.duration,
             order: block.order,
             paths: block.paths,
             idents: block.idents,
+            latest: block.latest,
         })),
     })
 }
@@ -280,10 +317,12 @@ function restoreSetup() {
     }
 
     mode.value = kept.mode
+    apart.value = kept.apart
     chosen.value = kept.folders.paths
     wholeStorage.value = kept.folders.whole
     order.value = kept.folders.order
     idents.value = kept.folders.idents
+    latest.value = kept.folders.latest
 
     if (kept.blocks.length) {
         blocks.value = kept.blocks.map((block) => ({ id: nextId++, ...block }))
@@ -297,6 +336,8 @@ function startOver() {
     wholeStorage.value = false
     order.value = 'shuffled'
     idents.value = []
+    latest.value = []
+    apart.value = true
     blocks.value = [newBlock(dayStart.value)]
     picker.value = null
     restored.value = false
@@ -308,10 +349,11 @@ async function generate() {
     const body: Record<string, unknown> = { draft: true }
 
     if (mode.value === 'folders') {
-        Object.assign(body, orderFlags(order.value), { idents: idents.value })
+        Object.assign(body, orderFlags(order.value), { idents: idents.value, apart: apart.value })
 
         if (!wholeStorage.value) {
             body.paths = chosen.value
+            body.latest = latest.value
         }
     } else {
         body.template = {
@@ -323,6 +365,8 @@ async function generate() {
                     ...orderFlags(block.order),
                     paths: block.paths,
                     idents: block.idents,
+                    latest: block.latest,
+                    apart: apart.value,
                 })),
         }
     }
@@ -551,10 +595,12 @@ onBeforeUnmount(() => {
                 <SourceChips
                     v-if="!wholeStorage"
                     :paths="chosen"
+                    :latest="latest"
                     :add-label="t('generator.addFiles')"
                     :expanded="isPicking(null, 'paths')"
-                    @remove="(path) => removeFrom(chosen, path)"
+                    @remove="(path) => removeFrom(chosen, path, latest)"
                     @add="togglePicker(null, 'paths')"
+                    @latest="(path) => toggleLatest(latest, path)"
                 />
                 <div
                     v-if="isPicking(null, 'paths') && !wholeStorage"
@@ -597,6 +643,18 @@ onBeforeUnmount(() => {
                         >
                             <input v-model="order" type="radio" :value="option" class="radio radio-xs radio-accent" />
                             {{ t(`generator.orders.${option}`) }}
+                        </label>
+                        <label
+                            v-if="order === 'shuffled'"
+                            class="flex items-start gap-2.5 min-h-8.5 cursor-pointer text-[13px] border-t border-line pt-2 mt-1"
+                            :title="t('generator.apartHint')"
+                        >
+                            <input
+                                v-model="apart"
+                                type="checkbox"
+                                class="checkbox checkbox-xs checkbox-accent mt-0.5"
+                            />
+                            {{ t('generator.apart') }}
                         </label>
                     </fieldset>
                     <fieldset
@@ -712,10 +770,12 @@ onBeforeUnmount(() => {
                             {{ t('generator.blockFolders') }}
                             <SourceChips
                                 :paths="block.paths"
+                                :latest="block.latest"
                                 :add-label="t('generator.addSource')"
                                 :expanded="isPicking(block.id, 'paths')"
-                                @remove="(path) => removeFrom(block.paths, path)"
+                                @remove="(path) => removeFrom(block.paths, path, block.latest)"
                                 @add="togglePicker(block.id, 'paths')"
+                                @latest="(path) => toggleLatest(block.latest, path)"
                             />
                         </div>
                         <label class="field-label">
@@ -794,6 +854,18 @@ onBeforeUnmount(() => {
                         </div>
                     </li>
                 </ol>
+
+                <label
+                    v-if="blocks.some((block) => block.order === 'shuffled')"
+                    class="flex items-start gap-2.5 cursor-pointer text-[13px]"
+                    :title="t('generator.apartHint')"
+                >
+                    <input v-model="apart" type="checkbox" class="checkbox checkbox-xs checkbox-accent mt-0.5" />
+                    <span
+                        >{{ t('generator.apart') }}
+                        <span class="block text-xs text-muted">{{ t('generator.apartBlocks') }}</span></span
+                    >
+                </label>
 
                 <div class="flex flex-wrap items-center gap-2.5">
                     <button type="button" class="btn-quiet" :disabled="coverage.end >= dayLength" @click="addBlock">

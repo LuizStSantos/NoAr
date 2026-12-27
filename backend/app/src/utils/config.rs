@@ -95,6 +95,14 @@ pub struct Source {
     /// `shuffle`.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub newest: bool,
+    /// Paths, among `paths` or besides them, that give only their newest
+    /// programme: of a folder, the video or program changed last.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub latest: Vec<PathBuf>,
+    /// Shuffled, two episodes of the same programme do not follow each
+    /// other while another programme can air between them.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub apart: bool,
     /// Folders, video files or assembled programs (`.program`).
     pub paths: Vec<PathBuf>,
     /// Idents (folders or files), one before each programme of the block,

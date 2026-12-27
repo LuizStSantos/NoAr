@@ -27,9 +27,22 @@ describe('parseSetup', () => {
         const setup = parseSetup(
             JSON.stringify({
                 mode: 'blocks',
-                folders: { paths: ['Kids', 4], whole: 'yes', order: 'newest', idents: ['Vinhetas'] },
+                folders: {
+                    paths: ['Kids', 4],
+                    whole: 'yes',
+                    order: 'newest',
+                    idents: ['Vinhetas'],
+                    latest: ['Kids', 'Gone'],
+                },
                 blocks: [
-                    { start: '06:00:00', duration: '02:00:00', order: 'shuffled', paths: ['Docs'], idents: [] },
+                    {
+                        start: '06:00:00',
+                        duration: '02:00:00',
+                        order: 'shuffled',
+                        paths: ['Docs', 'Basf'],
+                        idents: [],
+                        latest: ['Basf'],
+                    },
                     { start: 'six', order: 'random', paths: 'Docs' },
                     null,
                 ],
@@ -38,10 +51,20 @@ describe('parseSetup', () => {
 
         expect(setup).toEqual({
             mode: 'blocks',
-            folders: { paths: ['Kids'], whole: false, order: 'newest', idents: ['Vinhetas'] },
+            // Kept apart unless turned off.
+            apart: true,
+            // A newest-only folder no longer picked is dropped.
+            folders: { paths: ['Kids'], whole: false, order: 'newest', idents: ['Vinhetas'], latest: ['Kids'] },
             blocks: [
-                { start: '06:00:00', duration: '02:00:00', order: 'shuffled', paths: ['Docs'], idents: [] },
-                { start: '00:00:00', duration: '02:00:00', order: 'name', paths: [], idents: [] },
+                {
+                    start: '06:00:00',
+                    duration: '02:00:00',
+                    order: 'shuffled',
+                    paths: ['Docs', 'Basf'],
+                    idents: [],
+                    latest: ['Basf'],
+                },
+                { start: '00:00:00', duration: '02:00:00', order: 'name', paths: [], idents: [], latest: [] },
             ],
         })
     })
@@ -68,11 +91,13 @@ describe('readSetup and saveSetup', () => {
     it('keeps the setup per channel', () => {
         const setup = {
             mode: 'folders' as const,
+            apart: false,
             folders: {
                 paths: ['Series/Kitchen Stories'],
                 whole: false,
-                order: 'newest' as const,
+                order: 'shuffled' as const,
                 idents: ['Vinhetas'],
+                latest: ['Series/Kitchen Stories'],
             },
             blocks: [],
         }

@@ -19,8 +19,26 @@ picked by itself always airs.
 
 Each takes an **order**: **By name** (folder after folder, as picked; each
 folder's files by name, with Episode 2 before Episode 10), **Shuffled**, or
-**Newest first** (the files changed last come first, so a short block airs
-only the latest episodes).
+**Newest first** (every file, the ones changed last first).
+
+**Keep episodes of the same programme apart** (on by default, with
+**Shuffled**) keeps two episodes of one programme from airing one after the
+other, not even with an ident between them: Basf 01, ident, Basf 02 does not
+happen while another programme can air between them. A programme is the
+folder with its programme sheet (`tvshow.nfo` and the like, as the
+[guide](xmltv.md) finds it), so `Conexão Rural/2612` and `Conexão Rural/1912`
+are the same programme when the sheet is in `Conexão Rural`; a folder without
+one is a programme of its own. With a single programme, or one that has more
+than half of the episodes, they still air, next to each other where nothing
+else fits. Turn it off to shuffle freely.
+
+**Only the newest** (the star on a picked folder) takes from that folder just
+its newest video or program, the one sent or changed last, and leaves its
+older episodes out. Mark the folder of a show that gets a new episode each
+day: the day, in any order, airs that episode with the rest of what you
+picked. "Newest" goes by the file's modification time: a file sent through
+NoAr, or copied with plain `cp`, is as new as the copy, while `cp -p` and
+`rsync -a` keep the date it had before.
 
 **Idents before each programme** puts one ident before every programme of
 the day or the block: a video, or an assembled program. With several idents,
@@ -96,6 +114,10 @@ docker exec noar noar -g 2026-09-04 - 2026-09-10 --template /data/playlist_templ
 Each block can also set:
 
 - `"newest": true`: the newest files first (wins over `shuffle`);
+- `"latest": ["Shows/Basf"]`: folders that give only their newest video or
+  program; one not among `paths` is added after them;
+- `"apart": true`: shuffled, episodes of the same programme do not follow each
+  other;
 - `"idents": ["Idents/Day", "Idents/open.mp4"]`: idents, folders or files,
   one before each programme of the block, in turn.
 
@@ -113,12 +135,12 @@ curl -X POST http://127.0.0.1:8787/api/playlist/1/generate/2026-09-05
 ```
 
 Without a template, the body takes the day's `paths` (none for the whole
-storage), `shuffle`, `newest` and `idents`:
+storage), `shuffle`, `newest`, `latest`, `apart` and `idents`:
 
 ```BASH
 curl -X POST http://127.0.0.1:8787/api/playlist/1/generate/2026-09-05
     -H 'Content-Type: application/json' -H 'Authorization: Bearer <TOKEN>'
-    --data '{"draft": true, "paths": ["Series/Kitchen Stories"], "newest": true, "idents": ["Idents"]}'
+    --data '{"draft": true, "shuffle": true, "paths": ["Documentaries", "Shows/Basf"], "latest": ["Shows/Basf"], "apart": true, "idents": ["Idents"]}'
 ```
 
 `"draft": true` only returns the playlist; without it, the day is saved

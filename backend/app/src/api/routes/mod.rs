@@ -301,6 +301,13 @@ pub struct PathsObj {
     /// The newest files first; wins over `shuffle`.
     #[serde(default)]
     newest: bool,
+    /// Paths, among `paths` or besides them, that give only their newest
+    /// programme.
+    #[serde(default)]
+    latest: Vec<String>,
+    /// Shuffled, episodes of the same programme do not follow each other.
+    #[serde(default)]
+    apart: bool,
     /// Idents put before each programme (folder mode).
     #[serde(default)]
     idents: Vec<String>,

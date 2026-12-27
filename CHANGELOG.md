@@ -11,6 +11,41 @@ one is tagged.
 
 ## [Unreleased]
 
+## [3.15.0] - 2026-12-26
+
+### Added
+
+- **Only the newest of a folder in Generate.** A folder picked in Generate,
+  for the day or for a block, has a star: marked, it gives only its newest
+  video or program (the one sent last) and leaves its older episodes out, so a
+  show with a new episode each day airs that episode, in any order, with the
+  rest. The API and templates take it as `latest`.
+- **Episodes of the same programme apart in Generate.** Shuffled, two
+  episodes of one programme no longer air one after the other, not even with
+  an ident between them (Basf 01, ident, Basf 02), while another programme can
+  air between them. A programme is the folder with its programme sheet, as the
+  guide finds it. It is on by default and can be turned off; with a single
+  programme the episodes still air. The API and templates take it as `apart`.
+
+### Fixed
+
+- **A shuffled day could air the same programme twice in a row.** Pick
+  folders, shuffled, mixes the clips again every round, and a round could
+  start with the clip that ended the one before; at the end of the day, the
+  clip that closes it could be the one that just aired. Neither happens now
+  while there is another clip to air.
+- **A day from folders could end early.** Each clip that could not be read,
+  or did not fit, counted towards ending the day, and the count was never
+  reset; a small folder with an unreadable file ended its day after a few
+  rounds and left the rest to the filler. Only a whole round of misses in a
+  row ends the day now.
+
+### Changed
+
+- **Newest first is described as what it does.** It puts every file in the
+  order they were changed, the newest first; it never left the older ones
+  out. The docs said a short block would air only the latest episodes.
+
 ## [3.14.1] - 2026-12-26
 
 ### Fixed
@@ -1859,7 +1894,8 @@ adds and changes.
   on air no longer airs in its old form.
 - The playout keeps running when a scheduled live starts or stops.
 
-[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.14.1...HEAD
+[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.15.0...HEAD
+[3.15.0]: https://github.com/LuizStSantos/NoAr/compare/v3.14.1...v3.15.0
 [3.14.1]: https://github.com/LuizStSantos/NoAr/compare/v3.14.0...v3.14.1
 [3.14.0]: https://github.com/LuizStSantos/NoAr/compare/v3.13.0...v3.14.0
 [3.13.0]: https://github.com/LuizStSantos/NoAr/compare/v3.12.0...v3.13.0

@@ -615,6 +615,10 @@ export default {
         blocks: 'Build by time',
         chosen: '{count} picked | {count} picked',
         noFolders: 'No folders or files here.',
+        onlyNewest: 'newest',
+        onlyNewestOf: 'Only the newest of {name}',
+        onlyNewestHint:
+            'Only the newest video or program of this folder (the last one sent), for a new episode each day',
         removeFolder: 'Remove {name}',
         wholeStorage: 'Use the whole storage',
         order: 'Order',
@@ -623,6 +627,10 @@ export default {
             shuffled: 'Shuffled',
             newest: 'Newest first',
         },
+        apart: 'Keep episodes of the same programme apart',
+        apartHint:
+            'Shuffled, two episodes of the same programme (the folder with its programme sheet) do not air one after the other, not even with an ident between them. With a single programme they still air.',
+        apartBlocks: 'In the shuffled blocks.',
         fill: 'What to do with the day',
         replace: 'Replace the whole day',
         complete: 'Only fill what is missing ({length})',

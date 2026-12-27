@@ -118,6 +118,7 @@ pub async fn generate_playlist(
         for source in &mut template.sources {
             source.paths = inside_storage(&storage_root, &source.paths)?;
             source.idents = inside_storage(&storage_root, &source.idents)?;
+            source.latest = inside_storage(&storage_root, &source.latest)?;
         }
     }
 
