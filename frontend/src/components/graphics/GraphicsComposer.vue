@@ -55,6 +55,7 @@ const draft = ref<TemplateInput>({
     during_lshape: 'follow',
     layers: [],
     always_on: false,
+    leaves_with_logo: false,
 })
 // These editable labels project defaults; only a deliberate rename changes the raw draft.
 const displayedName = computed({
@@ -248,6 +249,15 @@ function setAlwaysOn(value: boolean) {
     rememberDraft()
     draft.value.always_on = value
     draft.value.duration = 0
+}
+
+function setLeavesWithLogo(value: boolean) {
+    if (editorLocked.value) {
+        return
+    }
+
+    rememberDraft()
+    draft.value.leaves_with_logo = value
 }
 
 function addLayer(kind: TemplateLayer['kind']) {
@@ -504,9 +514,18 @@ async function loadEditor() {
                   during_lshape: template.during_lshape,
                   layers: template.layers,
                   always_on: template.always_on,
+                  leaves_with_logo: template.leaves_with_logo ?? false,
                   control_layer_id: template.control_layer_id,
               }
-            : { name: '', group: '', duration: 8, during_lshape: 'follow', layers: [], always_on: false }
+            : {
+                  name: '',
+                  group: '',
+                  duration: 8,
+                  during_lshape: 'follow',
+                  layers: [],
+                  always_on: false,
+                  leaves_with_logo: false,
+              }
         uploadedFonts.value = assets
         fonts.value = families
         groups.value = [...new Set(templates.map((template) => template.group))].filter(Boolean)
@@ -568,6 +587,7 @@ async function saveTemplate() {
             during_lshape: result.during_lshape,
             layers: result.layers,
             always_on: result.always_on,
+            leaves_with_logo: result.leaves_with_logo ?? false,
             control_layer_id: result.control_layer_id,
         }
         baseline.value = JSON.stringify(draft.value)
@@ -1210,6 +1230,23 @@ onBeforeUnmount(() => {
                 <p v-if="!draft.layers.some((layer) => layer.kind === 'video')" class="m-0 text-xs text-muted">
                     {{ t('graphics.composer.alwaysOnHint') }}
                 </p>
+                <!-- The channel's logo role already leaves; a bound ticker or L-shape has its own rules. -->
+                <template v-if="draft.always_on && !assignment">
+                    <label class="flex items-center gap-2">
+                        <input
+                            type="checkbox"
+                            class="checkbox checkbox-accent"
+                            :checked="Boolean(draft.leaves_with_logo)"
+                            :disabled="editorLocked"
+                            aria-describedby="composer-leaves-with-logo-hint"
+                            @change="setLeavesWithLogo(($event.target as HTMLInputElement).checked)"
+                        />
+                        {{ t('graphics.composer.leavesWithLogo') }}
+                    </label>
+                    <p id="composer-leaves-with-logo-hint" class="m-0 text-xs text-muted">
+                        {{ t('graphics.composer.leavesWithLogoHint') }}
+                    </p>
+                </template>
                 <label v-if="!draft.always_on" class="field-label border-t border-line-strong pt-3"
                     >{{ t('graphics.templates.duration')
                     }}<input

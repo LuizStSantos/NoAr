@@ -1252,6 +1252,7 @@ export default {
             configure: 'Configure este grafismo para usar no ar.',
             hint: {
                 permanent: 'Modelo sempre no ar.',
+                permanentLeaves: 'Modelo sempre no ar; sai com o logo em vinhetas e comerciais.',
                 logo: 'Logo permanente do canal.',
                 ticker: 'Texto permanente sobre o programa.',
                 lshape: 'Arte e janela de vídeo do canal.',
@@ -1359,6 +1360,9 @@ export default {
             alwaysOn: 'Sempre no ar',
             alwaysOnHint:
                 'Carrega este modelo ao iniciar. O interruptor em Modelos permite escondê-lo temporariamente. O grupo é apenas uma organização.',
+            leavesWithLogo: 'Sai com o logo em vinhetas e comerciais',
+            leavesWithLogoHint:
+                'Some com o mesmo fade do logo do canal enquanto toca um comercial, uma vinheta ou um trecho marcado sem logo, e volta quando eles acabam. Use para um logo ou selo feito como modelo.',
             videoCorner: 'Canto do vídeo',
             freeWindow: 'Posição livre',
             videoSize: 'Tamanho da janela de vídeo',

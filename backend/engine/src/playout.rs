@@ -1360,8 +1360,11 @@ fn apply_overlays(
     let logo = video.logo_control.frame();
     // The logo is off for the L-shape: it goes before the picture shrinks
     // and comes back after the picture grew back.
-    let permanent_logo_visibility =
-        opacity * logo_fade_plan.gap_factor(timeline.video_pts) * (1.0 - logo_off.clamp(0.0, 1.0));
+    // The clip alone: its fade around commercials and idents, and its
+    // stretches marked without logo. Permanent models that leave with the
+    // logo follow this, and keep their own rule for the L-shape.
+    let clip_logo_visibility = opacity * logo_fade_plan.gap_factor(timeline.video_pts);
+    let permanent_logo_visibility = clip_logo_visibility * (1.0 - logo_off.clamp(0.0, 1.0));
     let opacity = opacity
         * logo.visibility
         * logo_fade_plan.gap_factor(timeline.video_pts)
@@ -1439,7 +1442,7 @@ fn apply_overlays(
     // the shared layer model control above for clip and desktop compatibility.
     video
         .graphics_control
-        .blend_always_on(frame, permanent_logo_visibility);
+        .blend_always_on(frame, permanent_logo_visibility, clip_logo_visibility);
 
     timeline.text_pts += 1;
 }

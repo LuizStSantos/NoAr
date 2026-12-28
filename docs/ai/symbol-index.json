@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "c40a259a0f300a8b8cef7d8a75d92a4bbd7c72f668e695939fc371f1cbd93c7e",
+      "sha256": "0d836ffad8cdd6924466898730cacffbbf8b8d42a598ac4e29930ad705968a9c",
       "language": "Markdown",
-      "bytes": 102597,
+      "bytes": 103186,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -3248,9 +3248,9 @@
       ]
     },
     "backend/app/src/db/handles/graphics.rs": {
-      "sha256": "d4e63f8ffd9008f409877227dd9c25e01045049c72671f5d7d60eac770f9c799",
+      "sha256": "e6b06ef4d42acb4b8e7f3eddabcf10f3bfc0131cc4282bc5fd84242982b7dc55",
       "language": "Rust",
-      "bytes": 28267,
+      "bytes": 30129,
       "symbols": [
         {
           "name": "compatibility",
@@ -3290,95 +3290,99 @@
         },
         {
           "name": "insert_graphics_template_with_assignment",
-          "line": 139
+          "line": 140
         },
         {
           "name": "clear_displaced_permanent_on",
-          "line": 159
+          "line": 160
         },
         {
           "name": "update_graphics_template",
-          "line": 173
+          "line": 174
         },
         {
           "name": "update_graphics_template_on",
-          "line": 184
+          "line": 185
         },
         {
           "name": "update_graphics_template_with_assignment",
-          "line": 249
+          "line": 252
         },
         {
           "name": "delete_graphics_template",
-          "line": 286
+          "line": 289
         },
         {
           "name": "graphics_template_is_bound",
-          "line": 315
+          "line": 318
         },
         {
           "name": "select_graphics_bindings",
-          "line": 326
+          "line": 329
         },
         {
           "name": "save_graphics_binding",
-          "line": 341
+          "line": 344
         },
         {
           "name": "delete_graphics_binding",
-          "line": 375
+          "line": 378
         },
         {
           "name": "assign_graphics_template",
-          "line": 391
+          "line": 394
         },
         {
           "name": "assign_graphics_template_on",
-          "line": 406
+          "line": 409
         },
         {
           "name": "tests",
-          "line": 436
+          "line": 439
         },
         {
           "name": "install_fixture",
-          "line": 441
+          "line": 444
         },
         {
           "name": "template",
-          "line": 445
+          "line": 448
         },
         {
           "name": "permanent_bindings_survive_reopen_without_changing_the_legacy_logo",
-          "line": 459
+          "line": 462
         },
         {
           "name": "a_binding_cannot_read_or_replace_another_channels_template",
-          "line": 527
+          "line": 530
         },
         {
           "name": "atomic_content_and_assignment_roll_back_if_binding_write_fails",
-          "line": 564
+          "line": 567
+        },
+        {
+          "name": "a_template_keeps_whether_it_leaves_with_the_logo",
+          "line": 618
         },
         {
           "name": "permanent_draft",
-          "line": 614
+          "line": 664
         },
         {
           "name": "full_permanent_fixture",
-          "line": 628
+          "line": 678
         },
         {
           "name": "atomic_create_replaces_a_role_at_full_permanent_capacity",
-          "line": 652
+          "line": 702
         },
         {
           "name": "atomic_create_rolls_back_new_content_displaced_slot_and_binding_on_late_failure",
-          "line": 699
+          "line": 749
         },
         {
           "name": "atomic_create_cannot_exceed_capacity_without_a_displaced_permanent_role",
-          "line": 739
+          "line": 789
         }
       ]
     },
@@ -4218,9 +4222,9 @@
       ]
     },
     "backend/app/src/db/models.rs": {
-      "sha256": "0f0193a1e3eebabf93b5904fd2a336e87fbf0ed929652dfca9c3962325b3f3da",
+      "sha256": "9932a2f26bfee427dce94db96ca3eee7c6ca25126fa6e7eae7647fdac2310452",
       "language": "Rust",
-      "bytes": 39641,
+      "bytes": 39962,
       "symbols": [
         {
           "name": "GraphicsDataSource",
@@ -4496,59 +4500,59 @@
         },
         {
           "name": "FromRow",
-          "line": 962
+          "line": 966
         },
         {
           "name": "from_row",
-          "line": 963
+          "line": 967
         },
         {
           "name": "ScheduleEvent",
-          "line": 989
+          "line": 994
         },
         {
           "name": "FromRow",
-          "line": 1013
+          "line": 1018
         },
         {
           "name": "from_row",
-          "line": 1014
+          "line": 1019
         },
         {
           "name": "ScheduleRun",
-          "line": 1051
+          "line": 1056
         },
         {
           "name": "UnfinishedRun",
-          "line": 1064
+          "line": 1069
         },
         {
           "name": "UpdateSettings",
-          "line": 1077
+          "line": 1082
         },
         {
           "name": "AsRunEntry",
-          "line": 1090
+          "line": 1095
         },
         {
           "name": "NewAsRunEntry",
-          "line": 1115
+          "line": 1120
         },
         {
           "name": "default_logo_transition",
-          "line": 1128
+          "line": 1133
         },
         {
           "name": "default_lshape_scale",
-          "line": 1132
+          "line": 1137
         },
         {
           "name": "default_lshape_corner",
-          "line": 1136
+          "line": 1141
         },
         {
           "name": "default_graphics_scenes",
-          "line": 1140
+          "line": 1145
         }
       ]
     },
@@ -5354,9 +5358,9 @@
       ]
     },
     "backend/app/src/graphics.rs": {
-      "sha256": "e912c40ebb5604a132a6518f3508d500f1791e7861642245d1ebbfca5ac33a7d",
+      "sha256": "a9aaf090d5bdfe78c58547ce579512f5e59f72c71b30ee34209c722dcfd7a9eb",
       "language": "Rust",
-      "bytes": 37190,
+      "bytes": 37314,
       "symbols": [
         {
           "name": "channel",
@@ -5520,43 +5524,43 @@
         },
         {
           "name": "DynamicScope",
-          "line": 544
+          "line": 548
         },
         {
           "name": "run_dynamic_graphics",
-          "line": 551
+          "line": 555
         },
         {
           "name": "refresh_dynamic_graphics",
-          "line": 570
+          "line": 574
         },
         {
           "name": "tests",
-          "line": 797
-        },
-        {
-          "name": "pending_takes_are_bounded_and_output_lifecycle_cancels_them",
           "line": 801
         },
         {
+          "name": "pending_takes_are_bounded_and_output_lifecycle_cancels_them",
+          "line": 805
+        },
+        {
           "name": "taking_all_off_except_some_keeps_their_waiting_takes",
-          "line": 833
+          "line": 837
         },
         {
           "name": "editing_waits_for_publication_and_cancels_queued_takes",
-          "line": 846
+          "line": 850
         },
         {
           "name": "synchronous_cancellation_cannot_interleave_checked_publication",
-          "line": 869
+          "line": 873
         },
         {
           "name": "cancelled_preparations_cannot_publish_ticker_permanent_or_temporary_pixels",
-          "line": 938
+          "line": 942
         },
         {
           "name": "expanded_text_is_bounded_across_layers_before_rendering",
-          "line": 999
+          "line": 1003
         }
       ]
     },
@@ -5817,9 +5821,9 @@
       ]
     },
     "backend/app/src/graphics/templates.rs": {
-      "sha256": "d0a506b63fa9dbdaebcdf952a2ae39e5d2393c78ead15f95e4e687f0cf733bf6",
+      "sha256": "0c7e54e2b00e49dbd295a90dd03280ba8938baa54f4c09d2c9a310dd7ba3a235",
       "language": "Rust",
-      "bytes": 42524,
+      "bytes": 42898,
       "symbols": [
         {
           "name": "LayerKind",
@@ -5915,139 +5919,139 @@
         },
         {
           "name": "template_fields",
-          "line": 289
+          "line": 293
         },
         {
           "name": "is_field_char",
-          "line": 311
+          "line": 315
         },
         {
           "name": "placeholders",
-          "line": 316
+          "line": 320
         },
         {
           "name": "whole_placeholder",
-          "line": 341
+          "line": 345
         },
         {
           "name": "is_color",
-          "line": 348
+          "line": 352
         },
         {
           "name": "check_layer",
-          "line": 356
+          "line": 360
         },
         {
           "name": "prepare_template",
-          "line": 479
+          "line": 483
         },
         {
           "name": "parse_color",
-          "line": 569
+          "line": 574
         },
         {
           "name": "validate_take_fields",
-          "line": 589
+          "line": 594
         },
         {
           "name": "field_parts",
-          "line": 606
+          "line": 611
         },
         {
           "name": "validate_expanded_text",
-          "line": 636
+          "line": 641
         },
         {
           "name": "fill_fields",
-          "line": 664
+          "line": 669
         },
         {
           "name": "layer_image",
-          "line": 673
+          "line": 678
         },
         {
           "name": "engine_animation",
-          "line": 696
+          "line": 701
         },
         {
           "name": "graphic_spec",
-          "line": 713
+          "line": 718
         },
         {
           "name": "graphic_spec_for_channel",
-          "line": 721
+          "line": 726
         },
         {
           "name": "graphic_spec_for_channel_controlled",
-          "line": 731
+          "line": 736
         },
         {
           "name": "graphic_spec_for_records",
-          "line": 747
+          "line": 752
         },
         {
           "name": "graphic_spec_at",
-          "line": 764
+          "line": 769
         },
         {
           "name": "graphic_spec_at_controlled",
-          "line": 774
+          "line": 779
         },
         {
           "name": "tests",
-          "line": 887
+          "line": 892
         },
         {
           "name": "text_layer",
-          "line": 890
+          "line": 895
         },
         {
           "name": "controlled_image_indices_follow_emitted_layers_and_omitted_targets",
-          "line": 898
+          "line": 903
         },
         {
           "name": "scrolling_is_optional_validated_and_resolves_fields_into_the_engine",
-          "line": 945
+          "line": 950
         },
         {
           "name": "clock_formats_follow_channel_timezone_midnight_and_daylight_saving_time",
-          "line": 1006
+          "line": 1011
         },
         {
           "name": "shape_and_clock_specs_keep_geometry_and_only_clock_pixels_change_with_time",
-          "line": 1045
+          "line": 1050
         },
         {
           "name": "fields_come_from_texts_and_whole_image_placeholders_in_order",
-          "line": 1092
+          "line": 1097
         },
         {
           "name": "layers_take_defaults_and_are_checked",
-          "line": 1116
+          "line": 1121
         },
         {
           "name": "during_lshape_reads_back_what_it_writes",
-          "line": 1149
+          "line": 1154
         },
         {
           "name": "prepare_template_trims_and_keeps_field_images",
-          "line": 1158
+          "line": 1163
         },
         {
           "name": "fields_are_filled_and_unknown_braces_stay",
-          "line": 1194
+          "line": 1201
         },
         {
           "name": "colors_are_read_in_every_hex_form",
-          "line": 1206
+          "line": 1213
         },
         {
           "name": "a_spec_fills_texts_and_drops_hidden_layers_and_empty_image_fields",
-          "line": 1217
+          "line": 1224
         },
         {
           "name": "a_video_layer_makes_the_template_an_lshape",
-          "line": 1254
+          "line": 1261
         }
       ]
     },
@@ -15649,9 +15653,9 @@
       ]
     },
     "backend/engine/src/benchmark.rs": {
-      "sha256": "939542b4df39f17161bb44497f55f1c6c73ad0a0c0ea77d81d833bf9338b79c5",
+      "sha256": "feefaed83273821b355552bfe60433465f29e90b0bb11f8b1e60f46d9cdb117d",
       "language": "Rust",
-      "bytes": 14214,
+      "bytes": 14219,
       "symbols": [
         {
           "name": "Stage",
@@ -15883,9 +15887,9 @@
       ]
     },
     "backend/engine/src/compositor/graphics.rs": {
-      "sha256": "104ef014eec88453db59911513305abdca96fc4af3024e4dd40aadd8a798d45d",
+      "sha256": "9d32ce6f14f3416dbea9263c90f77bc2fa6778ff45887d73748c1c8d4e588dc6",
       "language": "Rust",
-      "bytes": 53229,
+      "bytes": 56414,
       "symbols": [
         {
           "name": "geometry",
@@ -16025,211 +16029,223 @@
         },
         {
           "name": "GraphicsState",
-          "line": 397
+          "line": 400
         },
         {
           "name": "GraphicOnAir",
-          "line": 408
+          "line": 411
         },
         {
           "name": "GraphicsControl",
-          "line": 418
-        },
-        {
-          "name": "std",
-          "line": 420
-        },
-        {
-          "name": "fmt",
           "line": 421
         },
         {
-          "name": "GraphicsControl",
-          "line": 428
+          "name": "std",
+          "line": 423
         },
         {
-          "name": "channel_logo",
+          "name": "fmt",
+          "line": 424
+        },
+        {
+          "name": "GraphicsControl",
           "line": 431
         },
         {
+          "name": "channel_logo",
+          "line": 434
+        },
+        {
           "name": "set_channel_logo",
-          "line": 441
+          "line": 444
         },
         {
           "name": "state",
-          "line": 452
+          "line": 455
         },
         {
           "name": "set_always_on",
-          "line": 458
+          "line": 461
         },
         {
           "name": "refresh_always_on",
-          "line": 484
+          "line": 488
         },
         {
           "name": "set_always_on_visible",
-          "line": 498
+          "line": 502
         },
         {
           "name": "always_on_visible",
-          "line": 519
+          "line": 523
         },
         {
           "name": "clear_always_on",
-          "line": 527
+          "line": 531
         },
         {
           "name": "blend_always_on",
-          "line": 533
+          "line": 539
         },
         {
           "name": "blend_always_on_at",
-          "line": 537
+          "line": 548
         },
         {
           "name": "set_persistent",
-          "line": 602
+          "line": 624
         },
         {
-          "name": "retain_persistent",
-          "line": 636
+          "name": "install_persistent",
+          "line": 631
         },
         {
-          "name": "persistent_visible",
+          "name": "put_persistent",
           "line": 640
         },
         {
+          "name": "retain_persistent",
+          "line": 684
+        },
+        {
+          "name": "persistent_visible",
+          "line": 688
+        },
+        {
           "name": "set_persistent_visible",
-          "line": 644
+          "line": 692
         },
         {
           "name": "take",
-          "line": 667
+          "line": 715
         },
         {
           "name": "update_graphic",
-          "line": 701
+          "line": 749
         },
         {
           "name": "take_out",
-          "line": 713
+          "line": 761
         },
         {
           "name": "take_all_out",
-          "line": 731
+          "line": 779
         },
         {
           "name": "on_air",
-          "line": 741
+          "line": 789
         },
         {
           "name": "picture_on_air",
-          "line": 757
+          "line": 805
         },
         {
           "name": "picture",
-          "line": 768
+          "line": 816
         },
         {
           "name": "picture_at",
-          "line": 772
+          "line": 820
         },
         {
           "name": "blend",
-          "line": 806
+          "line": 854
         },
         {
           "name": "blend_at",
-          "line": 810
-        },
-        {
-          "name": "tests",
           "line": 858
         },
         {
+          "name": "tests",
+          "line": 906
+        },
+        {
           "name": "black_frame",
-          "line": 870
+          "line": 918
         },
         {
           "name": "luma",
-          "line": 878
+          "line": 926
         },
         {
           "name": "white_box",
-          "line": 882
+          "line": 930
         },
         {
           "name": "role_image_target_keeps_spec_index_when_an_earlier_layer_is_too_small_to_draw",
-          "line": 899
+          "line": 947
         },
         {
           "name": "live_pixel_updates_preserve_take_duration_entry_and_exit_times",
-          "line": 924
+          "line": 972
         },
         {
           "name": "scrolling_refresh_preserves_motion_phase_for_temporary_and_permanent_takes",
-          "line": 945
-        },
-        {
-          "name": "user_permanent_models_preserve_time_visibility_and_deterministic_order",
           "line": 993
         },
         {
+          "name": "user_permanent_models_preserve_time_visibility_and_deterministic_order",
+          "line": 1041
+        },
+        {
+          "name": "a_permanent_model_can_leave_with_the_logo",
+          "line": 1068
+        },
+        {
           "name": "permanent_roles_survive_expiry_queue_pressure_and_take_all_out",
-          "line": 1020
+          "line": 1111
         },
         {
           "name": "permanent_visibility_is_explicit_and_does_not_reset_on_repeated_commands",
-          "line": 1065
+          "line": 1156
         },
         {
           "name": "suppressing_a_permanent_logo_never_suppresses_the_ticker_or_moves_a_slide",
-          "line": 1117
+          "line": 1208
         },
         {
           "name": "a_picture_window_cannot_replace_a_permanent_role",
-          "line": 1160
+          "line": 1251
         },
         {
           "name": "empty_permanent_state_and_wrong_output_sizes_leave_frames_unchanged",
-          "line": 1201
+          "line": 1292
         },
         {
           "name": "a_box_lands_where_its_percentages_say",
-          "line": 1222
+          "line": 1313
         },
         {
           "name": "a_fade_comes_in_and_goes_out_over_its_time",
-          "line": 1245
+          "line": 1336
         },
         {
           "name": "a_duration_takes_the_graphic_out_by_itself",
-          "line": 1277
+          "line": 1368
         },
         {
           "name": "a_slide_starts_off_its_place_and_ends_on_it",
-          "line": 1299
+          "line": 1390
         },
         {
           "name": "taking_out_and_listing",
-          "line": 1322
+          "line": 1413
         },
         {
           "name": "a_graphic_for_another_frame_size_is_not_drawn",
-          "line": 1346
+          "line": 1437
         },
         {
           "name": "a_text_layer_draws_letters_on_its_fill",
-          "line": 1361
+          "line": 1452
         },
         {
           "name": "a_picture_template_is_an_lshape_with_its_layers_as_art",
-          "line": 1406
+          "line": 1497
         },
         {
           "name": "graphics_preview",
-          "line": 1476
+          "line": 1567
         }
       ]
     },
@@ -23183,9 +23199,9 @@
       ]
     },
     "backend/engine/src/playout.rs": {
-      "sha256": "9898f70b29307e09f3542bb3c6bb87f332d651370d7f51a9399c405e7b7e74dc",
+      "sha256": "ac9aa8f1180b2b8435ceb435012f5d742c49a6e77a8d4eb8f0ca272cddabc917",
       "language": "Rust",
-      "bytes": 75101,
+      "bytes": 75380,
       "symbols": [
         {
           "name": "PlaybackSkipped",
@@ -23417,207 +23433,207 @@
         },
         {
           "name": "draw_logo",
-          "line": 1447
+          "line": 1450
         },
         {
           "name": "apply_video_fade",
-          "line": 1464
+          "line": 1467
         },
         {
           "name": "apply_audio_fade",
-          "line": 1492
+          "line": 1495
         },
         {
           "name": "write_fallback",
-          "line": 1504
+          "line": 1507
         },
         {
           "name": "synchronize_timeline",
-          "line": 1541
+          "line": 1544
         },
         {
           "name": "synchronize_silence_to_video",
-          "line": 1576
+          "line": 1579
         },
         {
           "name": "live_end_overdue",
-          "line": 1598
+          "line": 1601
         },
         {
           "name": "live_sound_lost",
-          "line": 1618
+          "line": 1621
         },
         {
           "name": "synchronize_live_tracks",
-          "line": 1626
+          "line": 1629
         },
         {
           "name": "synchronize_after_skip",
-          "line": 1652
+          "line": 1655
         },
         {
           "name": "padding_to_sync",
-          "line": 1677
+          "line": 1680
         },
         {
           "name": "div_ceil",
-          "line": 1713
+          "line": 1716
         },
         {
           "name": "write_black_frames",
-          "line": 1717
+          "line": 1720
         },
         {
           "name": "FallbackOverlays",
-          "line": 1738
+          "line": 1741
         },
         {
           "name": "FallbackOverlays",
-          "line": 1743
+          "line": 1746
         },
         {
           "name": "new",
-          "line": 1744
+          "line": 1747
         },
         {
           "name": "apply",
-          "line": 1781
+          "line": 1784
         },
         {
           "name": "write_padding_video_frames",
-          "line": 1795
+          "line": 1798
         },
         {
           "name": "black_video_frame_for_config",
-          "line": 1818
+          "line": 1821
         },
         {
           "name": "black_video_frame",
-          "line": 1822
+          "line": 1825
         },
         {
           "name": "fill_plane",
-          "line": 1830
+          "line": 1833
         },
         {
           "name": "write_silence_frame",
-          "line": 1850
+          "line": 1853
         },
         {
           "name": "write_silence",
-          "line": 1869
+          "line": 1872
         },
         {
           "name": "live_interleave_tests",
-          "line": 1893
+          "line": 1896
         },
         {
           "name": "live_source_failures_preserve_playback_control_signals",
-          "line": 1897
+          "line": 1900
         },
         {
           "name": "Capture",
-          "line": 1905
+          "line": 1908
         },
         {
           "name": "FrameOutput",
-          "line": 1910
+          "line": 1913
         },
         {
           "name": "audio_frame_size",
-          "line": 1911
+          "line": 1914
         },
         {
           "name": "encode_video",
-          "line": 1915
+          "line": 1918
         },
         {
           "name": "encode_audio",
-          "line": 1921
+          "line": 1924
         },
         {
           "name": "missing_live_video_holds_a_picture_while_audio_continues",
-          "line": 1930
+          "line": 1933
         },
         {
           "name": "missing_live_audio_inserts_silence_without_exceeding_the_event_end",
-          "line": 1943
+          "line": 1946
         },
         {
           "name": "healthy_live_tracks_are_not_padded",
-          "line": 1977
+          "line": 1980
         },
         {
           "name": "live_end_tests",
-          "line": 1989
+          "line": 1992
         },
         {
           "name": "a_live_waits_a_moment_for_its_other_track_at_its_end",
-          "line": 1993
+          "line": 1996
         },
         {
           "name": "a_live_whose_sound_stopped_counts_as_lost",
-          "line": 2028
+          "line": 2031
         },
         {
           "name": "a_live_without_an_end_never_ends_on_its_own",
-          "line": 2047
+          "line": 2050
         },
         {
           "name": "live_encoder_switch_tests",
-          "line": 2066
+          "line": 2069
         },
         {
           "name": "gstreamer_survives_the_switch",
-          "line": 2080
+          "line": 2083
         },
         {
           "name": "Encoder",
-          "line": 2094
-        },
-        {
-          "name": "Encoder",
-          "line": 2096
-        },
-        {
-          "name": "start",
           "line": 2097
         },
         {
+          "name": "Encoder",
+          "line": 2099
+        },
+        {
+          "name": "start",
+          "line": 2100
+        },
+        {
           "name": "Drop",
-          "line": 2108
+          "line": 2111
         },
         {
           "name": "drop",
-          "line": 2109
+          "line": 2112
         },
         {
           "name": "Discard",
-          "line": 2114
-        },
-        {
-          "name": "FrameOutput",
-          "line": 2116
-        },
-        {
-          "name": "audio_frame_size",
           "line": 2117
         },
         {
+          "name": "FrameOutput",
+          "line": 2119
+        },
+        {
+          "name": "audio_frame_size",
+          "line": 2120
+        },
+        {
           "name": "encode_video",
-          "line": 2121
+          "line": 2124
         },
         {
           "name": "encode_audio",
-          "line": 2125
+          "line": 2128
         },
         {
           "name": "play_switching_live",
-          "line": 2133
+          "line": 2136
         },
         {
           "name": "a_live_ends_on_time_after_its_encoder_adds_its_picture_back",
-          "line": 2176
+          "line": 2179
         }
       ]
     },
@@ -24889,9 +24905,9 @@
       "symbols": []
     },
     "docs/api.md": {
-      "sha256": "99a98b4a041d730736381b50d2341446de1a676d954ec080795a5aed28a40841",
+      "sha256": "6a64fd57446714b016e0491c9a578fec88b0fde286d6f89d7e48d0b7fe2a0122",
       "language": "Markdown",
-      "bytes": 84837,
+      "bytes": 85119,
       "symbols": []
     },
     "docs/closed_captions.md": {
@@ -24901,9 +24917,9 @@
       "symbols": []
     },
     "docs/commercials.md": {
-      "sha256": "e7ef96fff27df73c94fe97517ee0b8dbdd491cd161a2426a622690d2e9ba63fc",
+      "sha256": "a0eeab19da6aa0a97e7a18b4127c41897ee5d4fdc4f727352a7fd49bd384053b",
       "language": "Markdown",
-      "bytes": 4165,
+      "bytes": 4331,
       "symbols": []
     },
     "docs/developer.md": {
@@ -24961,9 +24977,9 @@
       "symbols": []
     },
     "docs/logo.md": {
-      "sha256": "ead7d9e48509d0165ccf614db8cd8ff34d5643b1edd6eced84aef9d1bafd281c",
+      "sha256": "3ebd0527f82f64548916e0cf9a7a725c813f129d0b1cc7877cd26edf9d0bff56",
       "language": "Markdown",
-      "bytes": 12585,
+      "bytes": 12999,
       "symbols": []
     },
     "docs/maintenance.md": {
@@ -25604,9 +25620,9 @@
       ]
     },
     "frontend/src/components/graphics/GraphicsComposer.vue": {
-      "sha256": "50299c8c992fcd227443a808087b868da0ac433003543a328a1095b35982cd67",
+      "sha256": "fe8a618ab70b787ff60c65c141f16e103b7054bf5587bd060ec14e1d97365ae5",
       "language": "Vue",
-      "bytes": 47676,
+      "bytes": 49182,
       "symbols": [
         {
           "name": "configStore",
@@ -25642,543 +25658,547 @@
         },
         {
           "name": "displayedName",
-          "line": 60
+          "line": 61
         },
         {
           "name": "selectedId",
-          "line": 68
-        },
-        {
-          "name": "selected",
           "line": 69
         },
         {
-          "name": "fields",
+          "name": "selected",
           "line": 70
         },
         {
-          "name": "preview",
+          "name": "fields",
           "line": 71
         },
         {
-          "name": "sampleValues",
+          "name": "preview",
           "line": 72
         },
         {
-          "name": "savedId",
-          "line": 79
+          "name": "sampleValues",
+          "line": 73
         },
         {
-          "name": "baseline",
+          "name": "savedId",
           "line": 80
         },
         {
-          "name": "history",
+          "name": "baseline",
           "line": 81
         },
         {
-          "name": "fonts",
+          "name": "history",
           "line": 82
         },
         {
-          "name": "uploadedFonts",
+          "name": "fonts",
           "line": 83
         },
         {
-          "name": "fontUploading",
+          "name": "uploadedFonts",
           "line": 84
         },
         {
-          "name": "groups",
+          "name": "fontUploading",
           "line": 85
         },
         {
-          "name": "assignment",
+          "name": "groups",
           "line": 86
         },
         {
-          "name": "originalAssignment",
+          "name": "assignment",
           "line": 87
         },
         {
-          "name": "navigationPending",
+          "name": "originalAssignment",
           "line": 88
         },
         {
-          "name": "INSPECTOR_TABS",
-          "line": 90
+          "name": "navigationPending",
+          "line": 89
         },
         {
-          "name": "inspectorTab",
+          "name": "INSPECTOR_TABS",
           "line": 91
         },
         {
+          "name": "inspectorTab",
+          "line": 92
+        },
+        {
           "name": "saved",
-          "line": 94
+          "line": 95
         },
         {
           "name": "saving",
-          "line": 108
-        },
-        {
-          "name": "busy",
           "line": 109
         },
         {
-          "name": "editorReady",
+          "name": "busy",
           "line": 110
         },
         {
-          "name": "editorLocked",
+          "name": "editorReady",
           "line": 111
         },
         {
-          "name": "error",
+          "name": "editorLocked",
           "line": 112
         },
         {
-          "name": "note",
+          "name": "error",
           "line": 113
         },
         {
-          "name": "adding",
+          "name": "note",
           "line": 114
         },
         {
-          "name": "picking",
+          "name": "adding",
           "line": 115
         },
         {
-          "name": "output",
+          "name": "picking",
           "line": 116
         },
         {
-          "name": "frame",
+          "name": "output",
           "line": 117
         },
         {
+          "name": "frame",
+          "line": 118
+        },
+        {
           "name": "canvasTemplate",
-          "line": 134
+          "line": 135
         },
         {
           "name": "loadVersion",
-          "line": 137
-        },
-        {
-          "name": "interactionSnapshot",
           "line": 138
         },
         {
-          "name": "dirty",
+          "name": "interactionSnapshot",
           "line": 139
         },
         {
-          "name": "captureAuthoringOperation",
-          "line": 144
+          "name": "dirty",
+          "line": 140
         },
         {
-          "name": "version",
+          "name": "captureAuthoringOperation",
           "line": 145
         },
         {
-          "name": "document",
+          "name": "version",
           "line": 146
         },
         {
-          "name": "channel",
+          "name": "document",
           "line": 147
         },
         {
-          "name": "storage",
+          "name": "channel",
           "line": 148
         },
         {
-          "name": "dimensions",
+          "name": "storage",
           "line": 149
         },
         {
+          "name": "dimensions",
+          "line": 150
+        },
+        {
           "name": "mapField",
-          "line": 165
+          "line": 166
         },
         {
           "name": "rememberDraft",
-          "line": 183
+          "line": 184
         },
         {
           "name": "undo",
-          "line": 193
+          "line": 194
         },
         {
           "name": "previous",
-          "line": 198
+          "line": 199
         },
         {
           "name": "updateSelectedLayer",
-          "line": 214
+          "line": 215
         },
         {
           "name": "applyLayerPatch",
-          "line": 223
+          "line": 224
         },
         {
           "name": "pruneLayerMappings",
-          "line": 234
+          "line": 235
         },
         {
           "name": "fields",
-          "line": 236
+          "line": 237
         },
         {
           "name": "setAlwaysOn",
-          "line": 243
+          "line": 244
+        },
+        {
+          "name": "setLeavesWithLogo",
+          "line": 254
         },
         {
           "name": "addLayer",
-          "line": 253
+          "line": 263
         },
         {
           "name": "layer",
-          "line": 264
+          "line": 274
         },
         {
           "name": "canDuplicate",
-          "line": 304
+          "line": 314
         },
         {
           "name": "duplicateLayer",
-          "line": 309
-        },
-        {
-          "name": "layers",
-          "line": 310
-        },
-        {
-          "name": "index",
-          "line": 311
-        },
-        {
-          "name": "layer",
-          "line": 312
-        },
-        {
-          "name": "name",
           "line": 319
         },
         {
-          "name": "copy",
+          "name": "layers",
           "line": 320
         },
         {
-          "name": "noteAfterPaint",
-          "line": 339
-        },
-        {
-          "name": "draftAt",
-          "line": 340
-        },
-        {
-          "name": "duplicateFromKeyboard",
-          "line": 352
-        },
-        {
-          "name": "target",
-          "line": 353
-        },
-        {
-          "name": "removeLayer",
-          "line": 370
-        },
-        {
-          "name": "layer",
-          "line": 371
-        },
-        {
-          "name": "moveLayer",
-          "line": 388
-        },
-        {
-          "name": "layers",
-          "line": 389
-        },
-        {
           "name": "index",
-          "line": 390
-        },
-        {
-          "name": "target",
-          "line": 391
-        },
-        {
-          "name": "reordered",
-          "line": 398
-        },
-        {
-          "name": "reorderLayer",
-          "line": 404
-        },
-        {
-          "name": "layers",
-          "line": 405
-        },
-        {
-          "name": "index",
-          "line": 406
-        },
-        {
-          "name": "reordered",
-          "line": 413
-        },
-        {
-          "name": "renameLayer",
-          "line": 420
+          "line": 321
         },
         {
           "name": "layer",
-          "line": 421
-        },
-        {
-          "name": "toggleLayer",
-          "line": 428
-        },
-        {
-          "name": "startLayerInteraction",
-          "line": 437
-        },
-        {
-          "name": "updateLayerInteraction",
-          "line": 443
-        },
-        {
-          "name": "layer",
-          "line": 444
-        },
-        {
-          "name": "finishLayerInteraction",
-          "line": 452
-        },
-        {
-          "name": "loadEditor",
-          "line": 462
-        },
-        {
-          "name": "version",
-          "line": 463
-        },
-        {
-          "name": "id",
-          "line": 474
-        },
-        {
-          "name": "saveTemplate",
-          "line": 532
-        },
-        {
-          "name": "version",
-          "line": 537
-        },
-        {
-          "name": "channel",
-          "line": 538
-        },
-        {
-          "name": "templateId",
-          "line": 539
-        },
-        {
-          "name": "role",
-          "line": 540
-        },
-        {
-          "name": "previousRole",
-          "line": 541
-        },
-        {
-          "name": "input",
-          "line": 542
-        },
-        {
-          "name": "api",
-          "line": 545
-        },
-        {
-          "name": "current",
-          "line": 546
-        },
-        {
-          "name": "changedAssignment",
-          "line": 551
-        },
-        {
-          "name": "result",
-          "line": 552
-        },
-        {
-          "name": "uploadFont",
-          "line": 600
-        },
-        {
-          "name": "input",
-          "line": 601
-        },
-        {
-          "name": "file",
-          "line": 602
-        },
-        {
-          "name": "layer",
-          "line": 603
-        },
-        {
-          "name": "operation",
-          "line": 610
-        },
-        {
-          "name": "channel",
-          "line": 611
-        },
-        {
-          "name": "asset",
-          "line": 620
-        },
-        {
-          "name": "uploadImage",
-          "line": 650
-        },
-        {
-          "name": "input",
-          "line": 651
-        },
-        {
-          "name": "original",
-          "line": 652
-        },
-        {
-          "name": "layer",
-          "line": 653
-        },
-        {
-          "name": "channel",
-          "line": 654
-        },
-        {
-          "name": "operation",
-          "line": 660
-        },
-        {
-          "name": "cleanedName",
-          "line": 661
-        },
-        {
-          "name": "number",
-          "line": 680
+          "line": 322
         },
         {
           "name": "name",
-          "line": 683
+          "line": 329
+        },
+        {
+          "name": "copy",
+          "line": 330
+        },
+        {
+          "name": "noteAfterPaint",
+          "line": 349
+        },
+        {
+          "name": "draftAt",
+          "line": 350
+        },
+        {
+          "name": "duplicateFromKeyboard",
+          "line": 362
+        },
+        {
+          "name": "target",
+          "line": 363
+        },
+        {
+          "name": "removeLayer",
+          "line": 380
+        },
+        {
+          "name": "layer",
+          "line": 381
+        },
+        {
+          "name": "moveLayer",
+          "line": 398
+        },
+        {
+          "name": "layers",
+          "line": 399
+        },
+        {
+          "name": "index",
+          "line": 400
+        },
+        {
+          "name": "target",
+          "line": 401
+        },
+        {
+          "name": "reordered",
+          "line": 408
+        },
+        {
+          "name": "reorderLayer",
+          "line": 414
+        },
+        {
+          "name": "layers",
+          "line": 415
+        },
+        {
+          "name": "index",
+          "line": 416
+        },
+        {
+          "name": "reordered",
+          "line": 423
+        },
+        {
+          "name": "renameLayer",
+          "line": 430
+        },
+        {
+          "name": "layer",
+          "line": 431
+        },
+        {
+          "name": "toggleLayer",
+          "line": 438
+        },
+        {
+          "name": "startLayerInteraction",
+          "line": 447
+        },
+        {
+          "name": "updateLayerInteraction",
+          "line": 453
+        },
+        {
+          "name": "layer",
+          "line": 454
+        },
+        {
+          "name": "finishLayerInteraction",
+          "line": 462
+        },
+        {
+          "name": "loadEditor",
+          "line": 472
+        },
+        {
+          "name": "version",
+          "line": 473
+        },
+        {
+          "name": "id",
+          "line": 484
+        },
+        {
+          "name": "saveTemplate",
+          "line": 551
+        },
+        {
+          "name": "version",
+          "line": 556
+        },
+        {
+          "name": "channel",
+          "line": 557
+        },
+        {
+          "name": "templateId",
+          "line": 558
+        },
+        {
+          "name": "role",
+          "line": 559
+        },
+        {
+          "name": "previousRole",
+          "line": 560
+        },
+        {
+          "name": "input",
+          "line": 561
+        },
+        {
+          "name": "api",
+          "line": 564
+        },
+        {
+          "name": "current",
+          "line": 565
+        },
+        {
+          "name": "changedAssignment",
+          "line": 570
+        },
+        {
+          "name": "result",
+          "line": 571
+        },
+        {
+          "name": "uploadFont",
+          "line": 620
+        },
+        {
+          "name": "input",
+          "line": 621
         },
         {
           "name": "file",
-          "line": 684
+          "line": 622
+        },
+        {
+          "name": "layer",
+          "line": 623
+        },
+        {
+          "name": "operation",
+          "line": 630
+        },
+        {
+          "name": "channel",
+          "line": 631
+        },
+        {
+          "name": "asset",
+          "line": 640
+        },
+        {
+          "name": "uploadImage",
+          "line": 670
+        },
+        {
+          "name": "input",
+          "line": 671
+        },
+        {
+          "name": "original",
+          "line": 672
+        },
+        {
+          "name": "layer",
+          "line": 673
+        },
+        {
+          "name": "channel",
+          "line": 674
+        },
+        {
+          "name": "operation",
+          "line": 680
+        },
+        {
+          "name": "cleanedName",
+          "line": 681
+        },
+        {
+          "name": "number",
+          "line": 700
+        },
+        {
+          "name": "name",
+          "line": 703
+        },
+        {
+          "name": "file",
+          "line": 704
         },
         {
           "name": "restoreLogoPlacement",
-          "line": 726
+          "line": 746
         },
         {
           "name": "layer",
-          "line": 727
+          "line": 747
         },
         {
           "name": "operation",
-          "line": 733
+          "line": 753
         },
         {
           "name": "dimensions",
-          "line": 734
+          "line": 754
         },
         {
           "name": "source",
-          "line": 739
+          "line": 759
         },
         {
           "name": "image",
-          "line": 740
+          "line": 760
         },
         {
           "name": "availableWidth",
-          "line": 748
+          "line": 768
         },
         {
           "name": "availableHeight",
-          "line": 749
+          "line": 769
         },
         {
           "name": "factor",
-          "line": 750
+          "line": 770
         },
         {
           "name": "width",
-          "line": 751
+          "line": 771
         },
         {
           "name": "height",
-          "line": 752
-        },
-        {
-          "name": "setImage",
           "line": 772
         },
         {
+          "name": "setImage",
+          "line": 792
+        },
+        {
           "name": "dimensions",
-          "line": 777
+          "line": 797
         },
         {
           "name": "geometry",
-          "line": 778
+          "line": 798
         },
         {
           "name": "source",
-          "line": 781
+          "line": 801
         },
         {
           "name": "image",
-          "line": 782
+          "line": 802
         },
         {
           "name": "factor",
-          "line": 786
+          "line": 806
         },
         {
           "name": "width",
-          "line": 787
+          "line": 807
         },
         {
           "name": "height",
-          "line": 788
+          "line": 808
         },
         {
           "name": "pickImage",
-          "line": 805
+          "line": 825
         },
         {
           "name": "layer",
-          "line": 811
+          "line": 831
         },
         {
           "name": "operation",
-          "line": 817
+          "line": 837
         },
         {
           "name": "confirmBeforeUnload",
-          "line": 838
+          "line": 858
         },
         {
           "name": "unregisterNavigationGuard",
-          "line": 845
+          "line": 865
         },
         {
           "name": "unregisterAfterNavigation",
-          "line": 862
+          "line": 882
         }
       ]
     },
@@ -26294,9 +26314,9 @@
       ]
     },
     "frontend/src/components/graphics/GraphicsLibrary.vue": {
-      "sha256": "72ffc6cb103573573b3680ab23cd6d383ab7d271292f5c7b5247886e7d9cf0b1",
+      "sha256": "342dc9aa7d9f650fc4a085fafc2b0bbee5a67d3a30d4673fe21045ee6adcab1b",
       "language": "Vue",
-      "bytes": 15978,
+      "bytes": 16273,
       "symbols": [
         {
           "name": "configStore",
@@ -26408,70 +26428,70 @@
         },
         {
           "name": "taken",
-          "line": 134
-        },
-        {
-          "name": "base",
           "line": 135
         },
         {
-          "name": "name",
+          "name": "base",
           "line": 136
         },
         {
+          "name": "name",
+          "line": 137
+        },
+        {
           "name": "suffix",
-          "line": 139
+          "line": 140
         },
         {
           "name": "copy",
-          "line": 150
+          "line": 151
         },
         {
           "name": "sample",
-          "line": 163
+          "line": 164
         },
         {
           "name": "editTarget",
-          "line": 167
+          "line": 168
         },
         {
           "name": "reportError",
-          "line": 171
+          "line": 172
         },
         {
           "name": "loadLibrary",
-          "line": 181
-        },
-        {
-          "name": "requestedChannel",
           "line": 182
         },
         {
-          "name": "version",
+          "name": "requestedChannel",
           "line": 183
         },
         {
+          "name": "version",
+          "line": 184
+        },
+        {
           "name": "replaceChannelModels",
-          "line": 204
+          "line": 205
         },
         {
           "name": "refreshState",
-          "line": 208
+          "line": 209
         },
         {
           "name": "version",
-          "line": 213
+          "line": 214
         },
         {
           "name": "control",
-          "line": 227
+          "line": 228
         }
       ]
     },
     "frontend/src/components/graphics/GraphicsOnAir.vue": {
-      "sha256": "0f35f4e5ccd8e98524efd6f429286ff80f9aa48998f0f79255c5060ff6918699",
+      "sha256": "8f5b43bdfca749467f4b86a73573428216027d1015ff092fdbadae59da4817c0",
       "language": "Vue",
-      "bytes": 28702,
+      "bytes": 28859,
       "symbols": [
         {
           "name": "route",
@@ -26595,107 +26615,107 @@
         },
         {
           "name": "sideTab",
-          "line": 99
+          "line": 105
         },
         {
           "name": "sideTabs",
-          "line": 100
+          "line": 106
         },
         {
           "name": "search",
-          "line": 115
-        },
-        {
-          "name": "groupFilter",
-          "line": 116
-        },
-        {
-          "name": "groupNames",
-          "line": 117
-        },
-        {
-          "name": "filtered",
-          "line": 120
-        },
-        {
-          "name": "needle",
           "line": 121
         },
         {
+          "name": "groupFilter",
+          "line": 122
+        },
+        {
+          "name": "groupNames",
+          "line": 123
+        },
+        {
+          "name": "filtered",
+          "line": 126
+        },
+        {
+          "name": "needle",
+          "line": 127
+        },
+        {
           "name": "groups",
-          "line": 133
+          "line": 139
         },
         {
           "name": "byGroup",
-          "line": 134
+          "line": 140
         },
         {
           "name": "group",
-          "line": 137
+          "line": 143
         },
         {
           "name": "message",
-          "line": 144
+          "line": 150
         },
         {
           "name": "loadOnAir",
-          "line": 148
+          "line": 154
         },
         {
           "name": "select",
-          "line": 152
+          "line": 158
         },
         {
           "name": "load",
-          "line": 159
+          "line": 165
         },
         {
           "name": "wanted",
-          "line": 173
+          "line": 179
         },
         {
           "name": "first",
-          "line": 174
+          "line": 180
         },
         {
           "name": "take",
-          "line": 189
+          "line": 195
         },
         {
           "name": "template",
-          "line": 190
+          "line": 196
         },
         {
           "name": "seconds",
-          "line": 201
+          "line": 207
         },
         {
           "name": "fields",
-          "line": 202
+          "line": 208
         },
         {
           "name": "result",
-          "line": 206
+          "line": 212
         },
         {
           "name": "takeOut",
-          "line": 227
+          "line": 233
         },
         {
           "name": "takeAllOut",
-          "line": 244
+          "line": 250
         },
         {
           "name": "next",
-          "line": 262
+          "line": 268
         },
         {
           "name": "index",
-          "line": 263
+          "line": 269
         },
         {
           "name": "following",
-          "line": 264
+          "line": 270
         }
       ]
     },
@@ -36222,9 +36242,9 @@
       ]
     },
     "frontend/src/composables/graphicsTemplates.ts": {
-      "sha256": "4bac0b27d8d9ae19f76fe7eb9d091e319c60f85e6639db7b8034f00b6d1d7371",
+      "sha256": "ad57493085d6833455b3ee7eed619d915a543ad517b5b96ead2958d97ea0e776",
       "language": "TypeScript",
-      "bytes": 9432,
+      "bytes": 9559,
       "symbols": [
         {
           "name": "TemplateLayer",
@@ -36264,43 +36284,43 @@
         },
         {
           "name": "ChannelGraphic",
-          "line": 157
+          "line": 159
         },
         {
           "name": "TemplateUsage",
-          "line": 164
+          "line": 166
         },
         {
           "name": "GraphicOnAir",
-          "line": 173
+          "line": 175
         },
         {
           "name": "TakeResult",
-          "line": 181
+          "line": 183
         },
         {
           "name": "fillFields",
-          "line": 184
+          "line": 186
         },
         {
           "name": "fieldList",
-          "line": 189
+          "line": 191
         },
         {
           "name": "onAirSince",
-          "line": 193
+          "line": 195
         },
         {
           "name": "useGraphicsApi",
-          "line": 200
+          "line": 202
         },
         {
           "name": "base",
-          "line": 204
+          "line": 206
         },
         {
           "name": "headers",
-          "line": 205
+          "line": 207
         }
       ]
     },
@@ -37644,15 +37664,15 @@
       "symbols": []
     },
     "frontend/src/locales/en-US.ts": {
-      "sha256": "6b54e95007d90d8104b339190072bace2184730d762fbc7a907a14913728f5e7",
+      "sha256": "eb45751711c4f4f7bc3d791673656a08cb621de236a986ae74ec718fd874e017",
       "language": "TypeScript",
-      "bytes": 139990,
+      "bytes": 140408,
       "symbols": []
     },
     "frontend/src/locales/pt-BR.ts": {
-      "sha256": "9d07a300f88faa06a5743dd0d6b0263a821a94e977cc4ef441242978deff5239",
+      "sha256": "4ccb2b475a3b7e81cb4b937cc7111facb36da59e03c586df8ce54c05db5f8c43",
       "language": "TypeScript",
-      "bytes": 146011,
+      "bytes": 146413,
       "symbols": []
     },
     "frontend/src/main.ts": {
@@ -40864,6 +40884,12 @@
       "sha256": "39c43314d9f48a2ca9b6b77ba4e19785f06848e0d6ffbcc55a5125e713ccda32",
       "language": "SQL",
       "bytes": 1274,
+      "symbols": []
+    },
+    "migrations/00039_graphics_leaves_with_logo.sql": {
+      "sha256": "e8a36d893737f088f0e1abb0ae6be9cab4f9ed7849d7ded0a90266d705b962b1",
+      "language": "SQL",
+      "bytes": 344,
       "symbols": []
     },
     "package-lock.json": {

@@ -24,6 +24,14 @@ one is tagged.
   - while it holds a capture card or a UDP or RIST port, a view of that input
     is refused;
   - two lives can be watched at once at most.
+- **Always-on templates can leave with the logo.** A logo or bug made as an
+  always-on template in Graphics stayed on screen over idents and commercials,
+  since only the channel's logo model went off for them. Its Composer now has
+  **Leaves with the logo in idents and commercials**: ticked, the template
+  fades out with the logo while a commercial, an ident or a stretch marked
+  without logo plays, and comes back with it. It is off for existing
+  templates, so nothing changes until it is ticked. The template API takes it
+  as `leaves_with_logo`; database migration 00039 adds it.
 
 ### Changed
 

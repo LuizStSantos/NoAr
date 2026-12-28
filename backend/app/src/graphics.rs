@@ -519,7 +519,11 @@ async fn load_permanent_templates_at_version(
                 ServiceError::Conflict(format!("Permanent template cannot be rendered: {error:#}"))
             })?;
             if let Some(result) = manager.graphics_takes.publish_if_current(version, || {
-                manager.graphics_control.set_persistent(id, graphic)
+                manager.graphics_control.install_persistent(
+                    id,
+                    graphic,
+                    template.leaves_with_logo == Some(true),
+                )
             }) {
                 result.map_err(|error| ServiceError::Conflict(error.to_string()))?;
             }

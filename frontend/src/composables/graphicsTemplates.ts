@@ -151,6 +151,8 @@ export interface GraphicsTemplate {
     layers: TemplateLayer[]
     fields: string[]
     always_on?: boolean | null
+    /** An always-on template leaves with the channel logo in commercials and idents. */
+    leaves_with_logo?: boolean | null
     control_layer_id?: string | null
 }
 

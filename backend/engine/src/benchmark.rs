@@ -358,7 +358,7 @@ mod enabled {
             );
             let mut frame = VideoFrame::new(PixelFormat::Yuv420p, 320, 180);
             control.blend(&mut frame);
-            control.blend_always_on(&mut frame, 1.0);
+            control.blend_always_on(&mut frame, 1.0, 1.0);
             graphic.blend_role(
                 &mut frame,
                 &[1.0],

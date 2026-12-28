@@ -1246,6 +1246,7 @@ export default {
             configure: 'Configure this graphic before putting it on air.',
             hint: {
                 permanent: 'Always-on template.',
+                permanentLeaves: 'Always-on template; leaves with the logo in idents and commercials.',
                 logo: 'Permanent channel logo.',
                 ticker: 'Permanent text over the program.',
                 lshape: 'Channel artwork and picture window.',
@@ -1347,6 +1348,9 @@ export default {
             guideLogoSaved: 'Guide icon saved.',
             alwaysOn: 'Always on air',
             alwaysOnHint: 'Load this permanent channel model at startup. The library switch can temporarily hide it.',
+            leavesWithLogo: 'Leaves with the logo in idents and commercials',
+            leavesWithLogoHint:
+                'Goes away with the channel logo’s fade while a commercial, an ident or a stretch marked without logo plays, and comes back when they end. Use it for a logo or bug made as a template.',
             videoCorner: 'Video corner',
             freeWindow: 'Free position',
             videoSize: 'Picture window size',

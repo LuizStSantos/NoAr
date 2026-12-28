@@ -275,6 +275,10 @@ pub struct TemplateInput {
     pub name: String,
     #[serde(default)]
     pub always_on: Option<bool>,
+    /// A permanent template leaves with the channel logo while a clip takes
+    /// the logo off. Absent keeps the saved value; new templates start off.
+    #[serde(default)]
+    pub leaves_with_logo: Option<bool>,
     #[serde(default)]
     pub group: String,
     #[serde(default = "default_duration")]
@@ -561,6 +565,7 @@ pub fn prepare_template(
         fields: template_fields(&layers),
         always_on: input.always_on,
         control_layer_id: input.control_layer_id,
+        leaves_with_logo: input.leaves_with_logo,
         layers,
     })
 }
@@ -1163,6 +1168,7 @@ mod tests {
 
         let input = TemplateInput {
             always_on: None,
+            leaves_with_logo: None,
             control_layer_id: None,
             name: "  Sponsor bug ".to_string(),
             group: " Sponsors ".to_string(),
@@ -1180,6 +1186,7 @@ mod tests {
 
         let too_long = TemplateInput {
             always_on: None,
+            leaves_with_logo: None,
             control_layer_id: None,
             name: "Clock".to_string(),
             group: String::new(),
@@ -1285,6 +1292,7 @@ mod tests {
         second.id = "second".to_string();
         let input = TemplateInput {
             always_on: None,
+            leaves_with_logo: None,
             control_layer_id: None,
             name: "Two pictures".to_string(),
             group: String::new(),

@@ -356,6 +356,11 @@ Clock layers remain a separate kind. The separate
 `/graphics/xmltv` tab edits `processing.guide_logo`, the independent guide icon,
 through the existing configuration API; it does not change on-air model layers.
 
+Templates also expose `leaves_with_logo`: an always-on template that is not
+bound to a channel role fades out with the channel logo while a commercial, an
+ident or a stretch marked without logo plays. New templates start with
+`false`, and omitting it on PUT keeps the saved value.
+
 Templates expose nullable `always_on` and `control_layer_id`. `always_on:true`
 loads a compatible model at startup, including unbound user-authored templates;
 false/null is temporary unless it has a compatibility role. Omitting it on PUT

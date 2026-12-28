@@ -130,6 +130,13 @@ and L-shape transitions still suppress the logo.
   comes back after it grew back.
 - **At times inside a video**: mark it in the video's graphics (below).
 
+This applies to the channel's logo model. Another always-on template, such as
+a logo or bug made as its own template, stays on over commercials and idents
+unless **Leaves with the logo in idents and commercials** is ticked in its
+Composer, under **Always on air**. Ticked, it fades out and back in with the
+logo for commercials, idents and stretches marked without logo; an L-shape
+keeps the template's own rule.
+
 ## Putting graphics on and off air
 
 Every graphic is a template made in the Composer: a GC (lower third), the

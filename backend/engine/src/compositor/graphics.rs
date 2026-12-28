@@ -391,6 +391,9 @@ impl AlwaysOnSlot {
 struct AlwaysOn {
     graphic: OnAir,
     visible: bool,
+    /// A permanent model that leaves with the channel logo when a clip takes
+    /// the logo off (commercials, idents, stretches marked without logo).
+    leaves_with_logo: bool,
 }
 
 #[derive(Default)]
@@ -476,6 +479,7 @@ impl GraphicsControl {
                 taken_out_at: None,
             },
             visible,
+            leaves_with_logo: false,
         });
 
         Ok(())
@@ -529,14 +533,29 @@ impl GraphicsControl {
     }
 
     /// Blend channel roles in full-frame space, after the L-shape. Clip
-    /// logo gaps and the L-shape's logo fade affect only the logo role.
-    pub(crate) fn blend_always_on(&self, frame: &mut VideoFrame, logo_visibility: f64) {
-        self.blend_always_on_at(frame, logo_visibility, Instant::now());
+    /// logo gaps and the L-shape's logo fade affect the logo role;
+    /// `clip_logo_visibility`, the clip's logo fade and its marked gaps
+    /// alone, also affects permanent models that leave with the logo.
+    pub(crate) fn blend_always_on(
+        &self,
+        frame: &mut VideoFrame,
+        logo_visibility: f64,
+        clip_logo_visibility: f64,
+    ) {
+        self.blend_always_on_at(frame, logo_visibility, clip_logo_visibility, Instant::now());
     }
 
-    fn blend_always_on_at(&self, frame: &mut VideoFrame, logo_visibility: f64, now: Instant) {
+    fn blend_always_on_at(
+        &self,
+        frame: &mut VideoFrame,
+        logo_visibility: f64,
+        clip_logo_visibility: f64,
+        now: Instant,
+    ) {
         let graphics: Vec<_> = {
             let state = self.state();
+            let logo = logo_visibility.clamp(0.0, 1.0);
+            let clip_logo = clip_logo_visibility.clamp(0.0, 1.0);
 
             [AlwaysOnSlot::Logo, AlwaysOnSlot::Ticker]
                 .into_iter()
@@ -548,7 +567,10 @@ impl GraphicsControl {
                     }
 
                     Some((
-                        slot,
+                        match slot {
+                            AlwaysOnSlot::Logo => logo,
+                            AlwaysOnSlot::Ticker => 1.0,
+                        },
                         entry.graphic.graphic.clone(),
                         now.saturating_duration_since(entry.graphic.taken_at),
                         entry.graphic.out_since(now),
@@ -560,7 +582,11 @@ impl GraphicsControl {
                     }
 
                     Some((
-                        AlwaysOnSlot::Ticker,
+                        if entry.leaves_with_logo {
+                            clip_logo
+                        } else {
+                            1.0
+                        },
                         entry.graphic.graphic.clone(),
                         now.saturating_duration_since(entry.graphic.taken_at),
                         entry.graphic.out_since(now),
@@ -570,15 +596,10 @@ impl GraphicsControl {
         };
 
         benchmark::measure_overlay(Stage::GraphicsBlend, frame.width(), frame.height(), || {
-            for (slot, graphic, since_take, since_out) in graphics {
+            for (visibility, graphic, since_take, since_out) in graphics {
                 if graphic.frame_width != frame.width() || graphic.frame_height != frame.height() {
                     continue;
                 }
-
-                let visibility = match slot {
-                    AlwaysOnSlot::Logo => logo_visibility.clamp(0.0, 1.0),
-                    AlwaysOnSlot::Ticker => 1.0,
-                };
 
                 for layer in &graphic.layers {
                     let (level, animation) = layer_level(layer, since_take, since_out);
@@ -598,8 +619,30 @@ impl GraphicsControl {
         });
     }
 
-    /// Replace a permanent model without resetting its visibility or entry time.
+    /// Replace a permanent model without resetting its visibility, entry time
+    /// or logo rule.
     pub fn set_persistent(&self, id: u64, graphic: RenderedGraphic) -> Result<()> {
+        self.put_persistent(id, graphic, None)
+    }
+
+    /// Install or replace a permanent model with its logo rule, in one step:
+    /// a model that leaves with the logo never shows a frame over a
+    /// commercial before its rule is known.
+    pub fn install_persistent(
+        &self,
+        id: u64,
+        graphic: RenderedGraphic,
+        leaves_with_logo: bool,
+    ) -> Result<()> {
+        self.put_persistent(id, graphic, Some(leaves_with_logo))
+    }
+
+    fn put_persistent(
+        &self,
+        id: u64,
+        graphic: RenderedGraphic,
+        leaves_with_logo: Option<bool>,
+    ) -> Result<()> {
         if graphic.picture.is_some() {
             return Err(anyhow!(
                 "a permanent template cannot contain a video window"
@@ -610,6 +653,10 @@ impl GraphicsControl {
 
         if let Some(current) = state.persistent.get_mut(&id) {
             current.graphic.graphic = Arc::new(graphic);
+
+            if let Some(leaves_with_logo) = leaves_with_logo {
+                current.leaves_with_logo = leaves_with_logo;
+            }
         } else {
             if state.persistent.len() >= MAX_GRAPHICS_ON_AIR {
                 return Err(anyhow!("too many permanent templates"));
@@ -626,6 +673,7 @@ impl GraphicsControl {
                         taken_out_at: None,
                     },
                     visible: true,
+                    leaves_with_logo: leaves_with_logo.unwrap_or(false),
                 },
             );
         }
@@ -973,19 +1021,19 @@ mod tests {
         let now = Instant::now() + Duration::from_secs(1);
         let mut before = black_frame(320, 180);
         control.blend_at(&mut before, now);
-        control.blend_always_on_at(&mut before, 1.0, now);
+        control.blend_always_on_at(&mut before, 1.0, 1.0, now);
         assert!(control.update_graphic(id, render_graphic(&spec, 320, 180).unwrap()));
         control
             .set_persistent(42, render_graphic(&spec, 320, 180).unwrap())
             .unwrap();
         let mut after = black_frame(320, 180);
         control.blend_at(&mut after, now);
-        control.blend_always_on_at(&mut after, 1.0, now);
+        control.blend_always_on_at(&mut after, 1.0, 1.0, now);
         assert_eq!(before.data(0), after.data(0));
         assert!(after.data(0).iter().any(|&luma| luma > 16));
         let mut later = black_frame(320, 180);
         control.blend_at(&mut later, now + Duration::from_millis(500));
-        control.blend_always_on_at(&mut later, 1.0, now + Duration::from_millis(500));
+        control.blend_always_on_at(&mut later, 1.0, 1.0, now + Duration::from_millis(500));
         assert_ne!(after.data(0), later.data(0));
     }
 
@@ -1010,10 +1058,53 @@ mod tests {
         assert_eq!(control.persistent_visible(42), Some(false));
         assert!(control.set_persistent_visible(42, true));
         let mut frame = black_frame(320, 180);
-        control.blend_always_on(&mut frame, 0.0);
+        control.blend_always_on(&mut frame, 0.0, 1.0);
         assert!(luma(&frame, 20, 20) > 200);
         control.retain_persistent(&[]);
         assert_eq!(control.persistent_visible(42), None);
+    }
+
+    #[test]
+    fn a_permanent_model_can_leave_with_the_logo() {
+        let control = GraphicsControl::default();
+        let spec = GraphicSpec {
+            picture: None,
+            layers: vec![white_box(0.0, 0.0, GraphicAnimation::None)],
+        };
+        let graphic = || render_graphic(&spec, 320, 180).unwrap();
+        let now = Instant::now() + Duration::from_secs(1);
+        let blend = |logo, clip| {
+            let mut frame = black_frame(320, 180);
+
+            control.blend_always_on_at(&mut frame, logo, clip, now);
+
+            luma(&frame, 20, 20)
+        };
+
+        control.set_persistent(7, graphic()).unwrap();
+        assert!(blend(1.0, 0.0) > 200, "a model stays by default");
+
+        control.install_persistent(7, graphic(), true).unwrap();
+        assert_eq!(blend(1.0, 0.0), 16, "a commercial or an ident takes it off");
+        assert!(
+            (60..200).contains(&blend(1.0, 0.5)),
+            "it fades with the logo"
+        );
+        assert!(blend(0.0, 1.0) > 200, "the L-shape keeps its own rule");
+
+        control.set_persistent(7, graphic()).unwrap();
+        assert_eq!(blend(1.0, 0.0), 16, "a new picture keeps the rule");
+
+        control.install_persistent(7, graphic(), false).unwrap();
+        assert!(blend(1.0, 0.0) > 200);
+
+        control.retain_persistent(&[]);
+        control.install_persistent(8, graphic(), true).unwrap();
+        assert_eq!(
+            blend(1.0, 0.0),
+            16,
+            "installed with the rule from the first frame"
+        );
     }
 
     #[test]
@@ -1055,7 +1146,7 @@ mod tests {
         let later = taken + Duration::from_secs(86_400);
         control.blend_at(&mut frame, later);
         assert_eq!(luma(&frame, 170, 10), 16, "temporary graphics left");
-        control.blend_always_on_at(&mut frame, 1.0, later);
+        control.blend_always_on_at(&mut frame, 1.0, 1.0, later);
         assert!(luma(&frame, 10, 10) > 230, "permanent logo survived");
         assert!(luma(&frame, 10, 100) > 230, "permanent ticker survived");
         assert!(control.on_air().is_empty());
@@ -1076,7 +1167,7 @@ mod tests {
             )
             .unwrap();
         let mut frame = black_frame(320, 180);
-        control.blend_always_on(&mut frame, 1.0);
+        control.blend_always_on(&mut frame, 1.0, 1.0);
         assert_eq!(luma(&frame, 10, 10), 16, "configured but disabled");
         assert!(control.set_always_on_visible(AlwaysOnSlot::Logo, true));
         let entered = control.state().always_on[0]
@@ -1093,7 +1184,7 @@ mod tests {
                 .taken_at,
             entered
         );
-        control.blend_always_on_at(&mut frame, 1.0, entered + Duration::from_secs(1));
+        control.blend_always_on_at(&mut frame, 1.0, 1.0, entered + Duration::from_secs(1));
         assert!(luma(&frame, 10, 10) > 230);
 
         assert!(control.set_always_on_visible(AlwaysOnSlot::Logo, false));
@@ -1104,7 +1195,7 @@ mod tests {
             .taken_out_at
             .unwrap();
         let mut hidden = black_frame(320, 180);
-        control.blend_always_on_at(&mut hidden, 1.0, left + Duration::from_secs(1));
+        control.blend_always_on_at(&mut hidden, 1.0, 1.0, left + Duration::from_secs(1));
         assert_eq!(luma(&hidden, 10, 10), 16);
         assert_eq!(control.always_on_visible(AlwaysOnSlot::Logo), Some(false));
         assert!(control.set_always_on_visible(AlwaysOnSlot::Logo, true));
@@ -1136,7 +1227,7 @@ mod tests {
             .unwrap();
         let now = Instant::now() + Duration::from_secs(1);
         let mut frame = black_frame(320, 180);
-        control.blend_always_on_at(&mut frame, 0.0, now);
+        control.blend_always_on_at(&mut frame, 0.0, 1.0, now);
         assert_eq!(
             luma(&frame, 170, 10),
             16,
@@ -1147,7 +1238,7 @@ mod tests {
             "ticker stays in full-frame space"
         );
         let mut partial = black_frame(320, 180);
-        control.blend_always_on_at(&mut partial, 0.5, now);
+        control.blend_always_on_at(&mut partial, 0.5, 1.0, now);
         assert_eq!(
             luma(&partial, 150, 10),
             16,
@@ -1189,7 +1280,7 @@ mod tests {
                 .is_err()
         );
         let mut frame = black_frame(320, 180);
-        control.blend_always_on(&mut frame, 1.0);
+        control.blend_always_on(&mut frame, 1.0, 1.0);
         assert!(
             luma(&frame, 10, 10) > 230,
             "invalid replacement kept the old role"
@@ -1201,7 +1292,7 @@ mod tests {
     fn empty_permanent_state_and_wrong_output_sizes_leave_frames_unchanged() {
         let control = GraphicsControl::default();
         let mut frame = black_frame(320, 180);
-        control.blend_always_on(&mut frame, 1.0);
+        control.blend_always_on(&mut frame, 1.0, 1.0);
         assert!(frame.data(0).iter().all(|sample| *sample == 16));
         let spec = GraphicSpec {
             picture: None,
@@ -1214,7 +1305,7 @@ mod tests {
                 true,
             )
             .unwrap();
-        control.blend_always_on(&mut frame, 1.0);
+        control.blend_always_on(&mut frame, 1.0, 1.0);
         assert!(frame.data(0).iter().all(|sample| *sample == 16));
     }
 
