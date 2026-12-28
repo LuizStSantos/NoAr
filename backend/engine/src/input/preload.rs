@@ -18,7 +18,10 @@ use std::{
 
 use log::debug;
 
-use crate::utils::{config::OutputConfig, helper::is_live_input};
+use crate::{
+    live_preview::AirInput,
+    utils::{config::OutputConfig, helper::is_live_input},
+};
 
 use super::gstreamer::{FrameEvent, Source};
 
@@ -315,6 +318,7 @@ fn run(
     control: &Control,
     sender: &SyncSender<Result<OpenedInput, String>>,
 ) {
+    let claim = AirInput::claim(path);
     let mut source = match Source::open_with_options_and_cancel(
         path,
         config,
@@ -322,7 +326,7 @@ fn run(
         &BTreeMap::new(),
         Arc::clone(&control.cancelled),
     ) {
-        Ok(source) => source,
+        Ok(source) => source.on_air(claim),
         Err(error) => {
             let error = format!("cannot open {path}: {error:#}");
             control.set_status(Status::Failed(error.clone()));

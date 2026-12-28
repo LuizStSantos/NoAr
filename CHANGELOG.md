@@ -11,6 +11,42 @@ one is tagged.
 
 ## [Unreleased]
 
+### Added
+
+- **Watch a live's signal before it airs.** In Storage, ▶ on a live's
+  `signal.live` now plays its signal: NoAr opens the input the way the air
+  opens it and sends a light copy (640×360, 15 frames per second) to the
+  browser (`GET /api/schedule/{id}/lives/preview`). The air comes first:
+  - when it opens a live, every signal view closes, so that a source that takes
+    one reader is free for it;
+  - while it holds a capture card or a UDP or RIST port, a view of that input
+    is refused;
+  - two lives can be watched at once at most.
+
+### Changed
+
+- **A live is described with the sheet of any program.** New live, in Storage
+  and in the Scheduler, asks only for the name, the signal and the usual
+  length. The title, description, genres, rating, images and credits are the
+  live folder's sheet: in Storage, **Edit sheet** opens the same sheet editor
+  as for a program, and **Edit signal** changes the address and the length.
+- **Log settings explain the ignored texts.** Under "Ignore messages that
+  contain", the Log settings now say what the texts that come with NoAr are:
+  messages the H.264 decoder (libav) writes, many times a second, when a file
+  or a live input arrives damaged and it hides the damage itself. Removing
+  them changes nothing on air.
+- **A live has no cut or logo marks.** The cut (✂) and logo-mark (TM) buttons
+  and badges are gone from `signal.live` in Storage, and from a live's entry
+  in the Player's clip editor: the signal of a live has no part to cut.
+
+### Fixed
+
+- **Scrollbars stay inside rounded boxes.** The scrollbar of Generate's
+  dialog, and of other rounded dialogs, cards and lists, ran over their
+  rounded corners. It now keeps off the ends and the edge, in the theme's
+  colors, in browsers that read scrollbar styles (Chrome, Edge, Safari);
+  Firefox draws its own.
+
 ## [3.15.0] - 2026-12-26
 
 ### Added

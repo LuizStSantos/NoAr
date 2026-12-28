@@ -14,15 +14,32 @@
 
 use std::{
     path::{Path, PathBuf},
+    sync::{
+        Arc,
+        atomic::{AtomicBool, Ordering},
+    },
+    thread,
     time::Duration,
 };
 
 use async_walkdir::WalkDir;
+use axum::body::Bytes;
 use log::info;
+use noar_engine::{InputOnAir, LightPreview, PreviewEnd};
 use quick_xml::escape::escape;
 use serde::{Deserialize, Serialize};
-use tokio::{fs, sync::Semaphore, task, time::timeout};
+use tokio::{
+    fs,
+    sync::{
+        Semaphore,
+        mpsc::{self, error::TrySendError},
+        oneshot,
+    },
+    task,
+    time::timeout,
+};
 use tokio_stream::StreamExt;
+use tokio_util::sync::CancellationToken;
 
 use crate::{
     file::{ensure_path_within_root, norm_abs_path},
@@ -52,6 +69,17 @@ const TEST_TIMEOUT: Duration = Duration::from_secs(12);
 /// Signal tests running at once. The server connects where the address says,
 /// so tests are few and slow enough that they cannot sweep a network.
 static SIGNAL_TESTS: Semaphore = Semaphore::const_new(2);
+
+/// Live previews running at once. Each reads its source and encodes a copy,
+/// and the server connects where the address says, so they are few.
+const LIVE_PREVIEWS_AT_ONCE: usize = 2;
+static LIVE_PREVIEWS: Semaphore = Semaphore::const_new(LIVE_PREVIEWS_AT_ONCE);
+
+/// How long a live preview waits for its first bytes.
+const PREVIEW_START_TIMEOUT: Duration = Duration::from_secs(15);
+
+/// Chunks of a live preview a viewer may fall behind, about 5 seconds.
+const PREVIEW_BACKLOG: usize = 256;
 
 /// What a failed test says: the same whatever went wrong, so the answers
 /// tell nothing about other machines the server can reach. The cause is in
@@ -310,6 +338,17 @@ pub async fn update_live_address(
     url: &str,
 ) -> Result<LiveSource, ServiceError> {
     let url = validate_live_url(url).map_err(ServiceError::BadRequest)?;
+    let live_file = existing_live_file(storage, path).await?;
+
+    fs::write(&live_file, format!("{url}\n")).await?;
+
+    describe_live(storage, &live_file)
+        .await
+        .ok_or_else(|| ServiceError::Conflict("the live was saved but cannot be read".into()))
+}
+
+/// The `.live` file at `path` in the storage, which must exist.
+async fn existing_live_file(storage: &Path, path: &str) -> Result<PathBuf, ServiceError> {
     let (live_file, _, _) = norm_abs_path(storage, path)?;
 
     ensure_path_within_root(storage, &live_file)?;
@@ -326,11 +365,7 @@ pub async fn update_live_address(
         return Err(ServiceError::NotFound(format!("{path} is not a live")));
     }
 
-    fs::write(&live_file, format!("{url}\n")).await?;
-
-    describe_live(storage, &live_file)
-        .await
-        .ok_or_else(|| ServiceError::Conflict("the live was saved but cannot be read".into()))
+    Ok(live_file)
 }
 
 fn live_folder(storage: &Path, name: &str) -> Result<PathBuf, ServiceError> {
@@ -416,6 +451,110 @@ pub async fn test_signal(url: &str) -> Result<SignalTest, ServiceError> {
         audio_codec: audio.and_then(|a| a.codec_name.clone()),
         sample_rate: audio.and_then(|a| a.sample_rate),
     })
+}
+
+/// Watch the signal of the live whose `.live` file is `path`: a light copy
+/// (640×360, 15 frames per second) as MPEG-TS, sent until the receiver is
+/// dropped or the air opens a live and needs the input. Returns once the
+/// first bytes are ready, so that a source that does not answer is an error.
+pub async fn preview_live(
+    storage: &Path,
+    path: &str,
+) -> Result<mpsc::Receiver<Bytes>, ServiceError> {
+    let live_file = existing_live_file(storage, path).await?;
+    let url = read_live_url(&live_file).await?;
+    let protocol = live_protocol(&url);
+    let permit = LIVE_PREVIEWS
+        .try_acquire()
+        .map_err(|_| ServiceError::ToManyRequests)?;
+    let (sender, receiver) = mpsc::channel::<Bytes>(PREVIEW_BACKLOG);
+    let (ready, first_bytes) = oneshot::channel::<Result<(), ServiceError>>();
+    let stop = Arc::new(AtomicBool::new(false));
+    let finished = CancellationToken::new();
+
+    // The viewer leaving stops the preview, even before its first bytes.
+    tokio::spawn({
+        let sender = sender.clone();
+        let stop = Arc::clone(&stop);
+        let finished = finished.clone();
+
+        async move {
+            tokio::select! {
+                () = sender.closed() => stop.store(true, Ordering::Release),
+                () = finished.cancelled() => {}
+            }
+        }
+    });
+
+    thread::Builder::new()
+        .name("noar-live-preview".to_owned())
+        .spawn({
+            let stop = Arc::clone(&stop);
+
+            move || {
+                let _permit = permit;
+                let mut ready = Some(ready);
+
+                info!("Live preview of {protocol} started");
+
+                let result = noar_engine::preview_live_input(
+                    &url,
+                    |bytes| {
+                        if let Some(ready) = ready.take() {
+                            let _ = ready.send(Ok(()));
+                        }
+
+                        // A viewer that falls behind loses whole packets.
+                        !matches!(
+                            sender.try_send(Bytes::from(bytes)),
+                            Err(TrySendError::Closed(_))
+                        )
+                    },
+                    LightPreview::default(),
+                    stop,
+                );
+
+                finished.cancel();
+
+                let failure = match result {
+                    Ok(PreviewEnd::Yielded) => {
+                        info!("Live preview of {protocol} closed: the air opened a live");
+                        ServiceError::Conflict(
+                            "the air opened a live; watch it in the Player".to_string(),
+                        )
+                    }
+                    Ok(_) => {
+                        info!("Live preview of {protocol} stopped");
+                        ServiceError::ServiceUnavailable(SIGNAL_FAILED.to_string())
+                    }
+                    Err(error) if error.downcast_ref::<InputOnAir>().is_some() => {
+                        info!("Live preview of {protocol} refused: {error}");
+                        ServiceError::Conflict(format!("{error}; watch it in the Player"))
+                    }
+                    Err(error) => {
+                        info!("Live preview of {protocol} failed: {error:#}");
+                        ServiceError::ServiceUnavailable(SIGNAL_FAILED.to_string())
+                    }
+                };
+
+                if let Some(ready) = ready.take() {
+                    let _ = ready.send(Err(failure));
+                }
+            }
+        })
+        .map_err(|_| ServiceError::InternalServerError)?;
+
+    match timeout(PREVIEW_START_TIMEOUT, first_bytes).await {
+        Ok(Ok(Ok(()))) => Ok(receiver),
+        Ok(Ok(Err(failure))) => Err(failure),
+        Ok(Err(_)) => Err(ServiceError::ServiceUnavailable(SIGNAL_FAILED.to_string())),
+        Err(_) => {
+            stop.store(true, Ordering::Release);
+            info!("Live preview of {protocol} failed: no answer");
+
+            Err(ServiceError::ServiceUnavailable(SIGNAL_FAILED.to_string()))
+        }
+    }
 }
 
 /// `25/1` or `30000/1001` as a number.

@@ -13,8 +13,8 @@ import { useIndex } from '@/stores/index'
 import { useSchedule } from '@/stores/schedule'
 
 /**
- * Schedule a live: a new one, described with the same fields as in Storage,
- * or one that already exists in the storage.
+ * Schedule a live: a new one, made with the same fields as in Storage (name,
+ * signal and usual length), or one that already exists in the storage.
  */
 const props = defineProps<{ draft: LiveDraft | null }>()
 const emit = defineEmits<{ close: []; saved: [] }>()
@@ -317,26 +317,27 @@ useDialogFocus(dialog, { open: () => props.draft !== null, onEscape: () => emit(
                     </div>
                 </template>
 
-                <LiveFields v-else ref="form" :key="formKey" :channel-id="channelId" :live="null" :sheet="null">
-                    <template #between>
-                        <LiveTimes
-                            v-model:date="date"
-                            v-model:start="start"
-                            v-model:end="end"
-                            v-model:repeat-mode="repeatMode"
-                            v-model:repeat-days="repeatDays"
-                            v-model:entry-mode="entryMode"
-                            v-model:after-mode="afterMode"
-                            v-model:retry-seconds="retrySeconds"
-                        />
-                    </template>
-                    <template #guide-header>
-                        <label class="flex items-center justify-between cursor-pointer">
-                            <span class="font-semibold">{{ t('schedule.inGuide') }}</span>
-                            <input v-model="showInGuide" type="checkbox" class="toggle toggle-accent" />
-                        </label>
-                    </template>
-                </LiveFields>
+                <template v-else>
+                    <LiveFields ref="form" :key="formKey" :channel-id="channelId" :live="null" :sheet="null">
+                        <template #between>
+                            <LiveTimes
+                                v-model:date="date"
+                                v-model:start="start"
+                                v-model:end="end"
+                                v-model:repeat-mode="repeatMode"
+                                v-model:repeat-days="repeatDays"
+                                v-model:entry-mode="entryMode"
+                                v-model:after-mode="afterMode"
+                                v-model:retry-seconds="retrySeconds"
+                            />
+                        </template>
+                    </LiveFields>
+
+                    <label class="border-t border-base-300 pt-4 flex items-center justify-between cursor-pointer">
+                        <span class="font-semibold">{{ t('schedule.inGuide') }}</span>
+                        <input v-model="showInGuide" type="checkbox" class="toggle toggle-accent" />
+                    </label>
+                </template>
 
                 <p v-if="error" class="text-error text-sm" role="alert">{{ error }}</p>
             </div>

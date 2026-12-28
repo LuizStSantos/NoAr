@@ -58,9 +58,10 @@ pub fn required_areas(method: &Method, path: &str) -> &'static [Area] {
         // The Player ends or extends the live on air too.
         "/schedule/{id}/stop" | "/schedule/{id}/extend" => &[Player, Schedule],
         // Lives and assembled programs are made in Storage as well.
-        "/schedule/{id}/lives" | "/schedule/{id}/lives/test" | "/schedule/{id}/programs" => {
-            &[Schedule, Storage]
-        }
+        "/schedule/{id}/lives"
+        | "/schedule/{id}/lives/test"
+        | "/schedule/{id}/lives/preview"
+        | "/schedule/{id}/programs" => &[Schedule, Storage],
         path if path.starts_with("/schedule/{id}") => &[Schedule],
         "/graphics/{id}/take" | "/graphics/{id}/out" | "/graphics/{id}/channel/{template_id}" => {
             &[Graphics]

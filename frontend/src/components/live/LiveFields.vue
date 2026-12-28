@@ -1,17 +1,16 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import CreditsEditor from '@/components/storage/CreditsEditor.vue'
-import { LIVES_FOLDER, emptyFields, imageUrl, saveSheet, storageJoin, uploadArtwork } from '@/composables/storage'
+import { LIVES_FOLDER, readSheet, saveSheet, storageJoin } from '@/composables/storage'
 import { useConfig } from '@/stores/config'
-import { useIndex } from '@/stores/index'
 import { useSchedule } from '@/stores/schedule'
 
 /**
- * The fields of a live: name, signal and what the guide shows (poster, wide
- * image, title, description, genre and rating). Storage and the Scheduler
- * both use it, so a live is described the same way wherever it is made.
+ * The fields of a live: its name, its signal and how long it usually lasts.
+ * Storage and the Scheduler both use it. What the guide shows (title,
+ * description, images, credits) is the live folder's sheet, edited in Storage
+ * like the sheet of any program.
  *
  * The page that holds it asks `check()` before saving and `submit()` to save.
  */
@@ -25,14 +24,10 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const configStore = useConfig()
-const indexStore = useIndex()
 const scheduleStore = useSchedule()
 
 /** `SDI` is a video card on the server: Blackmagic DeckLink or a V4L2 capture card. */
 type Protocol = 'SRT' | 'RTMP' | 'HLS' | 'UDP' | 'NDI' | 'SDI'
-
-/** The two guide images: the poster (upright) and the wide image (fanart). */
-type GuideImage = 'poster' | 'backdrop'
 
 const PLACEHOLDERS: Record<Protocol, string> = {
     SRT: 'srt://203.0.113.10:9000?mode=caller&latency=200',
@@ -42,33 +37,20 @@ const PLACEHOLDERS: Record<Protocol, string> = {
     NDI: 'ndi://STUDIO (Camera 1)',
     SDI: 'decklink://0?mode=auto&connection=sdi',
 }
-const RATINGS = ['Livre', '10', '12', '14', '16', '18']
-const GUIDE_IMAGES: GuideImage[] = ['poster', 'backdrop']
 
 const fields = props.sheet?.fields
 
 const name = ref(props.live?.name ?? '')
 const protocol = ref<Protocol>(protocolOf(props.live?.protocol))
 const url = ref(props.live?.url ?? '')
-const guideTitle = ref(fields?.title ?? '')
-const plot = ref(fields?.plot ?? '')
-const genre = ref(fields?.genres.join(', ') ?? '')
-const rating = ref(fields?.rating || 'Livre')
 /** How long the live usually lasts, in minutes: the Scheduler proposes its end. */
-const runtime = ref<number | null>(fields?.runtime ?? null)
-const year = ref(fields?.year ?? '')
-const countries = ref(fields?.countries.join(', ') ?? '')
-const credits = ref<Credit[]>(fields?.credits ? [...fields.credits] : [])
-const chosen = reactive<Record<GuideImage, File | null>>({ poster: null, backdrop: null })
-const previews = reactive<Record<GuideImage, string>>({ poster: '', backdrop: '' })
-const saved = reactive<Record<GuideImage, string>>({ poster: '', backdrop: '' })
+const runtime = ref<number | null>(fields?.runtime ?? props.live?.runtime ?? null)
 const signal = ref<SignalTest | null>(null)
 const testing = ref(false)
 const testError = ref('')
 
 const editing = computed(() => Boolean(props.live))
 const safeName = computed(() => name.value.trim().replace(/[\\/:*?"<>|]/g, ''))
-const ratingOptions = computed(() => (RATINGS.includes(rating.value) ? RATINGS : [...RATINGS, rating.value]))
 
 function protocolOf(value?: string): Protocol {
     if (value === 'V4L2') {
@@ -146,47 +128,6 @@ function folderOf(path: string): string {
     return path.split('/').slice(0, -1).join('/')
 }
 
-onMounted(async () => {
-    for (const kind of GUIDE_IMAGES) {
-        const path = props.sheet?.[kind]
-
-        if (path) {
-            try {
-                saved[kind] = await imageUrl(props.channelId, path)
-            } catch {
-                // The drop area stays empty.
-            }
-        }
-    }
-})
-
-function choose(kind: GuideImage, file: File | null) {
-    if (previews[kind]) {
-        URL.revokeObjectURL(previews[kind])
-    }
-
-    chosen[kind] = file
-    previews[kind] = file ? URL.createObjectURL(file) : ''
-}
-
-function pickImage(kind: GuideImage, event: Event) {
-    const file = (event.target as HTMLInputElement).files?.[0]
-
-    if (file?.type.startsWith('image/')) {
-        choose(kind, file)
-    }
-}
-
-function dropImage(kind: GuideImage, event: DragEvent) {
-    const file = event.dataTransfer?.files?.[0]
-
-    if (file?.type.startsWith('image/')) {
-        choose(kind, file)
-    }
-}
-
-onBeforeUnmount(() => GUIDE_IMAGES.forEach((kind) => choose(kind, null)))
-
 async function testSignal() {
     const address = url.value.trim()
 
@@ -230,67 +171,43 @@ const signalText = computed(() => {
         .join(' · ')
 })
 
-function genres(): string[] {
-    return genre.value
-        .split(',')
-        .map((item) => item.trim())
-        .filter(Boolean)
-}
-
 /** What is missing before the live can be saved, or nothing. */
 function check(): string {
     return safeName.value && url.value.trim() ? '' : t('schedule.needNameAndAddress')
 }
 
-/** Save the live, its guide data and the images picked; returns the live. */
+/** Minutes typed, or nothing when the field is empty or not a positive number. */
+function minutes(): number | null {
+    return typeof runtime.value === 'number' && runtime.value > 0 ? Math.round(runtime.value) : null
+}
+
+/**
+ * Save the live; returns it. A new live's sheet starts with its name as the
+ * guide title. Its usual length goes into the sheet, and the rest of the sheet
+ * is left as it is.
+ */
 async function submit(): Promise<LiveSource> {
+    const address = url.value.trim()
     let live: LiveSource
 
     if (props.live) {
-        live =
-            url.value.trim() === props.live.url
-                ? props.live
-                : await scheduleStore.updateLive(props.live.path, url.value.trim())
+        live = address === props.live.url ? props.live : await scheduleStore.updateLive(props.live.path, address)
     } else {
-        live = await scheduleStore.saveLive(safeName.value, url.value.trim(), {
-            title: guideTitle.value.trim(),
-            plot: plot.value.trim(),
-            genre: genres().join(', '),
-            rating: rating.value,
-        })
+        live = await scheduleStore.saveLive(safeName.value, address, { title: '', plot: '', genre: '', rating: '' })
     }
 
-    // Through the sheet, so fields this form does not show are kept.
-    await saveSheet(props.channelId, folderOf(live.path), {
-        kind: 'program',
-        fields: {
-            ...(fields ?? emptyFields()),
-            title: guideTitle.value.trim() || live.name,
-            plot: plot.value.trim(),
-            genres: genres(),
-            rating: rating.value,
-            year: year.value.trim(),
-            countries: countries.value
-                .split(',')
-                .map((item) => item.trim())
-                .filter(Boolean),
-            credits: credits.value,
-            runtime: runtime.value && runtime.value > 0 ? Math.round(runtime.value) : null,
-        },
-    })
+    const length = minutes()
+    const before = props.live ? (fields?.runtime ?? props.live.runtime ?? null) : null
 
-    for (const kind of GUIDE_IMAGES) {
-        const file = chosen[kind]
+    if (length !== before) {
+        const folder = folderOf(live.path)
+        // The sheet as it is saved, so only the length changes.
+        const current = props.sheet ?? (await readSheet(props.channelId, folder))
 
-        if (!file) {
-            continue
-        }
-
-        try {
-            await uploadArtwork(props.channelId, folderOf(live.path), kind, file)
-        } catch (err) {
-            indexStore.msgAlert('warning', t('schedule.posterFailed', { error: String(err) }), 4)
-        }
+        await saveSheet(props.channelId, folder, {
+            kind: current.kind,
+            fields: { ...current.fields, title: current.fields.title || live.name, runtime: length },
+        })
     }
 
     return live
@@ -400,121 +317,37 @@ defineExpose({ check, submit, runtime })
         </div>
     </div>
 
+    <div class="flex flex-col gap-1.5">
+        <label class="field-label max-w-60">
+            {{ t('storage.live.runtime') }}
+            <span class="flex items-center gap-2 min-w-0">
+                <input
+                    v-model.number="runtime"
+                    type="number"
+                    min="1"
+                    max="1440"
+                    step="1"
+                    class="field-input font-mono min-w-0 flex-1"
+                    :placeholder="t('storage.live.runtimePlaceholder')"
+                    aria-describedby="live-runtime-hint"
+                />
+                <span class="text-[13px] text-muted shrink-0">min</span>
+            </span>
+        </label>
+        <span id="live-runtime-hint" class="field-hint">{{ t('storage.live.runtimeHint') }}</span>
+    </div>
+
     <slot name="between" />
 
-    <div class="border-t border-base-300 pt-4 flex flex-col gap-3">
-        <slot name="guide-header">
-            <span class="font-semibold">{{ t('schedule.inGuide') }}</span>
-        </slot>
-        <div class="flex gap-4">
-            <div
-                v-for="kind in GUIDE_IMAGES"
-                :key="kind"
-                class="flex flex-col gap-1.5"
-                :class="kind === 'poster' ? 'w-[132px] flex-none' : 'flex-1 min-w-0'"
-            >
-                <span class="text-xs text-muted">{{ t(`storage.live.image.${kind}`) }}</span>
-                <label
-                    class="h-44 border border-dashed border-base-content/40 rounded-md bg-base-200 flex flex-col items-center justify-center gap-1 text-xs text-subtle text-center p-2 cursor-pointer overflow-hidden"
-                    @dragover.prevent
-                    @drop.prevent="dropImage(kind, $event)"
-                >
-                    <img
-                        v-if="previews[kind] || saved[kind]"
-                        :src="previews[kind] || saved[kind]"
-                        alt=""
-                        class="w-full h-full rounded"
-                        :class="kind === 'poster' ? 'object-cover' : 'object-contain'"
-                    />
-                    <template v-else>
-                        <i class="bi bi-image text-2xl" aria-hidden="true" />
-                        {{ t(`storage.live.image.${kind}Drop`) }}
-                    </template>
-                    <input
-                        type="file"
-                        accept="image/jpeg,image/png,image/webp"
-                        class="sr-only"
-                        :aria-label="t(`storage.live.image.${kind}`)"
-                        @change="pickImage(kind, $event)"
-                    />
-                </label>
-            </div>
-        </div>
-        <div class="flex flex-col gap-2.5">
-            <label class="field-label">
-                {{ t('schedule.guideTitle') }}
-                <input v-model="guideTitle" class="field-input" :placeholder="name" />
-            </label>
-            <label class="field-label">
-                {{ t('schedule.description') }}
-                <textarea v-model="plot" rows="2" class="field-input py-2 resize-none" />
-            </label>
-            <div class="grid grid-cols-2 gap-2.5">
-                <label class="field-label">
-                    {{ t('schedule.genre') }}
-                    <input v-model="genre" class="field-input" />
-                </label>
-                <label class="field-label">
-                    {{ t('schedule.rating') }}
-                    <select v-model="rating" class="field-input">
-                        <option v-for="value in ratingOptions" :key="value" :value="value">
-                            {{
-                                value === 'Livre'
-                                    ? t('storage.sheet.ratingFree')
-                                    : t('storage.sheet.ratingAge', { age: value })
-                            }}
-                        </option>
-                    </select>
-                </label>
-            </div>
-            <div class="grid grid-cols-[repeat(auto-fit,minmax(140px,1fr))] gap-3">
-                <label class="field-label">
-                    {{ t('storage.live.runtime') }}
-                    <span class="flex items-center gap-2 min-w-0">
-                        <input
-                            v-model.number="runtime"
-                            type="number"
-                            min="1"
-                            max="1440"
-                            step="1"
-                            class="field-input font-mono min-w-0 flex-1"
-                            :placeholder="t('storage.live.runtimePlaceholder')"
-                        />
-                        <span class="text-[13px] text-muted shrink-0">min</span>
-                    </span>
-                </label>
-                <label class="field-label">
-                    {{ t('storage.sheet.year') }}
-                    <input v-model="year" class="field-input font-mono" inputmode="numeric" maxlength="4" />
-                </label>
-                <label class="field-label">
-                    {{ t('storage.sheet.country') }}
-                    <input v-model="countries" class="field-input" />
-                </label>
-            </div>
-            <span class="field-hint -mt-1">{{ t('storage.live.runtimeHint') }}</span>
-            <CreditsEditor
-                v-if="editing && props.sheet"
-                v-model="credits"
-                class="border-t border-line pt-4"
-                :channel-id="channelId"
-                :path="folderOf(props.live?.path ?? '')"
-                :episode="false"
-                :photos="props.sheet.photos"
-                :program-credits="[]"
-                :program="null"
-            />
-            <p v-else class="m-0 text-[13px] text-muted">{{ t('storage.live.creditsLater') }}</p>
-        </div>
-    </div>
+    <p class="m-0 text-[13px] text-muted">
+        {{ editing ? t('storage.live.sheetElsewhere') : t('storage.live.sheetLater') }}
+    </p>
 
     <div v-if="!editing && safeName" class="bg-base-200 rounded-md px-3 py-2.5 flex flex-col gap-1">
         <div class="text-xs text-subtle">{{ t('storage.live.savedAs') }}</div>
         <pre
             class="m-0 font-mono text-xs leading-relaxed whitespace-pre-wrap">{{ storageJoin(LIVES_FOLDER, safeName) }}/
    signal.live   <span class="text-base-content/50">← {{ t('schedule.fileAddress') }}</span>
-   tvshow.nfo    <span class="text-base-content/50">← {{ t('schedule.fileGuide') }}</span>
-   poster.jpg    <span class="text-base-content/50">← {{ t('schedule.filePoster') }}</span>
-   fanart.jpg    <span class="text-base-content/50">← {{ t('storage.live.fileBackdrop') }}</span></pre>
+   tvshow.nfo    <span class="text-base-content/50">← {{ t('storage.live.fileGuide') }}</span></pre>
     </div>
 </template>

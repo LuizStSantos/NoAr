@@ -189,6 +189,46 @@ async fn schedule_routes_manage_events_and_lives_for_allowed_users_only() {
     .await;
     assert_eq!(status, StatusCode::BAD_REQUEST);
 
+    // The signal preview plays only a live's file in the channel's storage.
+    for (path, expected) in [
+        ("Breaks/ad.mp4", StatusCode::NOT_FOUND),
+        ("Lives/Nothing/signal.live", StatusCode::NOT_FOUND),
+    ] {
+        let uri = format!(
+            "/api/schedule/1/lives/preview?path={}",
+            path.replace(' ', "%20")
+        );
+        let (status, _) = send(&fixture, "GET", &uri, Some(&token), json!(null)).await;
+        assert_eq!(status, expected, "{path}");
+    }
+
+    let (status, _) = send(
+        &fixture,
+        "GET",
+        "/api/schedule/1/lives/preview?path=../../etc/passwd.live",
+        Some(&token),
+        json!(null),
+    )
+    .await;
+    assert!(
+        status.is_client_error(),
+        "a path out of the storage: {status}"
+    );
+
+    let (status, _) = send(
+        &fixture,
+        "GET",
+        "/api/schedule/2/lives/preview?path=Lives/Big%20Match/signal.live",
+        Some(&token),
+        json!(null),
+    )
+    .await;
+    assert_eq!(
+        status,
+        StatusCode::FORBIDDEN,
+        "user 1 has no access to channel 2"
+    );
+
     // The channel is not playing in this fixture.
     let trigger = format!("/api/schedule/1/{}/trigger", created["id"]);
     let (status, _) = send(&fixture, "POST", &trigger, Some(&token), json!(null)).await;

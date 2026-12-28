@@ -48,8 +48,14 @@ function removeLine(index: number) {
                     </select>
                 </label>
             </div>
-            <div class="flex flex-col gap-2 max-w-2xl">
-                <span class="text-xs text-muted">{{ t('settings.logging.ignore') }}</span>
+            <div
+                class="flex flex-col gap-2 max-w-2xl"
+                role="group"
+                aria-labelledby="log-ignore-title"
+                aria-describedby="log-ignore-hint"
+            >
+                <span id="log-ignore-title" class="text-xs text-muted">{{ t('settings.logging.ignore') }}</span>
+                <span id="log-ignore-hint" class="field-hint">{{ t('settings.logging.ignoreHint') }}</span>
                 <div v-for="(line, index) in ignoreLines" :key="index" class="flex gap-2">
                     <input
                         :value="line"

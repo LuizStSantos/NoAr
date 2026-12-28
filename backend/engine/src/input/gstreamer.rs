@@ -24,6 +24,7 @@ use url::{Host, Url};
 
 use crate::{
     benchmark::{self, Stage},
+    live_preview::AirInput,
     utils::{config::OutputConfig, helper::is_network_url},
 };
 
@@ -87,6 +88,8 @@ pub(crate) struct Source {
     eos: bool,
     first_samples: [bool; 2],
     selected_streams: Option<(bool, bool)>,
+    /// Kept while the air reads this live, so that previews give way to it.
+    _air: Option<AirInput>,
 }
 
 impl Source {
@@ -324,6 +327,7 @@ impl Source {
             eos: false,
             first_samples: [true; 2],
             selected_streams: None,
+            _air: None,
         };
         // Negotiate seekable files while paused. Starting them in PLAYING and
         // immediately pausing a full appsink can race the first flushing seek.
@@ -411,6 +415,13 @@ impl Source {
         log::debug!("GStreamer decoded streams: {:?}", source.info());
 
         Ok(source)
+    }
+
+    /// The air reads this live: previews keep off its device or port until it closes.
+    pub(crate) fn on_air(mut self, claim: Option<AirInput>) -> Self {
+        self._air = claim;
+
+        self
     }
 
     pub(crate) fn info(&self) -> SourceInfo {
@@ -1292,6 +1303,7 @@ mod tests {
             eos: false,
             first_samples: [false; 2],
             selected_streams: Some((true, true)),
+            _air: None,
         };
         let worker = thread::spawn(move || {
             thread::sleep(Duration::from_millis(10));

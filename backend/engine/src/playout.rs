@@ -24,6 +24,7 @@ use crate::{
         gstreamer::{FrameEvent, Source},
         preload::{OpenedInput, Preloaded},
     },
+    live_preview::AirInput,
     output::{FrameOutput, PlaybackStopped},
     utils::{
         config::{OutputConfig, TextOverlayState},
@@ -1100,6 +1101,7 @@ fn open_input<O: FrameOutput>(
             thread::Builder::new()
                 .name("gst-open-input".to_owned())
                 .spawn(move || {
+                    let claim = AirInput::claim(&path);
                     let result = Source::open_with_options_and_cancel(
                         &path,
                         &config,
@@ -1107,7 +1109,7 @@ fn open_input<O: FrameOutput>(
                         &Default::default(),
                         cancelled,
                     )
-                    .map(OpenedInput::from)
+                    .map(|source| OpenedInput::from(source.on_air(claim)))
                     .map_err(|error| format!("opening source: {error:#}"));
                     let _ = sender.send(result);
                 })?;
