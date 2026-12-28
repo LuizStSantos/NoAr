@@ -7,8 +7,9 @@ import { useDialogFocus } from '@/composables/dialogFocus'
 import { useIndex } from '@/stores/index'
 
 /**
- * Create a live from Storage, or change an existing one: its address and the
- * guide data of its folder. Scheduling stays in the Scheduler.
+ * Create a live from Storage, or change the signal and usual length of one.
+ * Its guide data is the folder's sheet, edited like any program's; scheduling
+ * stays in the Scheduler.
  */
 const props = defineProps<{
     channelId: number
@@ -68,7 +69,7 @@ async function save(schedule: boolean) {
             <div class="flex items-center justify-between px-5 py-3 border-b border-base-300">
                 <h2 id="live-editor-title" class="text-lg font-semibold flex items-center gap-2 m-0">
                     <i class="bi bi-broadcast text-live" aria-hidden="true" />
-                    {{ props.live ? t('storage.live.editTitle') : t('storage.live.newTitle') }}
+                    {{ props.live ? t('storage.live.editSignalTitle') : t('storage.live.newTitle') }}
                 </h2>
                 <button type="button" class="btn-icon" :aria-label="t('schedule.close')" @click="emit('close')">
                     <i class="bi bi-x-lg" aria-hidden="true" />

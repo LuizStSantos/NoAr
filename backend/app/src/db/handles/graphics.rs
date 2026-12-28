@@ -58,7 +58,7 @@ pub async fn select_graphics_templates(
     channel_id: i32,
 ) -> Result<Vec<GraphicsTemplate>, ProcessError> {
     Ok(sqlx::query_as(
-        "SELECT id, channel_id, name, group_name, duration, during_lshape, layers,
+        "SELECT id, channel_id, name, group_name, duration, during_lshape, layers, leaves_with_logo,
          COALESCE((SELECT enabled FROM graphics_channel_bindings b WHERE b.template_id=graphics_templates.id AND b.channel_id=graphics_templates.channel_id AND b.role IN ('logo','ticker')),permanent) AS always_on,
          (SELECT control_layer_id FROM graphics_channel_bindings b WHERE b.template_id = graphics_templates.id AND b.channel_id = graphics_templates.channel_id) AS control_layer_id
          FROM graphics_templates WHERE channel_id = $1
@@ -75,7 +75,7 @@ pub async fn select_graphics_template(
     template_id: i32,
 ) -> Result<Option<GraphicsTemplate>, ProcessError> {
     Ok(sqlx::query_as(
-        "SELECT id, channel_id, name, group_name, duration, during_lshape, layers,
+        "SELECT id, channel_id, name, group_name, duration, during_lshape, layers, leaves_with_logo,
          COALESCE((SELECT enabled FROM graphics_channel_bindings b WHERE b.template_id=graphics_templates.id AND b.channel_id=graphics_templates.channel_id AND b.role IN ('logo','ticker')),permanent) AS always_on,
          (SELECT control_layer_id FROM graphics_channel_bindings b WHERE b.template_id = graphics_templates.id AND b.channel_id = graphics_templates.channel_id) AS control_layer_id
          FROM graphics_templates WHERE channel_id = $1 AND id = $2",
@@ -120,8 +120,8 @@ async fn insert_graphics_template_on(
 ) -> Result<i32, ProcessError> {
     Ok(sqlx::query_scalar(
         "INSERT INTO graphics_templates (channel_id, name, group_name, duration, during_lshape,
-            layers, permanent)
-         VALUES ($1, $2, $3, $4, $5, $6, $7)
+            layers, permanent, leaves_with_logo)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
          RETURNING id",
     )
     .bind(template.channel_id)
@@ -131,6 +131,7 @@ async fn insert_graphics_template_on(
     .bind(template.during_lshape.as_str())
     .bind(layers_json(template)?)
     .bind(template.always_on)
+    .bind(template.leaves_with_logo.unwrap_or(false))
     .fetch_one(connection)
     .await?)
 }
@@ -227,7 +228,8 @@ async fn update_graphics_template_on(
 
     let result = sqlx::query(
         "UPDATE graphics_templates SET name = $3, group_name = $4, duration = $5,
-            during_lshape = $6, layers = $7, permanent = COALESCE($8, permanent), updated_at = CURRENT_TIMESTAMP
+            during_lshape = $6, layers = $7, permanent = COALESCE($8, permanent),
+            leaves_with_logo = COALESCE($9, leaves_with_logo), updated_at = CURRENT_TIMESTAMP
          WHERE channel_id = $1 AND id = $2",
     )
     .bind(template.channel_id)
@@ -238,6 +240,7 @@ async fn update_graphics_template_on(
     .bind(template.during_lshape.as_str())
     .bind(layers_json(template)?)
     .bind(template.always_on)
+    .bind(template.leaves_with_logo)
     .execute(&mut *connection)
     .await?;
 
@@ -609,6 +612,53 @@ mod tests {
             Some(old_before)
         );
         assert_eq!(select_graphics_bindings(&pool, 1).await.unwrap(), bindings);
+    }
+
+    #[tokio::test]
+    async fn a_template_keeps_whether_it_leaves_with_the_logo() {
+        let pool = SqlitePoolOptions::new()
+            .max_connections(1)
+            .connect("sqlite::memory:")
+            .await
+            .unwrap();
+        install_fixture(&pool).await;
+        let leaves = |id| {
+            let pool = pool.clone();
+
+            async move {
+                select_graphics_template(&pool, 1, id)
+                    .await
+                    .unwrap()
+                    .unwrap()
+                    .leaves_with_logo
+            }
+        };
+
+        let old = template(&pool, "Saved before the option").await;
+        assert_eq!(leaves(old).await, Some(false), "existing templates stay");
+
+        let mut draft = permanent_draft("Channel bug");
+        draft.leaves_with_logo = Some(true);
+        let id = insert_graphics_template(&pool, &draft).await.unwrap();
+        assert_eq!(leaves(id).await, Some(true));
+
+        // A client that does not know the option keeps it as saved.
+        draft.id = id;
+        draft.leaves_with_logo = None;
+        draft.group = "Edited".to_string();
+        assert!(update_graphics_template(&pool, &draft).await.unwrap());
+        assert_eq!(leaves(id).await, Some(true));
+
+        draft.leaves_with_logo = Some(false);
+        assert!(update_graphics_template(&pool, &draft).await.unwrap());
+        assert_eq!(leaves(id).await, Some(false));
+        assert!(
+            select_graphics_templates(&pool, 1)
+                .await
+                .unwrap()
+                .iter()
+                .all(|template| template.leaves_with_logo == Some(false))
+        );
     }
 
     fn permanent_draft(name: &str) -> GraphicsTemplate {

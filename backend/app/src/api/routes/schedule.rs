@@ -2,11 +2,15 @@ use std::sync::atomic::Ordering;
 
 use axum::{
     Json,
+    body::Body,
     extract::{Path, Query, State},
+    http::header,
+    response::{IntoResponse, Response},
 };
 use chrono::{NaiveDateTime, TimeDelta};
 use protect_axum::authorities::AuthDetails;
 use serde::{Deserialize, Serialize};
+use tokio_stream::{StreamExt, wrappers::ReceiverStream};
 
 use crate::{
     api::{
@@ -26,8 +30,8 @@ use crate::{
         schedule::{
             OccurrenceView, ScheduleEventInput,
             live::{
-                LiveSource, NewLive, SignalTest, list_lives, read_live_url, save_live, test_signal,
-                update_live_address,
+                LiveSource, NewLive, SignalTest, list_lives, preview_live, read_live_url,
+                save_live, test_signal, update_live_address,
             },
             occurrence_now, occurrence_views, parse_date, prepare_event, timing_changed,
         },
@@ -61,6 +65,12 @@ pub struct ScheduleStatus {
 #[derive(Debug, Deserialize)]
 pub struct SignalRequest {
     url: String,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct LivePreviewQuery {
+    /// Path of the `.live` file, relative to the storage.
+    path: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -691,6 +701,43 @@ pub async fn test_live_signal(
     authorized_manager(&state, id, &user, &details).await?;
 
     Ok(Json(test_signal(&request.url).await?))
+}
+
+/// **Watch a live signal**
+///
+/// The signal of a live, as a light MPEG-TS copy (640×360, 15 frames per
+/// second, about 0.6 Mb/s), to check it before it airs. The input opens the
+/// way the air opens it. The copy ends when the viewer leaves, or when the
+/// air opens a live, which comes first. Two run at once at most.
+///
+/// `503` when the source does not answer, `429` when two previews are open
+/// already, and `409` when the air holds the input (a capture card, or a UDP
+/// or RIST port this server listens on) or took it during the start.
+///
+/// ```BASH
+/// curl -N 'http://127.0.0.1:8787/api/schedule/1/lives/preview?path=Lives/Big%20Match/signal.live' \
+/// -H 'Authorization: Bearer <TOKEN>' | ffplay -
+/// ```
+pub async fn get_live_preview(
+    State(state): State<AppState>,
+    Path(id): Path<i32>,
+    Query(query): Query<LivePreviewQuery>,
+    user: AuthUser,
+    details: AuthDetails<Role>,
+) -> Result<Response, ServiceError> {
+    let manager = authorized_manager(&state, id, &user, &details).await?;
+    let storage = manager.config.read().await.channel.storage.clone();
+    let receiver = preview_live(&storage, &query.path).await?;
+    let stream = ReceiverStream::new(receiver).map(Ok::<_, std::convert::Infallible>);
+
+    Ok((
+        [
+            (header::CONTENT_TYPE, "video/mp2t"),
+            (header::CACHE_CONTROL, "no-store"),
+        ],
+        Body::from_stream(stream),
+    )
+        .into_response())
 }
 
 /// **NDI sources on the network**

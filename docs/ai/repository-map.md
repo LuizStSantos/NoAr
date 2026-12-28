@@ -11,22 +11,22 @@ Machine-generated navigation index; verify behavior against current source code.
 - `.github/`: 11 indexed files
 - `.vscode/`: 2 indexed files
 - `assets/`: 1 indexed files
-- `backend/`: 259 indexed files
+- `backend/`: 260 indexed files
 - `docker/`: 6 indexed files
 - `docs/`: 33 indexed files
-- `frontend/`: 212 indexed files
-- `migrations/`: 38 indexed files
+- `frontend/`: 213 indexed files
+- `migrations/`: 39 indexed files
 - `qa/`: 56 indexed files
 - `site/`: 4 indexed files
 - `tests_assets/`: 15 indexed files
 
 ## Languages and formats
 
-- Rust: 253
-- Vue: 121
+- Rust: 254
+- Vue: 122
 - TypeScript: 112
 - Markdown: 87
-- SQL: 38
+- SQL: 39
 - JSON: 30
 - Python: 27
 - Other: 20

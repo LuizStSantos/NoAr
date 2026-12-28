@@ -176,6 +176,7 @@ pub fn routes(state: &AppState) -> Router<AppState> {
                     get(get_lives).post(add_live).put(update_live),
                 )
                 .route("/schedule/{id}/lives/test", post(test_live_signal))
+                .route("/schedule/{id}/lives/preview", get(get_live_preview))
                 .route("/schedule/{id}/lives/ndi", get(get_ndi_sources))
                 .route(
                     "/schedule/{id}/programs",

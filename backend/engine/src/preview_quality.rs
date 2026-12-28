@@ -24,6 +24,33 @@ pub struct LightPreview {
     pub video_kbps: u32,
 }
 
+impl LightPreview {
+    pub(crate) fn check(&self) -> Result<()> {
+        ensure!(
+            self.width >= 2
+                && self.height >= 2
+                && self.width.is_multiple_of(2)
+                && self.height.is_multiple_of(2)
+                && self.fps > 0
+                && self.video_kbps > 0,
+            "preview dimensions, frame rate and bitrate must be positive; dimensions must be even"
+        );
+
+        Ok(())
+    }
+
+    /// The H.264 encoder of the light copy, after a raw I420 picture of its size.
+    pub(crate) fn video_encoder(&self) -> String {
+        format!(
+            "x264enc tune=zerolatency speed-preset=veryfast bitrate={} key-int-max={} bframes=0 ! h264parse",
+            self.video_kbps, self.fps
+        )
+    }
+}
+
+/// The AAC encoder of the light copy, after raw 48 kHz stereo sound.
+pub(crate) const AUDIO_ENCODER: &str = "avenc_aac bitrate=96000 ! aacparse";
+
 impl Default for LightPreview {
     fn default() -> Self {
         Self {
@@ -44,15 +71,7 @@ pub fn transcode_light_preview<F>(
 where
     F: FnMut(Vec<u8>) -> bool + Send + 'static,
 {
-    ensure!(
-        settings.width >= 2
-            && settings.height >= 2
-            && settings.width.is_multiple_of(2)
-            && settings.height.is_multiple_of(2)
-            && settings.fps > 0
-            && settings.video_kbps > 0,
-        "preview dimensions, frame rate and bitrate must be positive; dimensions must be even"
-    );
+    settings.check()?;
     crate::gstreamer::init()?;
     let pipeline = gst::Pipeline::new();
     let _shutdown = PipelineShutdown(pipeline.clone());
@@ -117,9 +136,9 @@ where
         let caps = pad.current_caps().unwrap_or_else(|| pad.query_caps(None));
         let name = caps.structure(0).map(|structure| structure.name().to_string()).unwrap_or_default();
         let branch = if name.starts_with("video/") && !video_linked_worker.swap(true, Ordering::AcqRel) {
-            Some(format!("queue ! identity name=preview-time single-segment=true ! videoconvert ! videoscale add-borders=true ! videorate ! video/x-raw,format=I420,width={},height={},framerate={}/1,pixel-aspect-ratio=1/1 ! x264enc tune=zerolatency speed-preset=veryfast bitrate={} key-int-max={} bframes=0 ! h264parse", settings.width, settings.height, settings.fps, settings.video_kbps, settings.fps))
+            Some(format!("queue ! identity name=preview-time single-segment=true ! videoconvert ! videoscale add-borders=true ! videorate ! video/x-raw,format=I420,width={},height={},framerate={}/1,pixel-aspect-ratio=1/1 ! {}", settings.width, settings.height, settings.fps, settings.video_encoder()))
         } else if name.starts_with("audio/") && !audio_linked.swap(true, Ordering::AcqRel) {
-            Some("queue ! identity name=preview-time single-segment=true ! audioconvert ! audioresample ! audio/x-raw,rate=48000,channels=2 ! avenc_aac bitrate=96000 ! aacparse".to_owned())
+            Some(format!("queue ! identity name=preview-time single-segment=true ! audioconvert ! audioresample ! audio/x-raw,rate=48000,channels=2 ! {AUDIO_ENCODER}"))
         } else { None };
         let Some(branch) = branch else { return; };
         let result = (|| -> Result<()> {
@@ -180,7 +199,7 @@ where
     Ok(())
 }
 
-struct PipelineShutdown(gst::Pipeline);
+pub(crate) struct PipelineShutdown(pub(crate) gst::Pipeline);
 
 impl Drop for PipelineShutdown {
     fn drop(&mut self) {

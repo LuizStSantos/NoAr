@@ -29,6 +29,8 @@ use crate::{
     utils::config::{HlsSubtitle, HlsVariant, OutputConfig},
 };
 
+pub(crate) use encoded::packed_video_buffer;
+
 #[cfg(feature = "desktop-base")]
 use desktop::{DesktopFrameSender, DesktopOutput};
 use encoded::{EncodedFormat, EncodedOutput};

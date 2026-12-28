@@ -26,6 +26,7 @@ mod convert;
 pub mod frame;
 pub(crate) mod gstreamer;
 mod input;
+mod live_preview;
 #[cfg(feature = "desktop-base")]
 mod loudness_preview;
 mod output;
@@ -59,6 +60,7 @@ pub use compositor::text::BlockAlign;
 pub use convert::{ConvertTarget, MediaShape, convert_to_output, probe_shape, video_matches};
 use input::preload::Preloaded;
 pub use input::preload::{PreloadSignal, Preloader};
+pub use live_preview::{InputOnAir, PreviewEnd, preview_live_input};
 #[cfg(all(feature = "desktop-base", feature = "tokio"))]
 pub use output::desktop::thread::run_on_main_thread as run_desktop_on_main_thread;
 pub use output::link::{LinkState, LinkStatus, OutputLink};

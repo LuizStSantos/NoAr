@@ -129,6 +129,7 @@ async function duplicate(template: GraphicsTemplate) {
         during_lshape: template.during_lshape,
         layers: JSON.parse(JSON.stringify(template.layers)),
         always_on: false,
+        leaves_with_logo: template.leaves_with_logo ?? false,
         control_layer_id: template.control_layer_id,
     }
     const taken = new Set(templates.value.map((item) => item.name.trim().toLowerCase()))
@@ -365,7 +366,11 @@ watch(channelId, () => {
                         }}</span>
                     </template>
                     <span v-else class="text-xs text-muted">{{
-                        t(`graphics.assigned.hint.${card.assigned.kind}`)
+                        t(
+                            card.assigned.kind === 'permanent' && card.template.leaves_with_logo
+                                ? 'graphics.assigned.hint.permanentLeaves'
+                                : `graphics.assigned.hint.${card.assigned.kind}`,
+                        )
                     }}</span>
                     <div class="flex flex-wrap gap-2 mt-auto pt-2">
                         <button

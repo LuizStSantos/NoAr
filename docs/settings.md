@@ -20,7 +20,7 @@ bar saves every page's changes together.
 | **Media** | Which video types the storage plays, which other files it lists, and converting uploaded videos to the output format. See [Converting uploaded videos](uploads.md). | Admins |
 | **S3 storage** | Keeping the storage the same as a folder of an S3 bucket. See [S3 storage](s3_storage.md). | Admins |
 | **Alerts** | E-mail and phone (push) alerts about log errors. See [Notifications](notifications.md). | Admins |
-| **Log** | The channel's log, live; admins also choose how much the media engine and the sources write, and which messages are left out. | Everyone with the Log page |
+| **Log** | The channel's log, live; admins also choose how much the media engine and the sources write, and which messages are left out. The texts left out by default are the H.264 decoder's (libav) messages about damaged pictures, which it hides itself. | Everyone with the Log page |
 | **External control** | One tab each for the keys and commands of lives, graphics and SCTE-35 breaks, and the external task run on every clip change. See [API](api.md) and [External tasks](external_tasks.md). | Admins |
 
 The graphics (logo, templates, data sources, guide logo, subtitles) are set

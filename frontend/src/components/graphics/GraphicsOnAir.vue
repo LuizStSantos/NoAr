@@ -90,9 +90,15 @@ function onAirName(graphic: GraphicOnAir) {
 function templateHint(template: GraphicsTemplate) {
     const assigned = channelModels.value.find((model) => model.template.id === template.id)
 
-    return assigned
-        ? t(`graphics.assigned.hint.${assigned.kind}`)
-        : fieldList(template) || t('graphics.templates.noFields')
+    if (!assigned) {
+        return fieldList(template) || t('graphics.templates.noFields')
+    }
+
+    return t(
+        assigned.kind === 'permanent' && template.leaves_with_logo
+            ? 'graphics.assigned.hint.permanentLeaves'
+            : `graphics.assigned.hint.${assigned.kind}`,
+    )
 }
 
 /** The right column shows the templates or what is on air, in tabs. */

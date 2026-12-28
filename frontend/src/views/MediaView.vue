@@ -19,6 +19,7 @@ import ImageViewer from '@/components/storage/ImageViewer.vue'
 import LiveCard from '@/components/storage/LiveCard.vue'
 import LogoMarksEditor from '@/components/storage/LogoMarksEditor.vue'
 import LiveEditor from '@/components/storage/LiveEditor.vue'
+import LiveSignalPreview from '@/components/storage/LiveSignalPreview.vue'
 import ProgramEditor from '@/components/storage/ProgramEditor.vue'
 import ProgramPreview from '@/components/player/ProgramPreview.vue'
 import SheetCard from '@/components/storage/SheetCard.vue'
@@ -114,7 +115,7 @@ const {
 } = useStorageFileActions({ channelId, current, selected, folders: () => mediaStore.folderTree.folders, refresh })
 
 /** `program`: an assembled program, watched clip by clip. */
-const preview = ref<{ name: string; options: any; failed: boolean; program?: string } | null>(null)
+const preview = ref<{ name: string; options: any; failed: boolean; program?: string; live?: string } | null>(null)
 
 useHead({ title: computed(() => t('storage.title')) })
 
@@ -172,6 +173,16 @@ function isVideo(file?: FileObject): boolean {
 /** An assembled program: blocks and breaks under one title. */
 function isProgram(file?: FileObject): boolean {
     return Boolean(file?.program)
+}
+
+/** A live's address file: it plays its signal and has no part on air or stretches without logo to set. */
+function isLive(file?: FileObject): boolean {
+    return Boolean(file?.live) || extension(file?.name ?? '') === 'live'
+}
+
+/** A video whose part on air and stretches without logo can be set. */
+function isMarkable(file?: FileObject): boolean {
+    return isVideo(file) && !isLive(file)
 }
 
 function isImage(name: string): boolean {
@@ -784,6 +795,12 @@ async function openPreview(row: Row) {
         return
     }
 
+    if (isLive(row.file)) {
+        preview.value = { name: row.name, options: null, failed: false, live: storageJoin(current.value, row.name) }
+
+        return
+    }
+
     const path = `/${storageJoin(current.value, row.name)}`
 
     try {
@@ -918,6 +935,7 @@ const uploadAccept = computed(() =>
                     :test="currentLive ? (liveTests.get(currentLive.path) ?? null) : null"
                     :testing="liveTesting"
                     @edit="liveEditor = { live: currentLive }"
+                    @sheet="editorPath = current"
                     @test="testLive"
                     @artwork="cardArtwork"
                     @schedule="scheduleLive(currentLive?.path)"
@@ -1165,7 +1183,7 @@ const uploadAccept = computed(() =>
                                                 {{ row.name }}
                                             </button>
                                             <button
-                                                v-if="row.file?.trim && isVideo(row.file)"
+                                                v-if="row.file?.trim && isMarkable(row.file)"
                                                 type="button"
                                                 class="shrink-0 text-[11px] text-accent-text border border-accent/50 rounded-md px-1.5 leading-4 bg-transparent cursor-pointer"
                                                 :title="
@@ -1180,7 +1198,7 @@ const uploadAccept = computed(() =>
                                                 {{ t('storage.trim.badge') }}
                                             </button>
                                             <button
-                                                v-if="row.file?.logo_marks && isVideo(row.file)"
+                                                v-if="row.file?.logo_marks && isMarkable(row.file)"
                                                 type="button"
                                                 class="shrink-0 text-[11px] text-after-clip border border-after-clip/50 rounded-md px-1.5 leading-4 bg-transparent cursor-pointer"
                                                 :title="t('storage.logoMarks.badgeHint')"
@@ -1359,7 +1377,7 @@ const uploadAccept = computed(() =>
                                                 />
                                             </button>
                                             <button
-                                                v-if="row.file && isVideo(row.file)"
+                                                v-if="row.file && isMarkable(row.file)"
                                                 type="button"
                                                 class="btn-icon text-muted"
                                                 :aria-label="t('storage.trim.open', { name: row.name })"
@@ -1369,7 +1387,7 @@ const uploadAccept = computed(() =>
                                                 <i class="bi bi-scissors" aria-hidden="true" />
                                             </button>
                                             <button
-                                                v-if="row.file && isVideo(row.file)"
+                                                v-if="row.file && isMarkable(row.file)"
                                                 type="button"
                                                 class="btn-icon text-muted"
                                                 :aria-label="t('storage.logoMarks.open', { name: row.name })"
@@ -1471,6 +1489,7 @@ const uploadAccept = computed(() =>
             :hide-buttons="true"
         >
             <ProgramPreview v-if="preview?.program" :channel-id="channelId" :source="preview.program" />
+            <LiveSignalPreview v-else-if="preview?.live" :channel-id="channelId" :path="preview.live" />
             <div v-else-if="preview" class="w-5xl max-w-full flex flex-col gap-3">
                 <div class="w-full aspect-video bg-black rounded-field overflow-hidden">
                     <VideoPlayer

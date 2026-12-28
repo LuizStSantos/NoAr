@@ -957,6 +957,10 @@ pub struct GraphicsTemplate {
     pub always_on: Option<bool>,
     /// Stable image layer addressed by compatibility image/placement controls.
     pub control_layer_id: Option<String>,
+    /// A permanent template leaves with the channel logo while a clip takes
+    /// the logo off: commercials, idents, stretches marked without logo.
+    /// Absent in an update keeps the saved value.
+    pub leaves_with_logo: Option<bool>,
 }
 
 impl FromRow<'_, SqliteRow> for GraphicsTemplate {
@@ -979,6 +983,7 @@ impl FromRow<'_, SqliteRow> for GraphicsTemplate {
             fields: crate::graphics::template_fields(&layers),
             always_on: row.try_get("always_on").unwrap_or(None),
             control_layer_id: row.try_get("control_layer_id").unwrap_or(None),
+            leaves_with_logo: row.try_get("leaves_with_logo").unwrap_or(None),
             layers,
         })
     }

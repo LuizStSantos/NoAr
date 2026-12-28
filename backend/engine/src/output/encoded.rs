@@ -1461,7 +1461,7 @@ fn clock_time(pts: i64, time_base: Rational) -> gst::ClockTime {
 
 /// AVFrame rows can have different padding from GStreamer's default I420
 /// layout. Pack into the exact layout advertised by the appsrc caps.
-fn packed_video_buffer(frame: &VideoFrame) -> Result<gst::Buffer> {
+pub(crate) fn packed_video_buffer(frame: &VideoFrame) -> Result<gst::Buffer> {
     ensure!(
         frame.format() == PixelFormat::Yuv420p,
         "GStreamer output expects a normalized I420 frame"

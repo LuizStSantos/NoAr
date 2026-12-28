@@ -18,7 +18,10 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
+    /** Change the address and the usual length. */
     edit: []
+    /** Open the folder's sheet, as for any program. */
+    sheet: []
     test: []
     artwork: [kind: ArtworkKind, file: File]
     schedule: []
@@ -210,9 +213,12 @@ function picked(event: Event, kind: ArtworkKind) {
                     type="button"
                     class="btn-main bg-base-content! text-base-100!"
                     :disabled="!live"
-                    @click="emit('edit')"
+                    @click="emit('sheet')"
                 >
-                    <i class="bi bi-pencil" aria-hidden="true" />{{ t('storage.live.edit') }}
+                    <i class="bi bi-pencil" aria-hidden="true" />{{ t('storage.live.editSheet') }}
+                </button>
+                <button type="button" class="btn-quiet" :disabled="!live" @click="emit('edit')">
+                    <i class="bi bi-broadcast" aria-hidden="true" />{{ t('storage.live.editSignal') }}
                 </button>
                 <button type="button" class="btn-quiet" :disabled="!live || testing" @click="emit('test')">
                     <i class="bi bi-activity" aria-hidden="true" />{{ t('schedule.testSignal') }}

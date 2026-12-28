@@ -10,11 +10,21 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
  * (about a second behind the air); otherwise the address is HLS through
  * video.js, or an FLV stream.
  */
-/** `volume` (0-1) is how loud the preview plays on this page; the channel's own volume is in Settings. */
-const props = defineProps<{ src: string; muted: boolean; volume?: number; direct?: boolean; token?: string }>()
+/**
+ * `volume` (0-1) is how loud the preview plays on this page; the channel's own volume is in Settings.
+ * `startSeconds`: how long the first picture may take before the stream is opened again.
+ */
+const props = defineProps<{
+    src: string
+    muted: boolean
+    volume?: number
+    direct?: boolean
+    token?: string
+    startSeconds?: number
+}>()
 const emit = defineEmits<{
-    /** The stream could not play; `reason` says why, when the player knows. */
-    failed: [reason: string]
+    /** The stream could not play; `reason` says why, when the player knows, `status` is the HTTP answer. */
+    failed: [reason: string, status?: number]
     /** Pictures are coming in. */
     playing: []
 }>()
@@ -31,6 +41,7 @@ let retry: ReturnType<typeof setTimeout> | undefined
 let watchdog: ReturnType<typeof setInterval> | undefined
 let lastTime = 0
 let stalledFor = 0
+let moved = false
 
 function isFlv(src: string) {
     return src.split('?')[0]?.toLowerCase().endsWith('.flv') ?? false
@@ -53,10 +64,17 @@ function stop() {
     }
 }
 
-function scheduleRetry(reason = '') {
+function scheduleRetry(reason = '', status?: number) {
     clearTimeout(retry)
-    emit('failed', reason)
+    emit('failed', reason, status)
     retry = setTimeout(start, 3000)
+}
+
+/** The HTTP status of an mpegts.js error, when the server answered with one. */
+function streamStatus(info: unknown): number | undefined {
+    const code = (info as { code?: unknown } | undefined)?.code
+
+    return typeof code === 'number' && code >= 400 ? code : undefined
 }
 
 /** `NetworkError: HttpStatusCodeInvalid (401)` from an mpegts.js error. */
@@ -71,16 +89,18 @@ function streamError(type: unknown, detail: unknown, info: unknown): string {
 function watchStream() {
     lastTime = 0
     stalledFor = 0
+    moved = false
     watchdog = setInterval(() => {
         const time = video.value?.currentTime ?? 0
 
         if (time > lastTime) {
+            moved = true
             emit('playing')
         }
         stalledFor = time > lastTime ? 0 : stalledFor + 1
         lastTime = time
 
-        if (stalledFor >= STALL_SECONDS) {
+        if (stalledFor >= (moved ? STALL_SECONDS : (props.startSeconds ?? STALL_SECONDS))) {
             start()
         }
     }, 1000)
@@ -108,7 +128,7 @@ function startStream(type: 'mpegts' | 'flv') {
     streamPlayer.attachMediaElement(video.value)
     streamPlayer.load()
     streamPlayer.on(mpegts.Events.ERROR, (type: unknown, detail: unknown, info: unknown) =>
-        scheduleRetry(streamError(type, detail, info)),
+        scheduleRetry(streamError(type, detail, info), streamStatus(info)),
     )
     video.value.muted = props.muted
     video.value.volume = props.volume ?? 1

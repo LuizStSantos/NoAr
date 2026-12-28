@@ -76,6 +76,8 @@ const storagePath = computed(() => {
 
     return root && draft.value.source.startsWith(`${root}/`) ? draft.value.source.slice(root.length + 1) : ''
 })
+/** A video of the storage, whose part on air and stretches without logo can be set; a live's signal has none. */
+const markable = computed(() => Boolean(storagePath.value) && !isRemote.value && !/\.live$/i.test(draft.value.source))
 const parsedIn = computed(() => parseLength(inText.value))
 const parsedOut = computed(() => parseLength(outText.value))
 const parsedDuration = computed(() => (isRemote.value ? parseLength(durationText.value) : draft.value.duration))
@@ -148,7 +150,7 @@ const whole = computed(
 )
 
 async function loadSavedTrim() {
-    if (!storagePath.value || !channelId.value || isRemote.value) {
+    if (!markable.value || !channelId.value) {
         savedTrim.value = null
         return
     }
@@ -302,7 +304,7 @@ function apply() {
                     <span class="font-mono tabular-nums">{{ preciseLength(parsedOut ?? bar.length) }}</span>
                 </span>
             </div>
-            <div v-if="storagePath && !isRemote" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]">
+            <div v-if="markable" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]">
                 <span v-if="savedInOut" class="text-muted">
                     <i class="bi bi-scissors me-1" aria-hidden="true" />{{
                         t('onair.savedTrim', {
@@ -371,10 +373,7 @@ function apply() {
                     {{ t('onair.chooseFile') }}
                 </button>
             </div>
-            <span
-                v-if="storagePath && !isRemote && !commercial && !draft.ad"
-                class="inline-flex flex-wrap items-center gap-2"
-            >
+            <span v-if="markable && !commercial && !draft.ad" class="inline-flex flex-wrap items-center gap-2">
                 <button class="btn-quiet min-h-9" :title="t('onair.entryMarksHint')" @click="editingEntryMarks = true">
                     <i class="bi bi-badge-tm" aria-hidden="true" />{{ t('onair.entryMarks') }}
                     <span

@@ -37,9 +37,28 @@ event waits until the ingest ends.
 
 A live is a folder in the storage, normally created from the web interface:
 **New live** in Storage (where the folder of a live also shows its address,
-a signal test and its next time in the Scheduler) or in the Scheduler. Both use
-the same form: name, signal, poster, wide image, guide title, description,
-genre and rating; the Scheduler adds the time fields.
+a signal test and its next time in the Scheduler) or in the Scheduler. Both ask
+only for the name, the signal and the usual length; the Scheduler adds the time
+fields. What the guide shows (title, description, genres, rating, poster, wide
+image and credits) is the live folder's sheet: open the folder in Storage and
+press **Edit sheet**, the same sheet editor as for any program. **Edit signal**
+changes the address and the usual length.
+
+To see the signal before it airs, press ▶ on `signal.live` (or its name) in
+the folder's file list. NoAr opens the input the way the air opens it and
+plays a light copy (640×360, 15 frames per second, about 0.6 Mb/s) in the
+browser, with the sound off until **Listen**. The air comes first:
+- when the air opens a live, every signal view closes, so that a source that
+  takes one reader (an encoder that accepts one caller, a capture card) is
+  free for it;
+- while the air holds a capture card or a UDP or RIST port this server listens
+  on, a view of that kind of input is refused, since it would take the device
+  or the packets from the air. Watch it in the Player instead;
+- two lives can be watched at once at most.
+
+A live has no part on air to cut and no stretches without the logo: the cut
+(✂) and logo-mark (TM) buttons are not shown for `signal.live`, in Storage or
+in the Player's clip editor.
 
 ```text
 Lives/
@@ -158,6 +177,7 @@ All routes need a login with access to the channel.
 | `POST` | `/api/schedule/{id}/lives` | Create or update a live: `{"name", "url", "guide": {"title", "plot", "genre", "rating"}}` |
 | `PUT` | `/api/schedule/{id}/lives` | Change the address of a live, keeping its guide data: `{"path", "url"}` |
 | `POST` | `/api/schedule/{id}/lives/test` | Check a source: `{"url"}` |
+| `GET` | `/api/schedule/{id}/lives/preview?path=Lives/x/signal.live` | Watch a live's signal: a light MPEG-TS copy (640×360, 15 frames per second) until the viewer leaves or the air opens a live. `503` when the source does not answer, `429` when two are open already, `409` when the air holds the input (a capture card, or a UDP or RIST port) |
 | `GET` | `/api/schedule/{id}/lives/ndi` | NDI sources on the network, to use as `ndi://<name>`; discovery takes about 2 s, and an empty list can also mean mDNS does not reach the server |
 | `GET` | `/api/schedule/{id}/graphics` | All scheduled graphics |
 | `POST` | `/api/schedule/{id}/graphics` | Add scheduled graphics |

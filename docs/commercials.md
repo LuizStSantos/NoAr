@@ -66,7 +66,9 @@ is an ident or promo, as if its marks had **Ident or promo** ticked:
 - it is not listed in the [XMLTV guide](xmltv.md): its time goes to the
   programme before it, or to the one after it when it opens the day;
 - the logo goes off while it plays and fades back in on the next clip that is
-  neither an ident nor a commercial;
+  neither an ident nor a commercial; an always-on template goes off with it
+  when it has **Leaves with the logo in idents and commercials** ticked
+  ([logo](logo.md#where-the-logo-goes-off-by-itself));
 - it never sends an SCTE-35 break, and it is not an ad in the playlist.
 
 In **Storage**, open the folder and choose **Mark as an idents folder**. The
