@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 
+import DatePicker from '@/components/utils/DatePicker.vue'
 import { WEEKDAY_BITS, useScheduleText } from '@/composables/schedule'
 
 /** When a live airs: day, start and end, repetition, how it enters and leaves. */
@@ -25,10 +26,10 @@ function toggleDay(bit: number) {
 
 <template>
     <div class="grid grid-cols-3 gap-3">
-        <label class="field-label">
-            {{ t('schedule.day') }}
-            <input v-model="date" type="date" class="field-input" />
-        </label>
+        <div class="field-label">
+            <span>{{ t('schedule.day') }}</span>
+            <DatePicker v-model="date" :label="t('schedule.day')" />
+        </div>
         <label class="field-label">
             {{ t('schedule.starts') }}
             <input v-model="start" type="time" step="1" class="field-input font-mono" />

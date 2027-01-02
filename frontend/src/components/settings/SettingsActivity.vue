@@ -4,6 +4,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { watchDebounced } from '@vueuse/core'
 
+import DatePicker from '@/components/utils/DatePicker.vue'
 import { authFetch } from '@/composables/authFetch'
 import { save } from '@/composables/reportExport'
 import { useConfig } from '@/stores/config'
@@ -166,26 +167,26 @@ function exportCsv() {
         :aria-label="t('settings.activity.filters')"
         class="card-box px-5 py-4.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"
     >
-        <label class="field-label">
-            <span id="activity-from">{{ t('settings.activity.from') }}</span>
-            <input
+        <div class="field-label">
+            <span>{{ t('settings.activity.from') }}</span>
+            <DatePicker
                 v-model="filters.from"
-                aria-labelledby="activity-from"
-                type="date"
-                class="field-input"
+                :label="t('settings.activity.from')"
                 :max="filters.to || undefined"
+                :placeholder="t('settings.activity.anyDay')"
+                clearable
             />
-        </label>
-        <label class="field-label">
-            <span id="activity-to">{{ t('settings.activity.to') }}</span>
-            <input
+        </div>
+        <div class="field-label">
+            <span>{{ t('settings.activity.to') }}</span>
+            <DatePicker
                 v-model="filters.to"
-                aria-labelledby="activity-to"
-                type="date"
-                class="field-input"
+                :label="t('settings.activity.to')"
                 :min="filters.from || undefined"
+                :placeholder="t('settings.activity.anyDay')"
+                clearable
             />
-        </label>
+        </div>
         <label class="field-label">
             <span id="activity-user">{{ t('settings.activity.user') }}</span>
             <select v-model="filters.user" aria-labelledby="activity-user" class="field-input">

@@ -6,6 +6,7 @@ import { isEqual } from 'es-toolkit/predicate'
 
 import ArtworkSlot from '@/components/storage/ArtworkSlot.vue'
 import CreditsEditor from '@/components/storage/CreditsEditor.vue'
+import DatePicker from '@/components/utils/DatePicker.vue'
 import { authFetch } from '@/composables/authFetch'
 import { useDialogFocus } from '@/composables/dialogFocus'
 import { baseName, emptyFields, readSheet, removeArtwork, saveSheet, uploadArtwork } from '@/composables/storage'
@@ -360,10 +361,10 @@ onBeforeUnmount(() => {
                                     class="field-input font-mono"
                                 />
                             </label>
-                            <label class="field-label col-span-2">
-                                {{ t('storage.sheet.aired') }}
-                                <input v-model="fields.premiered" type="date" class="field-input font-mono" />
-                            </label>
+                            <div class="field-label col-span-2">
+                                <span>{{ t('storage.sheet.aired') }}</span>
+                                <DatePicker v-model="fields.premiered" :label="t('storage.sheet.aired')" clearable />
+                            </div>
                         </template>
 
                         <div class="field-label col-span-2 sm:col-span-4">

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 
+import DatePicker from '@/components/utils/DatePicker.vue'
 import GenericModal from '@/components/utils/GenericModal.vue'
 
 /** Confirmation UI emits decisions; whole-day operations stay in usePlaylistDayActions. */
@@ -30,10 +31,10 @@ const { t } = useI18n()
         :modal-action="(confirmed: boolean) => emit('copy', confirmed)"
     >
         <div class="flex flex-col gap-3 w-[min(380px,85vw)]">
-            <label class="field-label">
-                {{ t('onair.targetDay') }}
-                <input v-model="copyDate" type="date" class="field-input" />
-            </label>
+            <div class="field-label">
+                <span>{{ t('onair.targetDay') }}</span>
+                <DatePicker v-model="copyDate" :label="t('onair.targetDay')" />
+            </div>
             <p class="m-0 text-sm text-muted">{{ t('onair.copyHint') }}</p>
         </div>
     </GenericModal>

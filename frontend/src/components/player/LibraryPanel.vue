@@ -15,7 +15,6 @@ import {
 } from '@/composables/player'
 import { useAuth } from '@/stores/auth'
 import { useConfig } from '@/stores/config'
-import { useIndex } from '@/stores/index'
 
 const props = defineProps<{ allowAdd: boolean }>()
 const emit = defineEmits<{ preview: [path: string]; add: [file: LibraryFile]; addProgram: [folder: string] }>()
@@ -24,7 +23,6 @@ const { t } = useI18n()
 const { mediaType } = stringFormatter()
 const authStore = useAuth()
 const configStore = useConfig()
-const indexStore = useIndex()
 const { i } = storeToRefs(configStore)
 
 interface BrowseResult {
@@ -57,8 +55,6 @@ const movieFolders = ref<string[]>([])
 const liveFolders = ref<string[]>([])
 const commercialFolders = ref<string[]>([])
 const identFolders = ref<string[]>([])
-const creating = ref(false)
-const newFolder = ref('')
 const files = ref<LibraryEntry[]>([])
 const search = ref('')
 const loading = ref(false)
@@ -148,36 +144,6 @@ function dragFolder(event: DragEvent, folder: string) {
     }
 }
 
-/** Create a folder inside the one on screen, without leaving the Player. */
-async function createFolder() {
-    const name = newFolder.value.trim()
-    const id = configStore.channels[configStore.i]?.id
-
-    if (!name || !id) {
-        creating.value = false
-        return
-    }
-
-    if (folders.value.some((folder) => folder.toLowerCase() === name.toLowerCase())) {
-        indexStore.msgAlert('warning', t('storage.folderExists'), 3)
-        return
-    }
-
-    try {
-        await authFetch(`/api/file/${id}/create-folder`, {
-            method: 'POST',
-            headers: configStore.contentType,
-            body: JSON.stringify({ source: `/${joinPath(source.value, name)}` }),
-        })
-        creating.value = false
-        newFolder.value = ''
-        indexStore.msgAlert('success', t('onair.folderCreated', { name }), 2)
-        await open(source.value)
-    } catch (e: any) {
-        indexStore.msgAlert('error', e?.data ?? e?.message ?? String(e), 5)
-    }
-}
-
 function iconOf(kind: string) {
     return kind === 'audio'
         ? 'bi-music-note-beamed'
@@ -195,35 +161,7 @@ watch(i, () => open(''))
 </script>
 <template>
     <aside :aria-label="t('onair.library')" class="card-box p-3.5 flex flex-col gap-2.5 min-h-0">
-        <div class="flex items-center gap-2">
-            <h2 class="m-0 text-[15px] font-semibold flex-1">{{ t('onair.library') }}</h2>
-            <button
-                type="button"
-                class="btn-quiet min-h-9 px-2.5 text-[13px]"
-                :aria-expanded="creating"
-                @click="creating = !creating"
-            >
-                <i class="bi bi-folder-plus" aria-hidden="true" />{{ t('storage.newFolder') }}
-            </button>
-            <RouterLink
-                :to="{ path: '/media', query: { channel: configStore.channels[configStore.i]?.id } }"
-                class="btn-icon border border-line-strong text-muted"
-                :aria-label="t('onair.uploadFiles')"
-                :title="t('onair.uploadFiles')"
-            >
-                <i class="bi bi-upload" aria-hidden="true" />
-            </RouterLink>
-        </div>
-        <form v-if="creating" class="flex gap-2" @submit.prevent="createFolder">
-            <input
-                v-model="newFolder"
-                :aria-label="t('storage.folderName')"
-                :placeholder="t('storage.folderName')"
-                class="field-input flex-1 min-w-0"
-                @keydown.esc="creating = false"
-            />
-            <button type="submit" class="btn-main px-3" :disabled="!newFolder.trim()">{{ t('onair.create') }}</button>
-        </form>
+        <h2 class="m-0 text-[15px] font-semibold">{{ t('onair.library') }}</h2>
         <label
             class="flex items-center gap-2 bg-field border border-line-strong rounded-field px-2.5 min-h-9.5 text-muted"
         >

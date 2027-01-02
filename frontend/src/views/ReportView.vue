@@ -10,6 +10,7 @@ import ReportDays from '@/components/report/ReportDays.vue'
 import ReportList from '@/components/report/ReportList.vue'
 import ReportPicker from '@/components/report/ReportPicker.vue'
 import ReportSummary from '@/components/report/ReportSummary.vue'
+import DatePicker from '@/components/utils/DatePicker.vue'
 import { useReportData } from '@/composables/reportData'
 import {
     REPORT_KINDS,
@@ -410,15 +411,12 @@ watch(mode, (value) => writeSetting('report-mode', value))
                     >
                         <i class="bi bi-chevron-left" aria-hidden="true" />
                     </button>
-                    <label class="relative">
-                        <span class="sr-only">{{ t('report.filters.dayLabel') }}</span>
-                        <input
-                            v-model="day"
-                            type="date"
-                            required
-                            class="field-input rounded-none border-x-0 font-mono w-auto min-w-40 bg-raised"
-                        />
-                    </label>
+                    <DatePicker
+                        v-model="day"
+                        :label="t('report.filters.dayLabel')"
+                        :today="currentDay()"
+                        class="rounded-none border-x-0 w-auto min-w-48 bg-raised"
+                    />
                     <button
                         type="button"
                         class="btn-quiet rounded-s-none px-0 min-w-10"
@@ -435,19 +433,24 @@ watch(mode, (value) => writeSetting('report-mode', value))
             </template>
 
             <template v-else>
-                <label class="inline-flex items-center gap-2 text-[13px] text-muted">
+                <div class="inline-flex items-center gap-2 text-[13px] text-muted">
                     {{ t('report.filters.from') }}
-                    <input
+                    <DatePicker
                         v-model="from"
-                        type="date"
-                        required
-                        class="field-input font-mono w-auto min-w-40 bg-raised"
+                        :label="t('report.filters.from')"
+                        :today="currentDay()"
+                        class="w-auto min-w-48 bg-raised"
                     />
-                </label>
-                <label class="inline-flex items-center gap-2 text-[13px] text-muted">
+                </div>
+                <div class="inline-flex items-center gap-2 text-[13px] text-muted">
                     {{ t('report.filters.to') }}
-                    <input v-model="to" type="date" required class="field-input font-mono w-auto min-w-40 bg-raised" />
-                </label>
+                    <DatePicker
+                        v-model="to"
+                        :label="t('report.filters.to')"
+                        :today="currentDay()"
+                        class="w-auto min-w-48 bg-raised"
+                    />
+                </div>
                 <div class="inline-flex flex-wrap gap-1.5">
                     <button
                         v-for="option in ['week', 'month', 'lastMonth'] as const"

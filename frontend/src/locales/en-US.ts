@@ -1258,7 +1258,6 @@ export default {
         sources: {
             pollHint:
                 'URL sources update while playout runs; Refresh now also works off air. Uploaded CSV changes when replaced. UTF-8, up to 1 MiB and 200 records.',
-            intro: 'Use public RSS/Atom, published CSV spreadsheets or JSON APIs to update template fields on air.',
             new: 'New source',
             edit: 'Edit source',
             name: 'Source name',
@@ -1553,11 +1552,6 @@ export default {
             subtitles: 'Subtitles',
             api: 'External control (API)',
         },
-        intro: {
-            onair: 'Pick a template, fill in its fields on the preview and put it on air. The program monitor shows the real output.',
-            templates: "The channel's templates, put on air by hand in On air or through the control API.",
-            subtitles: 'Subtitles of the HLS output, from each video’s WebVTT file.',
-        },
         scenes: {
             name: 'Name',
             summary: {
@@ -1637,6 +1631,15 @@ export default {
     home: {
         title: 'Home',
         subtitle: 'How the server running {channel} is doing.',
+    },
+    datePicker: {
+        previousMonth: 'Previous month',
+        nextMonth: 'Next month',
+        month: 'Month',
+        year: 'Year',
+        today: 'Today',
+        clear: 'Clear',
+        none: 'No date',
     },
     onair: {
         entryMarks: 'Marks of this entry',
@@ -1763,7 +1766,6 @@ export default {
         resizeLibrary: 'Resize the library',
         resizeLibraryHint:
             'Drag to widen or narrow the library. Double-click: its default width. The arrow keys work too.',
-        uploadFiles: 'Upload files',
         searchLibrary: 'Search file or folder',
         folder: 'Folder',
         storage: 'Storage',
@@ -1880,8 +1882,6 @@ export default {
             'In the library next to it, use the + of a file or of a programme folder, or drag here. Ctrl+Z undoes.',
         addedProgram: '{name}: {count} video added at {time}. | {name}: {count} videos added at {time}.',
         addProgram: 'Add {name} to the playlist',
-        folderCreated: 'Folder {name} created.',
-        create: 'Create',
         program: {
             title: 'Add {name}',
             summary: '{count} video · {length} | {count} videos · {length}',
@@ -2113,6 +2113,7 @@ export default {
             to: 'To',
             user: 'User',
             allUsers: 'All users',
+            anyDay: 'Any day',
             channel: 'Channel',
             allChannels: 'All channels',
             type: 'Type',
@@ -2310,6 +2311,7 @@ export default {
         later: 'Later',
         unsavedTitle: 'Unsaved changes',
         unsavedSwitch: 'Switching channels drops the unsaved changes of this channel.',
+        unsavedChannelQuestion: 'This page has unsaved changes. Another channel discards them. Switch anyway?',
         discardAndSwitch: 'Discard and switch',
         globalAdminOnly: 'Global admin only',
         choose: 'Choose',
@@ -2519,8 +2521,6 @@ export default {
             emptyFileHint: 'Used for clips without subtitles.',
             subtitleDefault: 'Subtitles on when the player opens',
             guideLogo: 'Logo in the guide (XMLTV)',
-            guideLogoHint:
-                'The channel icon in the programme guide. It can differ from the logo on the video, for example in colour instead of white.',
             guideLogoSame: 'Empty: the guide uses the video logo.',
             guideLogoOwn: 'The guide uses this image; if it goes missing, it falls back to the video logo.',
             remote: {

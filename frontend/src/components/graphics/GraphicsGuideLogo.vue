@@ -113,10 +113,6 @@ watch([channel, path, fallbackPath], loadPreview, { immediate: true })
 
 <template>
     <section class="flex flex-col gap-4">
-        <header>
-            <h1 class="m-0 text-xl font-semibold">{{ t('graphics.sections.xmltv') }}</h1>
-            <p class="mt-1 mb-0 text-muted">{{ t('settings.logo.guideLogoHint') }}</p>
-        </header>
         <div class="card-surface p-4 flex flex-col sm:flex-row items-start gap-5">
             <div
                 class="w-36 h-36 flex-none rounded-xl border border-line bg-base-300 flex items-center justify-center p-2"

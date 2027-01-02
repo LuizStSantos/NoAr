@@ -11,6 +11,26 @@ one is tagged.
 
 ## [Unreleased]
 
+### Changed
+
+- **The Player's library only browses and adds.** **New folder** and
+  **Upload files** left it: Storage creates folders and takes uploads.
+- **One calendar for every day.** The day of the Player and the Scheduler,
+  the Report, the Log and Activity, the schedule dialogs, copying a playlist
+  and a sheet's premiere open the same calendar, in NoAr's theme and
+  language; the browser's own followed the browser's language. It has month
+  and year lists, **Today** (the day on air in the Player), the keyboard
+  (arrows, Page Up and Page Down, Home and End) and **Clear** where a day is
+  optional. Days a field does not take, such as a Log day after today, cannot
+  be picked.
+- **Graphics follows the channel picked in the header.** Its side panel no
+  longer has its own **Channel** list or the playout card; the header's
+  channel is the one every page uses, and the playout restarts from the
+  Player or Settings. While **Subtitles** has unsaved changes, picking
+  another channel in the header asks first. The panel starts with the
+  area's title, like the Scheduler's, and the pages no longer repeat their
+  own title and introduction.
+
 ## [3.16.1] - 2027-01-02
 
 ### Changed

@@ -116,10 +116,6 @@ function when(value: number | null) {
 </script>
 <template>
     <section class="flex flex-col gap-4" :aria-label="t('graphics.sections.sources')">
-        <div>
-            <h1 class="page-title">{{ t('graphics.sections.sources') }}</h1>
-            <p class="text-sm text-muted">{{ t('graphics.sources.intro') }}</p>
-        </div>
         <p v-if="unavailable" role="status" class="text-error">{{ t('graphics.sources.unavailable') }}</p>
         <p v-if="error" role="alert" class="text-error break-words">{{ error }}</p>
         <p v-if="note" role="status" :class="savedWithoutData ? 'text-warning' : 'text-success'">{{ note }}</p>

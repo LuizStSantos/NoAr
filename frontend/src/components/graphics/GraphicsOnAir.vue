@@ -285,11 +285,7 @@ onMounted(() => {
 })
 </script>
 <template>
-    <div class="flex flex-wrap items-start justify-between gap-3">
-        <div>
-            <h1 class="m-0 text-xl font-semibold">{{ t('graphics.sections.onair') }}</h1>
-            <p class="mt-1 mb-0 text-muted">{{ t('graphics.intro.onair') }}</p>
-        </div>
+    <div class="flex flex-wrap items-start justify-end gap-3">
         <div class="flex flex-wrap gap-2">
             <RouterLink
                 v-if="isAdmin"

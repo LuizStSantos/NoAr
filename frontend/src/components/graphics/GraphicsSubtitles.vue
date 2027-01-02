@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import SaveBar from '@/components/settings/SaveBar.vue'
 import SectionCard from '@/components/settings/SectionCard.vue'
 import ToggleRow from '@/components/settings/ToggleRow.vue'
+import { registerEditorNavigationGuard } from '@/composables/editorNavigation'
 import { usePlayoutPage } from '@/composables/settingsPage'
 
 // VTT fields retain their existing settings save contract; channel artwork is
@@ -12,13 +13,31 @@ import { usePlayoutPage } from '@/composables/settingsPage'
 const { t } = useI18n()
 const { ready, changes, alsoSaves, saveLabel, save, discard, settings, configStore } = usePlayoutPage('logo')
 const processing = computed(() => configStore.playout.processing)
+
+// The channel is picked in the header: ask first while this page has unsaved
+// changes, because another channel replaces them.
+const unregisterGuard = registerEditorNavigationGuard((to) => {
+    const target = Number(Array.isArray(to.query.channel) ? to.query.channel[0] : to.query.channel)
+
+    if (
+        !settings.changedSections.length ||
+        !Number.isSafeInteger(target) ||
+        target === configStore.channels[configStore.i]?.id
+    ) {
+        return true
+    }
+    if (!window.confirm(t('settings.unsavedChannelQuestion'))) {
+        return false
+    }
+
+    discard()
+    return true
+})
+
+onBeforeUnmount(unregisterGuard)
 </script>
 <template>
     <template v-if="ready">
-        <div>
-            <h1 class="m-0 text-xl font-semibold">{{ t('graphics.sections.subtitles') }}</h1>
-            <p class="mt-1 mb-0 text-muted">{{ t('graphics.intro.subtitles') }}</p>
-        </div>
         <SectionCard :title="t('settings.logo.subtitles')" :description="t('settings.logo.subtitlesHint')">
             <template #aside>
                 <input

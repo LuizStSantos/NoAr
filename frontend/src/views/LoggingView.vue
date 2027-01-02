@@ -8,6 +8,7 @@ import { useHead } from '@unhead/vue'
 import { useRouter } from 'vue-router'
 
 import LogSettings from '@/components/settings/LogSettings.vue'
+import DatePicker from '@/components/utils/DatePicker.vue'
 import { authFetchRaw } from '@/composables/authFetch'
 import { copyText } from '@/composables/browser'
 import { foldRepeats, showsLevel, parseLog, type LogLevel, type LogLine, type LogRow } from '@/composables/logLines'
@@ -341,16 +342,13 @@ watch([level, search, fold], () => {
                 >
                     <i class="bi bi-chevron-left" aria-hidden="true" />
                 </button>
-                <label class="relative">
-                    <span class="sr-only">{{ t('log.day') }}</span>
-                    <input
-                        v-model="day"
-                        type="date"
-                        :max="today()"
-                        required
-                        class="field-input rounded-none border-x-0 font-mono w-auto min-w-40 bg-raised"
-                    />
-                </label>
+                <DatePicker
+                    v-model="day"
+                    :label="t('log.day')"
+                    :max="today()"
+                    :today="today()"
+                    class="rounded-none border-x-0 w-auto min-w-48 bg-raised"
+                />
                 <button
                     type="button"
                     class="btn-quiet rounded-s-none px-0 min-w-10"

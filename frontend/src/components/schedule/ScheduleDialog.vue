@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 
 import StoragePicker from '@/components/schedule/StoragePicker.vue'
 import SheetEditor from '@/components/storage/SheetEditor.vue'
+import DatePicker from '@/components/utils/DatePicker.vue'
 import {
     EVERY_DAY,
     MONDAY_TO_FRIDAY,
@@ -526,10 +527,10 @@ useDialogFocus(dialog, { open: () => props.draft !== null, onEscape: () => emit(
                 </label>
 
                 <div class="grid grid-cols-2 gap-3">
-                    <label class="field-label">
-                        {{ t('schedule.day') }}
-                        <input v-model="date" type="date" class="field-input" required />
-                    </label>
+                    <div class="field-label">
+                        <span>{{ t('schedule.day') }}</span>
+                        <DatePicker v-model="date" :label="t('schedule.day')" />
+                    </div>
                     <label class="field-label">
                         {{ t('schedule.time') }}
                         <input v-model="time" type="time" step="1" class="field-input font-mono" required />

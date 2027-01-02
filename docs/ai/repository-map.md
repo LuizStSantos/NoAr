@@ -14,7 +14,7 @@ Machine-generated navigation index; verify behavior against current source code.
 - `backend/`: 260 indexed files
 - `docker/`: 6 indexed files
 - `docs/`: 33 indexed files
-- `frontend/`: 214 indexed files
+- `frontend/`: 217 indexed files
 - `migrations/`: 39 indexed files
 - `qa/`: 56 indexed files
 - `site/`: 4 indexed files
@@ -23,8 +23,8 @@ Machine-generated navigation index; verify behavior against current source code.
 ## Languages and formats
 
 - Rust: 254
-- Vue: 122
-- TypeScript: 113
+- Vue: 123
+- TypeScript: 115
 - Markdown: 87
 - SQL: 39
 - JSON: 30

@@ -256,11 +256,7 @@ watch(channelId, () => {
 })
 </script>
 <template>
-    <div class="flex flex-wrap items-start justify-between gap-3">
-        <div>
-            <h1 class="m-0 text-xl font-semibold">{{ t('graphics.sections.templates') }}</h1>
-            <p class="mt-1 mb-0 text-muted">{{ t('graphics.intro.templates') }}</p>
-        </div>
+    <div class="flex flex-wrap items-start justify-end gap-3">
         <RouterLink v-if="isAdmin" :to="{ name: 'graphics-composer', query: { channel: channelId } }" class="btn-main">
             + {{ t('graphics.library.new') }}
         </RouterLink>
