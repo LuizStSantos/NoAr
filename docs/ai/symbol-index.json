@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "0d836ffad8cdd6924466898730cacffbbf8b8d42a598ac4e29930ad705968a9c",
+      "sha256": "503240c1a7108f4d77b2cca4c066849646c290aeab00f4c1ddd4cc0add7acd87",
       "language": "Markdown",
-      "bytes": 103186,
+      "bytes": 104425,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -1017,7 +1017,7 @@
       "symbols": []
     },
     "Cargo.toml": {
-      "sha256": "9aba0340c35f1eaba07af6db0bf80810af1c232c2d5505fe038ee80a05a75597",
+      "sha256": "3255f8fe44b6392617da3ef21d29e5e223ed181c65bd56926f297c7484a002ba",
       "language": "TOML",
       "bytes": 1224,
       "symbols": []
@@ -25043,9 +25043,9 @@
       "symbols": []
     },
     "docs/scheduler.md": {
-      "sha256": "4d8e3b6e8a6993411e40f04faa6261d511f41297f6399a379c6b73f512ea8087",
+      "sha256": "835edda56bc9c5af35e1d8b0701af42e3f987425eb931ab8b9d8940cd4f514cd",
       "language": "Markdown",
-      "bytes": 14230,
+      "bytes": 14524,
       "symbols": []
     },
     "docs/scte35.md": {
@@ -28456,9 +28456,9 @@
       ]
     },
     "frontend/src/components/player/NowPanel.vue": {
-      "sha256": "b0e702b175c85acc579cb316b64d172b14d7e8d881bf6ce4b86a07cce04911f5",
+      "sha256": "7733149ac1604abf1f5b74ccf8861d89461a8ea912654a1140e0197daec4c559",
       "language": "Vue",
-      "bytes": 18645,
+      "bytes": 18668,
       "symbols": [
         {
           "name": "props",
@@ -28498,103 +28498,103 @@
         },
         {
           "name": "stopping",
-          "line": 35
+          "line": 45
         },
         {
           "name": "extending",
-          "line": 36
+          "line": 46
         },
         {
           "name": "extendUntil",
-          "line": 38
+          "line": 48
         },
         {
           "name": "liveEnd",
-          "line": 41
+          "line": 51
         },
         {
           "name": "extend",
-          "line": 43
+          "line": 53
         },
         {
           "name": "dateLabel",
-          "line": 58
-        },
-        {
-          "name": "label",
-          "line": 59
-        },
-        {
-          "name": "progress",
-          "line": 64
-        },
-        {
-          "name": "partIndex",
           "line": 68
         },
         {
-          "name": "currentPart",
+          "name": "label",
           "line": 69
         },
         {
-          "name": "nextPart",
-          "line": 70
+          "name": "progress",
+          "line": 74
         },
         {
-          "name": "partRemaining",
-          "line": 71
+          "name": "partIndex",
+          "line": 78
         },
         {
-          "name": "partName",
-          "line": 75
-        },
-        {
-          "name": "partFilled",
+          "name": "currentPart",
           "line": 79
         },
         {
-          "name": "PART_TRACK",
-          "line": 87
+          "name": "nextPart",
+          "line": 80
         },
         {
-          "name": "PART_FILL",
-          "line": 88
+          "name": "partRemaining",
+          "line": 81
         },
         {
-          "name": "PART_TEXT",
+          "name": "partName",
+          "line": 85
+        },
+        {
+          "name": "partFilled",
           "line": 89
         },
         {
+          "name": "PART_TRACK",
+          "line": 97
+        },
+        {
+          "name": "PART_FILL",
+          "line": 98
+        },
+        {
+          "name": "PART_TEXT",
+          "line": 99
+        },
+        {
           "name": "nextIn",
-          "line": 91
+          "line": 101
         },
         {
           "name": "sync",
-          "line": 93
+          "line": 103
         },
         {
           "name": "shift",
-          "line": 94
+          "line": 104
         },
         {
           "name": "active",
-          "line": 105
+          "line": 115
         },
         {
           "name": "activeProgress",
-          "line": 106
+          "line": 116
         },
         {
           "name": "nextEvent",
-          "line": 111
+          "line": 121
         },
         {
           "name": "eventMode",
-          "line": 113
+          "line": 123
         },
         {
           "name": "backToProgramme",
-          "line": 127
+          "line": 137
         }
       ]
     },
@@ -30244,9 +30244,9 @@
       ]
     },
     "frontend/src/components/schedule/LiveDialog.vue": {
-      "sha256": "082092985da17955109d9103da930893a96dfbf299d8215219b63ffb9cc1583f",
+      "sha256": "5a871f811c31610b68c3f416e742542b8fd873232e28b0cad9192d30a8add868",
       "language": "Vue",
-      "bytes": 13997,
+      "bytes": 15244,
       "symbols": [
         {
           "name": "props",
@@ -30329,108 +30329,120 @@
           "line": 42
         },
         {
+          "name": "chosen",
+          "line": 45
+        },
+        {
           "name": "existing",
-          "line": 44
+          "line": 46
+        },
+        {
+          "name": "canChoose",
+          "line": 48
+        },
+        {
+          "name": "choose",
+          "line": 50
         },
         {
           "name": "addMinutes",
-          "line": 47
-        },
-        {
-          "name": "total",
-          "line": 49
-        },
-        {
-          "name": "runtime",
-          "line": 55
-        },
-        {
-          "name": "endFollows",
           "line": 57
         },
         {
-          "name": "proposedEnd",
+          "name": "total",
           "line": 59
         },
         {
+          "name": "runtime",
+          "line": 65
+        },
+        {
+          "name": "endFollows",
+          "line": 67
+        },
+        {
+          "name": "proposedEnd",
+          "line": 69
+        },
+        {
           "name": "followEnd",
-          "line": 63
-        },
-        {
-          "name": "proposed",
-          "line": 64
-        },
-        {
-          "name": "proposed",
           "line": 73
         },
         {
-          "name": "channelId",
-          "line": 79
+          "name": "proposed",
+          "line": 74
         },
         {
-          "name": "liveFolder",
-          "line": 81
-        },
-        {
-          "name": "liveTitle",
-          "line": 82
-        },
-        {
-          "name": "posterUrl",
+          "name": "proposed",
           "line": 83
         },
         {
+          "name": "channelId",
+          "line": 89
+        },
+        {
+          "name": "liveFolder",
+          "line": 91
+        },
+        {
+          "name": "liveTitle",
+          "line": 92
+        },
+        {
+          "name": "posterUrl",
+          "line": 93
+        },
+        {
           "name": "editingSheet",
-          "line": 84
+          "line": 94
         },
         {
           "name": "loadSheet",
-          "line": 86
+          "line": 96
         },
         {
           "name": "sheet",
-          "line": 95
+          "line": 105
         },
         {
           "name": "event",
-          "line": 113
+          "line": 123
         },
         {
           "name": "testSignal",
-          "line": 135
+          "line": 146
         },
         {
           "name": "address",
-          "line": 136
+          "line": 147
         },
         {
           "name": "signalText",
-          "line": 156
+          "line": 167
         },
         {
           "name": "test",
-          "line": 157
+          "line": 168
         },
         {
           "name": "save",
-          "line": 178
+          "line": 189
         },
         {
           "name": "live",
-          "line": 198
+          "line": 209
         },
         {
           "name": "withSeconds",
-          "line": 205
+          "line": 216
         },
         {
           "name": "bits",
-          "line": 206
+          "line": 217
         },
         {
           "name": "dialog",
-          "line": 237
+          "line": 248
         }
       ]
     },
@@ -35544,6 +35556,25 @@
         }
       ]
     },
+    "frontend/src/composables/__tests__/onAir.spec.ts": {
+      "sha256": "86d48d6e9fcb8eec38564590458686651dfde578026fd716758bcde7f7ef123a",
+      "language": "TypeScript",
+      "bytes": 5144,
+      "symbols": [
+        {
+          "name": "clips",
+          "line": 20
+        },
+        {
+          "name": "onAirDay",
+          "line": 33
+        },
+        {
+          "name": "settle",
+          "line": 37
+        }
+      ]
+    },
     "frontend/src/composables/__tests__/panelWidth.spec.ts": {
       "sha256": "d048170dd9ca43c662bd9a00cfa29768523ac4975d9f402180c45dc1c5b9f12a",
       "language": "TypeScript",
@@ -36482,9 +36513,9 @@
       ]
     },
     "frontend/src/composables/onAir.ts": {
-      "sha256": "99dd17155817e58d063c934aadd245acda912be27c6a977149688ab654830619",
+      "sha256": "c21f7d6c48df8a03d67a70c29efb3a65f8eaca75db6a123addb21c11d6279298",
       "language": "TypeScript",
-      "bytes": 5791,
+      "bytes": 7532,
       "symbols": [
         {
           "name": "now",
@@ -36492,79 +36523,83 @@
         },
         {
           "name": "useOnAir",
-          "line": 20
+          "line": 23
         },
         {
           "name": "channelNow",
-          "line": 43
+          "line": 46
         },
         {
           "name": "secondsOfDay",
-          "line": 44
-        },
-        {
-          "name": "dayStart",
           "line": 47
         },
         {
-          "name": "beforeDayStart",
-          "line": 48
+          "name": "dayStart",
+          "line": 50
         },
         {
-          "name": "onAirDate",
+          "name": "beforeDayStart",
           "line": 51
         },
         {
+          "name": "onAirDate",
+          "line": 54
+        },
+        {
           "name": "playlistNow",
-          "line": 56
+          "line": 59
         },
         {
           "name": "listNow",
-          "line": 62
-        },
-        {
-          "name": "airsAt",
           "line": 65
         },
         {
+          "name": "airsAt",
+          "line": 68
+        },
+        {
           "name": "viewingOnAir",
-          "line": 69
+          "line": 72
         },
         {
           "name": "onAirIndex",
-          "line": 74
+          "line": 77
+        },
+        {
+          "name": "airDay",
+          "line": 99
         },
         {
           "name": "clipLength",
-          "line": 82
+          "line": 117
         },
         {
           "name": "clipPosition",
-          "line": 91
+          "line": 126
         },
         {
           "name": "clipRemaining",
-          "line": 92
+          "line": 127
         },
         {
           "name": "currentGroup",
-          "line": 94
+          "line": 130
         },
         {
           "name": "nextInList",
-          "line": 97
+          "line": 143
         },
         {
           "name": "nextDate",
-          "line": 111
+          "line": 157
         },
         {
           "name": "nextGroup",
-          "line": 139
+          "line": 185
         },
         {
           "name": "currentTitle",
-          "line": 142
+          "line": 188
         }
       ]
     },
@@ -37664,15 +37699,15 @@
       "symbols": []
     },
     "frontend/src/locales/en-US.ts": {
-      "sha256": "eb45751711c4f4f7bc3d791673656a08cb621de236a986ae74ec718fd874e017",
+      "sha256": "84e4262a242e8c6fae84d67da61a145d18c0cea3c7b2d329824c8b9036484a40",
       "language": "TypeScript",
-      "bytes": 140408,
+      "bytes": 140523,
       "symbols": []
     },
     "frontend/src/locales/pt-BR.ts": {
-      "sha256": "4ccb2b475a3b7e81cb4b937cc7111facb36da59e03c586df8ce54c05db5f8c43",
+      "sha256": "0d05ccfed3a2c4ee0e2bd080468a117d86b83e69804cb6a21d0801d26ca58d60",
       "language": "TypeScript",
-      "bytes": 146413,
+      "bytes": 146535,
       "symbols": []
     },
     "frontend/src/main.ts": {
@@ -37840,9 +37875,9 @@
       ]
     },
     "frontend/src/stores/programmes.ts": {
-      "sha256": "af77f943b602d35ba0ad6390791f06dc519fe32b698792b9fa6bb0d1b6afed93",
+      "sha256": "c8e2cf8a94865203b8e2ba3f402636c21c3bdd2cd77e93c0db9bc07654cf161f",
       "language": "TypeScript",
-      "bytes": 10917,
+      "bytes": 13887,
       "symbols": [
         {
           "name": "ProgrammeGroup",
@@ -37857,68 +37892,92 @@
           "line": 37
         },
         {
-          "name": "clipQuery",
+          "name": "clipSignature",
           "line": 50
         },
         {
+          "name": "clipQuery",
+          "line": 55
+        },
+        {
           "name": "groupClips",
-          "line": 64
+          "line": 69
         },
         {
           "name": "extend",
-          "line": 71
+          "line": 76
         },
         {
           "name": "open",
-          "line": 78
+          "line": 83
+        },
+        {
+          "name": "DayProgrammes",
+          "line": 145
         },
         {
           "name": "useProgrammes",
-          "line": 148
+          "line": 159
         },
         {
           "name": "signature",
-          "line": 152
-        },
-        {
-          "name": "currentSignature",
           "line": 163
         },
         {
+          "name": "currentSignature",
+          "line": 187
+        },
+        {
           "name": "refresh",
-          "line": 170
+          "line": 192
         },
         {
           "name": "lookup",
-          "line": 196
+          "line": 218
         },
         {
           "name": "entryAt",
-          "line": 223
+          "line": 245
+        },
+        {
+          "name": "readPlaylist",
+          "line": 254
+        },
+        {
+          "name": "nameClips",
+          "line": 271
+        },
+        {
+          "name": "groupsOf",
+          "line": 290
         },
         {
           "name": "loadOpening",
-          "line": 236
+          "line": 302
         },
         {
-          "name": "named",
-          "line": 279
+          "name": "loadDay",
+          "line": 336
+        },
+        {
+          "name": "dayOf",
+          "line": 372
         },
         {
           "name": "openingOf",
-          "line": 293
+          "line": 380
         },
         {
           "name": "groupOf",
-          "line": 300
+          "line": 387
         },
         {
           "name": "roleOf",
-          "line": 305
+          "line": 392
         },
         {
           "name": "isCommercial",
-          "line": 322
+          "line": 409
         }
       ]
     },
@@ -40251,9 +40310,9 @@
       ]
     },
     "frontend/src/views/ScheduleView.vue": {
-      "sha256": "48dafb27ae4d289d7f1832d6d08b99d7b42d41f13bfb532505d31f02b3b55825",
+      "sha256": "c3a4d8104cf129a2830c303ce84d4a069cd8f03c1e43fc4946a836ed101645e2",
       "language": "Vue",
-      "bytes": 23357,
+      "bytes": 23923,
       "symbols": [
         {
           "name": "configStore",
@@ -40504,28 +40563,32 @@
           "line": 364
         },
         {
-          "name": "liveFromMaterial",
+          "name": "scheduleLive",
           "line": 370
         },
         {
+          "name": "liveFromMaterial",
+          "line": 379
+        },
+        {
           "name": "start",
-          "line": 371
+          "line": 380
         },
         {
           "name": "saved",
-          "line": 384
+          "line": 393
         },
         {
           "name": "openLinkedLive",
-          "line": 391
+          "line": 400
         },
         {
           "name": "path",
-          "line": 392
+          "line": 401
         },
         {
           "name": "live",
-          "line": 398
+          "line": 407
         }
       ]
     },
@@ -40893,13 +40956,13 @@
       "symbols": []
     },
     "package-lock.json": {
-      "sha256": "887e737b419f7091412edcdee92dc299cb33605a9d05f933e588000dc3806d8f",
+      "sha256": "f12afe357cad79455eadb2db4b257ae4c07c9cced01ce696027d98d81661eefb",
       "language": "JSON",
       "bytes": 227306,
       "symbols": []
     },
     "package.json": {
-      "sha256": "f82e7c954c527b92ea66e79fca35eea67555279777427e7451712835309b5bbd",
+      "sha256": "140f817a494fd4ea443b03470d29d577470565ecd8d29e382a1d21c72f9d21dc",
       "language": "JSON",
       "bytes": 1582,
       "symbols": []

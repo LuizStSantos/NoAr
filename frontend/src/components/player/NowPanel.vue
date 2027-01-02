@@ -29,8 +29,18 @@ const playlistStore = usePlaylist()
 const scheduleStore = useSchedule()
 /** Ending or extending what the Scheduler put on air needs the Player or the Scheduler area. */
 const canAct = computed(() => authStore.canUse('player') || authStore.canUse('schedule'))
-const { channelNow, listNow, airsAt, clipLength, clipPosition, clipRemaining, currentTitle, nextGroup, onAirIndex } =
-    useOnAir()
+const {
+    channelNow,
+    listNow,
+    airsAt,
+    clipLength,
+    clipPosition,
+    clipRemaining,
+    currentTitle,
+    nextGroup,
+    onAirIndex,
+    onAirItem,
+} = useOnAir()
 
 const stopping = ref(false)
 const extending = ref(false)
@@ -64,7 +74,7 @@ const dateLabel = computed(() => {
 const progress = computed(() => (clipLength.value > 0 ? (clipPosition.value / clipLength.value) * 100 : 0))
 
 /** An assembled program on air: its blocks and breaks on the bar, and the one airing. */
-const { parts } = useProgramParts(computed(() => playlistStore.playlist[onAirIndex.value]?.source))
+const { parts } = useProgramParts(computed(() => onAirItem.value?.source))
 const partIndex = computed(() => partAt(parts.value, clipPosition.value))
 const currentPart = computed(() => parts.value[partIndex.value])
 const nextPart = computed(() => parts.value[partIndex.value + 1])

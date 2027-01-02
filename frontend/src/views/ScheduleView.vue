@@ -366,6 +366,15 @@ function newLive() {
     liveDraft.value = { date: date.value, start: secondsToTime(start), end: secondsToTime(start + 3600) }
 }
 
+/** Schedule a saved live, from its row in the Lives tab or a link. */
+function scheduleLive(live: LiveSource) {
+    newLive()
+
+    if (liveDraft.value) {
+        liveDraft.value = { ...liveDraft.value, live }
+    }
+}
+
 /** The material dialog hands over to a live: the one in `folder`, or a new one. */
 function liveFromMaterial(folder: string | null, day: string, time: string) {
     const start = timeToSeconds(time || '12:00:00')
@@ -400,11 +409,7 @@ function openLinkedLive() {
     router.replace({ query: { ...route.query, live: undefined } })
 
     if (live) {
-        newLive()
-
-        if (liveDraft.value) {
-            liveDraft.value = { ...liveDraft.value, live }
-        }
+        scheduleLive(live)
     }
 }
 
@@ -538,24 +543,30 @@ watch(zoom, scrollToFocus)
                             <li
                                 v-for="live in scheduleStore.lives"
                                 :key="live.path"
-                                class="flex items-center gap-2.5 px-2.5 min-h-10 rounded-lg hover:bg-raised cursor-grab"
+                                class="rounded-lg hover:bg-raised cursor-grab"
                                 draggable="true"
                                 @dragstart="dragLive($event, live)"
                             >
-                                <i
-                                    class="bi bi-broadcast"
-                                    :style="{ color: SCHEDULE_COLORS.live }"
-                                    aria-hidden="true"
-                                />
-                                <span class="flex-1 min-w-0 truncate" :title="live.url">{{
-                                    live.title || live.name
-                                }}</span>
-                                <span
-                                    class="text-xs border rounded-md px-1.5 leading-5"
-                                    :style="{ borderColor: SCHEDULE_COLORS.live }"
+                                <button
+                                    type="button"
+                                    class="w-full flex items-center gap-2.5 px-2.5 min-h-10 text-left cursor-pointer"
+                                    :title="live.url"
+                                    :aria-label="t('schedule.scheduleLiveNamed', { name: live.title || live.name })"
+                                    @click="scheduleLive(live)"
                                 >
-                                    {{ live.protocol }}
-                                </span>
+                                    <i
+                                        class="bi bi-broadcast"
+                                        :style="{ color: SCHEDULE_COLORS.live }"
+                                        aria-hidden="true"
+                                    />
+                                    <span class="flex-1 min-w-0 truncate">{{ live.title || live.name }}</span>
+                                    <span
+                                        class="text-xs border rounded-md px-1.5 leading-5"
+                                        :style="{ borderColor: SCHEDULE_COLORS.live }"
+                                    >
+                                        {{ live.protocol }}
+                                    </span>
+                                </button>
                             </li>
                             <li v-if="!scheduleStore.lives.length" class="text-muted px-2 py-3">
                                 {{ t('schedule.noLives') }}

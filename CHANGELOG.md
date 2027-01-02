@@ -11,6 +11,33 @@ one is tagged.
 
 ## [Unreleased]
 
+## [3.16.1] - 2027-01-02
+
+### Changed
+
+- **A saved live can be chosen when scheduling.** In the Scheduler, saved
+  lives could only be dragged from the Lives tab onto the timeline, which a
+  touch screen or the keyboard cannot do, and **New live** only made a new
+  one. A live in the Lives tab now opens ready to schedule when clicked, and
+  **New live** (also reached from **or schedule a live**) has a **Saved live**
+  list at the top to pick one instead of making a new one.
+
+### Fixed
+
+- **Up next in the Player follows the air, whatever day is shown.** Moving
+  the Player to another day that has a playlist made **Up next** show a
+  program of that day, and the **Now** card lose the program's name and its
+  blocks. Both now come from the day on air, which the Player reads apart,
+  and again every minute, while another day is on screen.
+
+### Security
+
+- Updated the build tools' `minimatch` to 11.0.33 and
+  `@isaacs/nonrecursive-glob-match` to 1.1.15, which ESLint and
+  typescript-eslint use; nothing of them ships to the browser or the server.
+  The npm audit had two moderate findings (GHSA-p9q2-3w37-w9wr and
+  GHSA-69rp-mmxg-f33g); it now has none.
+
 ## [3.16.0] - 2026-12-28
 
 ### Added
@@ -1940,7 +1967,8 @@ adds and changes.
   on air no longer airs in its old form.
 - The playout keeps running when a scheduled live starts or stops.
 
-[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.16.0...HEAD
+[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.16.1...HEAD
+[3.16.1]: https://github.com/LuizStSantos/NoAr/compare/v3.16.0...v3.16.1
 [3.16.0]: https://github.com/LuizStSantos/NoAr/compare/v3.15.0...v3.16.0
 [3.15.0]: https://github.com/LuizStSantos/NoAr/compare/v3.14.1...v3.15.0
 [3.14.1]: https://github.com/LuizStSantos/NoAr/compare/v3.14.0...v3.14.1

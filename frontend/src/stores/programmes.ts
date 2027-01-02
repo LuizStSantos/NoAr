@@ -46,6 +46,11 @@ function fallbackEntry(item: PlaylistItem): ClipProgramme {
     }
 }
 
+/** What tells two readings of a playlist apart for the name lookup. */
+function clipSignature(item: PlaylistItem) {
+    return [item.source, item.title ?? '', Boolean(item.ad), item.out - item.in]
+}
+
 /** What the name lookup sends for each clip. */
 function clipQuery(item: PlaylistItem) {
     return {
@@ -136,9 +141,15 @@ export function groupClips(
     return list
 }
 
+/** A day's playlist read apart from the list on screen, and its programs. */
+export interface DayProgrammes {
+    items: PlaylistItem[]
+    groups: ProgrammeGroup[]
+}
+
 /** Clips of the next day read to name its first program. */
 const OPENING_CLIPS = 40
-/** How long a next day's first program is kept before it is read again. */
+/** How long a day read apart is kept before it is read again: it can still be edited. */
 const OPENING_MAX_AGE_MS = 60_000
 
 /**
@@ -157,13 +168,24 @@ export const useProgrammes = defineStore('programmes', () => {
      */
     const opening = ref<{ key: string; group: ProgrammeGroup | null; at: number } | null>(null)
     let openingInFlight: string | null = null
+    /**
+     * The playlist on air, by `channel:date`, while the screen shows another
+     * day: what is on air and what comes next are read from it.
+     */
+    const airDay = ref<{
+        key: string
+        items: PlaylistItem[]
+        groups: ProgrammeGroup[]
+        signature: string
+        entries: ClipProgramme[]
+        at: number
+    } | null>(null)
+    let airDayInFlight: string | null = null
     /** The lookup on its way, so callers that wait for it share one request. */
     let inFlight: { signature: string; done: Promise<void> } | null = null
 
     function currentSignature(): string {
-        return JSON.stringify(
-            playlistStore.playlist.map((item) => [item.source, item.title ?? '', Boolean(item.ad), item.out - item.in]),
-        )
+        return JSON.stringify(playlistStore.playlist.map(clipSignature))
     }
 
     /** Look the names up for the playlist as it is now; resolves once they are in. */
@@ -228,13 +250,56 @@ export const useProgrammes = defineStore('programmes', () => {
 
     const groups = computed<ProgrammeGroup[]>(() => groupClips(playlistStore.playlist, entryAt))
 
+    /** `date`'s playlist in its own copies, the first `limit` clips of it: the list on screen is not touched. */
+    async function readPlaylist(id: number, date: string, limit?: number): Promise<PlaylistItem[]> {
+        const authStore = useAuth()
+        const data = await authFetch<Playlist | undefined>(`/api/playlist/${id}?date=${date}`, {
+            method: 'GET',
+            headers: authStore.authHeader,
+        })
+
+        if (!data?.program) {
+            return []
+        }
+
+        const program = structuredClone(data.program)
+
+        return playlistOperations().processPlaylist(date, limit ? program.slice(0, limit) : program, false)
+    }
+
+    /** The guide names of `items`; none while the lookup fails, so they go by title or folder. */
+    async function nameClips(id: number, items: PlaylistItem[]): Promise<ClipProgramme[]> {
+        const authStore = useAuth()
+        const configStore = useConfig()
+
+        if (!items.length) {
+            return []
+        }
+
+        try {
+            return await authFetch<ClipProgramme[]>(`/api/playlist/${id}/programs`, {
+                method: 'POST',
+                headers: { ...configStore.contentType, ...authStore.authHeader },
+                body: JSON.stringify(items.map(clipQuery)),
+            })
+        } catch {
+            return []
+        }
+    }
+
+    function groupsOf(items: PlaylistItem[], found: ClipProgramme[]): ProgrammeGroup[] {
+        return groupClips(
+            items,
+            (index, item) => (found.length === items.length ? found[index] : undefined) ?? fallbackEntry(item),
+        )
+    }
+
     /**
      * Read the first program of `date`'s playlist into `opening`, unless it
      * was read less than a minute ago. Its times are in that day's playlist
      * seconds.
      */
     async function loadOpening(date: string) {
-        const authStore = useAuth()
         const configStore = useConfig()
         const id = configStore.channels[configStore.i]?.id
         const key = `${id}:${date}`
@@ -250,36 +315,10 @@ export const useProgrammes = defineStore('programmes', () => {
         openingInFlight = key
 
         try {
-            const data = await authFetch<Playlist | undefined>(`/api/playlist/${id}?date=${date}`, {
-                method: 'GET',
-                headers: authStore.authHeader,
-            })
-            // Its own copies: the list on screen is not touched.
-            const program = data?.program
-                ? playlistOperations().processPlaylist(
-                      date,
-                      structuredClone(data.program).slice(0, OPENING_CLIPS),
-                      false,
-                  )
-                : []
-            let found: ClipProgramme[] = []
+            const program = await readPlaylist(id, date, OPENING_CLIPS)
+            const found = await nameClips(id, program)
 
-            if (program.length) {
-                try {
-                    found = await authFetch<ClipProgramme[]>(`/api/playlist/${id}/programs`, {
-                        method: 'POST',
-                        headers: { ...configStore.contentType, ...authStore.authHeader },
-                        body: JSON.stringify(program.map(clipQuery)),
-                    })
-                } catch {
-                    // Named by title or folder until the lookup works.
-                }
-            }
-
-            const named = (index: number, item: PlaylistItem) =>
-                (found.length === program.length ? found[index] : undefined) ?? fallbackEntry(item)
-
-            opening.value = { key, group: groupClips(program, named)[0] ?? null, at: Date.now() }
+            opening.value = { key, group: groupsOf(program, found)[0] ?? null, at: Date.now() }
         } catch {
             // Nothing is shown as next until the playlist can be read.
         } finally {
@@ -287,6 +326,54 @@ export const useProgrammes = defineStore('programmes', () => {
                 openingInFlight = null
             }
         }
+    }
+
+    /**
+     * Read the playlist of `date`, the day on air, into `airDay` while the
+     * screen shows another day, unless it was read less than a minute ago.
+     * Names are looked up again only when its clips changed.
+     */
+    async function loadDay(date: string) {
+        const configStore = useConfig()
+        const id = configStore.channels[configStore.i]?.id
+        const key = `${id}:${date}`
+
+        if (
+            !id ||
+            airDayInFlight === key ||
+            (airDay.value?.key === key && Date.now() - airDay.value.at < OPENING_MAX_AGE_MS)
+        ) {
+            return
+        }
+
+        airDayInFlight = key
+
+        try {
+            const items = await readPlaylist(id, date)
+            const signature = JSON.stringify(items.map(clipSignature))
+            const previous = airDay.value
+            const kept =
+                previous?.key === key && previous.signature === signature && previous.entries.length === items.length
+                    ? previous.entries
+                    : null
+            const entries = kept ?? (await nameClips(id, items))
+
+            airDay.value = { key, items, groups: groupsOf(items, entries), signature, entries, at: Date.now() }
+        } catch {
+            // What is on air is named from its status until the playlist can be read.
+        } finally {
+            if (airDayInFlight === key) {
+                airDayInFlight = null
+            }
+        }
+    }
+
+    /** The day `loadDay` read for `date`, or null before it has. */
+    function dayOf(date: string): DayProgrammes | null {
+        const configStore = useConfig()
+        const key = `${configStore.channels[configStore.i]?.id}:${date}`
+
+        return airDay.value?.key === key ? { items: airDay.value.items, groups: airDay.value.groups } : null
     }
 
     /** The first program of `date`'s playlist, once `loadOpening` has read it. */
@@ -323,5 +410,5 @@ export const useProgrammes = defineStore('programmes', () => {
         return entries.value.length === playlistStore.playlist.length && Boolean(entries.value[index]?.commercial)
     }
 
-    return { entries, groups, refresh, groupOf, roleOf, isCommercial, loadOpening, openingOf }
+    return { entries, groups, refresh, groupOf, roleOf, isCommercial, loadOpening, openingOf, loadDay, dayOf }
 })

@@ -44,6 +44,11 @@ image and credits) is the live folder's sheet: open the folder in Storage and
 press **Edit sheet**, the same sheet editor as for any program. **Edit signal**
 changes the address and the usual length.
 
+To schedule a live that is already saved, drag it from the Scheduler's
+**Lives** tab onto the timeline, or click it there. **New live** in the
+Scheduler also offers the saved lives at the top, under **Saved live**: pick
+one to schedule it with its usual length, or keep **Create a new live**.
+
 To see the signal before it airs, press ▶ on `signal.live` (or its name) in
 the folder's file list. NoAr opens the input the way the air opens it and
 plays a light copy (640×360, 15 frames per second, about 0.6 Mb/s) in the

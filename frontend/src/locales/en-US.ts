@@ -876,6 +876,8 @@ export default {
         scheduleLive: 'Schedule live',
         scheduleLiveNamed: 'Schedule the live {name}',
         orScheduleLive: 'or schedule a live',
+        savedLive: 'Saved live',
+        createLive: 'Create a new live',
         testSignal: 'Test signal',
         liveNamePlaceholder: 'Big Match',
         signal: 'Signal',
@@ -920,7 +922,8 @@ export default {
         zoom: 'Timeline zoom',
         lives: 'Lives',
         noLives: 'No saved lives yet.',
-        dragHint: 'Drag material or a live onto the timeline, at the time it should go on air.',
+        dragHint:
+            'Drag material or a live onto the timeline, at the time it should go on air. Click a live to schedule it.',
         timeline: 'Timeline',
         legendGrade: 'Programme (playlist)',
         live: 'Live',
