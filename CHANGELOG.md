@@ -11,6 +11,23 @@ one is tagged.
 
 ## [Unreleased]
 
+### Changed
+
+- **A saved live can be chosen when scheduling.** In the Scheduler, saved
+  lives could only be dragged from the Lives tab onto the timeline, which a
+  touch screen or the keyboard cannot do, and **New live** only made a new
+  one. A live in the Lives tab now opens ready to schedule when clicked, and
+  **New live** (also reached from **or schedule a live**) has a **Saved live**
+  list at the top to pick one instead of making a new one.
+
+### Fixed
+
+- **Up next in the Player follows the air, whatever day is shown.** Moving
+  the Player to another day that has a playlist made **Up next** show a
+  program of that day, and the **Now** card lose the program's name and its
+  blocks. Both now come from the day on air, which the Player reads apart,
+  and again every minute, while another day is on screen.
+
 ## [3.16.0] - 2026-12-28
 
 ### Added

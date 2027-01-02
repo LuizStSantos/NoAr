@@ -878,6 +878,8 @@ export default {
         scheduleLive: 'Agendar live',
         scheduleLiveNamed: 'Agendar a live {name}',
         orScheduleLive: 'ou agendar uma live',
+        savedLive: 'Live salva',
+        createLive: 'Criar uma nova live',
         testSignal: 'Testar sinal',
         liveNamePlaceholder: 'Jogo da Rodada',
         signal: 'Sinal',
@@ -924,7 +926,8 @@ export default {
         zoom: 'Zoom da linha do tempo',
         lives: 'Lives',
         noLives: 'Nenhuma live salva ainda.',
-        dragHint: 'Arraste um material ou uma live para a linha do tempo, no horário em que deve entrar.',
+        dragHint:
+            'Arraste um material ou uma live para a linha do tempo, no horário em que deve entrar. Clique numa live para agendá-la.',
         timeline: 'Linha do tempo',
         legendGrade: 'Grade (playlist)',
         live: 'Live',

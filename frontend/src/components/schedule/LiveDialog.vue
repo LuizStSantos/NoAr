@@ -41,7 +41,17 @@ const error = ref('')
 const formKey = ref(0)
 const form = ref<InstanceType<typeof LiveFields>>()
 
-const existing = computed(() => props.draft?.live)
+/** A saved live chosen in the dialog, when it was opened to make a new one. */
+const chosen = ref<LiveSource | null>(null)
+const existing = computed(() => props.draft?.live ?? chosen.value ?? undefined)
+/** A new live can be swapped for a saved one; an event or a live handed in keeps its live. */
+const canChoose = computed(() => !props.draft?.live && !props.draft?.event && scheduleStore.lives.length > 0)
+
+function choose(path: string) {
+    chosen.value = scheduleStore.lives.find((live) => live.path === path) ?? null
+    signal.value = null
+    error.value = ''
+}
 
 /** `HH:MM` plus `minutes`, wrapping past midnight. */
 function addMinutes(time: string, minutes: number): string {
@@ -111,6 +121,7 @@ watch(
         }
 
         const event = draft.event
+        chosen.value = null
         date.value = draft.date
         start.value = draft.start
         end.value = draft.end
@@ -260,6 +271,20 @@ useDialogFocus(dialog, { open: () => props.draft !== null, onEscape: () => emit(
             </div>
 
             <div class="px-5 py-4 flex flex-col gap-5">
+                <label v-if="canChoose" class="field-label">
+                    {{ t('schedule.savedLive') }}
+                    <select
+                        class="field-input"
+                        :value="chosen?.path ?? ''"
+                        @change="choose(($event.target as HTMLSelectElement).value)"
+                    >
+                        <option value="">{{ t('schedule.createLive') }}</option>
+                        <option v-for="live in scheduleStore.lives" :key="live.path" :value="live.path">
+                            {{ live.title || live.name }} · {{ live.protocol }}
+                        </option>
+                    </select>
+                </label>
+
                 <template v-if="existing">
                     <div class="flex items-center gap-3 bg-base-200 rounded-md px-3 py-2">
                         <img v-if="posterUrl" :src="posterUrl" alt="" class="w-8 h-12 object-cover rounded flex-none" />
