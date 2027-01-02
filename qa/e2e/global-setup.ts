@@ -93,7 +93,12 @@ export default async function setup(config: FullConfig) {
             await page.goto('/graphics/templates?channel=1')
             await expect(page.locator('article')).toHaveCount(1)
             await expect(page.getByRole('heading', { name: 'Logo', exact: true })).toBeVisible()
-            await expect(page.getByRole('heading', { name: 'Modelos', exact: true })).toBeVisible()
+            await expect(page.getByRole('heading', { name: 'Grafismo', level: 1, exact: true })).toBeVisible()
+            await expect(
+                page
+                    .getByRole('navigation', { name: 'Grafismo', exact: true })
+                    .getByRole('link', { name: 'Modelos', exact: true }),
+            ).toHaveAttribute('aria-current', 'page')
             await page.screenshot({
                 path: join(dirname(process.env.NOAR_E2E_STATE_PATH), 'fresh-only-logo-pt-BR.jpg'),
                 type: 'jpeg',
