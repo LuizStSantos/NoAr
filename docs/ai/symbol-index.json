@@ -1005,9 +1005,9 @@
       "symbols": []
     },
     "CHANGELOG.md": {
-      "sha256": "c964b461c599edcc09a508ec01f033f023c2f590e540083f87bc2da74e0d334f",
+      "sha256": "b7ff0c253f94ffb9e649c2eaa2fedc014afd4292bda1fca432d676e5be592094",
       "language": "Markdown",
-      "bytes": 105582,
+      "bytes": 105681,
       "symbols": []
     },
     "CLAUDE.md": {
@@ -1017,7 +1017,7 @@
       "symbols": []
     },
     "Cargo.toml": {
-      "sha256": "3255f8fe44b6392617da3ef21d29e5e223ed181c65bd56926f297c7484a002ba",
+      "sha256": "ab08bd7c23ba547923abf7293b66369b154c445a177be2f310577339bdb4ee95",
       "language": "TOML",
       "bytes": 1224,
       "symbols": []
@@ -41252,13 +41252,13 @@
       "symbols": []
     },
     "package-lock.json": {
-      "sha256": "f12afe357cad79455eadb2db4b257ae4c07c9cced01ce696027d98d81661eefb",
+      "sha256": "644be2315350efe5ad10875d8e5cc382087d235d2caec41a2b613876b75b982b",
       "language": "JSON",
       "bytes": 227306,
       "symbols": []
     },
     "package.json": {
-      "sha256": "140f817a494fd4ea443b03470d29d577470565ecd8d29e382a1d21c72f9d21dc",
+      "sha256": "6381b8cf0b0121c5746c41e31db8d2efa86d33849990b86922340ddd2eb9388f",
       "language": "JSON",
       "bytes": 1582,
       "symbols": []
@@ -41374,9 +41374,9 @@
       "symbols": []
     },
     "qa/e2e/global-setup.ts": {
-      "sha256": "08764a74cb4fe25b7256f39bcc94abb3fc40a67c4b650a3f08757d7b1fa0cb75",
+      "sha256": "47e3b15e430822cb95ffbd1cad52e2208ce4238d3c14a1893a3b3f8335ad0a96",
       "language": "TypeScript",
-      "bytes": 8360,
+      "bytes": 8626,
       "symbols": [
         {
           "name": "setup",
@@ -41843,9 +41843,9 @@
       ]
     },
     "qa/screenshots/capture.cjs": {
-      "sha256": "a9188ade8a20f0db3c64a2e53ac776d35038ca674c311c86aeaf6a81c41f1ef4",
+      "sha256": "e1dcc1209eff741b598efd528f28eda607fe0a4adf65daae949ad6cae5efeed9",
       "language": "Other",
-      "bytes": 15694,
+      "bytes": 15691,
       "symbols": []
     },
     "qa/screenshots/social-preview.cjs": {

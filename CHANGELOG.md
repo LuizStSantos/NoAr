@@ -11,6 +11,8 @@ one is tagged.
 
 ## [Unreleased]
 
+## [3.16.2] - 2027-01-02
+
 ### Changed
 
 - **The Player's library only browses and adds.** **New folder** and
@@ -1987,7 +1989,8 @@ adds and changes.
   on air no longer airs in its old form.
 - The playout keeps running when a scheduled live starts or stops.
 
-[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.16.1...HEAD
+[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.16.2...HEAD
+[3.16.2]: https://github.com/LuizStSantos/NoAr/compare/v3.16.1...v3.16.2
 [3.16.1]: https://github.com/LuizStSantos/NoAr/compare/v3.16.0...v3.16.1
 [3.16.0]: https://github.com/LuizStSantos/NoAr/compare/v3.15.0...v3.16.0
 [3.15.0]: https://github.com/LuizStSantos/NoAr/compare/v3.14.1...v3.15.0
