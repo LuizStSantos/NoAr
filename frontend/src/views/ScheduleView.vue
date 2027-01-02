@@ -12,6 +12,7 @@ import { storeToRefs } from 'pinia'
 import { useHead } from '@unhead/vue'
 import { useRoute, useRouter } from 'vue-router'
 
+import DatePicker from '@/components/utils/DatePicker.vue'
 import GenericModal from '@/components/utils/GenericModal.vue'
 import PanelResizer from '@/components/utils/PanelResizer.vue'
 import GraphicsEventDialog from '@/components/schedule/GraphicsEventDialog.vue'
@@ -450,13 +451,15 @@ watch(zoom, scrollToFocus)
                 >
                     <i class="bi bi-chevron-left" aria-hidden="true" />
                 </button>
-                <label
-                    class="flex items-center gap-2 px-3 min-h-10 border-x border-line-strong text-[15px] cursor-pointer"
-                >
-                    <i class="bi bi-calendar3 text-muted" aria-hidden="true" />
-                    <span class="capitalize">{{ dateLabel }}</span>
-                    <input v-model="date" type="date" class="sr-only" :aria-label="t('schedule.day')" />
-                </label>
+                <DatePicker
+                    v-model="date"
+                    variant="bare"
+                    icon
+                    :label="t('schedule.day')"
+                    :text="dateLabel"
+                    :today="today"
+                    class="px-3 min-h-10 border-x border-line-strong text-[15px] capitalize hover:bg-raised"
+                />
                 <button
                     class="btn-icon min-w-10 min-h-10 rounded-s-none rounded-e-[10px]"
                     :aria-label="t('schedule.nextDay')"

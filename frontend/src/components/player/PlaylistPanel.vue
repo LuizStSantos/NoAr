@@ -12,6 +12,7 @@ import { onClickOutside, useElementSize, useEventListener } from '@vueuse/core'
 import ClipEditor from '@/components/player/ClipEditor.vue'
 import ProgramPartsList from '@/components/player/ProgramPartsList.vue'
 import StoragePicker from '@/components/schedule/StoragePicker.vue'
+import DatePicker from '@/components/utils/DatePicker.vue'
 import GenericModal from '@/components/utils/GenericModal.vue'
 import { registerEditorNavigationGuard } from '@/composables/editorNavigation'
 import { playlistOperations } from '@/composables/helper'
@@ -90,7 +91,6 @@ const dropAt = ref<number | null>(null)
 const dragRow = ref<string | null>(null)
 const menuOpen = ref(false)
 const menu = ref<HTMLElement>()
-const dateInput = ref<HTMLInputElement>()
 const {
     saving,
     showCopy,
@@ -204,21 +204,6 @@ function confirmDateChange(discard: boolean) {
         playlistStore.firstLoad = false
         load(date)
     }
-}
-
-function openDatePicker() {
-    const input = dateInput.value
-
-    if (input && 'showPicker' in input) {
-        try {
-            input.showPicker()
-            return
-        } catch {
-            // Fall through to focusing the input.
-        }
-    }
-
-    input?.focus()
 }
 
 /** The list came before the status saying what is on air: scroll once it does. */
@@ -843,20 +828,14 @@ defineExpose({ addFile, addFiles })
                 >
                     <i class="bi bi-chevron-left text-xs" aria-hidden="true" />
                 </button>
-                <button
-                    class="px-1 min-h-9 capitalize cursor-pointer"
-                    :aria-label="t('onair.pickDay')"
-                    @click="openDatePicker"
-                >
-                    {{ dateLabel }}
-                </button>
-                <input
-                    ref="dateInput"
-                    type="date"
-                    class="sr-only"
-                    tabindex="-1"
-                    :value="playlistStore.listDate"
-                    @change="changeDate(($event.target as HTMLInputElement).value)"
+                <DatePicker
+                    :model-value="playlistStore.listDate"
+                    variant="bare"
+                    :label="t('onair.pickDay')"
+                    :text="dateLabel"
+                    :today="onAirDate"
+                    class="px-1 min-h-9 capitalize"
+                    @update:model-value="changeDate"
                 />
                 <button
                     class="btn-icon"

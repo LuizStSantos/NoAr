@@ -1264,7 +1264,6 @@ export default {
         sources: {
             pollHint:
                 'Fontes por URL atualizam com o playout ligado; Atualizar agora também funciona fora do ar. CSV enviado muda ao ser substituído. UTF-8, até 1 MiB e 200 registros.',
-            intro: 'Use RSS/Atom públicos, planilhas CSV publicadas ou APIs JSON para atualizar campos dos modelos no ar.',
             new: 'Nova fonte',
             edit: 'Editar fonte',
             name: 'Nome da fonte',
@@ -1565,11 +1564,6 @@ export default {
             subtitles: 'Legendas',
             api: 'Controle externo (API)',
         },
-        intro: {
-            onair: 'Escolha um modelo, preencha os campos na prévia e coloque no ar. O programa mostra a saída de verdade.',
-            templates: 'Os modelos do canal, postos no ar à mão aqui em No ar ou pela API de controle.',
-            subtitles: 'Legendas da saída HLS, a partir do arquivo WebVTT de cada vídeo.',
-        },
         scenes: {
             name: 'Nome',
             summary: {
@@ -1649,6 +1643,15 @@ export default {
     home: {
         title: 'Início',
         subtitle: 'Como está o servidor que roda {channel}.',
+    },
+    datePicker: {
+        previousMonth: 'Mês anterior',
+        nextMonth: 'Próximo mês',
+        month: 'Mês',
+        year: 'Ano',
+        today: 'Hoje',
+        clear: 'Limpar',
+        none: 'Sem data',
     },
     onair: {
         entryMarks: 'Marcações deste item',
@@ -1774,7 +1777,6 @@ export default {
         resizeLibrary: 'Redimensionar a biblioteca',
         resizeLibraryHint:
             'Arraste para alargar ou estreitar a biblioteca. Clique duas vezes: largura padrão. As setas do teclado também funcionam.',
-        uploadFiles: 'Enviar arquivos',
         searchLibrary: 'Buscar arquivo ou pasta',
         folder: 'Pasta',
         storage: 'Armazenamento',
@@ -1892,8 +1894,6 @@ export default {
             'Na biblioteca ao lado, use o + de um arquivo ou de uma pasta de programa, ou arraste para cá. Ctrl+Z desfaz.',
         addedProgram: '{name}: {count} vídeo entrou às {time}. | {name}: {count} vídeos entraram às {time}.',
         addProgram: 'Adicionar {name} à playlist',
-        folderCreated: 'Pasta {name} criada.',
-        create: 'Criar',
         program: {
             title: 'Adicionar {name}',
             summary: '{count} vídeo · {length} | {count} vídeos · {length}',
@@ -2127,6 +2127,7 @@ export default {
             to: 'Até',
             user: 'Usuário',
             allUsers: 'Todos os usuários',
+            anyDay: 'Qualquer dia',
             channel: 'Canal',
             allChannels: 'Todos os canais',
             type: 'Tipo',
@@ -2324,6 +2325,7 @@ export default {
         later: 'Depois',
         unsavedTitle: 'Alterações não salvas',
         unsavedSwitch: 'Trocar de canal descarta as alterações não salvas deste canal.',
+        unsavedChannelQuestion: 'Esta página tem alterações não salvas. Outro canal as descarta. Trocar mesmo assim?',
         discardAndSwitch: 'Descartar e trocar',
         globalAdminOnly: 'Só administrador global',
         choose: 'Escolher',
@@ -2533,8 +2535,6 @@ export default {
             emptyFileHint: 'Usado nos clipes sem legenda.',
             subtitleDefault: 'Legenda ligada quando o player abre',
             guideLogo: 'Logo no guia (XMLTV)',
-            guideLogoHint:
-                'O ícone do canal no guia de programação. Pode ser diferente da logo do vídeo, por exemplo colorida em vez de negativa.',
             guideLogoSame: 'Vazio: o guia usa a logo do vídeo.',
             guideLogoOwn: 'O guia usa esta imagem; se ela sumir, volta para a logo do vídeo.',
             remote: {

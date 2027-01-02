@@ -1,18 +1,16 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useHead } from '@unhead/vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
 
-import PlayoutCard from '@/components/settings/PlayoutCard.vue'
-import GenericModal from '@/components/utils/GenericModal.vue'
 import { useAuth } from '@/stores/auth'
 import { useConfig } from '@/stores/config'
-import { useSettings } from '@/stores/settings'
 
 /**
  * Channel graphics are managed from On air and Templates. Assigned models
- * open Composer; the guide icon has its own XMLTV page.
+ * open Composer; the guide icon has its own XMLTV page. The channel is the
+ * one picked in the header, which every page follows.
  */
 const PAGES = [
     { name: 'onair', icon: 'bi-record-circle', admins: false, group: 'main' },
@@ -31,9 +29,6 @@ const route = useRoute()
 const router = useRouter()
 const authStore = useAuth()
 const configStore = useConfig()
-const settings = useSettings()
-
-const pendingChannel = ref<number | null>(null)
 
 const channelId = computed(() => configStore.channels[configStore.i]?.id)
 const current = computed(() =>
@@ -70,31 +65,6 @@ function link(name: PageName) {
 function selectPage(event: Event) {
     router.push(link((event.target as HTMLSelectElement).value as PageName))
 }
-
-function changeChannel(event: Event) {
-    const id = Number((event.target as HTMLSelectElement).value)
-
-    if (settings.changedSections.length) {
-        pendingChannel.value = id
-        ;(event.target as HTMLSelectElement).value = String(channelId.value)
-        return
-    }
-
-    router.push({ path: route.path, query: { ...route.query, channel: id } })
-}
-
-function confirmChannel(discard: boolean) {
-    const id = pendingChannel.value
-    pendingChannel.value = null
-
-    if (discard && id) {
-        for (const name of settings.changedSections) {
-            settings.discardSection(name)
-        }
-
-        router.push({ path: route.path, query: { ...route.query, channel: id } })
-    }
-}
 </script>
 <template>
     <div
@@ -106,21 +76,8 @@ function confirmChannel(discard: boolean) {
             :aria-label="t('graphics.sectionsLabel')"
             class="flex-[1_1_240px] w-full lg:max-w-[280px] flex flex-col gap-4 lg:sticky lg:top-16"
         >
-            <label class="field-label">
-                {{ t('nav.channel') }}
-                <select
-                    class="field-input bg-base-100!"
-                    :value="channelId"
-                    :disabled="configStore.channels.length < 2"
-                    @change="changeChannel"
-                >
-                    <option v-for="channel in configStore.channels" :key="channel.id" :value="channel.id">
-                        {{ channel.name }}
-                    </option>
-                </select>
-            </label>
-
-            <PlayoutCard />
+            <!-- The area's title; the list below marks the page that is open. -->
+            <h1 class="m-0 text-xl font-semibold lg:px-2.5">{{ t('nav.graphics') }}</h1>
 
             <label class="field-label lg:hidden">
                 {{ t('graphics.page') }}
@@ -144,12 +101,6 @@ function confirmChannel(discard: boolean) {
 
             <nav class="hidden lg:flex flex-col gap-0.5" :aria-label="t('nav.graphics')">
                 <template v-for="entry in groupedPages" :key="entry.group">
-                    <div
-                        class="text-[11px] text-subtle tracking-[0.08em] uppercase px-2.5 pb-1.5"
-                        :class="entry.group === 'main' ? 'pt-1.5' : 'pt-5'"
-                    >
-                        {{ t(`graphics.groups.${entry.group}`) }}
-                    </div>
                     <RouterLink
                         v-for="page in entry.pages"
                         :key="page.name"
@@ -173,15 +124,5 @@ function confirmChannel(discard: boolean) {
         <main class="flex-[999_1_640px] min-w-0 flex flex-col gap-4">
             <RouterView :key="channelId" />
         </main>
-
-        <GenericModal
-            :show="pendingChannel !== null"
-            :title="t('settings.unsavedTitle')"
-            :ok-label="t('settings.discardAndSwitch')"
-            danger
-            :modal-action="confirmChannel"
-        >
-            <p class="m-0 max-w-sm">{{ t('settings.unsavedSwitch') }}</p>
-        </GenericModal>
     </div>
 </template>

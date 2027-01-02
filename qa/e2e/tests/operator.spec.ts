@@ -43,7 +43,7 @@ test('playlist edits, undo/redo and save survive a full reload', async ({ page }
     const saved = page.waitForResponse((r) => r.url().endsWith('/api/playlist/1') && r.request().method() === 'POST')
     await playlist.getByRole('button', { name: 'Save', exact: true }).click()
     expect((await saved).ok()).toBeTruthy()
-    const date = await playlist.locator('input[type="date"]').inputValue()
+    const date = await playlist.getByRole('button', { name: /^Pick a day: / }).getAttribute('data-value')
     const persisted = await api(page, `/api/playlist/1?date=${date}`)
     expect(persisted.program).toHaveLength(1)
     expect(persisted.program[0]).toMatchObject({ title: 'E2E edited programme', in: 1, out: 4 })
@@ -154,7 +154,7 @@ test('a failed playlist load cannot overwrite the saved day', async ({ page }) =
     const saved = page.waitForResponse((r) => r.url().endsWith('/api/playlist/1') && r.request().method() === 'POST')
     await playlist.getByRole('button', { name: 'Save', exact: true }).click()
     expect((await saved).ok()).toBeTruthy()
-    const date = await playlist.locator('input[type="date"]').inputValue()
+    const date = await playlist.getByRole('button', { name: /^Pick a day: / }).getAttribute('data-value')
     const before = await api(page, `/api/playlist/1?date=${date}`)
     let writes = 0
     page.on('request', (req) => {

@@ -7,6 +7,7 @@ import { useGraphicsDisplayNames } from '@/composables/graphicsDisplayNames'
 import { useGraphicsApi, type GraphicsTemplate } from '@/composables/graphicsTemplates'
 import { sourceBindings, sourceValues, useGraphicsSources } from '@/composables/graphicsSources'
 import { useConfig } from '@/stores/config'
+import DatePicker from '@/components/utils/DatePicker.vue'
 import GenericModal from '@/components/utils/GenericModal.vue'
 import { EVERY_DAY, MONDAY_TO_FRIDAY, WEEKDAY_BITS, useScheduleText } from '@/composables/schedule'
 import { useIndex } from '@/stores/index'
@@ -188,10 +189,10 @@ async function save(ok: boolean) {
             </label>
 
             <div class="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3">
-                <label class="field-label">
-                    {{ t('schedule.day') }}
-                    <input v-model="date" type="date" class="field-input" />
-                </label>
+                <div class="field-label">
+                    <span>{{ t('schedule.day') }}</span>
+                    <DatePicker v-model="date" :label="t('schedule.day')" />
+                </div>
                 <label class="field-label">
                     {{ t('schedule.graphics.start') }}
                     <input v-model="start" type="time" step="1" class="field-input" />

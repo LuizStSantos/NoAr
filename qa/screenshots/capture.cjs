@@ -243,7 +243,7 @@ const screens = {
         await shot(page, 'marks')
     },
     async graphics(page) {
-        await open(page, '/graphics/templates', 'Templates')
+        await open(page, '/graphics/templates', 'Graphics')
         await expect(page.getByText('Presenter', { exact: true }).first()).toBeVisible()
         await expect(page.getByText('Market update', { exact: true }).first()).toBeVisible()
         await shot(page, 'graphics')
@@ -259,7 +259,7 @@ const screens = {
         await shot(page, 'composer')
     },
     async onair(page) {
-        await open(page, '/graphics/onair', 'On air')
+        await open(page, '/graphics/onair', 'Graphics')
         await page
             .getByRole('button', { name: /Presenter/ })
             .last()
@@ -270,7 +270,7 @@ const screens = {
         await shot(page, 'onair')
     },
     async 'data-sources'(page) {
-        await open(page, '/graphics/sources', 'Data sources')
+        await open(page, '/graphics/sources', 'Graphics')
         await expect(page.getByText('Market snapshot', { exact: true })).toBeVisible()
         await expect(page.getByRole('cell', { name: 'USD', exact: true })).toBeVisible()
         await shot(page, 'data-sources')

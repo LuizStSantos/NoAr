@@ -11,6 +11,28 @@ one is tagged.
 
 ## [Unreleased]
 
+## [3.16.2] - 2027-01-02
+
+### Changed
+
+- **The Player's library only browses and adds.** **New folder** and
+  **Upload files** left it: Storage creates folders and takes uploads.
+- **One calendar for every day.** The day of the Player and the Scheduler,
+  the Report, the Log and Activity, the schedule dialogs, copying a playlist
+  and a sheet's premiere open the same calendar, in NoAr's theme and
+  language; the browser's own followed the browser's language. It has month
+  and year lists, **Today** (the day on air in the Player), the keyboard
+  (arrows, Page Up and Page Down, Home and End) and **Clear** where a day is
+  optional. Days a field does not take, such as a Log day after today, cannot
+  be picked.
+- **Graphics follows the channel picked in the header.** Its side panel no
+  longer has its own **Channel** list or the playout card; the header's
+  channel is the one every page uses, and the playout restarts from the
+  Player or Settings. While **Subtitles** has unsaved changes, picking
+  another channel in the header asks first. The panel starts with the
+  area's title, like the Scheduler's, and the pages no longer repeat their
+  own title and introduction.
+
 ## [3.16.1] - 2027-01-02
 
 ### Changed
@@ -1967,7 +1989,8 @@ adds and changes.
   on air no longer airs in its old form.
 - The playout keeps running when a scheduled live starts or stops.
 
-[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.16.1...HEAD
+[Unreleased]: https://github.com/LuizStSantos/NoAr/compare/v3.16.2...HEAD
+[3.16.2]: https://github.com/LuizStSantos/NoAr/compare/v3.16.1...v3.16.2
 [3.16.1]: https://github.com/LuizStSantos/NoAr/compare/v3.16.0...v3.16.1
 [3.16.0]: https://github.com/LuizStSantos/NoAr/compare/v3.15.0...v3.16.0
 [3.15.0]: https://github.com/LuizStSantos/NoAr/compare/v3.14.1...v3.15.0
